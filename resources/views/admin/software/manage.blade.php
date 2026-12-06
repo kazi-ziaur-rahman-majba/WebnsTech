@@ -1,0 +1,132 @@
+@extends('admin.master')
+
+@section('title')
+    Software
+@endsection
+
+@section('content')
+
+    <section class="py-5">
+
+        <!--breadcrumb-->
+        <div class="d-flex justify-content-between">
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">
+                    <a href="{{ route('dashboard') }}">Dashboard</a>
+                </div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Manage Software</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            @php
+                $permissionData = json_decode(Auth::user()->permission, true);
+            @endphp
+            @if($permissionData && isset($permissionData['software_all']['softwares']['software_create']) && $permissionData['software_all']['softwares']['software_create'] == 'software_create')
+                <div class="">
+                    <a class="btn all-btn-same rounded-3" href="{{ route('software.create') }}">Add Software</a>
+                </div>
+            @endif
+        </div>
+        <!--end breadcrumb-->
+
+        {{--        message--}}
+        <p class="text-center text-muted">{{session('message')}}</p>
+
+        <hr/>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered text-nowrap border-bottom w-100" id="file-datatable" style="width:100%">
+                        <thead>
+                        <tr>
+                            <th> SL </th>
+                            <th> Software ID </th>
+                            <th> Software Name </th>
+                            <th> Software Logo </th>
+                            @if($permissionData && isset($permissionData['software_all']['softwares']['software_status']) && $permissionData['software_all']['softwares']['software_status'] == 'software_status')
+                                <th> Status </th>
+                            @endif
+                            @if($permissionData && isset($permissionData['software_all']['softwares']['software_popular_status']) && $permissionData['software_all']['softwares']['software_popular_status'] == 'software_popular_status')
+                                <th> Popular Status </th>
+                            @endif
+                            <th> Actions </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($software as $software)
+                            <tr>
+                                <td>
+                                    {{$loop->iteration}}
+                                </td>
+                                <td>
+                                    {{$software->id}}
+                                </td>
+                                <td>
+                                    {{$software->name}}
+                                </td>
+                                <td>
+                                    <img class="img-fluid" src="{{ asset( $software->logo) }}" alt="{{ $software->logo_alt }}" style="height: 50px; width: auto;" />
+                                </td>
+                                @if($permissionData && isset($permissionData['software_all']['softwares']['software_status']) && $permissionData['software_all']['softwares']['software_status'] == 'software_status')
+                                    <td>
+                                        @if($software->status == 'active')
+                                            <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn all-btn-same">Active</a>
+                                            @else($software->status == 'inActive')
+                                            <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">InActive</a>
+                                            @endif
+                                    </td>
+                                @endif
+                                @if($permissionData && isset($permissionData['software_all']['softwares']['software_popular_status']) && $permissionData['software_all']['softwares']['software_popular_status'] == 'software_popular_status')
+                                    <td>
+                                        @if($software->popular_status == 'active')
+                                            <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn all-btn-same">Active</a>
+                                        @else($software->popular_status == 'inActive')
+                                            <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">InActive</a>
+                                        @endif
+                                    </td>
+                                @endif
+                                <td>
+                                    <div class="table-actions d-flex align-items-center gap-3 fs-6">
+                                        @php
+                                            $permissionData = json_decode(Auth::user()->permission, true);
+                                        @endphp
+                                        @if($permissionData && isset($permissionData['software_all']['softwares']['software_detail']) && $permissionData['software_all']['softwares']['software_detail'] == 'software_detail')
+                                            <span class="d-inline-block ms-2" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="View">
+                                                <a href="{{route('software.show', $software->software_slug)}}" class="text-primary mx-1"><i class="fa fa-eye"></i></a>
+                                            </span>
+                                        @endif
+                                        @if($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit')
+                                            <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Edit">
+                                                <a href="{{route('software.edit', $software->software_slug)}}" class="text-warning mx-1"><i class="fa fa-edit"></i></a>
+                                            </span>
+                                        @endif
+                                        @if($permissionData && isset($permissionData['software_all']['softwares']['software_delete']) && $permissionData['software_all']['softwares']['software_delete'] == 'software_delete')
+                                            <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Delete">
+                                                <form action="{{ route('software.destroy', $software->id )}}" method="post" enctype="multipart/form-data" id="deleteForm{{ $software->id }}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button class="text-danger border-0" type="submit" onclick="return deleteAction('{{ $software->id }}', 'Are you sure to delete this blog?', 'btn-danger')">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </span>
+                                        @endif
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+@endsection
