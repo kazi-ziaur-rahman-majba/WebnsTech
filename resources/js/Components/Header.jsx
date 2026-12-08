@@ -1,0 +1,231 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from '@inertiajs/react';
+import {
+    FaAngleDown,
+    FaBars,
+    FaTimes,
+    FaLinkedinIn,
+    FaFacebookF,
+    FaYoutube,
+    FaPinterestP,
+    FaSearch,
+} from 'react-icons/fa';
+
+export default function Header() {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [searchOpen, setSearchOpen] = useState(false);
+    const [scrolledHeight, setScrolledHeight] = useState('75px');
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolledHeight(window.scrollY >= 510 ? '60px' : '75px');
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    return (
+        <nav
+            id="nav"
+            className={`nav scrolled ${mobileMenuOpen ? 'openNav' : ''} ${searchOpen ? 'openSearch' : ''}`}
+            style={{ height: scrolledHeight }}
+        >
+            <button
+                type="button"
+                className="navOpenBtn tw-bg-transparent tw-border-0 tw-cursor-pointer"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open menu"
+            >
+                <FaBars />
+            </button>
+
+            {/* Logo */}
+            <div id="logo" className="me-lg-0 my-1" style={{ minWidth: '160px', flexShrink: 0 }}>
+                <Link href="/" className="logo">
+                    <video
+                        id="slide-video"
+                        className="d-block"
+                        style={{ height: '50px', width: 'auto' }}
+                        preload="auto"
+                        loop
+                        autoPlay
+                        playsInline
+                        muted
+                    >
+                        <source
+                            src="/company/images/header/webns_technology_ltd_animated_logo.mp4"
+                            type="video/mp4"
+                        />
+                    </video>
+                </Link>
+            </div>
+
+            <ul className="nav-links">
+                <button
+                    type="button"
+                    className="navCloseBtn text-white tw-bg-transparent tw-border-0 tw-cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close menu"
+                >
+                    <FaTimes />
+                </button>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Home
+                    </Link>
+                </li>
+
+                <li className="my-mega-menu">
+                    <Link
+                        href="/softwares"
+                        className="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 tw-inline-flex tw-items-center tw-gap-1"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Softwares <FaAngleDown style={{ color: 'var(--yellow)' }} />
+                    </Link>
+                </li>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/tools-and-platform"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Tools &amp; Platform
+                    </Link>
+                </li>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/about-webns-technology-ltd"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        About
+                    </Link>
+                </li>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/contact"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Contact
+                    </Link>
+                </li>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/career"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Career
+                    </Link>
+                </li>
+
+                <li style={{ marginTop: '-6px' }}>
+                    <Link
+                        href="/demo-request"
+                        className="btn get-demo-btn fw-bold"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Get Demo
+                    </Link>
+                </li>
+
+                <li className="header-social-icon" style={{ marginLeft: '-20px' }}>
+                    <ul className="navbar d-flex">
+                        <li className="nav-link p-0 mx-1">
+                            <a
+                                className="nav-item"
+                                href="https://www.linkedin.com/company/webns-tech/mycompany/"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="LinkedIn"
+                            >
+                                <FaLinkedinIn />
+                            </a>
+                        </li>
+                        <li className="nav-link p-0 mx-1">
+                            <a
+                                className="nav-item"
+                                href="https://www.facebook.com/WebnsTech"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Facebook"
+                            >
+                                <FaFacebookF />
+                            </a>
+                        </li>
+                        <li className="nav-link p-0 mx-1">
+                            <a
+                                className="nav-item"
+                                href="https://www.youtube.com/@webnstechnologyltd"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="YouTube"
+                            >
+                                <FaYoutube />
+                            </a>
+                        </li>
+                        <li className="nav-link p-0 mx-1">
+                            <a
+                                className="nav-item"
+                                href="https://www.pinterest.com/webnstechnologyltd"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Pinterest"
+                            >
+                                <FaPinterestP />
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <button
+                type="button"
+                id="searchIcon"
+                className="search-icon tw-bg-transparent tw-border-0 tw-cursor-pointer"
+                onClick={() => {
+                    setSearchOpen((prev) => !prev);
+                    setMobileMenuOpen(false);
+                }}
+                aria-label="Search"
+            >
+                <FaSearch />
+            </button>
+
+            <div className="search-box">
+                <form className="d-flex" action="/search" method="GET">
+                    <input type="text" name="q" placeholder="Search here..." />
+                    <button type="submit" className="border-0 bg-transparent">
+                        <FaSearch className="search-icon" />
+                    </button>
+                </form>
+            </div>
+
+            <div className="search-container">
+                <form action="/search" method="get">
+                    <input
+                        className="search expandright"
+                        id="searchright"
+                        type="search"
+                        name="q"
+                        placeholder="Search"
+                    />
+                    <label className="button searchbutton" htmlFor="searchright">
+                        <span className="mglass">&#9906;</span>
+                    </label>
+                </form>
+            </div>
+        </nav>
+    );
+}

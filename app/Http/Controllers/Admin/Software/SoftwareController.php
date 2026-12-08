@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Software;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\PageSeo;
 use App\Models\Admin\Software\Software;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
@@ -53,7 +54,9 @@ class SoftwareController extends Controller
     public function store(Request $request)
     {
         try {
+            $request->validate(PageSeo::FIELD_RULES);
             $this->software = Software::createSoftware($request);
+            PageSeo::saveFor(PageSeo::softwareKey($this->software->software_slug), $this->software->name, $request->meta_title, $request->meta_description);
             return back()->with('message', 'Software saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -98,6 +101,7 @@ class SoftwareController extends Controller
                 if ($software) {
                     return view('admin.software.edit', [
                         'software'       => $software,
+                        'seo'            => PageSeo::forKey(PageSeo::softwareKey($software->software_slug)),
                     ]);
                 } else {
                     return view('admin.error.error');
@@ -116,7 +120,12 @@ class SoftwareController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-            Software::updateSoftware($request, $id);
+            $request->validate(PageSeo::FIELD_RULES);
+            $oldSlug = Software::findOrFail($id)->software_slug;
+            $software = Software::updateSoftware($request, $id);
+            // The slug follows the name, so keep the SEO entry on the page's current URL.
+            PageSeo::rekey(PageSeo::softwareKey($oldSlug), PageSeo::softwareKey($software->software_slug));
+            PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
             return redirect('/admin/software')->with('message','Software update successfully.');
 
         } catch (DecryptException $e) {
@@ -175,6 +184,8 @@ class SoftwareController extends Controller
     public function destroy(string $id)
     {
         try {
+            $software = Software::findOrFail($id);
+            PageSeo::where('route_name', PageSeo::softwareKey($software->software_slug))->delete();
             Software::deleteSoftware($id);
             return redirect('/admin/software')->with('message','Software delete successfully.');
         } catch (DecryptException $e) {

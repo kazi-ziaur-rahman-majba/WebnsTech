@@ -12,15 +12,40 @@
 {{--    Schema link--}}
     @include('webns.include.schema')
 
+@php
+    $pageSeo = \App\Models\Admin\PageSeo::forRequest(request());
+@endphp
+
 {{--Meta Infos--}}
-    @yield('meta-info')
+    @hasSection('meta-info')
+        @yield('meta-info')
+    @elseif($pageSeo)
+        @if($pageSeo->meta_title)
+            <meta name="title" content="{{ $pageSeo->meta_title }}">
+        @endif
+        @if($pageSeo->meta_description)
+            <meta name="description" content="{{ $pageSeo->meta_description }}">
+        @endif
+        @if($pageSeo->meta_keywords)
+            <meta name="keywords" content="{{ $pageSeo->meta_keywords }}">
+        @endif
+        @if($pageSeo->meta_robots)
+            <meta name="robots" content="{{ $pageSeo->meta_robots }}">
+        @endif
+        @if($pageSeo->og_title || $pageSeo->meta_title)
+            <meta property="og:title" content="{{ $pageSeo->og_title ?? $pageSeo->meta_title }}">
+        @endif
+        @if($pageSeo->og_description || $pageSeo->meta_description)
+            <meta property="og:description" content="{{ $pageSeo->og_description ?? $pageSeo->meta_description }}">
+        @endif
+    @endif
 
 {{--    CSS Links--}}
     @include('webns.include.css')
 
     <!-- Document Title
     ============================================= -->
-    <title>@yield('title')</title>
+    <title>@hasSection('title')@yield('title')@elseif($pageSeo && $pageSeo->meta_title){{ $pageSeo->meta_title }}@else{{ config('app.name', 'Webns Technology') }}@endif</title>
 
 </head>
 

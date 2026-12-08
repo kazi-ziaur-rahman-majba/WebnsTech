@@ -112,6 +112,8 @@
                                     <textarea class=form-control" name="description" id="editor" cols="30" rows="10" placeholder="Enter software description" >{{ $software->description }}</textarea>
                                 </div>
 
+                                @include('admin.include.seo-fields', ['seo' => $seo])
+
                                 <div class="col-12 text-center">
                                     <button class="btn all-btn-same px-4" type="submit">Update</button>
                                 </div>

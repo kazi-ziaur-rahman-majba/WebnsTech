@@ -147,3 +147,15 @@
     background-color: #c91d1d !important/* Set the color for active indicator */;
     border-color: white !important/* Set the border color for active indicator */;
 }
+
+/* End the sidebar above the fixed-bottom footer (62px) so its last items are never hidden behind it */
+.app-sidebar {
+    bottom: 62px;
+    height: auto;
+}
+
+/* The template's sidemenu JS sets an inline 100px margin on the last item to clear the footer;
+   not needed once the sidebar ends above it (!important is required to beat the inline style) */
+.app-sidebar .side-menu > li:last-child {
+    margin-bottom: 10px !important;
+}

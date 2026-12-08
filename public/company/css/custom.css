@@ -482,7 +482,7 @@ div {
     height: 50px;
 }
 .nav .nav-links {
-    column-gap: 12px;
+    column-gap: 24px;
     list-style: none;
 }
 .nav .nav-links a {

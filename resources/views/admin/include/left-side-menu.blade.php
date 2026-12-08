@@ -28,6 +28,41 @@
                         <span class="side-menu__label">Dashboard</span>
                     </a>
                 </li>
+                <li class="slide">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zm0 6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-8z"/>
+                        </svg>
+                        <span class="side-menu__label">Home Page</span>
+                        <i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1">
+                            <a href="javascript:void(0)">Home Page</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index') }}" class="slide-item">All Home Sections</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'features']) }}" class="slide-item">What You Get (Features)</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'services']) }}" class="slide-item">Exclusive Services</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'platform']) }}" class="slide-item">Platform Independent</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'about']) }}" class="slide-item">Who We Are</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'demo']) }}" class="slide-item">Schedule Live Demo</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'contact']) }}" class="slide-item">Let's Talk Banner</a>
+                        </li>
+                    </ul>
+                </li>
                 @php
                     $permissionData = json_decode(Auth::user()->permission, true);
                 @endphp
@@ -287,6 +322,12 @@
                         </ul>
                     </li>
                 @endif
+                <li class="slide">
+                    <a class="side-menu__item" href="{{ route('team-members.index') }}">
+                        <i class="fe fe-users side-menu__icon"></i>
+                        <span class="side-menu__label">Team Members</span>
+                    </a>
+                </li>
                 @if($permissionData && isset($permissionData['press_release_all']))
                 <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">

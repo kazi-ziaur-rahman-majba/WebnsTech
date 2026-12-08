@@ -17,13 +17,13 @@
     <ul class="nav-links">
         <i class="uil uil-times navCloseBtn text-white"></i>
         <li>
-            <a href="{{ route('home') }}">
-                <i class="fa-solid fa-house home-icon black-text" style="font-size: 16px;"></i>
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home') }}">
+                Home
             </a>
         </li>
 
-        <li>
-            <a class="fw-500 black-text software-menu1" href="{{ route('home.product') }}">
+        <li class="software-menu1">
+            <a class="fw-500 black-text" href="{{ route('home.product') }}">
                 Softwares
             </a>
         </li>

@@ -1,15 +1,21 @@
 @extends('webns.master')
 
+@php
+    // Admin > Blog > Meta Title / Meta Description, falling back to the post itself.
+    $seoTitle = $blog->meta_title ?: $blog->title;
+    $seoDescription = $blog->meta_description ?: \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($blog->description)))), 160);
+@endphp
+
 @section('meta-info')
     <meta name="keywords" content="{{ $blog->tags->pluck('name')->implode(', ') }}">
     <meta name="author" content="WEBNS Technology Ltd.">
-    <meta name="title" content="{{ $blog->meta_title }}">
-    <meta name="description" content="{{ $blog->meta_description }}">
+    <meta name="title" content="{{ $seoTitle }}">
+    <meta name="description" content="{{ $seoDescription }}">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="blog">
-    <meta property="og:title" content="{{ $blog->title }}">
-    <meta property="og:description" content="{{ $blog->description }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:image" content="{{ asset($blog->image) }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="WEBNS Technology Ltd.">
@@ -19,7 +25,7 @@
 @endsection
 
 @section('title')
-    {{ $blog->title }}
+    {{ $seoTitle }}
 @endsection
 
 @section('content')

@@ -108,6 +108,8 @@
                                     <textarea class=form-control" name="description" id="editor" cols="30" rows="10" ></textarea>
                                 </div>
 
+                                @include('admin.include.seo-fields', ['seo' => new \App\Models\Admin\PageSeo()])
+
                                 <div class="col-12 text-center">
                                     <button class="btn all-btn-same px-4" formnovalidate="formnovalidate" type="submit">Create</button>
                                 </div>

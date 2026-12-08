@@ -158,6 +158,14 @@ Route::middleware(['userBan'])->group(function () {
 
             Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
 
+            // Home Page Sections
+            Route::get('/admin/home-sections', [\App\Http\Controllers\Admin\Home\HomeSectionController::class, 'index'])->name('admin.home-sections.index');
+            Route::get('/admin/home-sections/seo/edit', [\App\Http\Controllers\Admin\Home\HomeSectionController::class, 'editSeo'])->name('admin.home-sections.seo.edit');
+            Route::put('/admin/home-sections/seo', [\App\Http\Controllers\Admin\Home\HomeSectionController::class, 'updateSeo'])->name('admin.home-sections.seo');
+            Route::get('/admin/home-sections/{id}/edit', [\App\Http\Controllers\Admin\Home\HomeSectionController::class, 'edit'])->name('admin.home-sections.edit');
+            Route::put('/admin/home-sections/{id}', [\App\Http\Controllers\Admin\Home\HomeSectionController::class, 'update'])->name('admin.home-sections.update');
+
+
             //   Users
             Route::get('/users',[UserController::class,'users'])->name('users');
             Route::get('/users/manual-registration',[UserController::class,'usersRegistration'])->name('users.registration');
@@ -198,6 +206,7 @@ Route::middleware(['userBan'])->group(function () {
 
 //             Department
             Route::resource('/department',DepartmentController::class);
+            Route::resource('/team-members',\App\Http\Controllers\Admin\Team\TeamMemberController::class);
             Route::get('/department/change-status/{id}',[DepartmentController::class,'changeStatusDepartment'])->name('status.department');
 
 //             Designation
@@ -355,5 +364,31 @@ Route::middleware(['userBan'])->group(function () {
 });
 
 
+
+Route::prefix('cashBoi')->name('cashboi.')->group(function () {
+    Route::redirect('/', '/cashBoi/home')->name('index');
+    Route::get('/home', fn () => \Inertia\Inertia::render('CashBoi/Home'))->name('home');
+    Route::get('/personal', fn () => \Inertia\Inertia::render('CashBoi/Personal'))->name('personal');
+    Route::get('/business', fn () => \Inertia\Inertia::render('CashBoi/Business'))->name('business');
+    Route::get('/pricing', fn () => \Inertia\Inertia::render('CashBoi/PricingPage'))->name('pricing');
+    Route::get('/packages', fn () => \Inertia\Inertia::render('CashBoi/PricingPage'))->name('packages');
+    Route::get('/blog', fn () => \Inertia\Inertia::render('CashBoi/Blog'))->name('blog');
+    Route::get('/blog/{id}', fn (string $id) => \Inertia\Inertia::render('CashBoi/BlogPost', ['id' => $id]))->name('blog.post');
+    Route::get('/contact', fn () => \Inertia\Inertia::render('CashBoi/Contact'))->name('contact');
+});
+
+Route::any('/cashboi-cms/cms/api/public/{any}', function (\Illuminate\Http\Request $request, string $any) {
+    $url = 'https://apps-cashboi.stepserp.com/cashboi-cms/cms/api/public/' . $any;
+    $response = \Illuminate\Support\Facades\Http::withoutVerifying()
+        ->withHeaders([
+            'Accept' => 'application/json',
+        ])->send($request->method(), $url, [
+        'query' => $request->query(),
+        'json' => $request->isMethod('GET') ? null : $request->all(),
+    ]);
+
+    return response($response->body(), $response->status())
+        ->header('Content-Type', $response->header('Content-Type', 'application/json'));
+})->where('any', '.*');
 
 require __DIR__.'/auth.php';
