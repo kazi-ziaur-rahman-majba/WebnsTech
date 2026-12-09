@@ -28,7 +28,7 @@ export default function Blog() {
         path="/blog"
       />
       {hero && (
-        <div className="page-hero" style={{ backgroundImage: "url('/assets/pageBanner.png')", backgroundSize: 'cover', backgroundPosition: 'center', height: '250px' }}>
+        <div className="page-hero" style={{ backgroundImage: "url('/assets/pageBanner.svg')", backgroundSize: 'cover', backgroundPosition: 'center', height: '250px' }}>
           <h1>{hero.title}</h1>
           <p>{hero.subtitle}</p>
         </div>

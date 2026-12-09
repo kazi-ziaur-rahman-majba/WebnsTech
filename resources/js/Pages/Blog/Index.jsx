@@ -57,7 +57,7 @@ export default function BlogIndex({ blogs = [], categories = [] }) {
         <FrontendLayout title="Blog | WEBNS Technology Ltd.">
             <style>{`
                 .blog-hero-banner {
-                    background-image: url('/assets/pageBanner.png');
+                    background-image: url('/assets/pageBanner.svg');
                     background-size: cover;
                     background-position: center;
                     height: 250px;

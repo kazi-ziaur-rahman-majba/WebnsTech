@@ -62,7 +62,7 @@ export default function CareerIndex({
             {/* Top Breadcrumb Banner */}
             <section
                 style={{
-                    backgroundImage: "url('/assets/pageBanner.png')",
+                    backgroundImage: "url('/assets/pageBanner.svg')",
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     height: '250px',

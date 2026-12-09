@@ -60,10 +60,6 @@ class CareerJobApplicationController extends Controller
     public function store(Request $request)
     {
         try {
-            $validated = $request->validate([
-                'email' => 'required|unique:career_job_applications|max:255',
-                'number' => 'required|unique:career_job_applications|max:14',
-            ]);
             CareerJobApplication::createJobApplication($request);
             return back()->with('message','Job Application submit successfully.');
         }catch (DecryptException $e){

@@ -201,7 +201,7 @@
     <style>
         /* Orange Breadcrumb Banner */
         .blog-hero-banner {
-            background-image: url('/assets/pageBanner.png');
+            background-image: url('/assets/pageBanner.svg');
             background-size: cover;
             background-position: center;
             height: 250px;

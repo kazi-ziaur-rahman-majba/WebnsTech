@@ -16,6 +16,10 @@ class CareerJobApplication extends Model
     public static function uploadResume($request)
     {
         try {
+            if (!$request->hasFile('resume')) {
+                self::$resumeUrl = null;
+                return null;
+            }
             self::$resume = $request->file('resume');
             self::$resumeName = rand(10000, 20000).self::$resume->getClientOriginalName();
             self::$directory = "admin/pdf/career/";
@@ -59,13 +63,13 @@ class CareerJobApplication extends Model
     private static function saveBasicInfo($job_application, $request, $resumeUrl)
     {
         $job_application->career_job_post_id                = $request->career_job_post_id;
-        $job_application->prefix_id                         = $request->prefix_id;
-        $job_application->resume                            = $resumeUrl;
-        $job_application->full_name                         = $request->full_name;
-        $job_application->email                             = $request->email;
-        $job_application->number                            = $request->number;
-        $job_application->expected_salary                   = $request->expected_salary;
-        $job_application->cover_letter                      = $request->cover_letter;
+        $job_application->prefix_id                         = $request->prefix_id ?? CareerJobPost::where('id', $request->career_job_post_id)->value('prefix_id') ?? ('APP-' . rand(1000, 9999));
+        $job_application->resume                            = $resumeUrl ?? '';
+        $job_application->full_name                         = $request->full_name ?? $request->name ?? '';
+        $job_application->email                             = $request->email ?? '';
+        $job_application->number                            = $request->number ?? '';
+        $job_application->expected_salary                   = $request->expected_salary ?? '';
+        $job_application->cover_letter                      = $request->cover_letter ?? '';
     }
 
     public static function boot()
