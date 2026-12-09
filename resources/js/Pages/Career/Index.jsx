@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from '@inertiajs/react';
 import FrontendLayout from '../../Layouts/FrontendLayout';
-import { Search, ArrowRight, Mail } from 'lucide-react';
+import { Search, ArrowRight, Mail, Image as ImageIcon } from 'lucide-react';
 
 export default function CareerIndex({
     career_departments = [],
@@ -100,10 +100,10 @@ export default function CareerIndex({
             </section>
 
             <section
-                className="py-5"
+                className="py-4"
                 style={{ backgroundColor: '#f8f9fa', minHeight: '75vh' }}
             >
-                <div className="container py-3">
+                <div className="container">
                     {/* Top Bar: Title + Search */}
                     <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
                         <div>
@@ -198,14 +198,14 @@ export default function CareerIndex({
                                     {filteredJobs.map((job) => (
                                         <div
                                             key={job.id}
-                                            className={`card job p-3 mb-2 ${
+                                            className={`card border-0 job p-3 mb-2 ${
                                                 job.career_department?.slug || ''
                                             }`}
                                             style={{ boxShadow: '0 2px 6px rgba(0, 0, 0, 0.05)' }}
                                         >
                                             <div className="d-flex flex-column flex-sm-row align-items-start gap-3">
-                                                {job.image && (
-                                                    <div className="flex-shrink-0">
+                                                <div className="flex-shrink-0">
+                                                    {job.image ? (
                                                         <img
                                                             src={`/${job.image}`}
                                                             alt={job.job_title}
@@ -216,8 +216,19 @@ export default function CareerIndex({
                                                                 objectFit: 'cover',
                                                             }}
                                                         />
-                                                    </div>
-                                                )}
+                                                    ) : (
+                                                        <div
+                                                            className="rounded-2 d-flex align-items-center justify-content-center"
+                                                            style={{
+                                                                width: '100px',
+                                                                height: '100px',
+                                                                backgroundColor: '#f1f5f9',
+                                                            }}
+                                                        >
+                                                            <ImageIcon size={36} className="text-muted" />
+                                                        </div>
+                                                    )}
+                                                </div>
 
                                                 <div className="flex-grow-1 w-100">
                                                     <div className="mb-2">

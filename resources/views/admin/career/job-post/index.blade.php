@@ -142,7 +142,7 @@
                                 </div>
 
                                 <div class="mb-3 row">
-                                    <label for="image" class="col-sm-2 col-form-label">Photo (Optional)</label>
+                                    <label for="image" id="thumbnail-label" class="col-sm-2 col-form-label">Thumbnail (Optional)</label>
                                     <div class="col-sm-10">
                                         <input class="form-control" name="image" id="image" type="file" accept="image/*">
                                         <x-input-error :messages="$errors->get('image')" class="mt-2" />
@@ -173,6 +173,25 @@
                                 </div>
 
                             </form>
+                            <script>
+                                (function () {
+                                    const videoInput = document.getElementById('video_url');
+                                    const imageInput = document.getElementById('image');
+                                    const label = document.getElementById('thumbnail-label');
+                                    if (!videoInput || !imageInput || !label) return;
+
+                                    function syncThumbnailRequirement() {
+                                        const hasVideo = videoInput.value.trim() !== '';
+                                        imageInput.required = hasVideo;
+                                        label.innerHTML = hasVideo
+                                            ? 'Thumbnail <span class="text-danger">*</span> (Required with Video)'
+                                            : 'Thumbnail (Optional)';
+                                    }
+
+                                    videoInput.addEventListener('input', syncThumbnailRequirement);
+                                    syncThumbnailRequirement();
+                                })();
+                            </script>
                         </div>
                     </div>
                 </div>

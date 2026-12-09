@@ -54,6 +54,13 @@ class CareerJobPostController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'image' => $request->filled('video_url') ? 'required|image' : 'nullable|image',
+            'video_url' => 'nullable|url',
+        ], [
+            'image.required' => 'Thumbnail is required when a Video URL is provided.',
+        ]);
+
         try {
             CareerJobPost::createJobPost($request);
             return back()->with('message','Career Job Post create successfully.');
@@ -133,6 +140,17 @@ class CareerJobPostController extends Controller
     public function update(Request $request, string $id)
     {
         try {
+            $decryptID = Crypt::decryptString($id);
+            $jobPost = CareerJobPost::findOrFail($decryptID);
+            $needsThumbnail = $request->filled('video_url') && empty($jobPost->image);
+
+            $request->validate([
+                'image' => $needsThumbnail ? 'required|image' : 'nullable|image',
+                'video_url' => 'nullable|url',
+            ], [
+                'image.required' => 'Thumbnail is required when a Video URL is provided.',
+            ]);
+
             CareerJobPost::updateJobPost($request, $id);
             return redirect('/admin/career-job')->with('message','Career Job Post update successfully.');
         }catch (DecryptException $e){

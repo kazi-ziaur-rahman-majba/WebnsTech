@@ -147,12 +147,12 @@
                                 </div>
 
                                 <div class="mb-3 row">
-                                    <label for="image" class="col-sm-2 col-form-label">Photo (Optional)</label>
+                                    <label for="image" id="thumbnail-label" class="col-sm-2 col-form-label">Thumbnail (Optional)</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" name="image" id="image" type="file" accept="image/*">
+                                        <input class="form-control" name="image" id="image" type="file" accept="image/*" data-has-existing="{{ $career_job_post->image ? '1' : '0' }}">
                                         @if($career_job_post->image)
                                             <div class="mt-2">
-                                                <img src="{{ asset($career_job_post->image) }}" alt="Job Photo" style="max-height: 120px; border-radius: 6px;">
+                                                <img src="{{ asset($career_job_post->image) }}" alt="Job Thumbnail" style="max-height: 120px; border-radius: 6px;">
                                             </div>
                                         @endif
                                         <x-input-error :messages="$errors->get('image')" class="mt-2" />
@@ -183,6 +183,27 @@
                                 </div>
 
                             </form>
+                            <script>
+                                (function () {
+                                    const videoInput = document.getElementById('video_url');
+                                    const imageInput = document.getElementById('image');
+                                    const label = document.getElementById('thumbnail-label');
+                                    if (!videoInput || !imageInput || !label) return;
+
+                                    const hasExisting = imageInput.dataset.hasExisting === '1';
+
+                                    function syncThumbnailRequirement() {
+                                        const hasVideo = videoInput.value.trim() !== '';
+                                        imageInput.required = hasVideo && !hasExisting;
+                                        label.innerHTML = hasVideo
+                                            ? 'Thumbnail <span class="text-danger">*</span> (Required with Video)'
+                                            : 'Thumbnail (Optional)';
+                                    }
+
+                                    videoInput.addEventListener('input', syncThumbnailRequirement);
+                                    syncThumbnailRequirement();
+                                })();
+                            </script>
                         </div>
                     </div>
                 </div>
