@@ -25,14 +25,21 @@
             </a>
         </li>
 
-        <li class="my-mega-menu" style="margin-top: -6px !important;">
-            <button class="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2" style="line-height: 1 !important; position: relative !important; top: -5px !important;" type="button" aria-expanded="false" aria-controls="software-menu">
+        <li class="my-mega-menu">
+            <button class="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 d-inline-flex align-items-center gap-1" style="margin-bottom: 5px;" type="button" aria-expanded="false" aria-controls="software-menu">
                 Softwares <i class="fa-solid fa-angle-down" style="color: var(--yellow);"></i>
             </button>
             @include('webns.include.megamenu.software')
         </li>
 
         <style>
+            @media screen and (min-width: 993px) {
+                .nav .nav-links {
+                    display: flex;
+                    align-items: center;
+                    gap: 24px;
+                }
+            }
             .software-menu1{
                 @media screen and (max-width: 992px){
                     visibility: visible;
@@ -63,11 +70,6 @@
 {{--                Tools & Platform--}}
 {{--            </a>--}}
 {{--        </li>--}}
-        <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.product') }}">
-                Products
-            </a>
-        </li>
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.tools') }}">
                 Tools & Platform

@@ -59,9 +59,49 @@ export default function CareerIndex({
 
     return (
         <FrontendLayout title="Career">
+            {/* Top Breadcrumb Banner */}
+            <section
+                style={{
+                    backgroundImage: "url('/assets/pageBanner.png')",
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    height: '250px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    position: 'relative',
+                    overflow: 'hidden',
+                }}
+            >
+                <div className="container text-center position-relative" style={{ zIndex: 2 }}>
+                    <h1
+                        className="mb-2"
+                        style={{ color: '#111827', fontSize: '28px', fontWeight: 700 }}
+                    >
+                        Build Your Career With Us
+                    </h1>
+                    <nav aria-label="breadcrumb" style={{ background: 'transparent', border: 'none' }}>
+                        <div
+                            className="d-flex justify-content-center align-items-center gap-2"
+                            style={{ fontSize: '14px', fontWeight: 500 }}
+                        >
+                            <Link
+                                href="/"
+                                style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}
+                            >
+                                Home
+                            </Link>
+                            <span style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '13px' }}>
+                                ::
+                            </span>
+                            <span style={{ color: '#ffffff', fontWeight: 700 }}>Career</span>
+                        </div>
+                    </nav>
+                </div>
+            </section>
+
             <section
                 className="py-5"
-                style={{ backgroundColor: '#f8f9fa', minHeight: '75vh', paddingTop: '100px' }}
+                style={{ backgroundColor: '#f8f9fa', minHeight: '75vh' }}
             >
                 <div className="container py-3">
                     {/* Top Bar: Title + Search */}
@@ -158,64 +198,57 @@ export default function CareerIndex({
                                     {filteredJobs.map((job) => (
                                         <div
                                             key={job.id}
-                                            className={`card border-0 shadow-sm p-4 ${
+                                            className={`card job p-4 mb-3 ${
                                                 job.career_department?.slug || ''
-                                            }`}
-                                            style={{ borderRadius: '14px' }}
+                                            } custom-left-shadow-light`}
                                         >
-                                            <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-                                                <div className="flex-grow-1">
-                                                    {job.career_department?.name && (
-                                                        <span
-                                                            className="d-inline-block small fw-semibold text-uppercase mb-1"
-                                                            style={{
-                                                                color: 'var(--warning, #d9a60e)',
-                                                                fontSize: '12px',
-                                                                letterSpacing: '0.4px',
-                                                            }}
-                                                        >
-                                                            {job.career_department.name}
-                                                        </span>
-                                                    )}
-
-                                                    <h3
-                                                        className="h5 fw-bold mb-2"
-                                                        style={{ color: '#111827' }}
+                                            <div className="mb-3">
+                                                {job.career_department?.name && (
+                                                    <p
+                                                        className="fw-500 text-color mb-1"
+                                                        style={{ fontSize: '16px' }}
                                                     >
-                                                        {job.job_title}
-                                                    </h3>
+                                                        {job.career_department.name}
+                                                    </p>
+                                                )}
+                                                <h4 className="black-text mb-0">
+                                                    {job.job_title}
+                                                </h4>
+                                            </div>
 
-                                                    <div className="d-flex flex-wrap align-items-center gap-3 text-muted small">
-                                                        {job.job_type && <span>{job.job_type}</span>}
-                                                        {job.experience && (
-                                                            <span>Exp: {job.experience}</span>
-                                                        )}
-                                                        {job.salary && <span>{job.salary}</span>}
-                                                        {job.deadline && (
-                                                            <span>
-                                                                Deadline:{' '}
-                                                                {formatDeadline(job.deadline)}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                </div>
+                                            <div className="d-lg-flex justify-content-between mb-3">
+                                                <p
+                                                    className="text-start text-color mb-1 mb-lg-0"
+                                                    style={{ fontSize: '14px' }}
+                                                >
+                                                    Job Type: {job.job_type}
+                                                </p>
+                                                <p
+                                                    className="text-lg-center text-md-start text-sm-start text-color mb-1 mb-lg-0"
+                                                    style={{ fontSize: '14px' }}
+                                                >
+                                                    Experience: {job.experience}
+                                                </p>
+                                                <p
+                                                    className="text-lg-end text-md-start text-sm-start text-color mb-0"
+                                                    style={{ fontSize: '14px' }}
+                                                >
+                                                    Salary Range: {job.salary}
+                                                </p>
+                                            </div>
 
-                                                <div className="flex-shrink-0">
-                                                    <Link
-                                                        href={`/career/detail/${job.slug_job_title}`}
-                                                        className="btn fw-semibold d-inline-flex align-items-center gap-2 px-3 py-2"
-                                                        style={{
-                                                            backgroundColor:
-                                                                'var(--yellow, #f8c243)',
-                                                            color: '#111827',
-                                                            borderRadius: '8px',
-                                                            fontSize: '14px',
-                                                        }}
-                                                    >
-                                                        <span>View Details</span>
-                                                        <ArrowRight size={15} />
-                                                    </Link>
-                                                </div>
+                                            <div className="d-flex justify-content-between align-items-center">
+                                                <Link
+                                                    href={`/career/detail/${job.slug_job_title}`}
+                                                    className="btn px-3 text-white back-gradient-yellow py-2 fs-6"
+                                                >
+                                                    View Job Details
+                                                </Link>
+                                                {job.deadline && (
+                                                    <p className="my-auto career-last-date fw-bold black-text">
+                                                        Last Date: {formatDeadline(job.deadline)}
+                                                    </p>
+                                                )}
                                             </div>
                                         </div>
                                     ))}

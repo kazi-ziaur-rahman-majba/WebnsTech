@@ -201,13 +201,10 @@
     <style>
         /* Orange Breadcrumb Banner */
         .blog-hero-banner {
-            background-color: #ea580c;
-            background-image:
-                linear-gradient(135deg, rgba(234, 88, 12, 0.92) 0%, rgba(249, 115, 22, 0.88) 50%, rgba(245, 158, 11, 0.92) 100%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpolygon fill='%23ffffff' fill-opacity='0.08' points='0,0 80,0 40,70'/%3E%3Cpolygon fill='%23000000' fill-opacity='0.06' points='80,0 160,0 120,70'/%3E%3Cpolygon fill='%23ffffff' fill-opacity='0.05' points='40,70 120,70 80,140'/%3E%3Cpolygon fill='%23000000' fill-opacity='0.05' points='0,80 40,160 0,160'/%3E%3Cpolygon fill='%23ffffff' fill-opacity='0.07' points='160,80 160,160 120,160'/%3E%3C/svg%3E");
-            background-size: cover, 160px 160px;
-            padding: 44px 0;
-            min-height: 140px;
+            background-image: url('/assets/pageBanner.png');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
             display: flex;
             align-items: center;
             position: relative;
