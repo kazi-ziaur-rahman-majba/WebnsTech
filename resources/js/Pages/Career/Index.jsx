@@ -221,14 +221,6 @@ export default function CareerIndex({
 
                                                 <div className="flex-grow-1 w-100">
                                                     <div className="mb-2">
-                                                        {job.career_department?.name && (
-                                                            <p
-                                                                className="fw-500 text-color mb-0"
-                                                                style={{ fontSize: '15px' }}
-                                                            >
-                                                                {job.career_department.name}
-                                                            </p>
-                                                        )}
                                                         <h4 className="black-text mb-0">
                                                             {job.job_title}
                                                         </h4>
