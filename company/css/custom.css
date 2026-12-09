@@ -475,7 +475,6 @@ div {
 .nav .logo {
     height: 65px;
     padding-bottom: 3px;
-    transition: height 0.5s ease;
 }
 
 .nav.scrolled #logo img {

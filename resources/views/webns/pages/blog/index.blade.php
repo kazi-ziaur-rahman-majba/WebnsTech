@@ -80,7 +80,7 @@
 {{--                                                                    {{$blog->user->name}}--}}
                                                                 </span>
                                                             </div>
-                                                            <p class="mb-3 text-color">{{ strlen($blog->short_description) >= 220 ? substr($blog->short_description, 0, 225) . '...' : $blog->short_description}}</p>
+                                                            <div class="mb-3 text-color">{!! strlen($blog->short_description) >= 220 ? substr($blog->short_description, 0, 225) . '...' : $blog->short_description !!}</div>
                                                         </div>
                                                     </div>
                                                 </div>

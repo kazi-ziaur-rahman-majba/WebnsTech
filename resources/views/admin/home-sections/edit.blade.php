@@ -47,7 +47,7 @@
 
                     <div class="col-12">
                         <label class="form-label fw-semibold">Description</label>
-                        <textarea name="description" rows="4" class="form-control">{{ old('description', $section->description) }}</textarea>
+                        <textarea name="description" rows="4" class="form-control summernote">{{ old('description', $section->description) }}</textarea>
                     </div>
 
                     <div class="col-md-4">

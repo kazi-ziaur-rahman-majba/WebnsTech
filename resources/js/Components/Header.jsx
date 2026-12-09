@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from '@inertiajs/react';
 import {
     FaAngleDown,
@@ -10,18 +10,41 @@ import {
     FaPinterestP,
     FaSearch,
 } from 'react-icons/fa';
+import SoftwareMegaMenu from './SoftwareMegaMenu';
 
 export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
+    const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
     const [scrolledHeight, setScrolledHeight] = useState('75px');
+    const megaMenuRef = useRef(null);
+    const softwareBtnRef = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolledHeight(window.scrollY >= 510 ? '60px' : '75px');
+            const scrolled = window.scrollY >= 510;
+            setIsScrolled(scrolled);
+            setScrolledHeight(scrolled ? '60px' : '75px');
+            setMegaMenuOpen(false);
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (
+                megaMenuRef.current &&
+                !megaMenuRef.current.contains(event.target) &&
+                softwareBtnRef.current &&
+                !softwareBtnRef.current.contains(event.target)
+            ) {
+                setMegaMenuOpen(false);
+            }
+        };
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
     }, []);
 
     return (
@@ -42,21 +65,12 @@ export default function Header() {
             {/* Logo */}
             <div id="logo" className="me-lg-0 my-1" style={{ minWidth: '160px', flexShrink: 0 }}>
                 <Link href="/" className="logo">
-                    <video
-                        id="slide-video"
-                        className="d-block"
+                    <img
+                        className="img-fluid"
                         style={{ height: '50px', width: 'auto' }}
-                        preload="auto"
-                        loop
-                        autoPlay
-                        playsInline
-                        muted
-                    >
-                        <source
-                            src="/company/images/header/webns_technology_ltd_animated_logo.mp4"
-                            type="video/mp4"
-                        />
-                    </video>
+                        src="/company/images/header/webns-logo.png"
+                        alt="WEBNS Technology Ltd Logo"
+                    />
                 </Link>
             </div>
 
@@ -80,13 +94,50 @@ export default function Header() {
                     </Link>
                 </li>
 
-                <li className="my-mega-menu">
+                <li className="software-menu1 tw-block lg:tw-hidden">
                     <Link
+                        className="fw-500 black-text"
                         href="/softwares"
-                        className="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 tw-inline-flex tw-items-center tw-gap-1"
                         onClick={() => setMobileMenuOpen(false)}
                     >
-                        Softwares <FaAngleDown style={{ color: 'var(--yellow)' }} />
+                        Softwares
+                    </Link>
+                </li>
+
+                <li className="my-mega-menu">
+                    <button
+                        ref={softwareBtnRef}
+                        type="button"
+                        className="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 tw-inline-flex tw-items-center tw-gap-1"
+                        aria-expanded={megaMenuOpen}
+                        aria-controls="software-menu"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setMegaMenuOpen((prev) => !prev);
+                        }}
+                    >
+                        Softwares{' '}
+                        <FaAngleDown
+                            style={{
+                                color: megaMenuOpen ? 'var(--black-text)' : 'var(--yellow)',
+                            }}
+                        />
+                    </button>
+                    <SoftwareMegaMenu
+                        isOpen={megaMenuOpen}
+                        isScrolled={isScrolled}
+                        onClose={() => setMegaMenuOpen(false)}
+                        menuRef={megaMenuRef}
+                    />
+                </li>
+
+                <li>
+                    <Link
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/softwares"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Products
                     </Link>
                 </li>
 
@@ -108,6 +159,16 @@ export default function Header() {
                     >
                         About
                     </Link>
+                </li>
+
+                <li>
+                    <a
+                        className="menu-bottom-hover fw-500 black-text"
+                        href="/blog"
+                        onClick={() => setMobileMenuOpen(false)}
+                    >
+                        Blog
+                    </a>
                 </li>
 
                 <li>

@@ -89,7 +89,7 @@
 
                                 <div class="col-12">
                                     <label for="short_description" class="form-label"> Software Short Description </label>
-                                    <textarea class="form-control" name="short_description" id="short_description" cols="30" rows="3" maxlength="150" placeholder="Enter software short description" required >{!! $software->short_description !!}</textarea>
+                                    <textarea class="form-control summernote" name="short_description" id="short_description" cols="30" rows="3" placeholder="Enter software short description">{!! $software->short_description !!}</textarea>
                                 </div>
 
                                 <div class="col-12">
@@ -109,7 +109,7 @@
 
                                 <div class="col-12">
                                     <label for="description" class="form-label"> Software Description </label>
-                                    <textarea class=form-control" name="description" id="editor" cols="30" rows="10" placeholder="Enter software description" >{{ $software->description }}</textarea>
+                                    <textarea class="form-control summernote" name="description" id="editor" cols="30" rows="10" placeholder="Enter software description" >{{ $software->description }}</textarea>
                                 </div>
 
                                 @include('admin.include.seo-fields', ['seo' => $seo])

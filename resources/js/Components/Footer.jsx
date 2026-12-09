@@ -9,14 +9,14 @@ export default function Footer() {
                     <div className="row">
                         <div className="col-lg-3 col-md-12 col-sm-12">
                             <div className="widget footer-logo">
-                                <Link href="/">
+                                <a href="/">
                                     <img
                                         src="/company/images/footer/images/webns-logo.png"
                                         alt="WEBNS Technology Ltd."
                                         className="footer-logo"
                                         height="65"
                                     />
-                                </Link>
+                                </a>
                             </div>
                             <div className="lh-2 footer-contact">
                                 <div className="fw-bolder black-text" style={{ fontSize: '28px' }}>
@@ -46,9 +46,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/career" className="nav-link text-color">
+                                                <a href="/career" className="nav-link text-color">
                                                     Career
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -57,9 +57,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/blog" className="nav-link text-color">
+                                                <a href="/blog" className="nav-link text-color">
                                                     Blog
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -68,9 +68,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/events" className="nav-link text-color">
+                                                <a href="/events" className="nav-link text-color">
                                                     Events
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -79,9 +79,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/gallery" className="nav-link text-color">
+                                                <a href="/gallery" className="nav-link text-color">
                                                     Gallery
-                                                </Link>
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>
@@ -100,9 +100,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/support-ticket" className="nav-link text-color">
+                                                <a href="/support-ticket" className="nav-link text-color">
                                                     Client Area
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -111,9 +111,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/faq" className="nav-link text-color">
+                                                <a href="/faq" className="nav-link text-color">
                                                     FAQ
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -122,9 +122,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/sitemap" className="nav-link text-color">
+                                                <a href="/sitemap" className="nav-link text-color">
                                                     Sitemap
-                                                </Link>
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>
@@ -143,9 +143,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/terms-of-use" className="nav-link text-color">
+                                                <a href="/terms-of-use" className="nav-link text-color">
                                                     Terms of Use
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -154,9 +154,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/privacy-policy" className="nav-link text-color">
+                                                <a href="/privacy-policy" className="nav-link text-color">
                                                     Privacy Policy
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -165,9 +165,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/cookies-policy" className="nav-link text-color">
+                                                <a href="/cookies-policy" className="nav-link text-color">
                                                     Cookies Policy
-                                                </Link>
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>
@@ -186,9 +186,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/about-webns-technology-ltd" className="nav-link text-color">
+                                                <a href="/about-webns-technology-ltd" className="nav-link text-color">
                                                     About Us
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -197,9 +197,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/contact" className="nav-link text-color">
+                                                <a href="/contact" className="nav-link text-color">
                                                     Contact Us
-                                                </Link>
+                                                </a>
                                             </li>
                                             <li className="nav-item d-flex">
                                                 <img
@@ -208,9 +208,9 @@ export default function Footer() {
                                                     className="mt-1 me-1"
                                                     style={{ height: '18px', width: '18px' }}
                                                 />
-                                                <Link href="/demo-request" className="nav-link text-color">
+                                                <a href="/demo-request" className="nav-link text-color">
                                                     Get Demo
-                                                </Link>
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>

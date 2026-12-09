@@ -53,13 +53,13 @@
 
                                 <div class="col-12">
                                     <label for="featured_description" class="form-label"> Featured Description </label>
-                                    <input class="form-control" type="text" name="featured_description" id="featured_description" minlength="70" maxlength="73" placeholder="Enter software featured description " required />
+                                    <textarea class="form-control summernote" name="featured_description" id="featured_description" placeholder="Enter software featured description "></textarea>
                                     <x-input-error :messages="$errors->get('featured_description')" class="mt-2" />
                                 </div>
 
                                 <div class="col-12">
                                     <label for="more_product_description" class="form-label"> More Software Description </label>
-                                    <input class="form-control" type="text" name="more_product_description" id="more_product_description" minlength="80" maxlength="100" placeholder="Enter Home Page more software description " />
+                                    <textarea class="form-control summernote" name="more_product_description" id="more_product_description" placeholder="Enter Home Page more software description "></textarea>
                                     <x-input-error :messages="$errors->get('more_product_description')" class="mt-2" />
                                 </div>
 
@@ -85,7 +85,7 @@
 
                                 <div class="col-12">
                                     <label for="short_description" class="form-label"> Software Short Description </label>
-                                    <textarea class="form-control" name="short_description" id="short_description" cols="30" rows="3" maxlength="150" placeholder="Enter software short description" required ></textarea>
+                                    <textarea class="form-control summernote" name="short_description" id="short_description" cols="30" rows="3" placeholder="Enter software short description"></textarea>
                                 </div>
 
                                 <div class="col-12">
@@ -105,7 +105,7 @@
 
                                 <div class="col-12">
                                     <label for="description" class="form-label"> Software Description </label>
-                                    <textarea class=form-control" name="description" id="editor" cols="30" rows="10" ></textarea>
+                                    <textarea class="form-control summernote" name="description" id="editor" cols="30" rows="10" ></textarea>
                                 </div>
 
                                 @include('admin.include.seo-fields', ['seo' => new \App\Models\Admin\PageSeo()])

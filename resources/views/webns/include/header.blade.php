@@ -6,10 +6,7 @@
     {{--    Logo--}}
     <div id="logo" class="me-lg-0 my-1">
         <a href="{{ route('home') }}" class="logo">
-{{--            <img class="img-fluid" srcset="{{ asset('/') }}company/images/header/WEBNS_Technology_Ltd_Logo.gif, {{ asset('/') }}company/images/header/WEBNS_Technology_Ltd_Logo.gif 2x" src="{{ asset('/') }}company/images/header/WEBNS_Technology_Ltd_Logo.gif" alt="WEBNS Technoly Ltd Logo">--}}
-            <video  id="slide-video" class="d-block" style="height: 50px; width: auto;" preload="auto" loop autoplay playsinline muted>
-                <source src='{{ asset('/') }}company/images/header/webns_technology_ltd_animated_logo.mp4' type='video/mp4'>
-            </video>
+            <img class="img-fluid" style="height: 50px; width: auto;" src="{{ asset('company/images/header/webns-logo.png') }}" alt="WEBNS Technology Ltd Logo">
         </a>
     </div>
     <!-- #logo end -->
@@ -67,6 +64,11 @@
 {{--            </a>--}}
 {{--        </li>--}}
         <li>
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.product') }}">
+                Products
+            </a>
+        </li>
+        <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.tools') }}">
                 Tools & Platform
             </a>
@@ -80,6 +82,11 @@
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('about') }}">
                 About
+            </a>
+        </li>
+        <li>
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.blog') }}">
+                Blog
             </a>
         </li>
         <li>

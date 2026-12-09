@@ -29,7 +29,7 @@ export default function Footer({ siteSettings }) {
             <h4>প্রোডাক্ট</h4>
             <ul>
               <li><Link href="/cashBoi/business">ফিচার</Link></li>
-              <li><Link href="/packages">দাম ও প্ল্যান</Link></li>
+              <li><Link href="/cashBoi/packages">দাম ও প্ল্যান</Link></li>
               <li>
                 <a href={siteSettings?.googlePlayUrl || '#'} target="_blank" rel="noopener noreferrer">ডাউনলোড</a>
               </li>
@@ -41,10 +41,10 @@ export default function Footer({ siteSettings }) {
           <div>
             <h4>সার্ভিস</h4>
             <ul>
-              <li><Link href="/contact?topic=booking">বিজনেস সেটআপ</Link></li>
-              <li><Link href="/support-center">সাপোর্ট</Link></li>
-              <li><Link href="/faq">সচরাচর জিজ্ঞাসা</Link></li>
-              <li><Link href="/feature-requests">ফিচার অনুরোধ</Link></li>
+              <li><Link href="/cashBoi/contact?topic=booking">বিজনেস সেটআপ</Link></li>
+              <li><a href="/support-center">সাপোর্ট</a></li>
+              <li><a href="/faq">সচরাচর জিজ্ঞাসা</a></li>
+              <li><a href="/feature-requests">ফিচার অনুরোধ</a></li>
               <li><Link href="/cashBoi/contact">যোগাযোগ</Link></li>
             </ul>
           </div>
@@ -59,9 +59,9 @@ export default function Footer({ siteSettings }) {
           <div>
             <h4>আইনি</h4>
             <ul>
-              <li><Link href="/privacy-policy">প্রাইভেসি পলিসি</Link></li>
-              <li><Link href="/refund-policy">রিফান্ড নীতি</Link></li>
-              <li><Link href="/referral-terms">রিসেলার শর্তাবলী</Link></li>
+              <li><a href="/privacy-policy">প্রাইভেসি পলিসি</a></li>
+              <li><a href="/refund-policy">রিফান্ড নীতি</a></li>
+              <li><a href="/referral-terms">রিসেলার শর্তাবলী</a></li>
             </ul>
           </div>
         </div>
