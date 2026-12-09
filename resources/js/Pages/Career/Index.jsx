@@ -200,7 +200,8 @@ export default function CareerIndex({
                                             key={job.id}
                                             className={`card job p-3 mb-2 ${
                                                 job.career_department?.slug || ''
-                                            } custom-left-shadow-light`}
+                                            }`}
+                                            style={{ boxShadow: '0 2px 6px rgba(0, 0, 0, 0.05)' }}
                                         >
                                             <div className="d-flex flex-column flex-sm-row align-items-start gap-3">
                                                 {job.image && (

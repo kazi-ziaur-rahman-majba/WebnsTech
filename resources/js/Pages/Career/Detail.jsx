@@ -117,29 +117,20 @@ export default function Detail({ career_job_post }) {
 
                         {/* Right Column: Job Description */}
                         <div className="col-lg-8">
-                            <div className="card border-0 shadow-sm p-4 p-md-5 rounded-3 bg-white">
-                                <h3 className="h5 fw-bold mb-3 pb-2 border-bottom">
-                                    Job Description
-                                </h3>
-                                <div
-                                    className="job-description-content"
-                                    style={{ lineHeight: '1.7', color: '#353842' }}
-                                    dangerouslySetInnerHTML={{ __html: job.job_description || '' }}
-                                />
-
+                            <div className="card border-0 shadow-sm p-3 p-md-4 rounded-3 bg-white">
                                 {job?.image && (
-                                    <div className="mt-4">
+                                    <div className="mb-3">
                                         <img
                                             src={`/${job.image}`}
                                             alt={job.job_title}
                                             className="img-fluid rounded-3 w-100"
-                                            style={{ maxHeight: '420px', objectFit: 'cover' }}
+                                            style={{ height: 'auto' }}
                                         />
                                     </div>
                                 )}
 
                                 {job?.video_url && (
-                                    <div className="mt-4">
+                                    <div className="mb-4">
                                         {embedUrl ? (
                                             <div className="ratio ratio-16x9 rounded-3 overflow-hidden">
                                                 <iframe
@@ -159,6 +150,15 @@ export default function Detail({ career_job_post }) {
                                         )}
                                     </div>
                                 )}
+
+                                <h3 className="h5 fw-bold mb-3 pb-2 border-bottom">
+                                    Job Description
+                                </h3>
+                                <div
+                                    className="job-description-content"
+                                    style={{ lineHeight: '1.7', color: '#353842' }}
+                                    dangerouslySetInnerHTML={{ __html: job.job_description || '' }}
+                                />
                             </div>
                         </div>
                     </div>
