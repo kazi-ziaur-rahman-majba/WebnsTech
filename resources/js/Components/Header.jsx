@@ -25,7 +25,7 @@ export default function Header() {
         const handleScroll = () => {
             const scrolled = window.scrollY >= 510;
             setIsScrolled(scrolled);
-            setScrolledHeight(scrolled ? '60px' : '75px');
+            setScrolledHeight(scrolled ? '68px' : '75px');
             setMegaMenuOpen(false);
         };
         window.addEventListener('scroll', handleScroll, { passive: true });

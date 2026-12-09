@@ -24,7 +24,7 @@
   --accent:var(--teal);
   --accent-soft:var(--teal-light);
 }
-html,body{width:100%;overflow-x:hidden}
+html,body{width:100%;overflow-x:clip}
 body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--white);color:var(--text);font-size:15px;line-height:1.7}
 a{color:inherit}
 button{font-family:inherit}
