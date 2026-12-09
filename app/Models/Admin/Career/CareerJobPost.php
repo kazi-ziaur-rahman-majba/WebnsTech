@@ -60,6 +60,9 @@ class CareerJobPost extends Model
                     $application->delete();
                 }
             }
+            if (self::$job_post->image && file_exists(public_path(self::$job_post->image))) {
+                unlink(public_path(self::$job_post->image));
+            }
             self::$job_post->delete();
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -79,6 +82,19 @@ class CareerJobPost extends Model
         $job_post->salary                       = $request->salary;
         $job_post->job_description              = $request->job_description;
         $job_post->deadline                     = $request->deadline;
+        $job_post->video_url                    = $request->video_url;
+
+        if ($request->hasFile('image')) {
+            if ($job_post->image && file_exists(public_path($job_post->image))) {
+                unlink(public_path($job_post->image));
+            }
+            $image = $request->file('image');
+            $imageName = time() . '_' . Str::random(8) . '.' . $image->getClientOriginalExtension();
+            $directory = 'admin/images/career-job/';
+            $image->move(public_path($directory), $imageName);
+            $job_post->image = $directory . $imageName;
+        }
+
         $job_post->status = $request->has('status') ? $request->status : 'Publish';
     }
 

@@ -14,6 +14,15 @@ import {
 export default function Detail({ career_job_post }) {
     const job = career_job_post;
 
+    const getYouTubeEmbedUrl = (url) => {
+        if (!url) return null;
+        const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const match = url.match(regExp);
+        return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    };
+
+    const embedUrl = getYouTubeEmbedUrl(job?.video_url);
+
     return (
         <FrontendLayout title={job?.job_title || 'Job Details'}>
             <section className="py-5" style={{ paddingTop: '110px', minHeight: '70vh', backgroundColor: '#f8f9fa' }}>
@@ -117,6 +126,39 @@ export default function Detail({ career_job_post }) {
                                     style={{ lineHeight: '1.7', color: '#353842' }}
                                     dangerouslySetInnerHTML={{ __html: job.job_description || '' }}
                                 />
+
+                                {job?.image && (
+                                    <div className="mt-4">
+                                        <img
+                                            src={`/${job.image}`}
+                                            alt={job.job_title}
+                                            className="img-fluid rounded-3 w-100"
+                                            style={{ maxHeight: '420px', objectFit: 'cover' }}
+                                        />
+                                    </div>
+                                )}
+
+                                {job?.video_url && (
+                                    <div className="mt-4">
+                                        {embedUrl ? (
+                                            <div className="ratio ratio-16x9 rounded-3 overflow-hidden">
+                                                <iframe
+                                                    src={embedUrl}
+                                                    title={job.job_title}
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                    allowFullScreen
+                                                />
+                                            </div>
+                                        ) : (
+                                            <video
+                                                src={job.video_url}
+                                                controls
+                                                className="w-100 rounded-3"
+                                                style={{ maxHeight: '420px' }}
+                                            />
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
