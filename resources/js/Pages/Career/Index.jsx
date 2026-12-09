@@ -1,131 +1,221 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from '@inertiajs/react';
 import FrontendLayout from '../../Layouts/FrontendLayout';
+import { Search, ArrowRight, Mail } from 'lucide-react';
 
 export default function CareerIndex({
     career_departments = [],
     career_jop_posts = { data: [], links: [] },
 }) {
     const [selectedDept, setSelectedDept] = useState('all');
+    const [searchQuery, setSearchQuery] = useState('');
 
-    const jobs = (career_jop_posts?.data || []).filter((job) => {
-        if (job.status !== 'Publish') return false;
-        if (job.deadline && new Date(job.deadline) < new Date()) return false;
-        if (selectedDept !== 'all' && job.career_department?.slug !== selectedDept) {
-            return false;
-        }
-        return true;
-    });
+    const publishedJobs = useMemo(() => {
+        const now = new Date();
+        return (career_jop_posts?.data || []).filter((job) => {
+            if (job.status !== 'Publish') return false;
+            if (job.deadline && new Date(job.deadline) < now) return false;
+            return true;
+        });
+    }, [career_jop_posts]);
+
+    const filteredJobs = useMemo(() => {
+        return publishedJobs.filter((job) => {
+            if (selectedDept !== 'all' && job.career_department?.slug !== selectedDept) {
+                return false;
+            }
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                const titleMatch = job.job_title?.toLowerCase().includes(q);
+                const deptMatch = job.career_department?.name?.toLowerCase().includes(q);
+                const typeMatch = job.job_type?.toLowerCase().includes(q);
+                if (!titleMatch && !deptMatch && !typeMatch) return false;
+            }
+            return true;
+        });
+    }, [publishedJobs, selectedDept, searchQuery]);
+
+    const deptCounts = useMemo(() => {
+        const counts = { all: publishedJobs.length };
+        publishedJobs.forEach((job) => {
+            const slug = job.career_department?.slug;
+            if (slug) {
+                counts[slug] = (counts[slug] || 0) + 1;
+            }
+        });
+        return counts;
+    }, [publishedJobs]);
+
+    const formatDeadline = (deadline) => {
+        if (!deadline) return null;
+        const date = new Date(deadline);
+        if (Number.isNaN(date.getTime())) return deadline;
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+        });
+    };
 
     return (
         <FrontendLayout title="Career">
-            <section className="py-5">
-                {/* Heading */}
-                <div className="container-fluid pb-3 mb-2">
-                    <div className="row">
-                        <div className="col-md-12 p-0 text-center">
-                            <div
-                                className="top-text"
-                                style={{ height: '100px', position: 'relative', overflow: 'hidden' }}
-                            >
-                                <p className="fw-900 text-uppercase heading-down-style">Career</p>
-                                <p className="fw-900 top-contact text-capitalize heading-top-style">
-                                    Build your career with us
-                                </p>
-                                <nav aria-label="breadcrumb">
-                                    <ol className="breadcrumb justify-content-center p-0 m-0">
-                                        <li className="breadcrumb-item">
-                                            <Link
-                                                href="/"
-                                                style={{
-                                                    color: 'var(--ash)',
-                                                    fontSize: '14px',
-                                                    position: 'relative',
-                                                    zIndex: 3,
-                                                }}
-                                            >
-                                                Home
-                                            </Link>
-                                        </li>
-                                        <li className="breadcrumb-item active">
-                                            <span
-                                                style={{
-                                                    fontSize: '14px',
-                                                    position: 'relative',
-                                                    zIndex: 3,
-                                                }}
-                                            >
-                                                Career
-                                            </span>
-                                        </li>
-                                    </ol>
-                                </nav>
-                            </div>
+            <section
+                className="py-5"
+                style={{ backgroundColor: '#f8f9fa', minHeight: '75vh', paddingTop: '100px' }}
+            >
+                <div className="container py-3">
+                    {/* Top Bar: Title + Search */}
+                    <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+                        <div>
+                            <h1 className="h3 fw-bold mb-1" style={{ color: '#111827' }}>
+                                Current Openings
+                            </h1>
+                            <p className="small text-muted mb-0">
+                                Showing {filteredJobs.length}{' '}
+                                {filteredJobs.length === 1 ? 'role' : 'roles'}
+                                {selectedDept !== 'all' ? ' in selected department' : ''}
+                            </p>
+                        </div>
+
+                        <div className="position-relative" style={{ width: '100%', maxWidth: '280px' }}>
+                            <Search
+                                size={16}
+                                className="position-absolute top-50 translate-middle-y text-muted"
+                                style={{ left: '14px', pointerEvents: 'none' }}
+                            />
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search job title or type..."
+                                className="form-control ps-5 bg-white"
+                                style={{
+                                    borderRadius: '10px',
+                                    borderColor: '#e5e7eb',
+                                    fontSize: '14px',
+                                    height: '42px',
+                                }}
+                            />
                         </div>
                     </div>
-                </div>
 
-                {/* Jobs & Department Filter */}
-                <div className="container">
-                    <div className="row career-order">
-                        <div className="col-md-8 order-md-1">
-                            {jobs.length === 0 ? (
-                                <div className="card shadow p-4">
-                                    <p className="text-center fs-2 black-text">
-                                        No Jobs are Available Right Now
+                    <div className="row g-4">
+                        {/* Job Cards List */}
+                        <div className="col-lg-8 order-2 order-lg-1">
+                            {filteredJobs.length === 0 ? (
+                                <div
+                                    className="card border-0 shadow-sm p-4 p-md-5 text-center"
+                                    style={{ borderRadius: '14px' }}
+                                >
+                                    <h3 className="h5 fw-bold mb-2" style={{ color: '#111827' }}>
+                                        No Jobs Available Right Now
+                                    </h3>
+                                    <p
+                                        className="text-muted small mx-auto mb-4"
+                                        style={{ maxWidth: '420px' }}
+                                    >
+                                        {searchQuery || selectedDept !== 'all'
+                                            ? 'No open positions match your current filter. Try clearing your search or selecting another department.'
+                                            : 'Currently no jobs are available, but if you are interested in building your career with WEBNS Technology Ltd., share your CV with us.'}
                                     </p>
-                                    <p className="text-center text-color">
-                                        Currently no jobs are available but, If you are still
-                                        interested to build your career with WEBNS Technology Ltd.,
-                                        share your CV with us.
-                                    </p>
-                                    <p className="text-center text-color mb-0">
-                                        Email: career@websntech.net
-                                    </p>
+                                    {searchQuery || selectedDept !== 'all' ? (
+                                        <div>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setSelectedDept('all');
+                                                    setSearchQuery('');
+                                                }}
+                                                className="btn fw-semibold px-4"
+                                                style={{
+                                                    backgroundColor: 'var(--yellow, #f8c243)',
+                                                    color: '#111827',
+                                                    borderRadius: '8px',
+                                                }}
+                                            >
+                                                Reset Filters
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div>
+                                            <a
+                                                href="mailto:career@websntech.net"
+                                                className="btn fw-semibold px-4 d-inline-flex align-items-center gap-2"
+                                                style={{
+                                                    backgroundColor: 'rgba(248, 194, 67, 0.18)',
+                                                    color: '#111827',
+                                                    borderRadius: '8px',
+                                                }}
+                                            >
+                                                <Mail size={16} />
+                                                career@websntech.net
+                                            </a>
+                                        </div>
+                                    )}
                                 </div>
                             ) : (
-                                <div className="jobs" id="jobs">
-                                    {jobs.map((job) => (
+                                <div className="d-flex flex-column gap-3" id="jobs">
+                                    {filteredJobs.map((job) => (
                                         <div
                                             key={job.id}
-                                            className={`card job p-4 mb-3 ${job.career_department?.slug || ''} custom-left-shadow-light`}
+                                            className={`card border-0 shadow-sm p-4 ${
+                                                job.career_department?.slug || ''
+                                            }`}
+                                            style={{ borderRadius: '14px' }}
                                         >
-                                            <div>
-                                                <p
-                                                    className="fw-500 text-color mb-1"
-                                                    style={{ fontSize: '16px' }}
-                                                >
-                                                    {job.career_department?.name}
-                                                </p>
-                                                <h4 className="black-text mb-3">{job.job_title}</h4>
-                                            </div>
-                                            <div className="d-lg-flex justify-content-between">
-                                                <p
-                                                    className="text-start text-color"
-                                                    style={{ fontSize: '14px' }}
-                                                >
-                                                    Job Type: {job.job_type}
-                                                </p>
-                                                <p
-                                                    className="text-lg-center text-md-start text-sm-start text-color"
-                                                    style={{ fontSize: '14px' }}
-                                                >
-                                                    Experience: {job.experience}
-                                                </p>
-                                                <p
-                                                    className="text-lg-end text-md-start text-sm-start text-color"
-                                                    style={{ fontSize: '14px' }}
-                                                >
-                                                    Salary Range: {job.salary}
-                                                </p>
-                                            </div>
-                                            <div className="mt-2">
-                                                <a
-                                                    href={`/career/detail/${job.slug_job_title}`}
-                                                    className="btn get-demo-btn btn-sm fw-bold"
-                                                >
-                                                    View Details
-                                                </a>
+                                            <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                                <div className="flex-grow-1">
+                                                    {job.career_department?.name && (
+                                                        <span
+                                                            className="d-inline-block small fw-semibold text-uppercase mb-1"
+                                                            style={{
+                                                                color: 'var(--warning, #d9a60e)',
+                                                                fontSize: '12px',
+                                                                letterSpacing: '0.4px',
+                                                            }}
+                                                        >
+                                                            {job.career_department.name}
+                                                        </span>
+                                                    )}
+
+                                                    <h3
+                                                        className="h5 fw-bold mb-2"
+                                                        style={{ color: '#111827' }}
+                                                    >
+                                                        {job.job_title}
+                                                    </h3>
+
+                                                    <div className="d-flex flex-wrap align-items-center gap-3 text-muted small">
+                                                        {job.job_type && <span>{job.job_type}</span>}
+                                                        {job.experience && (
+                                                            <span>Exp: {job.experience}</span>
+                                                        )}
+                                                        {job.salary && <span>{job.salary}</span>}
+                                                        {job.deadline && (
+                                                            <span>
+                                                                Deadline:{' '}
+                                                                {formatDeadline(job.deadline)}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex-shrink-0">
+                                                    <Link
+                                                        href={`/career/detail/${job.slug_job_title}`}
+                                                        className="btn fw-semibold d-inline-flex align-items-center gap-2 px-3 py-2"
+                                                        style={{
+                                                            backgroundColor:
+                                                                'var(--yellow, #f8c243)',
+                                                            color: '#111827',
+                                                            borderRadius: '8px',
+                                                            fontSize: '14px',
+                                                        }}
+                                                    >
+                                                        <span>View Details</span>
+                                                        <ArrowRight size={15} />
+                                                    </Link>
+                                                </div>
                                             </div>
                                         </div>
                                     ))}
@@ -134,23 +224,41 @@ export default function CareerIndex({
 
                             {/* Pagination */}
                             {career_jop_posts?.links?.length > 3 && (
-                                <nav className="mt-4">
-                                    <ul className="pagination">
+                                <nav aria-label="Career pagination" className="mt-4">
+                                    <ul className="pagination justify-content-center mb-0">
                                         {career_jop_posts.links.map((link, idx) => (
                                             <li
                                                 key={idx}
-                                                className={`page-item ${link.active ? 'active' : ''} ${!link.url ? 'disabled' : ''}`}
+                                                className={`page-item ${link.active ? 'active' : ''} ${
+                                                    !link.url ? 'disabled' : ''
+                                                }`}
                                             >
                                                 {link.url ? (
                                                     <Link
                                                         className="page-link"
                                                         href={link.url}
-                                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                                        style={
+                                                            link.active
+                                                                ? {
+                                                                      backgroundColor:
+                                                                          'var(--yellow, #f8c243)',
+                                                                      borderColor:
+                                                                          'var(--yellow, #f8c243)',
+                                                                      color: '#111827',
+                                                                      fontWeight: 600,
+                                                                  }
+                                                                : { color: '#515151' }
+                                                        }
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: link.label,
+                                                        }}
                                                     />
                                                 ) : (
                                                     <span
                                                         className="page-link"
-                                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: link.label,
+                                                        }}
                                                     />
                                                 )}
                                             </li>
@@ -161,37 +269,86 @@ export default function CareerIndex({
                         </div>
 
                         {/* Department Sidebar */}
-                        <div className="col-md-4 order-md-2 mb-4">
-                            <h4 className="fw-bold" style={{ color: 'var(--yellow)' }}>
-                                Department
-                            </h4>
-                            <ul className="list-group list-group-flush">
-                                <li
-                                    className={`list-group-item tw-cursor-pointer ${selectedDept === 'all' ? 'fw-bold' : ''}`}
-                                    style={{
-                                        color: selectedDept === 'all' ? 'var(--yellow)' : 'inherit',
-                                    }}
-                                    onClick={() => setSelectedDept('all')}
+                        <aside className="col-lg-4 order-1 order-lg-2">
+                            <div
+                                className="card border-0 shadow-sm p-4"
+                                style={{ borderRadius: '14px' }}
+                            >
+                                <h3
+                                    className="h6 fw-bold text-uppercase pb-3 mb-3 border-bottom"
+                                    style={{ color: '#111827', letterSpacing: '0.5px' }}
                                 >
-                                    All Departments
-                                </li>
-                                {career_departments.map((dept) => (
-                                    <li
-                                        key={dept.id}
-                                        className={`list-group-item tw-cursor-pointer ${selectedDept === dept.slug ? 'fw-bold' : ''}`}
+                                    Departments
+                                </h3>
+
+                                <div className="d-flex flex-column gap-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedDept('all')}
+                                        className="btn d-flex align-items-center justify-content-between text-start px-3 py-2 border-0"
                                         style={{
-                                            color:
-                                                selectedDept === dept.slug
-                                                    ? 'var(--yellow)'
-                                                    : 'inherit',
+                                            backgroundColor:
+                                                selectedDept === 'all'
+                                                    ? 'rgba(248, 194, 67, 0.18)'
+                                                    : 'transparent',
+                                            color: selectedDept === 'all' ? '#111827' : '#515151',
+                                            fontWeight: selectedDept === 'all' ? 600 : 400,
+                                            borderRadius: '8px',
+                                            fontSize: '14px',
                                         }}
-                                        onClick={() => setSelectedDept(dept.slug)}
                                     >
-                                        {dept.name}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                                        <span>All Departments</span>
+                                        <span
+                                            className="badge rounded-pill"
+                                            style={{
+                                                backgroundColor:
+                                                    selectedDept === 'all'
+                                                        ? 'var(--yellow, #f8c243)'
+                                                        : '#e9ecef',
+                                                color: selectedDept === 'all' ? '#111827' : '#495057',
+                                            }}
+                                        >
+                                            {deptCounts.all || 0}
+                                        </span>
+                                    </button>
+
+                                    {career_departments.map((dept) => {
+                                        const isActive = selectedDept === dept.slug;
+                                        const count = deptCounts[dept.slug] || 0;
+                                        return (
+                                            <button
+                                                type="button"
+                                                key={dept.id}
+                                                onClick={() => setSelectedDept(dept.slug)}
+                                                className="btn d-flex align-items-center justify-content-between text-start px-3 py-2 border-0"
+                                                style={{
+                                                    backgroundColor: isActive
+                                                        ? 'rgba(248, 194, 67, 0.18)'
+                                                        : 'transparent',
+                                                    color: isActive ? '#111827' : '#515151',
+                                                    fontWeight: isActive ? 600 : 400,
+                                                    borderRadius: '8px',
+                                                    fontSize: '14px',
+                                                }}
+                                            >
+                                                <span className="text-truncate pe-2">{dept.name}</span>
+                                                <span
+                                                    className="badge rounded-pill"
+                                                    style={{
+                                                        backgroundColor: isActive
+                                                            ? 'var(--yellow, #f8c243)'
+                                                            : '#e9ecef',
+                                                        color: isActive ? '#111827' : '#495057',
+                                                    }}
+                                                >
+                                                    {count}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </section>

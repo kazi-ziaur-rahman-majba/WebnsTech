@@ -133,7 +133,7 @@
                                 <div class="mb-3 row">
                                     <label for="job_description" class="col-sm-2 col-form-label">Job Post Details</label>
                                     <div class="col-sm-10">
-                                        <textarea class="form-control" name="job_description" id="editor" placeholder="Enter description" >{{ $career_job_post->job_description }}</textarea>
+                                        <textarea class="form-control summernote" name="job_description" id="editor" placeholder="Enter description" >{{ $career_job_post->job_description }}</textarea>
                                         <x-input-error :messages="$errors->get('job_description')" class="mt-2" />
                                     </div>
                                 </div>

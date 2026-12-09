@@ -28,12 +28,12 @@ class HomeCareerController extends Controller
             try {
                 $career_departments = CareerDepartment::all();
                 $career_designations = CareerDesignation::all();
-                $career_job_post = CareerJobPost::query()
+                $career_job_post = CareerJobPost::with(['career_department', 'career_designation'])
                     ->where('status', 'Publish')
                     ->where('slug_job_title', $slug_job_title)
                     ->firstOrFail();
 
-//              Share
+                // Share
                 $shareButtons = \Share::page(
                     url(url()->current()),
                 )
@@ -43,7 +43,7 @@ class HomeCareerController extends Controller
                     ->pinterest()
                     ->linkedin();
 
-                return view('webns.pages.career.detail', [
+                return Inertia::render('Career/Detail', [
                     'career_departments' => $career_departments,
                     'career_designations' => $career_designations,
                     'career_job_post' => $career_job_post,

@@ -109,6 +109,7 @@ export default function Header() {
                         ref={softwareBtnRef}
                         type="button"
                         className="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 tw-inline-flex tw-items-center tw-gap-1"
+                        style={{ marginBottom: '5px' }}
                         aria-expanded={megaMenuOpen}
                         aria-controls="software-menu"
                         onClick={(e) => {
@@ -131,15 +132,6 @@ export default function Header() {
                     />
                 </li>
 
-                <li>
-                    <Link
-                        className="menu-bottom-hover fw-500 black-text"
-                        href="/softwares"
-                        onClick={() => setMobileMenuOpen(false)}
-                    >
-                        Products
-                    </Link>
-                </li>
 
                 <li>
                     <Link
@@ -162,13 +154,13 @@ export default function Header() {
                 </li>
 
                 <li>
-                    <a
+                    <Link
                         className="menu-bottom-hover fw-500 black-text"
                         href="/blog"
                         onClick={() => setMobileMenuOpen(false)}
                     >
                         Blog
-                    </a>
+                    </Link>
                 </li>
 
                 <li>

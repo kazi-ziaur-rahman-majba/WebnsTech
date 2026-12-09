@@ -24,12 +24,12 @@
                         <p class="fw-900 text-uppercase heading-down-style">Read Some</p>
                         <p class="fw-900 top-contact text-capitalize heading-top-style">Blog</p>
                         <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb justify-content-center p-0 m-0">
+                            <ol class="breadcrumb justify-content-center p-0 m-0 bg-transparent" style="background-color: transparent !important; --bs-breadcrumb-divider-color: #ffffff;">
                                 <li class="breadcrumb-item">
-                                    <a href="{{ route('home') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Home</a>
+                                    <a href="{{ route('home') }}" style="color: #ffffff !important; font-size: 14px; position: relative; z-index: 3;">Home</a>
                                 </li>
-                                <li class="breadcrumb-item active">
-                                    <span style="font-size: 14px; position: relative; z-index: 3;">
+                                <li class="breadcrumb-item active text-white" style="color: #ffffff !important;">
+                                    <span style="color: #ffffff !important; font-size: 14px; position: relative; z-index: 3;">
                                          Blogs
                                     </span>
                                 </li>

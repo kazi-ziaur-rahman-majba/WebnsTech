@@ -1,1 +1,0 @@
-import{j as e}from"./inertia-dL4NG55y.js";function c({icon:r,iconColor:s="navy",title:a,description:i}){return e.jsxs("div",{className:"feat-card",children:[e.jsx("div",{className:`feat-icon ${s}`,children:r}),e.jsx("h3",{children:a}),e.jsx("p",{children:i})]})}export{c as F};

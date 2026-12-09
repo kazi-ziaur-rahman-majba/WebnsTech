@@ -9,6 +9,7 @@ use App\Models\Admin\Blog\Tag;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 
 class HomeBlogController extends Controller
@@ -18,13 +19,12 @@ class HomeBlogController extends Controller
             try {
                 $tags = Tag::all();
                 $categories = Category::all();
-                $blogs = Blog::all();
+                $blogs = Blog::with('category')->get();
 
-                return view('webns.pages.blog.index', [
+                return Inertia::render('Blog/Index', [
                     'tags' => $tags,
                     'categories' => $categories,
                     'blogs' => $blogs,
-
                 ]);
             }catch (ModelNotFoundException $e) {
                 return view('admin.error.error');

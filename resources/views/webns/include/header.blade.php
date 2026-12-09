@@ -25,8 +25,8 @@
             </a>
         </li>
 
-        <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu">
+        <li class="my-mega-menu" style="margin-top: -6px !important;">
+            <button class="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2" style="line-height: 1 !important; position: relative !important; top: -5px !important;" type="button" aria-expanded="false" aria-controls="software-menu">
                 Softwares <i class="fa-solid fa-angle-down" style="color: var(--yellow);"></i>
             </button>
             @include('webns.include.megamenu.software')

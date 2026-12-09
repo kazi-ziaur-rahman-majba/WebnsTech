@@ -104,7 +104,7 @@ Route::get('/industries/detail', [HomeIndustriesController::class, 'industriesSi
 
 //Home Blog Page
 Route::get('/blog', [HomeBlogController::class, 'blog'])->name('home.blog');
-Route::get('/blog/detail/{slug_title}', [HomeBlogController::class, 'blogSingle'])->name('blog.single');
+Route::get('/blog/{slug_title}', [HomeBlogController::class, 'blogSingle'])->name('blog.single');
 
 //Home Faq Pages
 Route::get('/faq', [HomeFaqController::class, 'faq'])->name('faq');

@@ -10,6 +10,7 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+use Inertia\Inertia;
 
 class CareerJobApplicationController extends Controller
 {
@@ -45,7 +46,7 @@ class CareerJobApplicationController extends Controller
     {
         try {
             $career_job_post = CareerJobPost::where('slug_job_title', $slug_job_title)->first();
-            return view('webns.pages.career.application', [
+            return Inertia::render('Career/Application', [
                 'career_job_post' => $career_job_post,
             ]);
         }catch (DecryptException $e){

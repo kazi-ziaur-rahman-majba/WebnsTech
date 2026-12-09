@@ -463,7 +463,7 @@ div {
 .nav .nav-links {
     display: flex;
     align-items: center;
-    margin: auto 100px auto 0;
+    margin: 0;
 }
 
 .nav a {
@@ -481,7 +481,7 @@ div {
     height: 50px;
 }
 .nav .nav-links {
-    column-gap: 24px;
+    column-gap: 4px;
     list-style: none;
 }
 .nav .nav-links a {
