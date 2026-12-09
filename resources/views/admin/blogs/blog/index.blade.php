@@ -90,7 +90,7 @@
                                                                         <span id="error-title"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-title">60</span> /60 characters
+                                                                        <span id="char-count-title">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -117,13 +117,13 @@
 
                                                             <div class="col-12">
                                                                 <label for="short_description" class="form-label"> Blog Short Description </label>
-                                                                <textarea class="form-control summernote" name="short_description" id="short_description" placeholder="Enter short description" required ></textarea>
+                                                                <textarea class="form-control summernote" name="short_description" id="short_description" placeholder="Enter short description"></textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-short-description"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-short-description">220</span> / 220 characters
+                                                                        <span id="char-count-short-description">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -150,27 +150,27 @@
                                                             <h4 class="text-center py-2">Meta Info</h4>
 
                                                             <div class="col-12">
-                                                                <label for="meta_title" class="form-label"> Meta Title </label>
-                                                                <input class="form-control" type="text" name="meta_title" id="meta_title" placeholder="Enter meta title" required />
+                                                                <label for="meta_title" class="form-label"> Meta Title <small class="text-muted">(Optional)</small></label>
+                                                                <input class="form-control" type="text" name="meta_title" id="meta_title" placeholder="Enter meta title" />
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-meta-title"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-meta-title">60</span> / 60 characters
+                                                                        <span id="char-count-meta-title">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
 
                                                             <div class="col-12">
-                                                                <label for="meta_description" class="form-label"> Meta Description</label>
-                                                                <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter meta description" required ></textarea>
+                                                                <label for="meta_description" class="form-label"> Meta Description <small class="text-muted">(Optional)</small></label>
+                                                                <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter meta description"></textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-meta-description"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-meta-description">160</span> / 160 characters
+                                                                        <span id="char-count-meta-description">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
