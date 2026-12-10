@@ -80,9 +80,7 @@ export default function Personal() {
         </div>
       </section>
 
-      <div style={{ paddingTop: 88 }}>
-        <CtaBand title={t(c.cta.title)} text={t(c.cta.text)} playUrl={PLAY_STORE_URL} />
-      </div>
+      <CtaBand title={t(c.cta.title)} text={t(c.cta.text)} playUrl={PLAY_STORE_URL} />
     </>
   );
 }

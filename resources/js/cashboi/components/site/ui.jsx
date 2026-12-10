@@ -21,16 +21,22 @@ export function SectionHead({ tag, title, lead, align = 'center', light = false 
   );
 }
 
+export function PlayStoreIcon({ size = 22 }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      <path fill="#34A853" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" />
+      <path fill="#FBBC04" d="m17 8.5-3.5 3.5L17 15.5l3.9-2.2c.8-.5.8-1.6 0-2.1L17 8.5Z" />
+      <path fill="#4285F4" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0L17 15.5 13.5 12Z" />
+      <path fill="#EA4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0L17 8.5 13.5 12 3.6 1.8Z" />
+    </svg>
+  );
+}
+
 /** Google Play badge-style button. */
 export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', className = '' }) {
   return (
     <a href={url || PLAY_STORE_URL} className={`ws-play ${className}`} target="_blank" rel="noopener noreferrer" aria-label={label}>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path fill="#34A853" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" />
-        <path fill="#FBBC04" d="m17 8.5-3.5 3.5L17 15.5l3.9-2.2c.8-.5.8-1.6 0-2.1L17 8.5Z" />
-        <path fill="#4285F4" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0L17 15.5 13.5 12Z" />
-        <path fill="#EA4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0L17 8.5 13.5 12 3.6 1.8Z" />
-      </svg>
+      <PlayStoreIcon />
       <span><small>ডাউনলোড করুন</small><b>Google Play</b></span>
     </a>
   );

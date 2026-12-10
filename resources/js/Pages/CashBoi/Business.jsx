@@ -55,14 +55,12 @@ export default function Business() {
         </section>
       )}
 
-      <div style={{ paddingTop: 88 }}>
-        <CtaBand
-          title={t(c.cta.title)}
-          text={t(c.cta.text)}
-          playUrl={PLAY_STORE_URL}
-          secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
-        />
-      </div>
+      <CtaBand
+        title={t(c.cta.title)}
+        text={t(c.cta.text)}
+        playUrl={PLAY_STORE_URL}
+        secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+      />
     </>
   );
 }

@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight, BarChart3, BellRing, Check, ChevronDown, ChevronLeft, ChevronRight, CloudOff, Monitor, Receipt, Rocket, Smartphone, Store, User,
+  ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, CloudOff, Info, Monitor, Rocket, Smartphone, Store, User,
 } from 'lucide-react';
 import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_HOME } from '../../cashboi/data/fallbackContent';
 import Seo, { JsonLd, PLAY_STORE_URL } from '../../cashboi/components/Seo';
 import { toBn, useContent } from '../../cashboi/content/useContent';
 import { Icon } from '../../cashboi/content/icons';
-import { SectionHead, SmartLink, CtaBand } from '../../cashboi/components/site/ui';
+import { SectionHead, SmartLink, CtaBand, PlayStoreIcon } from '../../cashboi/components/site/ui';
 
 const HERO_SLIDE_MS = 5500;
 const ICON_TINT = ['', 'ws-icon--green', 'ws-icon--gold'];
+const PROBLEM_ICONS = { '💸': 'Wallet', '🧮': 'Calculator', '📦': 'Package', '📈': 'BarChart3' };
 
 /** Only <br>, <em> and <strong> from the admin-entered slide title are rendered as HTML. */
 function safeTitle(raw) {
@@ -57,9 +58,10 @@ export default function Home() {
 
   const playUrl = PLAY_STORE_URL;
   const startUrl = hero.primaryBtnUrl || playUrl;
-  const startText = hero.primaryBtnText || g.startText;
+  const startsInPlayStore = /^https?:\/\/play\.google\.com\//i.test(startUrl);
+  const startText = startsInPlayStore ? 'Google Play থেকে ডাউনলোড করুন' : hero.primaryBtnText || g.startText;
   const secondUrl = hero.secondaryBtnUrl || g.bookingUrl;
-  const secondText = hero.secondaryBtnText || g.bookingText;
+  const secondText = (hero.secondaryBtnText || g.bookingText).replace(/\s*→\s*$/, '');
 
   const paid = packages.filter((p) => p.code !== 'FREE' && p.packageStatus !== 'INACTIVE');
   const anyFeatured = paid.some((p) => p.featured);
@@ -100,8 +102,15 @@ export default function Home() {
               <p className="ws-hero-sub">{active.subtitle}</p>
             </div>
             <div className="ws-hero-actions">
-              <SmartLink to={startUrl} className="ws-btn ws-btn--primary">{startText} <ArrowRight size={18} /></SmartLink>
-              <SmartLink to={secondUrl} className="ws-btn ws-btn--ghost-light">{secondText}</SmartLink>
+              <SmartLink to={startUrl} className="ws-btn ws-btn--primary">
+                {startsInPlayStore && <PlayStoreIcon size={18} />}
+                {startText}
+                <ArrowRight size={18} aria-hidden="true" />
+              </SmartLink>
+              <SmartLink to={secondUrl} className="ws-btn ws-btn--ghost-light">
+                {secondText}
+                <Info size={16} aria-hidden="true" />
+              </SmartLink>
             </div>
             <ul className="ws-hero-note">
               {(c.hero.note || []).map((n) => <li key={n}><Check size={16} /> {t(n)}</li>)}
@@ -127,45 +136,13 @@ export default function Home() {
             )}
           </div>
 
-          {data?.homePersonalSection?.imageUrl ? (
-            <figure className="ws-shot">
-              <img src={data.homePersonalSection.imageUrl} alt="ক্যাশবই অ্যাপের হোম স্ক্রিন — ব্যালেন্স, আয়-ব্যয় ও লেনদেন" width="300" height="620" />
-              <figcaption><b>ক্যাশবই অ্যাপ</b><small>আসল অ্যাপের স্ক্রিন</small></figcaption>
-            </figure>
-          ) : (
-          <div className="ws-phone-wrap" aria-hidden="true">
-            <div className="ws-phone">
-              <div className="ws-phone-screen">
-                <div className="ws-phone-top"><span>{c.hero.cardTitle}</span><BarChart3 size={16} /></div>
-                <div className="ws-phone-balance">
-                  <small>{c.hero.cardLabel}</small>
-                  <strong>{c.hero.cardValue}</strong>
-                  <span>{c.hero.cardTrend}</span>
-                </div>
-                <div className="ws-phone-row">
-                  <i style={{ background: '#FDF3E2', color: '#B7791F' }}><BellRing size={15} /></i>
-                  <div><b>রহমান স্টোর</b><small>আজ পরিশোধের তারিখ</small></div>
-                  <b>৳ ৮,৫০০</b>
-                </div>
-                <div className="ws-phone-row">
-                  <i style={{ background: '#E3F6EE', color: '#0E9F6E' }}><Receipt size={15} /></i>
-                  <div><b>আজকের বিক্রি</b><small>২৪টি লেনদেন</small></div>
-                  <b className="pos">৳ ৩৪,২০০</b>
-                </div>
-                <div className="ws-phone-row">
-                  <i style={{ background: '#EAF2FC', color: '#1D63B8' }}><Store size={15} /></i>
-                  <div><b>স্টক কম</b><small>৩টি পণ্য</small></div>
-                  <b>দেখুন</b>
-                </div>
-                <div className="ws-phone-bars">
-                  {[38, 62, 45, 80, 56, 92, 70].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
-                </div>
-              </div>
-            </div>
-            <div className="ws-float ws-float--a"><i style={{ background: '#E3F6EE', color: '#0E9F6E' }}><CloudOff size={16} /></i><span><b>অফলাইনেও চলে</b><small>নেট ছাড়া হিসাব</small></span></div>
-            <div className="ws-float ws-float--b"><i style={{ background: '#FDF3E2', color: '#B7791F' }}><BellRing size={16} /></i><span><b>বাকির SMS গেছে</b><small>৳ ৮,৫০০ · রহমান স্টোর</small></span></div>
-          </div>
-          )}
+          <img
+            className="ws-hero-image"
+            src="/assets/c2.gif"
+            alt="ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন"
+            width={508}
+            height={337}
+          />
         </div>
       </section>
 
@@ -177,38 +154,51 @@ export default function Home() {
             <p>{t(c.about.text)}</p>
             <div className="ws-chips">{(c.about.chips || []).map((x) => <span key={x}>{x}</span>)}</div>
           </div>
-          <div className="ws-about-panel">
+          <ul className="ws-about-panel" role="list">
             {[
-              { icon: 'Receipt', title: 'বিক্রি ও POS', text: 'রসিদসহ দ্রুত বিক্রি', tint: '' },
-              { icon: 'BellRing', title: 'বাকির খাতা', text: 'SMS রিমাইন্ডার', tint: 'ws-icon--gold' },
-              { icon: 'Package', title: 'ইনভেন্টরি', text: 'স্টক ও কম-স্টক অ্যালার্ট', tint: 'ws-icon--green' },
-              { icon: 'Wallet', title: 'মানি ম্যানেজার', text: 'আয়-ব্যয় ও বাজেট', tint: '' },
+              { icon: 'Receipt', title: 'বিক্রি ও POS', text: 'রসিদসহ দ্রুত বিক্রি' },
+              { icon: 'BellRing', title: 'বাকির খাতা', text: 'SMS রিমাইন্ডার' },
+              { icon: 'Package', title: 'ইনভেন্টরি', text: 'স্টক ও কম-স্টক অ্যালার্ট' },
+              { icon: 'Wallet', title: 'মানি ম্যানেজার', text: 'আয়-ব্যয় ও বাজেট' },
             ].map((x) => (
-              <div key={x.title}>
-                <span className={`ws-icon ${x.tint}`}><Icon name={x.icon} size={22} /></span>
+              <li key={x.title}>
+                <span className="ws-about-icon"><Icon name={x.icon} size={19} aria-hidden="true" /></span>
                 <b>{x.title}</b>
                 <small>{x.text}</small>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ---------------- Problem ---------------- */}
-      <section className="ws-section ws-section--alt">
-        <div className="ws-container ws-problem ws-reveal">
-          <div className="ws-problem-copy">
-            <SectionHead align="left" tag={c.problem.tag} title={c.problem.title} />
-            {(c.problem.paragraphs || []).map((p) => <p key={p}>{t(p)}</p>)}
+      <section className="ws-problem-section" lang="bn" aria-labelledby="cashboi-problem-heading">
+        <div className="ws-container ws-problem">
+          <header className="ws-problem-heading">
+            <h2 id="cashboi-problem-heading">
+              ব্যবসা চলছে, কিন্তু <span>হিসাব মিলছে তো?</span>
+            </h2>
+          </header>
+          <div className="ws-problem-photo">
+            <img
+              className="ws-problem-image"
+              src="/assets/c1.png"
+              alt="দোকানের কাউন্টারে খাতায় হিসাব লিখছেন এক ব্যবসায়ী, পাশে জমে থাকা রসিদ মেলানোর দৃশ্য।"
+              width={1774}
+              height={887}
+              loading="lazy"
+            />
           </div>
-          <div className="ws-problem-list">
-            {(c.problem.items || []).map((p) => (
-              <div className="ws-problem-item" key={p.title}>
-                <span>{p.icon}</span>
-                <div><h3>{p.title}</h3><p>{p.text}</p></div>
-              </div>
+          <ul className="ws-problem-list" role="list">
+            {(c.problem.items || []).map((item) => (
+              <li key={item.title}>
+                <span className="ws-problem-icon" aria-hidden="true">
+                  <Icon name={PROBLEM_ICONS[item.icon] || 'HelpCircle'} size={20} strokeWidth={1.7} />
+                </span>
+                <span>{item.title}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -443,15 +433,13 @@ export default function Home() {
         </div>
       </section>
 
-      <div style={{ paddingTop: 88 }}>
-        <CtaBand
-          eyebrow={t(c.cta.eyebrow)}
-          title={t(c.cta.title)}
-          text={t(c.cta.text)}
-          playUrl={playUrl}
-          secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
-        />
-      </div>
+      <CtaBand
+        eyebrow={t(c.cta.eyebrow)}
+        title={t(c.cta.title)}
+        text={t(c.cta.text)}
+        playUrl={playUrl}
+        secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+      />
     </div>
   );
 }
