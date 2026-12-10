@@ -1,0 +1,71 @@
+import { Link } from '@inertiajs/react';
+import { PLAY_STORE_URL } from '../Seo';
+
+/** Internal paths use the router; full URLs open in a new tab. */
+export function SmartLink({ to, className, children, ...rest }) {
+  const href = to || '/';
+  if (/^(https?:|mailto:|tel:)/i.test(href)) {
+    return <a href={href} className={className} target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer" {...rest}>{children}</a>;
+  }
+  return <Link href={href} className={className} {...rest}>{children}</Link>;
+}
+
+export function SectionHead({ tag, title, lead, align = 'center', light = false }) {
+  if (!tag && !title && !lead) return null;
+  return (
+    <div className={`ws-head ws-head--${align}${light ? ' ws-head--light' : ''}`}>
+      {tag && <span className="ws-eyebrow">{tag}</span>}
+      {title && <h2>{title}</h2>}
+      {lead && <p>{lead}</p>}
+    </div>
+  );
+}
+
+/** Google Play badge-style button. */
+export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', className = '' }) {
+  return (
+    <a href={url || PLAY_STORE_URL} className={`ws-play ${className}`} target="_blank" rel="noopener noreferrer" aria-label={label}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path fill="#34A853" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" />
+        <path fill="#FBBC04" d="m17 8.5-3.5 3.5L17 15.5l3.9-2.2c.8-.5.8-1.6 0-2.1L17 8.5Z" />
+        <path fill="#4285F4" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0L17 15.5 13.5 12Z" />
+        <path fill="#EA4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0L17 8.5 13.5 12 3.6 1.8Z" />
+      </svg>
+      <span><small>ডাউনলোড করুন</small><b>Google Play</b></span>
+    </a>
+  );
+}
+
+/** Top banner for inner pages. */
+export function PageHero({ tag, title, subtitle, children, variant = 'navy' }) {
+  return (
+    <header className={`ws-page-hero ws-page-hero--${variant}`}>
+      <div className="ws-container">
+        {tag && <span className="ws-eyebrow ws-eyebrow--light">{tag}</span>}
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+        {children && <div className="ws-page-hero-actions">{children}</div>}
+      </div>
+    </header>
+  );
+}
+
+/** Closing call-to-action band. */
+export function CtaBand({ eyebrow, title, text, playUrl, primary, secondary }) {
+  return (
+    <section className="ws-cta">
+      <div className="ws-container ws-cta-inner">
+        <div>
+          {eyebrow && <p className="ws-cta-eyebrow">{eyebrow}</p>}
+          <h2>{title}</h2>
+          {text && <p>{text}</p>}
+        </div>
+        <div className="ws-cta-actions">
+          <PlayButton url={playUrl} />
+          {primary}
+          {secondary}
+        </div>
+      </div>
+    </section>
+  );
+}

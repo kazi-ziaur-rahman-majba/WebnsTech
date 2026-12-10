@@ -1,73 +1,81 @@
-import { Link } from '@inertiajs/react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaWhatsapp, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import { useContent } from '../content/useContent';
+import { PlayButton, SmartLink } from './site/ui';
+import { PLAY_STORE_URL } from './Seo';
 
-export default function Footer({ siteSettings }) {
+export function socialLinks(s) {
+  if (!s) return [];
+  return [
+    s.facebookUrl && { href: s.facebookUrl, label: 'Facebook', Icon: FaFacebook },
+    s.youtubeUrl && { href: s.youtubeUrl, label: 'YouTube', Icon: FaYoutube },
+    s.instagramUrl && { href: s.instagramUrl, label: 'Instagram', Icon: FaInstagram },
+    s.linkedinUrl && { href: s.linkedinUrl, label: 'LinkedIn', Icon: FaLinkedin },
+    s.twitterUrl && { href: s.twitterUrl, label: 'X', Icon: FaXTwitter },
+    s.tiktokUrl && { href: s.tiktokUrl, label: 'TikTok', Icon: FaTiktok },
+    s.whatsappNumber && { href: `https://wa.me/${s.whatsappNumber.replace(/[^0-9]/g, '')}`, label: 'WhatsApp', Icon: FaWhatsapp },
+  ].filter(Boolean);
+}
+
+export default function Footer({ siteSettings: s }) {
+  const { footer, t } = useContent('global');
   const year = new Date().getFullYear();
+  const playUrl = s?.googlePlayUrl || PLAY_STORE_URL;
+
+  const groups = [];
+  (footer.links || []).forEach((l) => {
+    if (!l?.label || !l?.url) return;
+    const name = l.group || 'লিংক';
+    let g = groups.find((x) => x.name === name);
+    if (!g) { g = { name, links: [] }; groups.push(g); }
+    g.links.push(l);
+  });
+
   return (
-    <footer>
-      <div className="footer-inner">
-        <div className="footer-pay-row">
-          <div className="pay-inner">
-            <span className="pay-label">পেমেন্ট গেটওয়ে</span>
-            <img src="/eps/Footer-Desktop-Light-Version.png" alt="payment gateways" className="pay-banner desktop" />
-            <img src="/eps/Checkout-Page-Pay_with_EPS.png" alt="payment gateways" className="pay-banner mobile" />
+    <footer className="ws-footer">
+      <div className="ws-container">
+        <div className="ws-footer-top">
+          <div>
+            <h3>{t(footer.ctaTitle)}</h3>
+            <p>{t(footer.ctaText)}</p>
           </div>
+          <PlayButton url={playUrl} />
         </div>
 
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-              <img
-                src="/cash-boi-logo.png"
-                alt="ক্যাশবই"
-                style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 10, display: 'block' }}
-              />
-              <span style={{ color: '#fff', fontSize: 18, fontWeight: 700 }}>{siteSettings?.siteNameBn || 'ক্যাশবই'}</span>
+        <div className="ws-footer-grid">
+          <div className="ws-footer-brand">
+            <img src="/logo.jpeg" alt="ক্যাশবই (CashBoi)" width="132" height="44" loading="lazy" />
+            {s?.footerAboutBn && <p>{s.footerAboutBn}</p>}
+            <ul className="ws-footer-contact">
+              {s?.phone && <li><Phone size={15} /> <a href={`tel:${s.phone.replace(/[^+0-9]/g, '')}`}>{s.phone}</a></li>}
+              {s?.email && <li><Mail size={15} /> <a href={`mailto:${s.email}`}>{s.email}</a></li>}
+              {s?.address && <li><MapPin size={15} /> <span>{s.address}</span></li>}
+            </ul>
+            <div className="ws-social">
+              {socialLinks(s).map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon /></a>
+              ))}
             </div>
-            <p>{siteSettings?.footerAboutBn}</p>
           </div>
-          <div>
-            <h4>প্রোডাক্ট</h4>
-            <ul>
-              <li><Link href="/cashBoi/business">ফিচার</Link></li>
-              <li><Link href="/cashBoi/packages">দাম ও প্ল্যান</Link></li>
-              <li>
-                <a href={siteSettings?.googlePlayUrl || '#'} target="_blank" rel="noopener noreferrer">ডাউনলোড</a>
-              </li>
-              {siteSettings?.clientLoginUrl && (
-                <li><a href={siteSettings.clientLoginUrl} target="_blank" rel="noopener noreferrer">ওয়েব লগইন</a></li>
-              )}
-            </ul>
-          </div>
-          <div>
-            <h4>সার্ভিস</h4>
-            <ul>
-              <li><Link href="/cashBoi/contact?topic=booking">বিজনেস সেটআপ</Link></li>
-              <li><a href="/support-center">সাপোর্ট</a></li>
-              <li><a href="/faq">সচরাচর জিজ্ঞাসা</a></li>
-              <li><a href="/feature-requests">ফিচার অনুরোধ</a></li>
-              <li><Link href="/cashBoi/contact">যোগাযোগ</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>কোম্পানি</h4>
-            <ul>
-              <li><Link href="/cashBoi/home">হোম</Link></li>
-              <li><Link href="/cashBoi/personal">পার্সোনাল</Link></li>
-              <li><Link href="/cashBoi/blog">ব্লগ</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>আইনি</h4>
-            <ul>
-              <li><a href="/privacy-policy">প্রাইভেসি পলিসি</a></li>
-              <li><a href="/refund-policy">রিফান্ড নীতি</a></li>
-              <li><a href="/referral-terms">রিসেলার শর্তাবলী</a></li>
-            </ul>
-          </div>
+          {groups.map((g) => (
+            <div key={g.name}>
+              <h4>{g.name}</h4>
+              <ul className="ws-footer-links">
+                {g.links.map((l) => <li key={l.url + l.label}><SmartLink to={l.url}>{l.label}</SmartLink></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="footer-bottom">
-          <span>© {year} WEBNS Technology Ltd. সর্বস্বত্ব সংরক্ষিত।</span>
+        <div className="ws-pay">
+          <span>পেমেন্ট</span>
+          <img src="/eps/Footer-Desktop-Light-Version.png" alt="EPS পেমেন্ট গেটওয়ে — বিকাশ, নগদ, রকেট ও কার্ড" className="desktop" />
+          <img src="/eps/Checkout-Page-Pay_with_EPS.png" alt="EPS পেমেন্ট গেটওয়ে" className="mobile" />
+        </div>
+
+        <div className="ws-footer-bottom">
+          <span>© {year} {t(footer.copyright)}</span>
+          <span>CashBoi — Accounting, Inventory, POS &amp; Money Manager App · <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play</a></span>
         </div>
       </div>
     </footer>

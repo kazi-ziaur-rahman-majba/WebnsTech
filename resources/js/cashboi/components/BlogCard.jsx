@@ -1,15 +1,30 @@
 import { Link } from '@inertiajs/react';
+import { CalendarDays, Clock } from 'lucide-react';
 import BlogThumbnail from './BlogThumbnail';
 
-export default function BlogCard({ post }) {
+export function formatBnDate(d) {
+  if (!d) return '';
+  const x = new Date(d);
+  if (Number.isNaN(x.getTime())) return d;
+  return x.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+export function excerptOf(text, max = 160) {
+  const first = String(text || '').split(/\n{2,}/).map((p) => p.trim()).find(Boolean) || '';
+  return first.length > max ? `${first.slice(0, max - 1).trim()}…` : first;
+}
+
+export default function BlogCard({ post, featured = false }) {
   return (
-    <Link href={`/cashBoi/blog/${post.id}`} className="blog-card">
-      <BlogThumbnail post={post} className="blog-thumb" />
-      <div className="blog-body">
-        <div className="blog-tag">{post.category?.name || ''}</div>
-        <div className="blog-title">{post.title}</div>
-        <div className="blog-meta">
-          {post.publishedDate} · {post.readingMinutes} মিনিট পড়া
+    <Link href={`/cashBoi/blog/${post.id}`} className={`ws-post ws-reveal${featured ? ' ws-post--featured' : ''}`}>
+      <BlogThumbnail post={post} className="ws-post-thumb" />
+      <div className="ws-post-body">
+        {post.category?.name && <span className="ws-post-tag">{post.category.name}</span>}
+        <h3>{post.title}</h3>
+        {featured && <p className="ws-post-excerpt">{excerptOf(post.content, 220)}</p>}
+        <div className="ws-post-meta">
+          {post.publishedDate && <span><CalendarDays size={14} /> {formatBnDate(post.publishedDate)}</span>}
+          {post.readingMinutes ? <span><Clock size={14} /> {post.readingMinutes} মিনিট পড়া</span> : null}
         </div>
       </div>
     </Link>

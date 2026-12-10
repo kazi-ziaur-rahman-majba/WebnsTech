@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import '../cashboi/cashboi.css';
+import '../cashboi/site.css';
 import Navbar from '../cashboi/components/Navbar';
 import Footer from '../cashboi/components/Footer';
 import ChatWidget from '../cashboi/components/ChatWidget';
 import ScrollToTopButton from '../cashboi/components/ScrollToTopButton';
 import { ToastProvider } from '../cashboi/components/ToastProvider';
-import { publicApi, withFallback } from '../cashboi/api';
+import { publicApi, withFallback, cachedOr } from '../cashboi/api';
 import { FALLBACK_SITE_SETTINGS } from '../cashboi/data/fallbackContent';
 import { getOrCreateVisitorSessionId } from '../cashboi/utils/visitorSession';
 
 export default function CashBoiLayout({ children }) {
-  const [siteSettings, setSiteSettings] = useState(FALLBACK_SITE_SETTINGS);
+  const [siteSettings, setSiteSettings] = useState(() => cachedOr('/cms/api/public/site-settings', FALLBACK_SITE_SETTINGS));
   const { url } = usePage();
 
   useEffect(() => {

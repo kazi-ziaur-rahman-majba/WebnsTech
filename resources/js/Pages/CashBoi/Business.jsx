@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
-import { publicApi, withFallback } from '../../cashboi/api';
+import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_BUSINESS } from '../../cashboi/data/fallbackContent';
-import FeatureCard from '../../cashboi/components/FeatureCard';
-import Seo from '../../cashboi/components/Seo';
+import Seo, { PLAY_STORE_URL } from '../../cashboi/components/Seo';
+import { useContent } from '../../cashboi/content/useContent';
+import { CtaBand, PageHero, PlayButton, SectionHead, SmartLink } from '../../cashboi/components/site/ui';
 
 export default function Business() {
-  const [data, setData] = useState(FALLBACK_BUSINESS);
+  const [data, setData] = useState(() => cachedOr('/cms/api/public/business', FALLBACK_BUSINESS));
+  const c = useContent('business');
+  const { t } = c;
+  const g = c.global.general;
 
   useEffect(() => {
     withFallback(() => publicApi.business(), FALLBACK_BUSINESS).then(setData);
@@ -14,65 +18,51 @@ export default function Business() {
   const { hero, features, businessTypes } = data;
 
   return (
-    <div>
-      <Seo
-        title="ব্যবসার হিসাব"
-        description="আপনার ব্যবসার বাকি, স্টক, বিক্রি ও কর্মচারীর সম্পূর্ণ হিসাব রাখুন ক্যাশবই দিয়ে। একাধিক শাখা, ইন্টারনেট ছাড়াই ব্যবহার করুন।"
-        path="/business"
-      />
-      {hero && (
-        <div className="page-hero" style={{ background: 'linear-gradient(135deg,var(--navy) 0%,#0a4a5a 100%)' }}>
-          <h1>{hero.title}</h1>
-          <p>{hero.subtitle}</p>
-          {hero.primaryBtnText && (
-            <a href={hero.primaryBtnUrl || '#'} className="btn-white" target="_blank" rel="noopener noreferrer">
-              {hero.primaryBtnText}
-            </a>
-          )}
-        </div>
-      )}
+    <>
+      <Seo title={t(c.seo.title)} description={t(c.seo.description)} keywords={c.seo.keywords || []} path="/business" />
+      <PageHero tag="CashBoi Business" title={hero?.title || 'ব্যবসার হিসাব'} subtitle={hero?.subtitle}>
+        <PlayButton url={hero?.primaryBtnUrl && /play\.google/.test(hero.primaryBtnUrl) ? hero.primaryBtnUrl : PLAY_STORE_URL} />
+        <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>
+      </PageHero>
 
       {features?.length > 0 && (
-        <div className="section">
-          <div className="section-inner">
-            <div className="section-tag">বিজনেস ফিচার</div>
-            <h2>ব্যবসার সব কিছু এক অ্যাপেই</h2>
-            <p className="section-lead">ছোট দোকান থেকে মাঝারি ব্যবসা — CashBoi Business সবার জন্য।</p>
-            <div className="feat-grid">
+        <section className="ws-section">
+          <div className="ws-container">
+            <SectionHead tag={c.features.tag} title={c.features.title} lead={t(c.features.lead)} />
+            <div className="ws-grid ws-grid--3">
               {features.map((f) => (
-                <FeatureCard key={f.id} icon={f.icon} iconColor={f.iconColor} title={f.title} description={f.description} />
+                <article className="ws-card ws-reveal" key={f.id}>
+                  <span className={`ws-icon ws-icon--${f.iconColor || 'navy'}`}>{f.icon}</span>
+                  <h3>{String(f.title || '').trim()}</h3>
+                  <p>{f.description}</p>
+                </article>
               ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
 
       {businessTypes?.length > 0 && (
-        <div className="section section-alt">
-          <div className="section-inner">
-            <div className="section-tag">কারা ব্যবহার করছেন</div>
-            <h2>সব ধরনের ব্যবসায় CashBoi</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 12, marginTop: 24 }}>
+        <section className="ws-section ws-section--alt">
+          <div className="ws-container">
+            <SectionHead tag={c.types.tag} title={c.types.title} lead={t(c.types.lead)} />
+            <div className="ws-types ws-reveal">
               {businessTypes.map((b) => (
-                <div key={b.id} style={{ background: 'var(--white)', border: '1px solid var(--border)', borderRadius: 10, padding: 16, textAlign: 'center' }}>
-                  <div style={{ fontSize: 24, marginBottom: 6 }}>{b.icon}</div>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--navy)' }}>{b.labelBn}</div>
-                </div>
+                <div key={b.id}><span>{b.icon}</span><b>{b.labelBn}</b></div>
               ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="cta-banner">
-        <h2>আপনার ব্যবসা ডিজিটাল করুন আজই</h2>
-        <p>CashBoi Business-এর সাথে আপনার ব্যবসার হিসাব নিখুঁতভাবে রাখুন।</p>
-        <div className="app-badges">
-          <a href={hero?.primaryBtnUrl || '#'} className="app-badge" target="_blank" rel="noopener noreferrer">
-            📲 Google Play থেকে ডাউনলোড
-          </a>
-        </div>
+      <div style={{ paddingTop: 88 }}>
+        <CtaBand
+          title={t(c.cta.title)}
+          text={t(c.cta.text)}
+          playUrl={PLAY_STORE_URL}
+          secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+        />
       </div>
-    </div>
+    </>
   );
 }

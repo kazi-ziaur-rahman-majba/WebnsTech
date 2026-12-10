@@ -1,70 +1,59 @@
 import { useEffect, useMemo, useState } from 'react';
-import { publicApi, withFallback } from '../../cashboi/api';
+import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_BLOG } from '../../cashboi/data/fallbackContent';
 import BlogCard from '../../cashboi/components/BlogCard';
-import Seo from '../../cashboi/components/Seo';
+import Seo, { JsonLd, SITE_URL } from '../../cashboi/components/Seo';
+import { useContent } from '../../cashboi/content/useContent';
+import { PageHero } from '../../cashboi/components/site/ui';
 
 export default function Blog() {
-  const [data, setData] = useState(FALLBACK_BLOG);
-  const [activeCategory, setActiveCategory] = useState('সব');
+  const [data, setData] = useState(() => cachedOr('/cms/api/public/blog', FALLBACK_BLOG));
+  const [active, setActive] = useState('all');
+  const c = useContent('blog');
+  const { t } = c;
 
   useEffect(() => {
     withFallback(() => publicApi.blog(), FALLBACK_BLOG).then(setData);
   }, []);
 
-  const filteredPosts = useMemo(() => {
-    if (!data?.posts) return [];
-    if (activeCategory === 'সব') return data.posts;
-    return data.posts.filter((p) => p.category?.name === activeCategory);
-  }, [data, activeCategory]);
+  const { hero, categories, posts = [] } = data;
+  const filtered = useMemo(() => (active === 'all' ? posts : posts.filter((p) => String(p.category?.id) === active)), [posts, active]);
+  const usedCats = (categories || []).filter((cat) => posts.some((p) => p.category?.id === cat.id));
 
-  const { hero, categories } = data;
+  const listLd = posts.length ? {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'ক্যাশবই ব্লগ',
+    url: `${SITE_URL}/blog`,
+    blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}/blog/${p.id}`, datePublished: p.publishedDate })),
+  } : null;
 
   return (
-    <div>
-      <Seo
-        title="ব্লগ"
-        description="হিসাব-নিকাশ, ব্যবসা পরিচালনা ও আর্থিক ব্যবস্থাপনা নিয়ে ক্যাশবইয়ের ব্লগ পড়ুন।"
-        path="/blog"
-      />
-      {hero && (
-        <div className="page-hero" style={{ backgroundImage: "url('/assets/pageBanner.svg')", backgroundSize: 'cover', backgroundPosition: 'center', height: '250px' }}>
-          <h1>{hero.title}</h1>
-          <p>{hero.subtitle}</p>
-        </div>
-      )}
+    <>
+      <Seo title={t(c.seo.title)} description={t(c.seo.description)} keywords={c.seo.keywords || []} path="/blog" />
+      <JsonLd id="blog-list" data={listLd} />
+      <PageHero tag="ব্লগ" title={hero?.title || 'ক্যাশবই ব্লগ'} subtitle={hero?.subtitle} />
 
-      <div className="section">
-        <div className="section-inner">
-          <div className="blog-filter-bar">
-            <button
-              className={`blog-filter-btn ${activeCategory === 'সব' ? 'active' : ''}`}
-              onClick={() => setActiveCategory('সব')}
-            >
-              সব
-            </button>
-            {categories?.map((c) => (
-              <button
-                key={c.id}
-                className={`blog-filter-btn ${activeCategory === c.name ? 'active' : ''}`}
-                onClick={() => setActiveCategory(c.name)}
-              >
-                {c.name}
-              </button>
-            ))}
-          </div>
-
-          {filteredPosts.length === 0 ? (
-            <div className="empty-state">এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।</div>
-          ) : (
-            <div className="blog-grid">
-              {filteredPosts.map((p) => (
-                <BlogCard key={p.id} post={p} />
+      <section className="ws-section">
+        <div className="ws-container">
+          {usedCats.length > 0 && (
+            <div className="ws-filter" role="tablist">
+              <button type="button" className={active === 'all' ? 'on' : ''} onClick={() => setActive('all')}>{c.list.allLabel}</button>
+              {usedCats.map((cat) => (
+                <button key={cat.id} type="button" className={active === String(cat.id) ? 'on' : ''} onClick={() => setActive(String(cat.id))}>{cat.name}</button>
               ))}
             </div>
           )}
+
+          {filtered.length === 0 ? (
+            <div className="ws-empty">{c.list.empty}</div>
+          ) : (
+            <div className="ws-grid ws-grid--3">
+              {filtered.map((p, i) => <BlogCard key={p.id} post={p} featured={i === 0 && active === 'all' && filtered.length > 2} />)}
+            </div>
+          )}
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

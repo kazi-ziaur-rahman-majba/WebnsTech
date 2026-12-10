@@ -199,7 +199,7 @@ export default function PricingPage() {
     }
   }, [data]);
 
-  const navigate = (path) => router.visit(path);
+  const navigate = (url) => router.visit(url);
 
   const priced = packages.map((p) => {
     const months = cycle?.months ?? 1;
@@ -242,8 +242,9 @@ export default function PricingPage() {
   return (
     <div className="pricing-page" lang="bn">
       <Seo
-        title="প্যাকেজ ও মূল্য"
-        description="ক্যাশবই-এর ব্যক্তিগত ও ব্যবসায়িক প্যাকেজের মূল্য তালিকা দেখুন। আপনার প্রয়োজন অনুযায়ী সেরা প্ল্যান বেছে নিন।"
+        title="প্যাকেজ ও মূল্য — হিসাব, ইনভেন্টরি ও POS সফটওয়্যারের দাম"
+        description="ক্যাশবই-এর ব্যক্তিগত ও ব্যবসায়িক প্যাকেজের মূল্য তালিকা দেখুন। অ্যাকাউন্টিং, ইনভেন্টরি, POS ও মানি ম্যানেজার — ফ্রি ট্রায়াল দিয়ে শুরু করুন।"
+        keywords={['ক্যাশবই দাম', 'cashboi price', 'accounting software price Bangladesh', 'POS software price', 'inventory software price']}
         path="/packages"
       />
       <div className="pricing-inner">

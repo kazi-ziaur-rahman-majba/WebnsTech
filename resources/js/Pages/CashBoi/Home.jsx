@@ -1,156 +1,457 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from '@inertiajs/react';
-import { ArrowRight, BarChart3, BellRing, Building2, Check, ChevronLeft, ChevronRight, CloudOff, CreditCard, Database, Handshake, HelpCircle, LayoutGrid, LockKeyhole, Monitor, Package, Receipt, Rocket, ShieldCheck, Smartphone, Sparkles, Store, Users, WifiOff, Zap } from 'lucide-react';
-import { publicApi, withFallback } from '../../cashboi/api';
+import {
+  ArrowRight, BarChart3, BellRing, Check, ChevronDown, ChevronLeft, ChevronRight, CloudOff, Monitor, Receipt, Rocket, Smartphone, Store, User,
+} from 'lucide-react';
+import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_HOME } from '../../cashboi/data/fallbackContent';
-import TestimonialCard from '../../cashboi/components/TestimonialCard';
-import Seo from '../../cashboi/components/Seo';
+import Seo, { JsonLd, PLAY_STORE_URL } from '../../cashboi/components/Seo';
+import { toBn, useContent } from '../../cashboi/content/useContent';
+import { Icon } from '../../cashboi/content/icons';
+import { SectionHead, SmartLink, CtaBand } from '../../cashboi/components/site/ui';
 
-const HERO_SLIDE_MS = 5000;
-const TRIAL_DAYS = 14;
-const TRIAL_DAYS_BN = TRIAL_DAYS.toLocaleString('bn-BD');
+const HERO_SLIDE_MS = 5500;
+const ICON_TINT = ['', 'ws-icon--green', 'ws-icon--gold'];
+
+/** Only <br>, <em> and <strong> from the admin-entered slide title are rendered as HTML. */
+function safeTitle(raw) {
+  return String(raw || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/&lt;br\s*\/?&gt;/gi, '<br />')
+    .replace(/&lt;(\/?)(em|strong)&gt;/gi, '<$1$2>');
+}
 
 export default function Home() {
-  const [data, setData] = useState(FALLBACK_HOME);
+  const [data, setData] = useState(() => cachedOr('/cms/api/public/home', FALLBACK_HOME));
   const [slide, setSlide] = useState(0);
-  const [direction, setDirection] = useState(1);
   const pausedRef = useRef(false);
+  const c = useContent('home');
+  const { t } = c;
+  const g = c.global.general;
 
   useEffect(() => {
     withFallback(() => publicApi.home(), FALLBACK_HOME).then(setData);
   }, []);
 
-  const slides = data?.heroSlides?.length ? data.heroSlides : FALLBACK_HOME.heroSlides;
+  // Real business packages for the pricing cards; falls back to the editable plans if unavailable.
+  const [packages, setPackages] = useState(() => cachedOr('/cms/api/public/pricing?type=BUSINESS', null)?.packages || []);
+  useEffect(() => {
+    publicApi.pricing('BUSINESS').then((d) => setPackages(Array.isArray(d?.packages) ? d.packages : [])).catch(() => {});
+  }, []);
+
+  const hero = data?.hero || {};
+  const slides = (data?.heroSlides?.length ? data.heroSlides : FALLBACK_HOME.heroSlides) || [];
+  const count = slides.length || 1;
 
   useEffect(() => {
-    const id = setInterval(() => {
-      if (!pausedRef.current) {
-        setDirection(1);
-        setSlide((s) => (s + 1) % slides.length);
-      }
-    }, HERO_SLIDE_MS);
+    if (count < 2) return undefined;
+    const id = setInterval(() => { if (!pausedRef.current) setSlide((s) => (s + 1) % count); }, HERO_SLIDE_MS);
     return () => clearInterval(id);
-  }, [slides.length]);
+  }, [count]);
 
-  const hero = data?.hero;
-  const safeSlide = slide < slides.length ? slide : 0;
-
-  const goPrev = () => { setDirection(-1); setSlide((s) => (s - 1 + slides.length) % slides.length); };
-  const goNext = () => { setDirection(1); setSlide((s) => (s + 1) % slides.length); };
-  const goToSlide = (i) => { setDirection(i > safeSlide ? 1 : -1); setSlide(i); };
-  const activeSlide = safeSlide === 0 && hero?.title
-    ? { title: hero.title, subtitle: hero.subtitle || slides[0].subtitle }
-    : slides[safeSlide];
+  const safeSlide = slide < count ? slide : 0;
+  const active = slides[safeSlide] || { title: hero.title, subtitle: hero.subtitle };
   const stats = data?.stats?.length ? data.stats : FALLBACK_HOME.stats;
   const testimonials = data?.testimonials?.length ? data.testimonials : FALLBACK_HOME.testimonials;
+  const features = data?.features?.length ? data.features : [];
+  const personal = data?.homePersonalSection?.published ? data.homePersonalSection : null;
 
-  const goToApp = hero?.primaryBtnUrl || '/subscribe';
+  const playUrl = PLAY_STORE_URL;
+  const startUrl = hero.primaryBtnUrl || playUrl;
+  const startText = hero.primaryBtnText || g.startText;
+  const secondUrl = hero.secondaryBtnUrl || g.bookingUrl;
+  const secondText = hero.secondaryBtnText || g.bookingText;
+
+  const paid = packages.filter((p) => p.code !== 'FREE' && p.packageStatus !== 'INACTIVE');
+  const anyFeatured = paid.some((p) => p.featured);
+  const topPriced = paid.filter((p) => !p.customPricing).sort((x, y) => (y.monthlyPrice || 0) - (x.monthlyPrice || 0))[0];
+  const plans = paid.length ? paid.map((p) => {
+    const m = (p.prices || []).find((x) => x.cycleCode === 'MONTHLY');
+    const featured = anyFeatured ? p.featured : p === topPriced;
+    return {
+      name: p.nameBn || p.name,
+      badge: featured ? (anyFeatured ? 'জনপ্রিয়' : 'সব সুবিধা') : '',
+      price: p.customPricing || !m ? 'কথা বলে ঠিক করুন' : `৳ ${toBn(Number(m.finalPrice).toLocaleString('en-IN'))}`,
+      was: !p.customPricing && m && m.discountPct > 0 && m.baseMonthlyPrice > m.finalPrice ? `৳ ${toBn(m.baseMonthlyPrice)}` : '',
+      period: p.customPricing || !m ? '' : '/মাস',
+      note: p.tagline || (p.customPricing ? 'বড় প্রতিষ্ঠান ও ডিস্ট্রিবিউটরের জন্য' : ''),
+      btnText: p.customPricing ? 'যোগাযোগ করুন' : 'বিস্তারিত দেখুন',
+      btnUrl: p.customPricing ? '/contact' : '/packages',
+    };
+  }) : (c.pricing.plans || []);
+
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (c.faq.items || []).filter((f) => f.q && f.a).map((f) => ({ '@type': 'Question', name: t(f.q), acceptedAnswer: { '@type': 'Answer', text: t(f.a) } })),
+  };
 
   return (
-    <main className="cashboi-home">
-      <Seo
-        rawTitle="CashBoi (ক্যাশবই) - হিসাব রাখার অ্যাপ । হিসাব হোক সহজ।"
-        description="CashBoi (ক্যাশবই) - বাংলাদেশের অন্যতম সেরা হিসাব ব্যবস্থাপনা অ্যাপ। এটি দিয়ে ব্যবসার হিসাব, দেনা-পাওনা, বিক্রির হিসাব এবং গ্রাহকের বকেয়া সহজেই ট্র্যাক করুন।"
-        path="/"
-      />
-      <section className="hero hero-doc">
-        <div className="hero-orbit hero-orbit-one" />
-        <div className="hero-orbit hero-orbit-two" />
-        <div
-          className="hero-content"
-          onMouseEnter={() => { pausedRef.current = true; }}
-          onMouseLeave={() => { pausedRef.current = false; }}
-        >
-          <div className="hero-kicker"><span className="pulse-dot" /> বাংলাদেশের ছোট ও মাঝারি ব্যবসার ডিজিটাল সহকারী</div>
-          <div key={safeSlide} className="hero-slide-anim" style={{ '--slide-dir': direction }}><h1 dangerouslySetInnerHTML={{ __html: activeSlide.title }} /><p>{activeSlide.subtitle}</p></div>
-          <div className="hero-btns">
-            <CtaLink to={goToApp} className="btn-white">আজই ক্যাশবই শুরু করুন <ArrowRight size={17} /></CtaLink>
-            <Link href="/cashBoi/contact?topic=booking" className="btn-outline">বিজনেস সেটআপ বুকিং দিন</Link>
-          </div>
-          <div className="hero-note"><Check size={15} /> {TRIAL_DAYS_BN} দিন সম্পূর্ণ ফ্রি <span>·</span> কার্ড লাগবে না <span>·</span> ইন্টারনেট ছাড়াও চলে</div>
-          <div className="hero-slide-controls">
-            <button type="button" className="hero-arrow" aria-label="আগের স্লাইড" onClick={goPrev}>
-              <ChevronLeft size={18} />
-            </button>
-            <div className="hero-dots" role="tablist" aria-label="হিরো স্লাইড">
-              {slides.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  role="tab"
-                  aria-selected={safeSlide === i}
-                  aria-label={`স্লাইড ${i + 1}`}
-                  className={`hero-dot ${safeSlide === i ? "active" : ""}`}
-                  onClick={() => goToSlide(i)}
-                />
-              ))}
+    <div className="ws-home">
+      <Seo rawTitle={t(c.seo.title)} description={t(c.seo.description)} keywords={c.seo.keywords || []} path="/" />
+      <JsonLd id="home-faq" data={faqLd.mainEntity.length ? faqLd : null} />
+
+      {/* ---------------- Hero ---------------- */}
+      <section className="ws-hero">
+        <div className="ws-container ws-hero-inner">
+          <div onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
+            {hero.badgeText && <span className="ws-eyebrow ws-eyebrow--light">{hero.badgeText}</span>}
+            <div key={safeSlide} className="ws-hero-slide">
+              <h1 dangerouslySetInnerHTML={{ __html: safeTitle(active.title) }} />
+              <p className="ws-hero-sub">{active.subtitle}</p>
             </div>
-            <button type="button" className="hero-arrow" aria-label="পরের স্লাইড" onClick={goNext}>
-              <ChevronRight size={18} />
-            </button>
+            <div className="ws-hero-actions">
+              <SmartLink to={startUrl} className="ws-btn ws-btn--primary">{startText} <ArrowRight size={18} /></SmartLink>
+              <SmartLink to={secondUrl} className="ws-btn ws-btn--ghost-light">{secondText}</SmartLink>
+            </div>
+            <ul className="ws-hero-note">
+              {(c.hero.note || []).map((n) => <li key={n}><Check size={16} /> {t(n)}</li>)}
+            </ul>
+            {stats?.length > 0 && (
+              <div className="ws-proof">
+                {stats.slice(0, 4).map((s2, i) => (
+                  <span key={s2.id ?? s2.label} style={{ display: 'contents' }}>
+                    {i > 0 && <i />}
+                    <div><b>{s2.value}</b><small>{s2.label}</small></div>
+                  </span>
+                ))}
+              </div>
+            )}
+            {count > 1 && (
+              <div className="ws-hero-dots" role="tablist" aria-label="স্লাইড">
+                <button type="button" className="ws-arrow" aria-label="আগের স্লাইড" onClick={() => setSlide((s) => (s - 1 + count) % count)}><ChevronLeft size={16} /></button>
+                {slides.map((_, i) => (
+                  <button key={i} type="button" role="tab" aria-selected={i === safeSlide} aria-label={`স্লাইড ${i + 1}`} className={i === safeSlide ? 'on' : ''} onClick={() => setSlide(i)} />
+                ))}
+                <button type="button" className="ws-arrow" aria-label="পরের স্লাইড" onClick={() => setSlide((s) => (s + 1) % count)}><ChevronRight size={16} /></button>
+              </div>
+            )}
           </div>
-        </div>
-        <div className="hero-dashboard" aria-label="ক্যাশবই হিসাবের নমুনা">
-          <div className="dashboard-top"><span className="dashboard-dot" /><span>আজকের হিসাব</span><BarChart3 size={17} /></div>
-          <div className="dashboard-balance"><small>মোট বাকি</small><strong>৳ ১,২৫,৮০০</strong><span>এই মাসে ১২% কমেছে</span></div>
-          <div className="dashboard-list"><div><span className="mini-icon orange"><BellRing size={14} /></span><span>রহমান স্টোর<br /><small>আজ পরিশোধের তারিখ</small></span><b>৳ ৮,৫০০</b></div><div><span className="mini-icon green"><Receipt size={14} /></span><span>আজকের বিক্রি<br /><small>২৪টি লেনদেন</small></span><b className="positive">৳ ৩৪,২০০</b></div></div>
+
+          {data?.homePersonalSection?.imageUrl ? (
+            <figure className="ws-shot">
+              <img src={data.homePersonalSection.imageUrl} alt="ক্যাশবই অ্যাপের হোম স্ক্রিন — ব্যালেন্স, আয়-ব্যয় ও লেনদেন" width="300" height="620" />
+              <figcaption><b>ক্যাশবই অ্যাপ</b><small>আসল অ্যাপের স্ক্রিন</small></figcaption>
+            </figure>
+          ) : (
+          <div className="ws-phone-wrap" aria-hidden="true">
+            <div className="ws-phone">
+              <div className="ws-phone-screen">
+                <div className="ws-phone-top"><span>{c.hero.cardTitle}</span><BarChart3 size={16} /></div>
+                <div className="ws-phone-balance">
+                  <small>{c.hero.cardLabel}</small>
+                  <strong>{c.hero.cardValue}</strong>
+                  <span>{c.hero.cardTrend}</span>
+                </div>
+                <div className="ws-phone-row">
+                  <i style={{ background: '#FDF3E2', color: '#B7791F' }}><BellRing size={15} /></i>
+                  <div><b>রহমান স্টোর</b><small>আজ পরিশোধের তারিখ</small></div>
+                  <b>৳ ৮,৫০০</b>
+                </div>
+                <div className="ws-phone-row">
+                  <i style={{ background: '#E3F6EE', color: '#0E9F6E' }}><Receipt size={15} /></i>
+                  <div><b>আজকের বিক্রি</b><small>২৪টি লেনদেন</small></div>
+                  <b className="pos">৳ ৩৪,২০০</b>
+                </div>
+                <div className="ws-phone-row">
+                  <i style={{ background: '#EAF2FC', color: '#1D63B8' }}><Store size={15} /></i>
+                  <div><b>স্টক কম</b><small>৩টি পণ্য</small></div>
+                  <b>দেখুন</b>
+                </div>
+                <div className="ws-phone-bars">
+                  {[38, 62, 45, 80, 56, 92, 70].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
+                </div>
+              </div>
+            </div>
+            <div className="ws-float ws-float--a"><i style={{ background: '#E3F6EE', color: '#0E9F6E' }}><CloudOff size={16} /></i><span><b>অফলাইনেও চলে</b><small>নেট ছাড়া হিসাব</small></span></div>
+            <div className="ws-float ws-float--b"><i style={{ background: '#FDF3E2', color: '#B7791F' }}><BellRing size={16} /></i><span><b>বাকির SMS গেছে</b><small>৳ ৮,৫০০ · রহমান স্টোর</small></span></div>
+          </div>
+          )}
         </div>
       </section>
 
-      <div className="stats doc-stats">{stats.map((s) => <div className="stat" key={s.id}><div className="stat-num">{s.value}</div><div className="stat-label">{s.label}</div></div>)}</div>
+      {/* ---------------- About (what is CashBoi) ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container ws-about ws-reveal">
+          <div>
+            <SectionHead align="left" tag={c.about.tag} title={c.about.title} />
+            <p>{t(c.about.text)}</p>
+            <div className="ws-chips">{(c.about.chips || []).map((x) => <span key={x}>{x}</span>)}</div>
+          </div>
+          <div className="ws-about-panel">
+            {[
+              { icon: 'Receipt', title: 'বিক্রি ও POS', text: 'রসিদসহ দ্রুত বিক্রি', tint: '' },
+              { icon: 'BellRing', title: 'বাকির খাতা', text: 'SMS রিমাইন্ডার', tint: 'ws-icon--gold' },
+              { icon: 'Package', title: 'ইনভেন্টরি', text: 'স্টক ও কম-স্টক অ্যালার্ট', tint: 'ws-icon--green' },
+              { icon: 'Wallet', title: 'মানি ম্যানেজার', text: 'আয়-ব্যয় ও বাজেট', tint: '' },
+            ].map((x) => (
+              <div key={x.title}>
+                <span className={`ws-icon ${x.tint}`}><Icon name={x.icon} size={22} /></span>
+                <b>{x.title}</b>
+                <small>{x.text}</small>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="section problem-section"><div className="section-inner narrow-copy"><div className="section-tag">সমস্যা</div><h2>প্রতিদিনের ছোট হিসাবই একদিন বড় সমস্যা হয়ে দাঁড়ায়</h2><p>সারাদিন দোকানে ব্যস্ততা। কেউ বাকি নিলেন, কেউ পুরোনো টাকা দিলেন, নতুন মাল কিনতে টাকা গেল। দিন শেষে মনে হয়, “সব হিসাব তো রেখেছি...”</p><p>কিন্তু মাস শেষে জানতে গেলে শুরু হয় খাতা খোঁজা, ক্যালকুলেটরের টেপ আর হিসাব মেলানোর ঝামেলা।</p><div className="problem-grid"><Problem icon="💸" title="বাকির টাকা মাসের পর মাস আটকে থাকে" text="মনে করিয়ে দিতে ভুলে যান, বারবার তাগাদা দিলে সম্পর্ক নষ্ট হয়।" /><Problem icon="📦" title="স্টকেই আটকে থাকে সবচেয়ে বেশি টাকা" text="কোন মাল ঘুরছে আর কোনটা পড়ে আছে, খাতা তা বলে না।" /><Problem icon="📓" title="খাতা হারায়, ভেজে, ছিঁড়ে যায়" text="এক বছরের হিসাব এক মুহূর্তে শেষ।" /><Problem icon="🤔" title="লাভ হচ্ছে না লস, বোঝা যায় না" text="ক্যাশবাক্সে টাকা থাকলেই ব্যবসায় লাভ হয় না।" /></div></div></section>
+      {/* ---------------- Problem ---------------- */}
+      <section className="ws-section ws-section--alt">
+        <div className="ws-container ws-problem ws-reveal">
+          <div className="ws-problem-copy">
+            <SectionHead align="left" tag={c.problem.tag} title={c.problem.title} />
+            {(c.problem.paragraphs || []).map((p) => <p key={p}>{t(p)}</p>)}
+          </div>
+          <div className="ws-problem-list">
+            {(c.problem.items || []).map((p) => (
+              <div className="ws-problem-item" key={p.title}>
+                <span>{p.icon}</span>
+                <div><h3>{p.title}</h3><p>{p.text}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="section offline-section"><div className="section-inner split-feature"><div><div className="section-tag">সবচেয়ে বড় পার্থক্য</div><h2>নেট থাকুক বা না থাকুক, আপনার হিসাব থেমে থাকবে না</h2><p className="section-lead">ক্যাশবইয়ের পুরো অ্যাপ ইন্টারনেট ছাড়াই চলে। বিদ্যুৎ গেলেও, নেট গেলেও, দোকান চলতে থাকে।</p><div className="offline-points"><p><WifiOff size={19} /> গ্রাম, বাজার বা নেটের দুর্বল জায়গায়ও দ্রুত</p><p><Database size={19} /> ডেটা খরচ প্রায় নেই বললেই চলে</p><p><Store size={19} /> মেলা, হাট বা ভ্রাম্যমাণ বিক্রিতেও হিসাব চালু</p></div></div><div className="offline-visual"><CloudOff size={42} /><strong>অফলাইন মোড</strong><span>হিসাব ফোনেই সেভ হচ্ছে</span><div className="offline-line"><i /><i /><i /><i /><i /></div></div></div></section>
-
-      <section className="section section-alt"><div className="section-inner split-feature personal-business"><div className="split-illustration"><div className="split-badge"><Smartphone size={22} /></div><div className="split-badge business-badge"><Store size={22} /></div><div className="split-connector" /></div><div><div className="section-tag">একই অ্যাপে দুই জগৎ</div><h2>ব্যক্তিগত ও ব্যবসা, আলাদা আলাদা</h2><p className="section-lead">একই লগইন, কিন্তু হিসাব কখনও মিশবে না। ব্যবসার টাকা আর নিজের টাকা আলাদা রাখুন।</p><div className="account-columns"><div><b>👤 ব্যক্তিগত</b><span>আয়-ব্যয়, ধার, সঞ্চয়</span></div><div><b>🏪 ব্যবসা</b><span>বিক্রি, বাকি, স্টক, কর্মচারী</span></div></div><p className="highlight-line">ফলে মাস শেষে আপনি জানবেন — ব্যবসা কত দিল, আর আপনি কত নিলেন।</p></div></div></section>
-
-      <section className="section feature-section"><div className="section-inner"><div className="section-tag">পুরো ব্যবসা এক জায়গায়</div><h2>খাতা থেকে ডিজিটাল ব্যবস্থাপনায়</h2><p className="section-lead">বিক্রি থেকে স্টক, বাকি থেকে রিপোর্ট — আপনার ব্যবসার প্রতিদিনের কাজ গুছিয়ে নিন।</p><div className="doc-feature-grid"><DocFeature icon={<Receipt />} title="বিক্রি ও আয়-ব্যয়" text="প্রতিদিনের লেনদেন, খরচ ও আসল লাভ এক জায়গায়।" /><DocFeature icon={<BellRing />} title="বাকি-পাওনা ও SMS" text="তারিখ এলে ভদ্র ভাষায় কাস্টমারকে মনে করিয়ে দিন।" /><DocFeature icon={<Package />} title="পণ্য ও স্টক" text="কোন মাল কত আছে, কোনটা ফুরিয়ে আসছে দেখুন।" /><DocFeature icon={<CreditCard />} title="ডিজিটাল রসিদ" text="দোকানের নাম ও লোগোসহ পেশাদার রসিদ পাঠান।" /><DocFeature icon={<Users />} title="কর্মচারী একাউন্ট" text="কে কতটুকু দেখবে, আপনি ঠিক করে দিন।" /><DocFeature icon={<BarChart3 />} title="লাভ-ক্ষতির রিপোর্ট" text="আজ, এই সপ্তাহ বা মাসের আসল চিত্র জানুন।" /></div></div></section>
-
-      <section className="section ways-section"><div className="section-inner"><div className="section-tag"><Rocket size={16} /> শুরু করার দুটো রাস্তা</div><h2>বড় কোনো প্রস্তুতির দরকার নেই</h2><p className="section-lead">নিচের যেকোনো একটি পথে আজই আপনার হিসাব গুছিয়ে নেওয়া শুরু করুন।</p><div className="ways-grid"><WayCard title="নিজে নিজে — ১৫ মিনিটে" steps={["মোবাইল নাম্বার দিয়ে লগইন", "ব্যবসার নাম, ধরন ও শাখা বসান", "পুরোনো খাতার বাকিগুলো তুলে ফেলুন", "পণ্যের তালিকা যোগ করুন — ব্যস, শুরু"]} cta={<CtaLink to={goToApp} className="btn-outline-doc">ফ্রি ট্রায়াল শুরু করুন <ArrowRight size={15} /></CtaLink>} /><WayCard title="আমাদের টিম করে দিক — একই দিনে" steps={["বুকিং দিন — ফোনে বা ফর্মে", "আমাদের এক্সপার্ট আপনার ব্যবসায় আসবেন", "পণ্য, কাস্টমার, সাপ্লায়ার, প্রাথমিক হিসাব — সব সেট করে দেবেন", "আপনাকে ও আপনার লোকজনকে হাতে-কলমে শিখিয়ে যাবেন"]} cta={<Link href="/cashBoi/contact?topic=booking" className="btn-outline-doc">সেটআপ বুকিং দিন <ArrowRight size={15} /></Link>} /></div></div></section>
-
-      <section className="setup-band"><div className="section-inner setup-inner"><div><div className="section-tag light-tag">আমরা করে দিই</div><h2>পুরো বিজনেস সেটআপের দায়িত্ব আমাদের</h2><p>পাঁচ বছরের খাতা, শত শত কাস্টমারের বাকি, গুদামের মাল — সব একদিনে গুছিয়ে দিই। আপনার কাজ শুধু ব্যবসা দেখা।</p><p style={{ marginTop: 10, fontWeight: 700 }}>আমাদের দক্ষ টিম প্রতিদিন ১০০+ ব্যবসা ক্যাশবইয়ে সেটআপ করে থাকে। আপনার ব্যবসা এখনও কেন নয়?</p></div><div className="setup-list">{['ব্যবসার প্রোফাইল ও শাখা','পুরোনো বাকির খাতা','সাপ্লায়ারের দেনা','পণ্য ও স্টক','কর্মচারী একাউন্ট','হাতে-কলমে ট্রেনিং'].map((item) => <span key={item}><Check size={15} /> {item}</span>)}</div><Link href="/cashBoi/contact?topic=booking" className="btn-white">সেটআপ বুকিং দিন <ArrowRight size={17} /></Link></div></section>
-
-      <section className="section audience-section"><div className="section-inner"><div className="section-tag">আপনার জন্য তৈরি</div><h2>ছোট ব্যবসার বড় স্বপ্ন</h2><p className="section-lead">মুদি, ফার্মেসি, হার্ডওয়্যার, ফ্যাশন, কৃষি, পাইকারি, রেস্টুরেন্ট বা সার্ভিস ব্যবসা — ক্যাশবই আপনার সঙ্গে বড় হবে।</p><div className="audience-list">{['মুদি ও ডিপার্টমেন্টাল স্টোর','ফার্মেসি','হার্ডওয়্যার ও ইলেকট্রিক','কাপড় ও কসমেটিক্স','কৃষি, সার ও বীজ','পাইকারি ও ডিস্ট্রিবিউশন','রেস্টুরেন্ট ও হোটেল','সার্ভিস ও ঠিকাদারি'].map((item) => <span key={item}><Store size={17} /> {item}</span>)}</div></div></section>
-
-      <section className="section control-section"><div className="section-inner split-feature"><div><div className="section-tag">দুই ডিভাইসেই এক হিসাব</div><h2>যেখানেই থাকুন, ব্যবসা থাকুক নিয়ন্ত্রণে</h2><p className="section-lead">দোকানে বসে, অফিসে, বাড়িতে — কিংবা ব্যবসার কাজে বাইরে থাকলেও।</p><div className="control-points"><p><Smartphone size={19} /> <b>মোবাইল অ্যাপ</b> — দোকানে দাঁড়িয়ে দ্রুত এন্ট্রি, বাকি দেখা, রসিদ পাঠানো। নেট ছাড়াই।</p><p><Monitor size={19} /> <b>ওয়েব ভার্সন</b> — কম্পিউটারের বড় স্ক্রিনে বিস্তারিত রিপোর্ট, স্টক আপডেট, মাস শেষের হিসাব।</p></div></div><div className="control-visual"><Smartphone size={30} /><span className="control-sync"><i />দুটোতেই একই হিসাব<i /></span><Monitor size={30} /></div></div><p className="highlight-line" style={{ maxWidth: 1120, margin: '18px auto 0', padding: '0 1.5rem' }}>দোকানে কর্মচারী মোবাইলে এন্ট্রি করছেন, আপনি বাসায় কম্পিউটারে সেটা দেখছেন — একই সময়ে।</p></section>
-
-      <section className="section problem-section know-section"><div className="section-inner narrow-copy"><div className="section-tag">আত্মজিজ্ঞাসা</div><h2>আপনার ব্যবসা সম্পর্কে আপনি কতটা জানেন?</h2><p>একজন সফল ব্যবসায়ী শুধু জানেন না আজ কত টাকা বিক্রি হয়েছে। তিনি জানতে চান —</p><ul className="know-list"><li>কোন পণ্য বেশি বিক্রি হচ্ছে?</li><li>কোথায় বেশি খরচ হচ্ছে?</li><li>কার কাছে কত পাওনা?</li><li>কোন সাপ্লায়ারকে কত দিতে হবে?</li><li><b>ব্যবসার প্রকৃত অবস্থাটা আসলে কী?</b></li></ul><p className="highlight-line">ব্যবসায় অনুমান দিয়ে সিদ্ধান্ত নেওয়া যায় — কিন্তু তথ্য দিয়ে সঠিক সিদ্ধান্ত নেওয়া যায়। ক্যাশবই আপনার ব্যবসার গুরুত্বপূর্ণ তথ্যগুলো গুছিয়ে দেখতে সাহায্য করে।</p></div></section>
-
-      <section className="section why-section"><div className="section-inner"><div className="section-tag">কেন ক্যাশবই?</div><h2>জটিল হিসাবকে সহজভাবে সামলানোর জন্য তৈরি</h2><div className="why-grid"><Reason icon={<Sparkles />} title="সহজ" text="বাংলায় সব, বড় লেখা, কম বাটন — জটিল হিসাবও সহজে চালানো যায়।" /><Reason icon={<Zap />} title="দ্রুত" text="দৈনন্দিন লেনদেন কয়েক সেকেন্ডেই সংরক্ষণ। কাস্টমারকে দাঁড় করিয়ে রাখতে হয় না।" /><Reason icon={<LayoutGrid />} title="গোছানো" text="ব্যবসার সব গুরুত্বপূর্ণ তথ্য এক জায়গায়। খুঁজতে হয় না, চোখের সামনেই থাকে।" /><Reason icon={<ShieldCheck />} title="নির্ভরযোগ্য" text="নেট থাকুক বা না থাকুক, অ্যাপ চলে। হিসাব থেমে থাকে না।" /><Reason icon={<Handshake />} title="সহযোগিতাপূর্ণ" text="প্রয়োজনে আমাদের দক্ষ টিম আপনার ব্যবসায় গিয়ে সেটআপ করে দেবে। একা লড়তে হবে না।" /><Reason icon={<Building2 />} title="ব্যবসাবান্ধব" text="বিদেশি সফটওয়্যারের অনুবাদ নয় — বাংলাদেশের ব্যবসার বাস্তব প্রয়োজন মাথায় রেখেই তৈরি।" /></div></div></section>
-
-      <section className="section trust-section"><div className="section-inner narrow-copy"><div className="section-tag"><LockKeyhole size={16} /> আপনার হিসাব, শুধুই আপনার</div><h2>নিরাপত্তা নিয়ে আপস নেই</h2><div className="security-grid"><p><ShieldCheck size={19} /> অনুমতি ছাড়া আপনার হিসাব কেউ দেখতে পাবে না, কারও কাছে বিক্রি করা হয় না।</p><p><LockKeyhole size={19} /> PIN লক দিয়ে অন্যের চোখ থেকে হিসাব আড়ালে রাখুন।</p><p><Database size={19} /> নেট ছাড়া চললে ডেটা আপনার ফোনেই থাকে, বাইরে যাওয়ার দরকার পড়ে না।</p><p><HelpCircle size={19} /> সমস্যা হলে বাংলায় ফোনে কথা বলুন — রোবট নয়, মানুষ ধরবে।</p></div></div></section>
-
-      {testimonials?.length > 0 && (
-        <div className="section testimonial-section">
-          <div className="section-inner">
-            <div className="section-tag">তারা আছেন ক্যাশবইয়ের সঙ্গে</div>
-            <h2>হিসাবের ঝামেলা কমেছে, নিয়ন্ত্রণ বেড়েছে</h2>
-            <div className="testi-grid" style={{ marginTop: 24 }}>
-              {testimonials.map((t) => (
-                <TestimonialCard key={t.id} {...t} />
+      {/* ---------------- Features (admin: features / home) ---------------- */}
+      {features.length > 0 && (
+        <section className="ws-section" id="features">
+          <div className="ws-container">
+            <SectionHead tag={c.features.tag} title={c.features.title} lead={t(c.features.lead)} />
+            <div className="ws-grid ws-grid--3">
+              {features.map((f) => (
+                <article className="ws-card ws-reveal" key={f.id}>
+                  <span className={`ws-icon ws-icon--${f.iconColor || 'navy'}`}>{f.icon}</span>
+                  <h3>{String(f.title || '').trim()}</h3>
+                  <p>{f.description}</p>
+                </article>
               ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
 
-      <PricingPreview />
-      <section className="section faq-preview"><div className="section-inner narrow-copy"><div className="section-tag">প্রশ্ন আছে?</div><h2>শুরু করার আগে যা জানা দরকার</h2><div className="faq-preview-grid"><FaqItem q="ট্রায়াল শেষে টাকা কেটে নেবে?" a="না। কার্ড নেওয়াই হয় না, তাই আপনাআপনি টাকা কাটার সুযোগ নেই।" /><FaqItem q="সত্যিই কি পুরো অ্যাপ নেট ছাড়াই চলে?" a="হ্যাঁ। ব্যক্তিগত ও ব্যবসার হিসাব, বিক্রি, বাকি, খরচ, স্টক এবং রিপোর্ট অফলাইনে চলে।" /><FaqItem q="ফোন হারালে হিসাব কী হবে?" a="নতুন ফোনে একই নম্বর দিয়ে লগইন করলেই আপনার হিসাব ফিরে আসবে।" /></div></div></section>
-      <div className="cta-banner doc-cta"><p className="cta-eyebrow">ব্যবসা পরিচালনার জন্য আপনাকে আরও বড় হতে হবে না। বরং ব্যবসাকে গুছিয়ে নিলেই বড় হওয়ার পথটা সহজ হয়।</p><h2>আজই আপনার ব্যবসার হিসাব গুছিয়ে নিন</h2><p>{TRIAL_DAYS_BN} দিন সম্পূর্ণ ফ্রি। কার্ড লাগবে না, লুকানো খরচ নেই।</p><div className="app-badges"><CtaLink to={goToApp} className="app-badge">ফ্রি ট্রায়াল শুরু করুন <ArrowRight size={17} /></CtaLink><Link href="/cashBoi/contact?topic=booking" className="app-badge secondary-badge">বিজনেস সেটআপ বুকিং দিন</Link></div></div>
-    </main>
+      {/* ---------------- Offline ---------------- */}
+      <section className={`ws-section${features.length ? ' ws-section--alt' : ''}`}>
+        <div className="ws-container ws-split ws-reveal">
+          <div>
+            <SectionHead align="left" tag={c.offline.tag} title={c.offline.title} lead={t(c.offline.lead)} />
+            <ul className="ws-points">
+              {(c.offline.points || []).map((p) => <li key={p.text}><span><Icon name={p.icon} size={18} /></span><span>{p.text}</span></li>)}
+            </ul>
+          </div>
+          <div className="ws-visual ws-visual--dark">
+            <div className="ws-offline">
+              <div className="ws-offline-icon"><CloudOff size={44} /></div>
+              <strong>{c.offline.visualTitle}</strong>
+              <span>{c.offline.visualText}</span>
+              <div className="ws-sync"><i /><i /><i /><i /><i /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Personal & business ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container ws-split ws-split--reverse ws-reveal">
+          <div>
+            <SectionHead align="left" tag={c.split.tag} title={c.split.title} lead={t(c.split.lead)} />
+            <div className="ws-duo">
+              <div><b><User size={18} /> {c.split.personalTitle}</b><span>{c.split.personalText}</span></div>
+              <div><b><Store size={18} /> {c.split.businessTitle}</b><span>{c.split.businessText}</span></div>
+            </div>
+            {c.split.highlight && <p className="ws-highlight">{t(c.split.highlight)}</p>}
+          </div>
+          <div className="ws-visual">
+            <div className="ws-devices">
+              <span><User size={40} /></span>
+              <em>এক লগইন</em>
+              <span><Store size={40} /></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Home personal section (admin) ---------------- */}
+      {personal && (
+        <section className="ws-section ws-section--alt">
+          <div className="ws-container ws-split ws-reveal">
+            <div>
+              <SectionHead align="left" tag={personal.tag} title={personal.title} lead={personal.subtitle} />
+              <ul className="ws-check">
+                {String(personal.bullets || '').split('\n').map((b) => b.trim()).filter(Boolean).map((b) => <li key={b}><Check size={18} /> {b}</li>)}
+              </ul>
+              {personal.ctaText && <SmartLink to={personal.ctaUrl || '/personal'} className="ws-btn ws-btn--navy" style={{ marginTop: 24 }}>{personal.ctaText}</SmartLink>}
+            </div>
+            <div className="ws-visual">
+              <div className="ws-devices"><span><User size={40} /></span><em>ব্যক্তিগত হিসাব</em><span><Smartphone size={40} /></span></div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- Mobile & web ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container ws-split ws-reveal">
+          <div>
+            <SectionHead align="left" tag={c.control.tag} title={c.control.title} lead={t(c.control.lead)} />
+            <ul className="ws-points">
+              <li><span><Smartphone size={18} /></span><span><b>{c.control.mobileTitle}</b> — {c.control.mobileText}</span></li>
+              <li><span><Monitor size={18} /></span><span><b>{c.control.webTitle}</b> — {c.control.webText}</span></li>
+            </ul>
+            {c.control.highlight && <p className="ws-highlight">{t(c.control.highlight)}</p>}
+          </div>
+          <div className="ws-visual">
+            <div className="ws-devices">
+              <span><Smartphone size={40} /></span>
+              <em>একই হিসাব</em>
+              <span><Monitor size={40} /></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Ways to start ---------------- */}
+      <section className="ws-section ws-section--alt">
+        <div className="ws-container">
+          <SectionHead tag={<><Rocket size={14} /> {c.ways.tag}</>} title={c.ways.title} lead={t(c.ways.lead)} />
+          <div className="ws-grid ws-grid--2">
+            <div className="ws-way ws-reveal">
+              <h3>{c.ways.selfTitle}</h3>
+              <ol className="ws-steps">{(c.ways.selfSteps || []).map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ol>
+              <SmartLink to={startUrl} className="ws-btn ws-btn--primary">{g.startText} <ArrowRight size={17} /></SmartLink>
+            </div>
+            <div className="ws-way ws-way--accent ws-reveal">
+              <h3>{c.ways.teamTitle}</h3>
+              <ol className="ws-steps">{(c.ways.teamSteps || []).map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ol>
+              <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Setup band ---------------- */}
+      <section className="ws-band">
+        <div className="ws-container ws-band-inner">
+          <div>
+            <span className="ws-eyebrow ws-eyebrow--light">{c.setup.tag}</span>
+            <h2>{c.setup.title}</h2>
+            <p>{t(c.setup.text)}</p>
+            {c.setup.highlight && <p className="ws-band-strong">{t(c.setup.highlight)}</p>}
+          </div>
+          <div>
+            <div className="ws-band-list">{(c.setup.items || []).map((x) => <span key={x}><Check size={16} /> {x}</span>)}</div>
+            <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Audience ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container">
+          <SectionHead tag={c.audience.tag} title={c.audience.title} lead={t(c.audience.lead)} />
+          <div className="ws-tags ws-reveal">{(c.audience.items || []).map((x) => <span key={x}><Store size={17} /> {x}</span>)}</div>
+        </div>
+      </section>
+
+      {/* ---------------- Know your business ---------------- */}
+      <section className="ws-section ws-section--alt">
+        <div className="ws-container ws-know ws-reveal">
+          <SectionHead tag={c.know.tag} title={c.know.title} />
+          <p>{t(c.know.intro)}</p>
+          <ul className="ws-know-list">{(c.know.questions || []).map((q, i) => <li key={q}><span>{i + 1}</span>{q}</li>)}</ul>
+          {c.know.highlight && <p className="ws-highlight">{t(c.know.highlight)}</p>}
+        </div>
+      </section>
+
+      {/* ---------------- Why ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container">
+          <SectionHead tag={c.why.tag} title={c.why.title} />
+          <div className="ws-grid ws-grid--3">
+            {(c.why.items || []).map((r, i) => (
+              <article className="ws-card ws-reveal" key={r.title}>
+                <span className={`ws-icon ${ICON_TINT[i % 3]}`}><Icon name={r.icon} size={22} /></span>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Trust ---------------- */}
+      <section className="ws-section ws-dark">
+        <div className="ws-container">
+          <SectionHead light tag={c.trust.tag} title={c.trust.title} />
+          <div className="ws-trust ws-reveal">
+            {(c.trust.items || []).map((x) => <div key={x.text}><Icon name={x.icon} size={20} /><span>{x.text}</span></div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Testimonials ---------------- */}
+      {testimonials?.length > 0 && (
+        <section className="ws-section ws-section--alt">
+          <div className="ws-container">
+            <SectionHead tag={c.testimonials.tag} title={c.testimonials.title} />
+            <div className="ws-grid ws-grid--3">
+              {testimonials.map((q) => (
+                <figure className="ws-card ws-quote ws-reveal" key={q.id ?? q.name} style={{ margin: 0 }}>
+                  <div className="ws-stars" aria-label={`${q.rating} তারা`}>{'★'.repeat(q.rating || 5)}{'☆'.repeat(Math.max(0, 5 - (q.rating || 5)))}</div>
+                  <blockquote>“{q.text}”</blockquote>
+                  <figcaption className="ws-author">
+                    <span className="ws-avatar">{q.avatarUrl ? <img src={q.avatarUrl} alt={q.name} loading="lazy" /> : q.avatarInitials}</span>
+                    <span><b>{q.name}</b><small>{q.role}</small></span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- Pricing ---------------- */}
+      <section className="ws-section">
+        <div className="ws-container">
+          <SectionHead tag={c.pricing.tag} title={c.pricing.title} lead={t(c.pricing.lead)} />
+          <div className="ws-grid ws-grid--3">
+            {plans.map((p) => (
+              <div className={`ws-plan ws-reveal${p.badge ? ' ws-plan--featured' : ''}`} key={p.name}>
+                <div className="ws-plan-name">{p.name}{p.badge && <em>{p.badge}</em>}</div>
+                <strong className={p.period ? '' : 'ws-plan-talk'}>{p.was && <del className="ws-was">{p.was}</del>}{p.price}{p.period && <small> {p.period}</small>}</strong>
+                <p>{p.note}</p>
+                <SmartLink to={p.btnUrl || '/packages'} className={`ws-btn ${p.badge ? 'ws-btn--primary' : 'ws-btn--outline'}`}>{p.btnText || 'বিস্তারিত দেখুন'} <ArrowRight size={16} /></SmartLink>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- FAQ ---------------- */}
+      <section className="ws-section ws-section--alt">
+        <div className="ws-container">
+          <SectionHead tag={c.faq.tag} title={c.faq.title} />
+          <div className="ws-faq">
+            {(c.faq.items || []).filter((f) => f.q).map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{t(f.q)} <ChevronDown size={18} /></summary>
+                <div>{t(f.a)}</div>
+              </details>
+            ))}
+          </div>
+          <p style={{ textAlign: 'center', marginTop: 24 }}><SmartLink to="/faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink></p>
+        </div>
+      </section>
+
+      <div style={{ paddingTop: 88 }}>
+        <CtaBand
+          eyebrow={t(c.cta.eyebrow)}
+          title={t(c.cta.title)}
+          text={t(c.cta.text)}
+          playUrl={playUrl}
+          secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+        />
+      </div>
+    </div>
   );
 }
-
-function CtaLink({ to, className, children }) {
-  if (/^https?:\/\//i.test(to)) {
-    return <a href={to} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
-  }
-  return <Link href={to} className={className}>{children}</Link>;
-}
-function Problem({ icon, title, text }) { return <div className="problem-item"><span>{icon}</span><div><h3>{title}</h3><p>{text}</p></div></div>; }
-function DocFeature({ icon, title, text }) { return <article className="doc-feature"><div className="doc-feature-icon">{icon}</div><h3>{title}</h3><p>{text}</p></article>; }
-function WayCard({ title, steps, cta }) { return <div className="way-card"><h3>{title}</h3><ul className="way-steps">{steps.map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ul>{cta}</div>; }
-function Reason({ icon, title, text }) { return <div className="why-item"><div className="why-icon">{icon}</div><h3>{title}</h3><p>{text}</p></div>; }
-function PricingPreview() { return <section className="section pricing-preview"><div className="section-inner"><div className="section-tag">দাম ও প্ল্যান</div><h2>আগে ব্যবহার করে দেখুন, তারপর সিদ্ধান্ত নিন</h2><p className="section-lead">{TRIAL_DAYS_BN} দিন সম্পূর্ণ ফ্রি। কার্ড লাগবে না, আগাম টাকা দিতে হবে না।</p><div className="pricing-cards"><div className="price-card"><span>বেসিক</span><strong>৳ ২৯৯<small>/মাস</small></strong><p>একটি দোকানের জন্য</p><Link href="/packages">বিস্তারিত দেখুন <ArrowRight size={15} /></Link></div><div className="price-card featured-price"><span>বিজনেস <i>জনপ্রিয়</i></span><strong>৳ ৫৯৯<small>/মাস</small></strong><p>বাড়ন্ত ব্যবসার জন্য</p><Link href="/packages">বিস্তারিত দেখুন <ArrowRight size={15} /></Link></div><div className="price-card"><span>এন্টারপ্রাইজ</span><strong>কথা বলে ঠিক করুন</strong><p>বড় প্রতিষ্ঠান ও ডিস্ট্রিবিউটরের জন্য</p><Link href="/cashBoi/contact">যোগাযোগ করুন <ArrowRight size={15} /></Link></div></div></div></section>; }
-function FaqItem({ q, a }) { return <div className="faq-preview-item"><h3>{q}</h3><p>{a}</p></div>; }
