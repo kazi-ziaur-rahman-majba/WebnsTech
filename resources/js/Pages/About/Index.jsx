@@ -105,6 +105,11 @@ export default function AboutIndex({ about_details = [], team_members = [] }) {
                                                         {member.image ? (
                                                             <img
                                                                 className="custom-left-shadow img-fluid w-100"
+                                                                style={{
+                                                                    height: '320px',
+                                                                    objectFit: 'cover',
+                                                                    objectPosition: 'top center',
+                                                                }}
                                                                 src={`/${member.image}`}
                                                                 alt={member.name}
                                                                 onError={(e) => {
@@ -113,7 +118,10 @@ export default function AboutIndex({ about_details = [], team_members = [] }) {
                                                                 }}
                                                             />
                                                         ) : (
-                                                            <div className="py-5 bg-white text-center">
+                                                            <div
+                                                                className="py-5 bg-white text-center d-flex align-items-center justify-content-center"
+                                                                style={{ height: '320px' }}
+                                                            >
                                                                 <FaUsers className="fs-1 text-warning" />
                                                             </div>
                                                         )}
