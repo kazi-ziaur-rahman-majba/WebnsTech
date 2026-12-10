@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Career;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Career\CareerDepartment;
 use App\Models\Admin\Career\CareerDesignation;
 use App\Models\Admin\Career\CareerJobApplication;
 use App\Models\Admin\Career\CareerJobPost;
@@ -17,18 +18,31 @@ class CareerJobApplicationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
             if($permissionData && isset($permissionData['career_all']['job_application_all']['job_application_manage']) && $permissionData['career_all']['job_application_all']['job_application_manage'] == 'job_application_manage'){
-                $career_job_applications = CareerJobApplication::all();
+                $departmentId = $request->query('department_id');
+
+                $career_job_applications = CareerJobApplication::with(['career_job_post.career_department'])
+                    ->when($departmentId, function ($query) use ($departmentId) {
+                        $query->whereHas('career_job_post', function ($q) use ($departmentId) {
+                            $q->where('career_department_id', $departmentId);
+                        });
+                    })
+                    ->latest()
+                    ->get();
+
                 $career_job_post = CareerJobPost::all();
                 $career_designation = CareerDesignation::all();
+                $career_departments = CareerDepartment::orderBy('name')->get();
 
                 return view('admin.career.job-application.manage', [
                     'career_job_posts' => $career_job_post,
                     'career_designations' => $career_designation,
+                    'career_departments' => $career_departments,
+                    'selected_department' => $departmentId,
                     'career_job_applications' => $career_job_applications,
                 ]);
             }else{
@@ -62,6 +76,8 @@ class CareerJobApplicationController extends Controller
         try {
             CareerJobApplication::createJobApplication($request);
             return back()->with('message','Job Application submit successfully.');
+        }catch (\Illuminate\Database\UniqueConstraintViolationException $e){
+            return back()->withInput()->withErrors(['email' => 'You have already applied with this email or phone number.']);
         }catch (DecryptException $e){
             return view('admin.error.error');
         }

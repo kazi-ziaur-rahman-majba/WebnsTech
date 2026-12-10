@@ -16,11 +16,11 @@ class CareerJobApplication extends Model
     public static function uploadResume($request)
     {
         try {
-            if (!$request->hasFile('resume')) {
+            self::$resume = $request->file('resume') ?? $request->file('cv');
+            if (!self::$resume) {
                 self::$resumeUrl = null;
                 return null;
             }
-            self::$resume = $request->file('resume');
             self::$resumeName = rand(10000, 20000).self::$resume->getClientOriginalName();
             self::$directory = "admin/pdf/career/";
             self::$resume->move(self::$directory, self::$resumeName);
