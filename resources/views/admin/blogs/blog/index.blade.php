@@ -95,6 +95,11 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div class="col-12">
+                                                                <label for="slug" class="form-label"> Blog Slug / Endpoint </label>
+                                                                <input class="form-control" type="text" name="slug" id="slug" placeholder="Enter custom slug / endpoint (optional)" />
+                                                            </div>
+
                                                             <div class="col-12 form-group">
                                                                 <label class="form-label"> Blog Category </label>
                                                                 <select class="form-control select2 form-select" name="category_id" data-placeholder="Choose one category" required>
@@ -239,6 +244,11 @@
                                                                         <span id="char-count-bangla-title">60</span> / 60 characters
                                                                     </div>
                                                                 </div>
+                                                            </div>
+
+                                                            <div class="col-12">
+                                                                <label for="bangla-slug" class="form-label"> ব্লগ স্লাগ / এন্ডপয়েন্ট (Slug / Endpoint) </label>
+                                                                <input class="form-control" type="text" name="slug" id="bangla-slug" placeholder="কাস্টম স্লাগ / এন্ডপয়েন্ট লিখুন (ঐচ্ছিক)" />
                                                             </div>
 
                                                             <div class="col-12 form-group">

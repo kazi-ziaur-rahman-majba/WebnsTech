@@ -91,6 +91,11 @@
         .cb-cat-row:hover {
             background: #f1f5f9;
         }
+        .cb-admin-table.table-hover > tbody > tr:hover > * {
+            --bs-table-hover-bg: #f8fafc;
+            background-color: #f8fafc !important;
+            color: inherit !important;
+        }
     </style>
 
     <div class="cb-admin-header">

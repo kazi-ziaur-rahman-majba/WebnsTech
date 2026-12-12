@@ -29,6 +29,7 @@ class CashboiBlogController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255',
             'category_id' => 'nullable|exists:cashboi_blog_categories,id',
             'author' => 'nullable|string|max:120',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:4096',
@@ -41,7 +42,8 @@ class CashboiBlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
         ]);
 
-        $slug = $this->generateUniqueSlug($validated['title']);
+        $slugSource = !empty($validated['slug']) ? $validated['slug'] : $validated['title'];
+        $slug = $this->generateUniqueSlug($slugSource);
 
         $imagePath = null;
         if ($request->hasFile('image')) {

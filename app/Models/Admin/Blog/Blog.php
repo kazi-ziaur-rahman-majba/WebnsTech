@@ -90,16 +90,21 @@ class Blog extends Model
         $blog->short_description      = $request->short_description;
         $blog->description            = $request->description;
         $blog->status                 = $request->status;
+        $blog->slug                   = $request->filled('slug') ? Str::slug($request->slug, '-') : Str::slug($request->title, '-');
     }
 
     public static function boot()
     {
         parent::boot();
         self::creating(function($blog){
-            $blog->slug = Str::slug($blog->title, '-');
+            if (empty($blog->slug)) {
+                $blog->slug = Str::slug($blog->title, '-');
+            }
         });
         self::updating(function($blog){
-            $blog->slug = Str::slug($blog->title, '-');
+            if (empty($blog->slug)) {
+                $blog->slug = Str::slug($blog->title, '-');
+            }
         });
     }
 

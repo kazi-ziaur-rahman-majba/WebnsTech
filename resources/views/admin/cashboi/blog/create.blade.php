@@ -49,6 +49,11 @@
                         </select>
                     </div>
 
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Slug / Endpoint</label>
+                        <input type="text" name="slug" class="form-control" value="{{ old('slug') }}" placeholder="Enter custom slug / endpoint (optional)">
+                    </div>
+
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Author</label>
                         <input type="text" name="author" class="form-control" value="{{ old('author', 'CashBoi Team') }}">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Clock, FolderOpen, Link2, User } from 'lucide-react';
-import { FaFacebook, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
+import { FaArrowLeft, FaFacebook, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
 import Seo, { JsonLd, SITE_URL, PLAY_STORE_URL, DEFAULT_OG_IMAGE } from '../../cashboi/components/Seo';
 import { PlayButton } from '../../cashboi/components/site/ui';
 
@@ -410,7 +410,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                   textDecoration: 'none',
                 }}
               >
-                ← Back to All Blogs
+                <FaArrowLeft size={14} /> Back to All Blogs
               </Link>
             </aside>
           </div>
