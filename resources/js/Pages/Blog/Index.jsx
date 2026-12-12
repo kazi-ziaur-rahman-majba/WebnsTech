@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from '@inertiajs/react';
+import { FaArrowRight } from 'react-icons/fa6';
 import FrontendLayout from '../../Layouts/FrontendLayout';
 
 export default function BlogIndex({ blogs = [], categories = [] }) {
@@ -295,7 +296,7 @@ export default function BlogIndex({ blogs = [], categories = [] }) {
                                                                 color: '#ea580c',
                                                             }}
                                                         >
-                                                            Read More <span aria-hidden="true">→</span>
+                                                            Read More <FaArrowRight size={12} aria-hidden="true" />
                                                         </a>
                                                     </div>
                                                 </div>

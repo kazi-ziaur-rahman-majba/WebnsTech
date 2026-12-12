@@ -400,8 +400,10 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
               <Link
                 href="/cashBoi/blog"
                 style={{
-                  display: 'block',
-                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
                   background: '#0284c7',
                   color: '#ffffff',
                   padding: '12px 20px',

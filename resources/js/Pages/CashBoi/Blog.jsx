@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from '@inertiajs/react';
+import { FaArrowRight } from 'react-icons/fa6';
 import Seo, { JsonLd, SITE_URL } from '../../cashboi/components/Seo';
 
 export default function Blog({ blogs = [], categories = [] }) {
@@ -375,8 +376,8 @@ export default function Blog({ blogs = [], categories = [] }) {
                         </p>
 
                         <div>
-                          <Link href={`/cashBoi/blog/${blog.slug}`} className="cb-blog-readmore">
-                            Read More <span aria-hidden="true">→</span>
+                          <Link href={`/cashBoi/blog/${blog.slug}`} className="cb-blog-readmore" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            Read More <FaArrowRight size={12} aria-hidden="true" />
                           </Link>
                         </div>
                       </div>
