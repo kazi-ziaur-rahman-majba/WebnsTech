@@ -14,9 +14,10 @@ export default function Navbar({ siteSettings }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { navbar } = useContent('global');
-  const { url: currentUrl } = usePage();
-  const clientLoginUrl = siteSettings?.clientLoginUrl;
-  const playUrl = siteSettings?.googlePlayUrl || PLAY_STORE_URL;
+  const { url: currentUrl, props } = usePage();
+  const layout = props?.cashboiLayout || {};
+  const clientLoginUrl = layout.clientLoginUrl ?? siteSettings?.clientLoginUrl;
+  const playUrl = layout.googlePlayUrl || siteSettings?.googlePlayUrl || PLAY_STORE_URL;
 
   useEffect(() => { setOpen(false); }, [currentUrl]);
   useEffect(() => {
@@ -26,13 +27,14 @@ export default function Navbar({ siteSettings }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const links = (navbar.links || []).filter((l) => l?.label && l?.url);
+  const rawLinks = layout.navLinks?.length ? layout.navLinks : (navbar.links || []);
+  const links = rawLinks.filter((l) => l?.label && l?.url);
 
   return (
     <header className={`ws-nav${scrolled ? ' is-scrolled' : ''}`}>
       <div className="ws-container ws-nav-inner">
         <Link href="/cashBoi/home" className="ws-logo" aria-label={siteSettings?.siteNameBn || 'ক্যাশবই'}>
-          <img src="/logo.jpeg" alt="ক্যাশবই (CashBoi) লোগো" width="120" height="40" />
+          <img src={layout.headerLogo || '/logo.jpeg'} alt={layout.headerLogoAlt || 'ক্যাশবই (CashBoi) লোগো'} width="120" height="40" />
         </Link>
 
         <button className="ws-nav-toggle" type="button" aria-expanded={open} aria-label="মেনু" onClick={() => setOpen((v) => !v)}>
@@ -53,11 +55,11 @@ export default function Navbar({ siteSettings }) {
           <div className="ws-nav-actions">
             {clientLoginUrl && (
               <a href={clientLoginUrl} target="_blank" rel="noopener noreferrer" className="ws-btn ws-btn--outline ws-btn--sm">
-                <LogIn size={16} /> {navbar.loginText || 'লগইন'}
+                <LogIn size={16} /> {layout.loginText || navbar.loginText || 'লগইন'}
               </a>
             )}
             <a href={playUrl} target="_blank" rel="noopener noreferrer" className="ws-btn ws-btn--primary ws-btn--sm">
-              <Download size={16} /> {navbar.ctaText || 'ফ্রি ডাউনলোড'}
+              <Download size={16} /> {layout.ctaText || navbar.ctaText || 'ফ্রি ডাউনলোড'}
             </a>
           </div>
         </div>

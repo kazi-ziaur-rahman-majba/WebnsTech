@@ -359,6 +359,24 @@ Route::middleware(['userBan'])->group(function () {
         Route::resource('/photo', ProfilePhotoController::class);
         Route::get('/photo/{id}', [ProfilePhotoController::class, 'show'])->name('profile.show');
 
+        // CashBoi Header & Footer CMS
+        Route::get('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'editLayout'])->name('admin.cashboi.layout.edit');
+        Route::put('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'updateLayout'])->name('admin.cashboi.layout.update');
+
+        // CashBoi Home Dynamic Sections
+        Route::prefix('admin/cashboi/home')->name('admin.cashboi.home.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'index'])->name('index');
+            Route::post('/hero/slides', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'storeSlide'])->name('slides.store');
+            Route::put('/hero/slides/{index}', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'updateSlide'])->name('slides.update');
+            Route::delete('/hero/slides/{index}', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'destroySlide'])->name('slides.destroy');
+            Route::post('/testimonials/items', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'storeTestimonial'])->name('testimonials.store');
+            Route::put('/testimonials/items/{index}', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'updateTestimonial'])->name('testimonials.update');
+            Route::delete('/testimonials/items/{index}', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'destroyTestimonial'])->name('testimonials.destroy');
+            Route::get('/{sectionKey}/edit', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'edit'])->name('edit');
+            Route::put('/{sectionKey}', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'update'])->name('update');
+            Route::post('/{sectionKey}/toggle', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'toggleStatus'])->name('toggle');
+        });
+
     });
 
 });
@@ -367,7 +385,17 @@ Route::middleware(['userBan'])->group(function () {
 
 Route::prefix('cashBoi')->name('cashboi.')->group(function () {
     Route::redirect('/', '/cashBoi/home')->name('index');
-    Route::get('/home', fn () => \Inertia\Inertia::render('CashBoi/Home'))->name('home');
+    Route::get('/home', function () {
+        \App\Models\CashboiHomeSection::ensureDefaults();
+        $sections = \App\Models\CashboiHomeSection::orderBy('sort_order')
+            ->get()
+            ->keyBy('section_key')
+            ->map(fn ($s) => [
+                'is_active' => $s->is_active,
+                'content' => $s->content ?? [],
+            ]);
+        return \Inertia\Inertia::render('CashBoi/Home', ['sections' => $sections]);
+    })->name('home');
     Route::get('/personal', fn () => \Inertia\Inertia::render('CashBoi/Personal'))->name('personal');
     Route::get('/business', fn () => \Inertia\Inertia::render('CashBoi/Business'))->name('business');
     Route::get('/pricing', fn () => \Inertia\Inertia::render('CashBoi/PricingPage'))->name('pricing');

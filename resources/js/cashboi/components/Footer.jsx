@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaWhatsapp, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import { useContent } from '../content/useContent';
@@ -19,11 +20,15 @@ export function socialLinks(s) {
 
 export default function Footer({ siteSettings: s }) {
   const { footer, t } = useContent('global');
+  const { props } = usePage();
+  const layout = props?.cashboiLayout || {};
+  const merged = { ...(s || {}), ...layout };
   const year = new Date().getFullYear();
-  const playUrl = s?.googlePlayUrl || PLAY_STORE_URL;
+  const playUrl = merged.googlePlayUrl || PLAY_STORE_URL;
 
   const groups = [];
-  (footer.links || []).forEach((l) => {
+  const rawFooterLinks = layout.footerLinks?.length ? layout.footerLinks : (footer.links || []);
+  rawFooterLinks.forEach((l) => {
     if (!l?.label || !l?.url) return;
     const name = l.group || 'লিংক';
     let g = groups.find((x) => x.name === name);
@@ -36,23 +41,23 @@ export default function Footer({ siteSettings: s }) {
       <div className="ws-container">
         <div className="ws-footer-top">
           <div>
-            <h3>{t(footer.ctaTitle)}</h3>
-            <p>{t(footer.ctaText)}</p>
+            <h3>{layout.footerCtaTitle || t(footer.ctaTitle)}</h3>
+            <p>{layout.footerCtaText || t(footer.ctaText)}</p>
           </div>
           <PlayButton url={playUrl} />
         </div>
 
         <div className="ws-footer-grid">
           <div className="ws-footer-brand">
-            <img src="/logo.jpeg" alt="ক্যাশবই (CashBoi)" width="132" height="44" loading="lazy" />
-            {s?.footerAboutBn && <p>{s.footerAboutBn}</p>}
+            <img src={layout.footerLogo || '/logo.jpeg'} alt={layout.footerLogoAlt || 'ক্যাশবই (CashBoi)'} width="132" height="44" loading="lazy" />
+            {merged.footerAboutBn && <p>{merged.footerAboutBn}</p>}
             <ul className="ws-footer-contact">
-              {s?.phone && <li><Phone size={15} /> <a href={`tel:${s.phone.replace(/[^+0-9]/g, '')}`}>{s.phone}</a></li>}
-              {s?.email && <li><Mail size={15} /> <a href={`mailto:${s.email}`}>{s.email}</a></li>}
-              {s?.address && <li><MapPin size={15} /> <span>{s.address}</span></li>}
+              {merged.phone && <li><Phone size={15} /> <a href={`tel:${merged.phone.replace(/[^+0-9]/g, '')}`}>{merged.phone}</a></li>}
+              {merged.email && <li><Mail size={15} /> <a href={`mailto:${merged.email}`}>{merged.email}</a></li>}
+              {merged.address && <li><MapPin size={15} /> <span>{merged.address}</span></li>}
             </ul>
             <div className="ws-social">
-              {socialLinks(s).map(({ href, label, Icon }) => (
+              {socialLinks(merged).map(({ href, label, Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon /></a>
               ))}
             </div>
@@ -68,13 +73,13 @@ export default function Footer({ siteSettings: s }) {
         </div>
 
         <div className="ws-pay">
-          <span>পেমেন্ট</span>
-          <img src="/eps/Footer-Desktop-Light-Version.png" alt="EPS পেমেন্ট গেটওয়ে — বিকাশ, নগদ, রকেট ও কার্ড" className="desktop" />
-          <img src="/eps/Checkout-Page-Pay_with_EPS.png" alt="EPS পেমেন্ট গেটওয়ে" className="mobile" />
+          <span>{layout.paymentLabel || 'পেমেন্ট'}</span>
+          <img src={layout.paymentDesktopImage || '/eps/Footer-Desktop-Light-Version.png'} alt="EPS পেমেন্ট গেটওয়ে — বিকাশ, নগদ, রকেট ও কার্ড" className="desktop" />
+          <img src={layout.paymentMobileImage || '/eps/Checkout-Page-Pay_with_EPS.png'} alt="EPS পেমেন্ট গেটওয়ে" className="mobile" />
         </div>
 
         <div className="ws-footer-bottom">
-          <span>© {year} {t(footer.copyright)}</span>
+          <span>© {year} {layout.copyright || t(footer.copyright)}</span>
           <span>CashBoi — Accounting, Inventory, POS &amp; Money Manager App · <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play</a></span>
         </div>
       </div>

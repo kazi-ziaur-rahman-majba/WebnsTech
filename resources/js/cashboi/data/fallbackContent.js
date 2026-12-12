@@ -30,6 +30,15 @@ const FALLBACK_HERO_SLIDES = [
 export const FALLBACK_HOME = {
   hero: null,
   heroSlides: FALLBACK_HERO_SLIDES,
+  homePersonalSection: {
+    published: true,
+    tag: 'ব্যক্তিগত হিসাব',
+    title: 'নিজের আর্থিক জীবনকে আরও বেশি নিয়ন্ত্রণে রাখুন',
+    subtitle: 'প্রতিমাসে আপনি কোথায় কত টাকা খরচ করছেন, তা জেনে নিন। সঞ্চয় বাড়ানোর জন্য ও অপ্রয়োজনীয় খরচ কমানোর জন্য এই সহজ ধাপগুলো অনুসরণ করুন।',
+    bullets: 'দৈনিক আয়-ব্যয়ের সহজ এন্ট্রি\nক্যাটাগরি অনুযায়ী খরচের চার্ট\nসঞ্চয় লক্ষ্যমাত্রা নির্ধারণ\nমাসিক বাজেট ট্র্যাকিং',
+    ctaText: 'পার্সোনাল ফিচার দেখুন',
+    ctaUrl: '/cashBoi/personal',
+  },
   stats: [
     { id: 'businesses', value: '১০,০০০+', label: 'ব্যবসা' },
     { id: 'districts', value: '৬৪', label: 'জেলা' },

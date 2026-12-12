@@ -467,7 +467,7 @@
                     </ul>
                 </li>
                 @endif
-                <li class="slide" style="margin-bottom: 100px;">
+                <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="16" width="14" viewBox="0 0 448 512">
                             <path d="M128 0c13.3 0 24 10.7 24 24V64H296V24c0-13.3 10.7-24 24-24s24 10.7 24 24V64h40c35.3 0 64 28.7 64 64v16 48V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V192 144 128C0 92.7 28.7 64 64 64h40V24c0-13.3 10.7-24 24-24zM400 192H48V448c0 8.8 7.2 16 16 16H384c8.8 0 16-7.2 16-16V192zM329 297L217 409c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47 95-95c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/>
@@ -485,6 +485,37 @@
                         <li>
                             <a href="https://www.ticket.webnstech.net/login" target="_blank" class="slide-item">Ticket Login</a>
                         </li>
+                    </ul>
+                </li>
+                <li class="slide" style="margin-bottom: 100px;">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 0v12h12V6H6zm2 3h8v2H8V9zm0 4h5v2H8v-2z"/>
+                        </svg>
+                        <span class="side-menu__label">Cashboi</span>
+                        <i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Cashboi</a></li>
+                        <li><a href="{{ route('admin.cashboi.layout.edit') }}" class="slide-item">Header &amp; Footer CMS</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.index') }}" class="slide-item">Home (All Sections)</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'hero') }}" class="slide-item">Hero Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'about') }}" class="slide-item">About Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'problem') }}" class="slide-item">Problem Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'features') }}" class="slide-item">Features Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'offline') }}" class="slide-item">Offline Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'control') }}" class="slide-item">Accounts / Control</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'ways') }}" class="slide-item">Ways to Start</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'setup') }}" class="slide-item">Setup Band</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'audience') }}" class="slide-item">Audience</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'know') }}" class="slide-item">Know Your Business</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'why') }}" class="slide-item">Why CashBoi</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'trust') }}" class="slide-item">Trust Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'testimonials') }}" class="slide-item">Testimonials</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'pricing') }}" class="slide-item">Pricing Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'faq') }}" class="slide-item">FAQ Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'cta') }}" class="slide-item">CTA Band</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'seo') }}" class="slide-item">SEO Settings</a></li>
                     </ul>
                 </li>
             </ul>

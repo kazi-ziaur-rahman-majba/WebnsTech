@@ -231,7 +231,8 @@
   border: 1px solid #bcd5cc;
   border-radius: 18px;
 }
-.ws-problem-image {
+.ws-problem-image,
+.ws-offline-image {
   position: relative;
   display: block;
   width: 100%;
@@ -756,7 +757,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-nav nav a:hover { background: none; color: var(--ws-navy); }
 
 /* Hero: plain white, real screenshot */
-.ws-hero { background: #fff; border-bottom: 1px solid var(--ws-line); }
+.ws-hero { background: #fff; }
 .ws-hero::before { display: none; }
 .ws-hero-inner { padding: 64px 20px 72px; gap: 64px; }
 .ws-hero h1 { margin: 8px 0 10px; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.22; text-wrap: balance; }
@@ -765,7 +766,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-hero-slide { animation: none; min-height: 0; }
 .ws-hero .ws-eyebrow { display: inline-block; margin-bottom: 4px; }
 .ws-hero-note svg { color: var(--ws-blue); }
-.ws-proof { border-top: 1px solid var(--ws-line); }
+.ws-proof { border-top: 0; }
 .ws-proof b { font-size: 19px; color: var(--ws-navy); }
 .ws-phone-wrap::before { display: none; }
 .ws-float { display: none; }

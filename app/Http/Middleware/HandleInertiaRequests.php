@@ -40,6 +40,10 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             // Admin-managed SEO for the current page (Admin > Page SEO), or null.
             'seo' => fn () => PageSeo::forRequest($request)?->toMeta(),
+            // Admin-managed Header & Footer for CashBoi pages.
+            'cashboiLayout' => fn () => $request->is('cashBoi*')
+                ? (\App\Models\CashboiHomeSection::where('section_key', 'layout')->value('content') ?? [])
+                : null,
         ];
     }
 }
