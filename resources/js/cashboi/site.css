@@ -25,7 +25,7 @@
 .ws-site { font-family: 'Hind Siliguri', 'Nirmala UI', system-ui, sans-serif; color: var(--ws-text); background: #fff; font-size: 15px; line-height: 1.6; }
 .ws-site :where(h1, h2, h3, h4) { color: var(--ws-ink); line-height: 1.3; font-weight: 700; letter-spacing: 0; }
 .ws-site :is(a, button, summary):focus-visible { outline: 2px solid var(--ws-blue); outline-offset: 3px; }
-.ws-container { width: 100%; max-width: 100%; margin: 0 auto; padding: 0 20px; }
+.ws-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .ws-section { padding: 88px 0; }
 .ws-section--alt { background: var(--ws-bg); }
 .ws-section--tight { padding: 64px 0; }
@@ -848,9 +848,14 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-cta-eyebrow { color: var(--ws-blue) !important; }
 
 /* Inner page headers: plain, left-aligned */
-.ws-page-hero, .ws-page-hero--green { background: var(--ws-bg); text-align: left; padding: 56px 0 48px; }
-.ws-page-hero h1, .ws-page-hero p { margin-left: 0; }
-.ws-page-hero-actions { justify-content: flex-start; }
+.ws-page-hero, .ws-page-hero--green { background-image: url('/assets/cashboi%20web%20blog-03.svg'); background-size: cover; background-position: center; text-align: center; padding: 64px 0; border-bottom: 0; }
+.ws-page-hero h1, .ws-page-hero p { margin-left: auto; margin-right: auto; text-align: center; }
+.ws-page-hero h1 { color: #ffffff !important; }
+.ws-page-hero p { color: rgba(255, 255, 255, 0.92) !important; }
+.ws-page-hero .ws-container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ws-page-hero .ws-eyebrow { color: #ffffff !important; }
+.ws-page-hero .ws-tag { background: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.35); }
+.ws-page-hero-actions { justify-content: center; }
 .ws-search { box-shadow: none; border-radius: 8px; }
 
 /* Blog */

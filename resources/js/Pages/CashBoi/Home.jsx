@@ -171,13 +171,25 @@ export default function Home({ sections = {} }) {
               )}
             </div>
 
-            <img
-              className="ws-hero-image"
-              src={hero.heroImage || '/assets/c2.gif'}
-              alt={hero.heroImageAlt || 'ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন'}
-              width={508}
-              height={337}
-            />
+            {hero.heroVideo ? (
+              <video
+                className="ws-hero-image"
+                src={hero.heroVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ width: '100%', maxWidth: '508px', borderRadius: '12px', objectFit: 'cover' }}
+              />
+            ) : (
+              <img
+                className="ws-hero-image"
+                src={hero.heroImage || '/assets/c2.gif'}
+                alt={hero.heroImageAlt || 'ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন'}
+                width={508}
+                height={337}
+              />
+            )}
           </div>
         </section>
       )}

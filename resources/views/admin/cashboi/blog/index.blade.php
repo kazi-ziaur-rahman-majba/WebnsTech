@@ -128,7 +128,7 @@
 
     <div class="row g-4">
         {{-- Blog Posts Table --}}
-        <div class="col-xl-8 col-lg-7">
+        <div class="col-12">
             <div class="cb-admin-card">
                 <div class="cb-admin-card-header">
                     <h5 class="mb-0 fw-bold text-dark">All Blog Posts <span class="badge bg-primary ms-1">{{ $blogs->count() }}</span></h5>
@@ -211,57 +211,5 @@
             </div>
         </div>
 
-        {{-- Categories Management --}}
-        <div class="col-xl-4 col-lg-5">
-            <div class="cb-admin-card">
-                <div class="cb-admin-card-header">
-                    <h5 class="mb-0 fw-bold text-dark">Blog Categories <span class="badge bg-secondary ms-1">{{ $categories->count() }}</span></h5>
-                </div>
-                <div class="p-3">
-                    <form action="{{ route('admin.cashboi.blog.categories.store') }}" method="POST" class="mb-3">
-                        @csrf
-                        <div class="input-group">
-                            <input type="text" name="name" class="form-control" placeholder="New category name..." required>
-                            <button type="submit" class="btn btn-primary px-3">
-                                <i class="fa fa-plus me-1"></i> Add
-                            </button>
-                        </div>
-                    </form>
-
-                    <div>
-                        @forelse($categories as $category)
-                            <div class="cb-cat-row">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="fw-semibold text-dark" style="font-size: 14px;">{{ $category->name }}</span>
-                                    <span class="badge rounded-pill {{ $category->status === 'active' ? 'bg-success' : 'bg-secondary' }}" style="font-size: 11px;">
-                                        {{ $category->status }}
-                                    </span>
-                                </div>
-                                <div class="d-flex gap-1">
-                                    <form action="{{ route('admin.cashboi.blog.categories.update', $category->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('PUT')
-                                        <input type="hidden" name="name" value="{{ $category->name }}">
-                                        <input type="hidden" name="status" value="{{ $category->status === 'active' ? 'inactive' : 'active' }}">
-                                        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Toggle Status">
-                                            <i class="fa fa-refresh"></i>
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('admin.cashboi.blog.categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Delete this category?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
-                                            <i class="fa fa-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        @empty
-                            <p class="text-muted text-center py-3 mb-0">No categories yet.</p>
-                        @endforelse
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 @endsection

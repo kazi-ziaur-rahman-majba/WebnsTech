@@ -248,6 +248,21 @@ export default function PricingPage() {
         keywords={['ক্যাশবই দাম', 'cashboi price', 'accounting software price Bangladesh', 'POS software price', 'inventory software price']}
         path="/packages"
       />
+      <style>{`
+        .pricing-inner .type-toggle,
+        .pricing-inner .cycle-row {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+        }
+        .pricing-inner .type-button,
+        .pricing-inner .cycle-button {
+          border-radius: 999px !important;
+          padding: 10px 24px !important;
+        }
+      `}</style>
       <PageHero tag={T.eyebrow[lang]} title={T.heading[lang]} subtitle={T.sub[lang]} />
       <div className="ws-container pricing-inner">
 

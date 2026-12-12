@@ -103,8 +103,10 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
           padding: 48px 0;
         }
         .cb-detail-container {
-          width: min(1320px, 100% - 40px);
+          width: 100%;
+          max-width: 1200px;
           margin: 0 auto;
+          padding: 0 20px;
         }
         .cb-detail-grid {
           display: grid;
@@ -262,6 +264,11 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
           font-size: 12px;
           color: #0284c7;
           font-weight: 500;
+        }
+        .ws-article-cta .ws-play,
+        .ws-article-cta .ws-play small,
+        .ws-article-cta .ws-play b {
+          color: #ffffff !important;
         }
       `}</style>
 

@@ -99,8 +99,10 @@ export default function Blog({ blogs = [], categories = [] }) {
           padding: 48px 0;
         }
         .cb-blog-container {
-          width: min(1320px, 100% - 40px);
+          width: 100%;
+          max-width: 1200px;
           margin: 0 auto;
+          padding: 0 20px;
         }
         .cb-blog-toolbar {
           display: flex;
@@ -143,7 +145,7 @@ export default function Blog({ blogs = [], categories = [] }) {
         .cb-blog-search {
           width: 240px;
           flex-shrink: 0;
-          border: 1.5px solid #cbd5e1;
+          border: 1.5px solid #0284c7;
           border-radius: 999px;
           padding: 8px 16px;
           font-size: 14px;

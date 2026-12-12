@@ -51,7 +51,19 @@ export default function Header() {
         <nav
             id="nav"
             className={`nav scrolled ${mobileMenuOpen ? 'openNav' : ''} ${searchOpen ? 'openSearch' : ''}`}
-            style={{ height: scrolledHeight, width: '100%', left: 0, right: 0, margin: 0 }}
+            style={{
+                position: 'sticky',
+                top: 0,
+                left: 0,
+                right: 0,
+                zIndex: 1000,
+                width: '100%',
+                margin: 0,
+                height: scrolledHeight,
+                backgroundColor: '#ffffff',
+                borderBottom: '1px solid #f1f5f9',
+                boxShadow: isScrolled ? '0 4px 16px rgba(15, 27, 45, 0.08)' : 'none',
+            }}
         >
             <button
                 type="button"

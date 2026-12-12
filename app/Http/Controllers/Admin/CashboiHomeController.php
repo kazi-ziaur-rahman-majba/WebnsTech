@@ -83,6 +83,25 @@ class CashboiHomeController extends Controller
             }
         }
 
+        // Handle optional video upload
+        if ($request->hasFile('video_file')) {
+            $request->validate(['video_file' => 'file|mimes:mp4,webm,ogg,mov|max:51200']);
+            $vFile = $request->file('video_file');
+            $dir = public_path('uploads/cashboi');
+            if (!is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $vFilename = $sectionKey . '_video_' . $vFile->hashName();
+            $vFile->move($dir, $vFilename);
+            $videoPath = '/uploads/cashboi/' . $vFilename;
+
+            if ($sectionKey === 'hero') {
+                $content['heroVideo'] = $videoPath;
+            } else {
+                $content['video'] = $videoPath;
+            }
+        }
+
         // Handle repeater item icon uploads
         if ($request->hasFile('repeater_icons')) {
             $iconDir = public_path('uploads/cashboi/icons');

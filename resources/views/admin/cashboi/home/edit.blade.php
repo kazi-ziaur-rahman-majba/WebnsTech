@@ -201,8 +201,17 @@
                             <input type="text" name="content[{{ $imageField }}]" class="form-control" value="{{ $c[$imageField] ?? '' }}">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold small text-muted mb-1">Or Upload New Image</label>
+                            <label class="form-label fw-semibold small text-muted mb-1">Or Upload New Image (Optional)</label>
                             <input type="file" name="image_file" class="form-control" accept="image/*">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-muted mb-1">Video URL (Optional)</label>
+                            @php $videoField = ($section->section_key ?? '') === 'hero' ? 'heroVideo' : 'video'; @endphp
+                            <input type="text" name="content[{{ $videoField }}]" class="form-control" value="{{ $c[$videoField] ?? '' }}" placeholder="https://... or /uploads/cashboi/...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-muted mb-1">Or Upload Video (Optional)</label>
+                            <input type="file" name="video_file" class="form-control" accept="video/*">
                         </div>
                         <div class="col-md-12">
                             <label class="form-label fw-semibold small text-muted mb-1">Image Alt Text</label>
