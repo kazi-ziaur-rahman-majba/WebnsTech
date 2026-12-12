@@ -516,6 +516,7 @@
                         <li><a href="{{ route('admin.cashboi.home.edit', 'faq') }}" class="slide-item">FAQ Section</a></li>
                         <li><a href="{{ route('admin.cashboi.home.edit', 'cta') }}" class="slide-item">CTA Band</a></li>
                         <li><a href="{{ route('admin.cashboi.home.edit', 'seo') }}" class="slide-item">SEO Settings</a></li>
+                        <li><a href="{{ route('admin.cashboi.blog.index') }}" class="slide-item">Blog</a></li>
                     </ul>
                 </li>
             </ul>

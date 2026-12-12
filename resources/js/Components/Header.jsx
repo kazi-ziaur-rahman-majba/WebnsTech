@@ -51,7 +51,7 @@ export default function Header() {
         <nav
             id="nav"
             className={`nav scrolled ${mobileMenuOpen ? 'openNav' : ''} ${searchOpen ? 'openSearch' : ''}`}
-            style={{ height: scrolledHeight }}
+            style={{ height: scrolledHeight, width: '100%', left: 0, right: 0, margin: 0 }}
         >
             <button
                 type="button"

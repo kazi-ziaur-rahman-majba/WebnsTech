@@ -377,6 +377,21 @@ Route::middleware(['userBan'])->group(function () {
             Route::post('/{sectionKey}/toggle', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'toggleStatus'])->name('toggle');
         });
 
+        // CashBoi Blog CRUD
+        Route::prefix('admin/cashboi/blog')->name('admin.cashboi.blog.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'index'])->name('index');
+            Route::get('/create', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'create'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'update'])->name('update');
+            Route::delete('/{id}', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'destroy'])->name('destroy');
+            Route::post('/{id}/toggle', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'toggleStatus'])->name('toggle');
+
+            Route::post('/categories', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'storeCategory'])->name('categories.store');
+            Route::put('/categories/{id}', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'updateCategory'])->name('categories.update');
+            Route::delete('/categories/{id}', [\App\Http\Controllers\Admin\CashboiBlogController::class, 'destroyCategory'])->name('categories.destroy');
+        });
+
     });
 
 });
@@ -400,8 +415,45 @@ Route::prefix('cashBoi')->name('cashboi.')->group(function () {
     Route::get('/business', fn () => \Inertia\Inertia::render('CashBoi/Business'))->name('business');
     Route::get('/pricing', fn () => \Inertia\Inertia::render('CashBoi/PricingPage'))->name('pricing');
     Route::get('/packages', fn () => \Inertia\Inertia::render('CashBoi/PricingPage'))->name('packages');
-    Route::get('/blog', fn () => \Inertia\Inertia::render('CashBoi/Blog'))->name('blog');
-    Route::get('/blog/{id}', fn (string $id) => \Inertia\Inertia::render('CashBoi/BlogPost', ['id' => $id]))->name('blog.post');
+    Route::get('/blog', function () {
+        $blogs = \App\Models\CashboiBlog::with('category')
+            ->where('status', 'Publish')
+            ->orderByDesc('published_at')
+            ->orderByDesc('created_at')
+            ->get();
+        $categories = \App\Models\CashboiBlogCategory::where('status', 'active')
+            ->orderBy('name')
+            ->get();
+
+        return \Inertia\Inertia::render('CashBoi/Blog', [
+            'blogs' => $blogs,
+            'categories' => $categories,
+        ]);
+    })->name('blog');
+
+    Route::get('/blog/{slug}', function (string $slug) {
+        $blog = \App\Models\CashboiBlog::with('category')
+            ->where('status', 'Publish')
+            ->where(function ($q) use ($slug) {
+                $q->where('slug', $slug);
+                if (is_numeric($slug)) {
+                    $q->orWhere('id', (int) $slug);
+                }
+            })
+            ->firstOrFail();
+
+        $relatedBlogs = \App\Models\CashboiBlog::with('category')
+            ->where('status', 'Publish')
+            ->where('id', '!=', $blog->id)
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
+
+        return \Inertia\Inertia::render('CashBoi/BlogPost', [
+            'blog' => $blog,
+            'relatedBlogs' => $relatedBlogs,
+        ]);
+    })->name('blog.post');
     Route::get('/contact', fn () => \Inertia\Inertia::render('CashBoi/Contact'))->name('contact');
 });
 

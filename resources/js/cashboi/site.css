@@ -60,7 +60,7 @@
 .ws-play b { font-size: 18px; font-weight: 700; letter-spacing: .01em; }
 
 /* ---------- Navbar ---------- */
-.ws-nav { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.ws-nav { position: sticky; top: 0; left: 0; right: 0; z-index: 100; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: #ffffff; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .ws-nav.is-scrolled { border-bottom-color: var(--ws-line); box-shadow: 0 6px 20px -16px rgba(15, 27, 45, .4); }
 .ws-nav-inner { display: flex; align-items: center; gap: 16px; height: 60px; }
 .ws-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }

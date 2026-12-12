@@ -63,7 +63,7 @@ export default function CashBoiLayout({ children }) {
 
   return (
     <ToastProvider>
-      <div className="ws-site tw-max-w-screen-sm sm:tw-max-w-screen-sm md:tw-max-w-screen-md lg:tw-max-w-screen-lg xl:tw-max-w-screen-xl 2xl:tw-max-w-screen-2xl tw-mx-auto" lang="bn">
+      <div className="ws-site" lang="bn">
         <Navbar siteSettings={siteSettings} />
         {children}
         <Footer siteSettings={siteSettings} />
