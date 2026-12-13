@@ -344,8 +344,10 @@ export default function Home({ sections = {} }) {
               {setupSec.highlight && <p className="ws-band-strong">{t(setupSec.highlight)}</p>}
             </div>
             <div>
-              <div className="ws-band-list">{(setupSec.items || []).map((x) => <span key={x}><Check size={16} /> {x}</span>)}</div>
-              <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
+              <div className="ws-band-list">
+                {(setupSec.items || []).map((x) => <span key={x}><Check size={16} /> {x}</span>)}
+                <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
+              </div>
             </div>
           </div>
         </section>
@@ -418,14 +420,19 @@ export default function Home({ sections = {} }) {
           <div className="ws-container">
             <SectionHead tag={pricingSec.tag} title={pricingSec.title} lead={t(pricingSec.lead)} />
             <div className="ws-grid ws-grid--3">
-              {plans.map((p) => (
+              {plans.map((p) => {
+                const toNum = (s) => Number(String(s || '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^\d.]/g, '')) || 0;
+                const saved = !p.note && p.was && p.price ? toNum(p.was) - toNum(p.price) : 0;
+                const noteText = p.note || (saved > 0 ? `${toBn(saved)} টাকা সাশ্রয়` : '');
+                return (
                 <div className={`ws-plan ws-reveal${p.badge ? ' ws-plan--featured' : ''}`} key={p.name}>
                   <div className="ws-plan-name">{p.name}{p.badge && <em>{p.badge}</em>}</div>
                   <strong className={p.period ? '' : 'ws-plan-talk'}>{p.was && <del className="ws-was">{p.was}</del>}{p.price}{p.period && <small> {p.period}</small>}</strong>
-                  <p>{p.note}</p>
+                  <p>{noteText}</p>
                   <SmartLink to={p.btnUrl || '/packages'} className={`ws-btn ${p.badge ? 'ws-btn--primary' : 'ws-btn--outline'}`}>{p.btnText || 'বিস্তারিত দেখুন'} <ArrowRight size={16} /></SmartLink>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

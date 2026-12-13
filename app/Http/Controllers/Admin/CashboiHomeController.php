@@ -161,7 +161,7 @@ class CashboiHomeController extends Controller
         $rules = [
             'tag' => 'nullable|string', 'title' => 'nullable|string',
             $field => 'array',
-            "$field.*" => $isReport ? 'array:text,icon,color' : 'array:text,icon',
+            "$field.*" => 'array',
             "$field.*.text" => 'required|string',
             "$field.*.icon" => ['nullable', Rule::in($icons)],
         ];

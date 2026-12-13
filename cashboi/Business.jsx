@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { publicApi, withFallback } from '../api';
 import { FALLBACK_BUSINESS } from '../data/fallbackContent';
 import FeatureCard from '../components/FeatureCard';
@@ -68,9 +69,9 @@ export default function Business() {
         <h2>আপনার ব্যবসা ডিজিটাল করুন আজই</h2>
         <p>CashBoi Business-এর সাথে আপনার ব্যবসার হিসাব নিখুঁতভাবে রাখুন।</p>
         <div className="app-badges">
-          <a href={hero?.primaryBtnUrl || '#'} className="app-badge" target="_blank" rel="noopener noreferrer">
+          <Link to={hero?.primaryBtnUrl || '#'} className="app-badge" target="_blank" rel="noopener noreferrer">
             📲 Google Play থেকে ডাউনলোড
-          </a>
+          </Link>
         </div>
       </div>
     </div>

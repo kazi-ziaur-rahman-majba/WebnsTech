@@ -20,7 +20,7 @@ function OverviewHeading({ tag, title, accentWords, description, twoLine = false
           </>
         ) : <>{words.slice(0, -accentWords).join(' ')} {accent}</>}
       </h2>
-      {description && <p className="tw-m-0 tw-text-[15px] tw-leading-relaxed tw-text-slate-700 lg:tw-text-base">{description}</p>}
+      {description && <p className="tw-m-0 tw-text-[15px] tw-leading-relaxed tw-text-slate-700">{description}</p>}
     </>
   );
 }
