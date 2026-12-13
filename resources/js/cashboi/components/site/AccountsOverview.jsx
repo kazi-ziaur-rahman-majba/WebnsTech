@@ -35,7 +35,7 @@ export default function AccountsOverview({ personal, control }) {
       {personal && (
         <section className="tw-bg-gradient-to-r tw-from-sky-50 tw-to-white tw-py-6 lg:tw-py-8">
           <div className="ws-container tw-grid tw-items-center tw-gap-5 md:tw-grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:tw-gap-7 lg:tw-gap-10">
-            <img src="/assets/c4.png" width={1666} height={944} loading="lazy" alt="ল্যাপটপে ক্যাশবইয়ের হিসাবের ড্যাশবোর্ড" className="tw-block tw-h-auto tw-w-[90%] tw-justify-self-start tw-rounded-xl tw-shadow-[0_6px_22px_rgba(23,72,110,0.12)] md:tw-w-full" />
+            <img src={personal.image || '/assets/c4.png'} width={1666} height={944} loading="lazy" alt="ল্যাপটপে ক্যাশবইয়ের হিসাবের ড্যাশবোর্ড" className="tw-block tw-h-auto tw-w-[90%] tw-justify-self-start tw-rounded-xl tw-shadow-[0_6px_22px_rgba(23,72,110,0.12)] md:tw-w-full" />
             <div className="tw-min-w-0">
             <OverviewHeading tag={personal.tag} title={personal.title} accentWords={2} description={personal.subtitle} />
             {bullets.length > 0 && (
@@ -60,18 +60,18 @@ export default function AccountsOverview({ personal, control }) {
                   {personal.ctaText.replace(/\s*→\s*$/, '')}<ArrowRight size={17} aria-hidden="true" />
                 </SmartLink>
               )}
-              <a href="#cashboi-start-steps" className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-[#538ab7] tw-bg-white tw-px-4 tw-py-2.5 tw-font-bold !tw-text-[#12365c] hover:tw-bg-sky-50">
+              <SmartLink to={personal.demoVideoUrl || '#cashboi-start-steps'} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-[#538ab7] tw-bg-white tw-px-4 tw-py-2.5 tw-font-bold !tw-text-[#12365c] hover:tw-bg-sky-50">
                 <span className="tw-grid tw-h-5 tw-w-5 tw-place-items-center tw-rounded-full tw-bg-[#075ba2] tw-text-white"><Play size={11} fill="currentColor" aria-hidden="true" /></span>
                 কিভাবে কাজ করে দেখুন
-              </a>
+              </SmartLink>
             </div>
           </div>
           </div>
         </section>
       )}
       <div className="ws-container tw-py-4">
-        <section className="tw-grid tw-gap-5 tw-rounded-2xl tw-border tw-border-solid tw-border-sky-100 tw-bg-gradient-to-br tw-from-white tw-via-[#f2f9ff] tw-to-white tw-p-5 tw-shadow-[0_3px_16px_rgba(34,112,160,0.10)] lg:tw-grid-cols-[minmax(29rem,42%)_minmax(0,1fr)] lg:tw-items-center lg:tw-gap-8 lg:tw-px-[3.5%] lg:tw-py-6">
-        <div className="tw-min-w-0 [&>h2]:tw-text-[clamp(1.6rem,7vw,2.5rem)] [&>p:last-child]:tw-leading-snug min-[520px]:[&>p:last-child]:tw-whitespace-pre-line">
+        <section className="tw-grid tw-gap-5 tw-pt-8 lg:tw-grid-cols-[minmax(29rem,42%)_minmax(0,1fr)] lg:tw-items-center lg:tw-gap-8 lg:tw-pt-10">
+        <div className="tw-min-w-0 [&>p:last-child]:tw-leading-snug min-[520px]:[&>p:last-child]:tw-whitespace-pre-line">
           <OverviewHeading tag={control.tag} title={control.title} accentWords={1} twoLine description={control.lead?.replace(/\s+(থাকলেও।)$/, '\n$1')} />
         </div>
         <div className="tw-grid tw-gap-2 tw-border-0 tw-border-solid tw-border-sky-200 lg:tw-border-l lg:tw-pl-8">

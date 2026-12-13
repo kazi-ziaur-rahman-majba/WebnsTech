@@ -64,7 +64,10 @@ export default function Home({ sections = {} }) {
   const testimonials = testimonialsDyn.items?.length ? testimonialsDyn.items : (data?.testimonials?.length ? data.testimonials : FALLBACK_HOME.testimonials);
   const featuresDyn = sec('features');
   const features = featuresDyn.items?.length ? featuresDyn.items : (data?.features?.length ? data.features : []);
-  const personal = data?.homePersonalSection?.published ? data.homePersonalSection : null;
+  const personalFallback = data?.homePersonalSection?.published ? data.homePersonalSection : null;
+  const personal = isSecActive('personal')
+    ? { ...(personalFallback || {}), ...sec('personal') }
+    : null;
 
   const aboutSec = { ...c.about, ...sec('about') };
   const problemSec = { ...c.problem, ...sec('problem') };

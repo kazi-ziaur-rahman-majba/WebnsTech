@@ -125,6 +125,20 @@ class CashboiHomeSection extends Model
                     'visualText' => 'ইন্টারনেট সংযোগ ফিরলেই সব তথ্য নিরাপদে ব্যাকআপ হয়ে যায়।',
                 ],
             ],
+            'personal' => [
+                'title' => 'Personal Account Section',
+                'sort_order' => 6,
+                'content' => [
+                    'tag' => 'ব্যক্তিগত হিসাব',
+                    'title' => 'নিজের আর্থিক জীবনকে আরও বেশি নিয়ন্ত্রণে রাখুন',
+                    'subtitle' => 'প্রতিমাসে আপনি কোথায় কত টাকা খরচ করছেন, তা জেনে নিন। সঞ্চয় বাড়ানোর জন্য ও অপ্রয়োজনীয় খরচ কমানোর জন্য এই সহজ ধাপগুলো অনুসরণ করুন।',
+                    'bullets' => "দৈনিক আয়-ব্যয়ের সহজ এন্ট্রি\nসঞ্চয় লক্ষ্যমাত্রা নির্ধারণ\nক্যাটাগরি অনুযায়ী খরচের চার্ট\nমাসিক বাজেট ট্র্যাকিং",
+                    'ctaText' => 'পার্সোনাল ফিচার দেখুন',
+                    'ctaUrl' => '/cashBoi/personal',
+                    'demoVideoUrl' => '',
+                    'image' => '/assets/c4.png',
+                ],
+            ],
             'control' => [
                 'title' => 'Accounts / Control Section',
                 'sort_order' => 6,

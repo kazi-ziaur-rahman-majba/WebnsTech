@@ -20,6 +20,7 @@
             'headingHighlight' => ['label' => 'Heading Highlight', 'type' => 'text'],
             'title' => ['label' => 'Title', 'type' => 'text'],
             'lead' => ['label' => 'Lead / Subtitle', 'type' => 'textarea'],
+            'subtitle' => ['label' => 'Subtitle', 'type' => 'textarea'],
             'intro' => ['label' => 'Intro Text', 'type' => 'textarea'],
             'text' => ['label' => 'Body Text', 'type' => 'textarea'],
             'description' => ['label' => 'Meta Description', 'type' => 'textarea'],
@@ -32,11 +33,15 @@
             'primaryBtnUrl' => ['label' => 'Primary Button URL', 'type' => 'text'],
             'secondaryBtnText' => ['label' => 'Secondary Button Text', 'type' => 'text'],
             'secondaryBtnUrl' => ['label' => 'Secondary Button URL', 'type' => 'text'],
+            'ctaText' => ['label' => 'Button Text', 'type' => 'text'],
+            'ctaUrl' => ['label' => 'Button URL', 'type' => 'text'],
+            'demoVideoUrl' => ['label' => 'Demo Video URL', 'type' => 'text'],
         ];
 
         $stringListFields = [
             'notes' => 'Hero Notes (one per line)',
             'chips' => 'Chips / Tags (one per line)',
+            'bullets' => 'Bullets / Points (one per line)',
             'selfSteps' => 'Self-Start Steps (one per line)',
             'teamSteps' => 'Team-Start Steps (one per line)',
             'benefits' => 'Report Benefits (one per line)',
@@ -46,7 +51,7 @@
             $stringListFields['items'] = 'Items (one per line)';
         }
 
-        $hasImage = in_array($key, ['hero', 'problem', 'offline', 'know'], true);
+        $hasImage = in_array($key, ['hero', 'problem', 'offline', 'know', 'personal'], true);
         $imageField = $key === 'hero' ? 'heroImage' : 'image';
         $imageAltField = $key === 'hero' ? 'heroImageAlt' : 'imageAlt';
 
