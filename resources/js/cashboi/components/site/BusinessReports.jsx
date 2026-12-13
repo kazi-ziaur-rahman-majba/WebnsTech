@@ -22,21 +22,23 @@ const defaultReportColors = Object.values(reportColors);
 
 export function BusinessAudience({ section }) {
   return (
-    <section className="tw-border-0 tw-border-b tw-border-solid tw-border-sky-100 tw-bg-gradient-to-r tw-from-white tw-to-sky-50/50 tw-px-5 tw-py-4 lg:tw-px-8">
-      {section.tag && <span className={tagStyle}>{section.tag}</span>}
-      <h2 className={titleStyle}>{section.title}</h2>
-      {section.lead && <p className="tw-m-0 tw-text-base tw-text-slate-700">{section.lead}</p>}
-      <ul className="tw-m-0 tw-mt-2 tw-flex tw-list-none tw-flex-wrap tw-gap-x-2.5 tw-gap-y-1.5 tw-p-0">
-        {(section.items || []).map((item, index) => {
-          const label = typeof item === 'string' ? item : item.text;
-          const BusinessIcon = categoryIcons[item.icon] || businessIcons.find(([pattern]) => pattern.test(label))?.[1] || Store;
-          return (
-            <li key={index} className="tw-flex tw-items-center tw-gap-2 tw-whitespace-nowrap tw-rounded-lg tw-border tw-border-solid tw-border-sky-100 tw-bg-white tw-px-3.5 tw-py-1.5 tw-text-sm tw-font-semibold tw-text-slate-800 tw-shadow-sm">
-              <BusinessIcon size={19} className="tw-shrink-0 tw-text-sky-600" aria-hidden="true" />{label}
-            </li>
-          );
-        })}
-      </ul>
+    <section className="tw-border-0 tw-border-b tw-border-solid tw-border-sky-100 tw-bg-gradient-to-r tw-from-white tw-to-sky-50/50 tw-py-4">
+      <div className="ws-container">
+        {section.tag && <span className={tagStyle}>{section.tag}</span>}
+        <h2 className={titleStyle}>{section.title}</h2>
+        {section.lead && <p className="tw-m-0 tw-text-base tw-text-slate-700">{section.lead}</p>}
+        <ul className="tw-m-0 tw-mt-2 tw-flex tw-list-none tw-flex-wrap tw-gap-x-2.5 tw-gap-y-1.5 tw-p-0">
+          {(section.items || []).map((item, index) => {
+            const label = typeof item === 'string' ? item : item.text;
+            const BusinessIcon = categoryIcons[item.icon] || businessIcons.find(([pattern]) => pattern.test(label))?.[1] || Store;
+            return (
+              <li key={index} className="tw-flex tw-items-center tw-gap-2 tw-whitespace-nowrap tw-rounded-lg tw-border tw-border-solid tw-border-sky-100 tw-bg-white tw-px-3.5 tw-py-1.5 tw-text-sm tw-font-semibold tw-text-slate-800 tw-shadow-sm">
+                <BusinessIcon size={19} className="tw-shrink-0 tw-text-sky-600" aria-hidden="true" />{label}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -57,38 +59,40 @@ function ReportIllustration() {
 
 export function BusinessReports({ section }) {
   return (
-    <section className="tw-grid tw-items-center tw-gap-x-5 tw-gap-y-3 tw-bg-gradient-to-br tw-from-white tw-to-sky-50/60 tw-px-5 tw-py-4 lg:tw-grid-cols-[1.15fr_1fr] lg:tw-px-8">
-      <div className="tw-grid tw-items-center tw-gap-x-4 tw-gap-y-2 sm:tw-grid-cols-[minmax(7rem,0.58fr)_1fr]">
-        {section.image ? (
-          <img src={section.image} alt={section.imageAlt || ''} loading="lazy" className="tw-mx-auto tw-aspect-square tw-w-full tw-max-w-44 tw-object-contain" />
-        ) : <ReportIllustration />}
-        <div>
-          {section.tag && <span className={tagStyle}>{section.tag}</span>}
-          <h2 className="tw-m-0 tw-mt-1 tw-text-xl sm:tw-text-2xl tw-font-extrabold tw-tracking-tight tw-text-slate-900 sm:tw-whitespace-nowrap">{section.title}</h2>
-          <ul className="tw-m-0 tw-mt-2 tw-grid tw-list-none tw-gap-y-1.5 tw-p-0">
-            {(section.benefits || []).map((text) => (
-              <li key={text} className="tw-flex tw-items-center tw-gap-2 tw-text-base tw-text-slate-800">
-                <Check size={18} strokeWidth={3} className="tw-shrink-0 tw-rounded-md tw-bg-green-600 tw-p-0.5 tw-text-white" aria-hidden="true" />{text}
-              </li>
-            ))}
-          </ul>
+    <section className="tw-bg-gradient-to-br tw-from-white tw-to-sky-50/60 tw-py-4">
+      <div className="ws-container tw-grid tw-items-center tw-gap-x-5 tw-gap-y-3 lg:tw-grid-cols-[1.15fr_1fr]">
+        <div className="tw-grid tw-items-center tw-gap-x-4 tw-gap-y-2 sm:tw-grid-cols-[minmax(7rem,0.58fr)_1fr]">
+          {section.image ? (
+            <img src={section.image} alt={section.imageAlt || ''} loading="lazy" className="tw-mx-auto tw-aspect-square tw-w-full tw-max-w-44 tw-object-contain" />
+          ) : <ReportIllustration />}
+          <div>
+            {section.tag && <span className={tagStyle}>{section.tag}</span>}
+            <h2 className="tw-m-0 tw-mt-1 tw-text-xl sm:tw-text-2xl tw-font-extrabold tw-tracking-tight tw-text-slate-900 sm:tw-whitespace-nowrap">{section.title}</h2>
+            <ul className="tw-m-0 tw-mt-2 tw-grid tw-list-none tw-gap-y-1.5 tw-p-0">
+              {(section.benefits || []).map((text) => (
+                <li key={text} className="tw-flex tw-items-center tw-gap-2 tw-text-base tw-text-slate-800">
+                  <Check size={18} strokeWidth={3} className="tw-shrink-0 tw-rounded-md tw-bg-green-600 tw-p-0.5 tw-text-white" aria-hidden="true" />{text}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="tw-min-w-0 tw-border-0 tw-border-solid tw-border-sky-100 lg:tw-border-l lg:tw-pl-5">
-        {section.intro && <p className="tw-m-0 tw-mb-1.5 tw-font-semibold tw-text-[#102342]">{section.intro}</p>}
-        <ul className="tw-m-0 tw-grid tw-list-none tw-gap-x-2.5 tw-gap-y-1.5 tw-p-0 sm:tw-grid-cols-2">
-          {(section.questions || []).map((item, index) => {
-            const text = typeof item === 'string' ? item : item.text;
-            const ReportIcon = reportIcons[item.icon] || defaultReportIcons[index % defaultReportIcons.length];
-            const tint = reportColors[item.color] || defaultReportColors[index % defaultReportColors.length];
-            return (
-              <li key={index} className="tw-flex tw-items-center tw-gap-2.5 tw-rounded-lg tw-border tw-border-solid tw-border-slate-200 tw-bg-white tw-px-3 tw-py-2 tw-text-sm tw-font-semibold tw-leading-snug tw-text-slate-800 tw-shadow-sm">
-                <span className={`tw-grid tw-h-10 tw-w-10 tw-shrink-0 tw-place-items-center tw-rounded-full ${tint}`}><ReportIcon size={21} aria-hidden="true" /></span>{text}
-              </li>
-            );
-          })}
-        </ul>
-        {section.highlight && <p className="tw-m-0 tw-mt-2 tw-flex tw-items-center tw-gap-2 tw-rounded-lg tw-bg-sky-100 tw-px-3 tw-py-1.5 tw-text-sm tw-font-semibold tw-text-slate-800"><Info size={18} className="tw-shrink-0 tw-text-sky-700" aria-hidden="true" />{section.highlight}</p>}
+        <div className="tw-min-w-0 tw-border-0 tw-border-solid tw-border-sky-100 lg:tw-border-l lg:tw-pl-5">
+          {section.intro && <p className="tw-m-0 tw-mb-1.5 tw-font-semibold tw-text-[#102342]">{section.intro}</p>}
+          <ul className="tw-m-0 tw-grid tw-list-none tw-gap-x-2.5 tw-gap-y-1.5 tw-p-0 sm:tw-grid-cols-2">
+            {(section.questions || []).map((item, index) => {
+              const text = typeof item === 'string' ? item : item.text;
+              const ReportIcon = reportIcons[item.icon] || defaultReportIcons[index % defaultReportIcons.length];
+              const tint = reportColors[item.color] || defaultReportColors[index % defaultReportColors.length];
+              return (
+                <li key={index} className="tw-flex tw-items-center tw-gap-2.5 tw-rounded-lg tw-border tw-border-solid tw-border-slate-200 tw-bg-white tw-px-3 tw-py-2 tw-text-sm tw-font-semibold tw-leading-snug tw-text-slate-800 tw-shadow-sm">
+                  <span className={`tw-grid tw-h-10 tw-w-10 tw-shrink-0 tw-place-items-center tw-rounded-full ${tint}`}><ReportIcon size={21} aria-hidden="true" /></span>{text}
+                </li>
+              );
+            })}
+          </ul>
+          {section.highlight && <p className="tw-m-0 tw-mt-2 tw-flex tw-items-center tw-gap-2 tw-rounded-lg tw-bg-sky-100 tw-px-3 tw-py-1.5 tw-text-sm tw-font-semibold tw-text-slate-800"><Info size={18} className="tw-shrink-0 tw-text-sky-700" aria-hidden="true" />{section.highlight}</p>}
+        </div>
       </div>
     </section>
   );
