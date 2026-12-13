@@ -94,12 +94,12 @@
 
                                 <div class="col-12">
                                     <label for="short_description" class="form-label"> Event short Description</label>
-                                    <textarea name="short_description" id="editor" cols="30" rows="5">{{ $event->short_description }}</textarea>
+                                    <textarea class="form-control summernote" name="short_description" id="editor" cols="30" rows="5">{{ $event->short_description }}</textarea>
                                 </div>
 
                                 <div class="col-12">
                                     <label for="description" class="form-label"> Event Description</label>
-                                    <textarea name="description" id="editor1" cols="30" rows="10">{{ $event->description }}</textarea>
+                                    <textarea class="form-control summernote" name="description" id="editor1" cols="30" rows="10">{{ $event->description }}</textarea>
                                 </div>
 
                                 <div class="col-12 text-center">

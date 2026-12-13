@@ -41,7 +41,7 @@
 
         <!--app-content open-->
         <div class="app-content main-content mt-0">
-            <div class="side-app">
+            <div class="side-app" style="padding-top: 10px;">
 
                 <!-- CONTAINER -->
                 @yield('content')

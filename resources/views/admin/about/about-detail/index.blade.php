@@ -60,7 +60,7 @@
 
                                 <div class="col-12">
                                     <label for="description" class="form-label"> Description </label>
-                                    <textarea class=form-control" name="description" id="editor" cols="30" rows="10"></textarea>
+                                    <textarea class="form-control summernote" name="description" id="editor" cols="30" rows="10"></textarea>
                                     <x-input-error :messages="$errors->get('description')" class="mt-2" />
                                 </div>
 

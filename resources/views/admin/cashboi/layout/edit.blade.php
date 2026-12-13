@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-    <div class="page-header">
+    <div class="page-header mt-0 pt-0">
         <div>
             <h1 class="page-title">CashBoi Header &amp; Footer CMS</h1>
         </div>

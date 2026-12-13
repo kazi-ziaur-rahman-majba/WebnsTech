@@ -123,11 +123,26 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (typeof jQuery !== 'undefined' && jQuery.fn.summernote) {
+                const toolbarConfig = [
+                    ['style', ['style']],
+                    ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['height', ['height']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video', 'hr']],
+                    ['view', ['fullscreen', 'codeview', 'help']],
+                    ['misc', ['undo', 'redo']]
+                ];
                 jQuery('#cb_short_description').summernote({
-                    height: 140
+                    height: 140,
+                    toolbar: toolbarConfig
                 });
                 jQuery('#cb_description').summernote({
-                    height: 320
+                    height: 320,
+                    toolbar: toolbarConfig
                 });
             }
         });
