@@ -65,7 +65,7 @@ export default function Personal() {
             </div>
           )}
           {faqs?.length > 0 && (
-            <div className="ws-reveal">
+            <div id="faq" className="ws-reveal">
               <SectionHead align="left" tag={c.faq.tag} title={c.faq.title} />
               <div className="ws-faq" style={{ margin: 0 }}>
                 {faqs.map((f, i) => (

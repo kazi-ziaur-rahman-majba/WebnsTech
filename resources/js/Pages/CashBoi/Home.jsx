@@ -318,7 +318,7 @@ export default function Home({ sections = {} }) {
               <div className="ws-way ws-reveal">
                 <h3>{waysSec.selfTitle}</h3>
                 <ol className="ws-steps">{(waysSec.selfSteps || []).map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ol>
-                <SmartLink to={startUrl} className="ws-btn ws-btn--primary">{g.startText} <ArrowRight size={17} /></SmartLink>
+                <SmartLink to={startUrl} className="ws-btn ws-btn--primary hover:!tw-text-white hover:!tw-transform-none">{g.startText} <ArrowRight size={17} /></SmartLink>
               </div>
               <div className="ws-way ws-way--accent ws-reveal">
                 <h3>{waysSec.teamTitle}</h3>
@@ -434,7 +434,7 @@ export default function Home({ sections = {} }) {
           <div className="ws-container">
             <div className="tw-flex tw-flex-col tw-items-start tw-gap-1.5 max-[1000px]:tw-pb-4 [&>.ws-head]:tw-m-0 [&>.ws-head>h2]:tw-mb-0">
               <SectionHead align="left" tag={faqSec.tag} title={faqSec.title} />
-              <SmartLink to="/faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink>
+              <SmartLink to="/cashBoi/personal#faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink>
             </div>
             <div className="ws-faq">
               {(faqSec.items || []).filter((f) => f.q).map((f, i) => (

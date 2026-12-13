@@ -64,7 +64,7 @@ export function BusinessReports({ section }) {
         ) : <ReportIllustration />}
         <div>
           {section.tag && <span className={tagStyle}>{section.tag}</span>}
-          <h2 className={titleStyle}>{section.title}</h2>
+          <h2 className="tw-m-0 tw-mt-1 tw-text-xl sm:tw-text-2xl tw-font-extrabold tw-tracking-tight tw-text-slate-900 sm:tw-whitespace-nowrap">{section.title}</h2>
           <ul className="tw-m-0 tw-mt-2 tw-grid tw-list-none tw-gap-y-1.5 tw-p-0">
             {(section.benefits || []).map((text) => (
               <li key={text} className="tw-flex tw-items-center tw-gap-2 tw-text-base tw-text-slate-800">
