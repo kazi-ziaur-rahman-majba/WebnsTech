@@ -58,6 +58,9 @@
         top: 28px !important;
         border-bottom: none !important;
     }
+    #software-menu {
+        margin-top: 36px !important;
+    }
     .top-bar-contact-icon {
         display: inline-flex;
         align-items: center;
