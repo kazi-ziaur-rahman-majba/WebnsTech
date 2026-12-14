@@ -126,6 +126,11 @@
                 Home
             </a>
         </li>
+        <li>
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('about') }}">
+                About Us
+            </a>
+        </li>
 
         <li class="software-menu1">
             <a class="fw-500 black-text" href="{{ route('home.product') }}">
@@ -168,30 +173,14 @@
             }
         </style>
 
-        {{--        <li>--}}
-{{--            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.service') }}">--}}
-{{--                Services--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        <li>--}}
-{{--            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.tools') }}">--}}
-{{--                Tools & Platform--}}
-{{--            </a>--}}
-{{--        </li>--}}
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.tools') }}">
-                Tools & Platform
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.product') }}">
+                Products
             </a>
         </li>
-
-{{--        <li>--}}
-{{--            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">--}}
-{{--                Industries--}}
-{{--            </a>--}}
-{{--        </li>--}}
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('about') }}">
-                About
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
+                Industry
             </a>
         </li>
         <li>
@@ -210,7 +199,7 @@
             </a>
         </li>
         <li class="" style="margin-top: -6px;">
-            <a href="{{ route('demo.request') }}" class="btn get-demo-btn fw-bold">Get Demo</a>
+            <a href="{{ route('demo.request') }}" class="btn get-demo-btn fw-bold">Book a Demo</a>
         </li>
         <li class="header-social-icon" style="margin-left: -20px;">
             <ul class="navbar d-flex">

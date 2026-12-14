@@ -94,9 +94,6 @@ Route::get('/software/detail/{software_slug}', [HomeProductController::class, 's
 Route::get('/service', [HomeServiceController::class, 'index'])->name('home.service');
 Route::get('/service/detail', [HomeServiceController::class, 'serviceSingle'])->name('home.service.single');
 
-//Home Tools & Platform Page
-Route::get('/tools-and-platform', [HomeToolsAndPlatformController::class, 'index'])->name('home.tools');
-Route::get('/tools-and-platform/detail', [HomeToolsAndPlatformController::class, 'toolsSingle'])->name('home.tools.single');
 
 //Home Industries Page
 Route::get('/industries', [HomeIndustriesController::class, 'index'])->name('home.industries');
