@@ -4,7 +4,7 @@
 <!-- Top Bar -->
 <div class="top-navbar-bar">
     <div class="w-100 d-flex flex-wrap justify-content-between align-items-center h-100">
-        <div class="top-bar-contact d-flex align-items-center gap-3 gap-md-4">
+        <div class="top-bar-contact d-flex align-items-center gap-2">
             <a href="tel:+880198800080001" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
                 <span class="top-bar-contact-icon">
                     <i class="fa-solid fa-phone"></i>
