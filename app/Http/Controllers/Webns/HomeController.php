@@ -13,7 +13,6 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 
 use App\Models\Admin\Team\TeamMember;
-use Inertia\Inertia;
 
 class HomeController extends Controller
 {
@@ -23,14 +22,14 @@ class HomeController extends Controller
             ->get()
             ->keyBy('section_key');
 
-        return Inertia::render('Home/Index', [
+        return view('webns.pages.home.index', [
             'software' => Software::all(),
             'homeSections' => $homeSections,
         ]);
     }
 
     public function contact(){
-        return Inertia::render('Contact/Index', [
+        return view('webns.pages.contact.contact', [
             'blogs' => Blog::all(),
         ]);
     }
@@ -38,47 +37,47 @@ class HomeController extends Controller
     public function about(){
         $about_details = AboutDetail::all();
         $team_members = TeamMember::where('status', 'active')->orderBy('sort_order')->get();
-        return Inertia::render('About/Index', [
+        return view('webns.pages.about.index', [
             'about_details' => $about_details,
             'team_members' => $team_members,
         ]);
     }
     public function aboutSingleTeam(){
-        return Inertia::render('About/TeamDetail');
+        return view('webns.pages.about.team-detail');
     }
 
     public function pressRelease(){
-        return Inertia::render('PressRelease/Index');
+        return view('webns.pages.press_release.index');
     }
     public function pressReleaseSingle(){
-        return Inertia::render('PressRelease/Detail');
+        return view('webns.pages.press_release.detail');
     }
     public function demoRequest(){
-        return Inertia::render('DemoRequest/Index');
+        return view('webns.pages.demo-request.demo_request');
     }
 
     public function support(){
-        return Inertia::render('Support/Index');
+        return view('webns.pages.support.index');
     }
 
     public function terms(){
-        return Inertia::render('Terms/Terms');
+        return view('webns.pages.terms_policy_and_others.terms');
     }
 
     public function privacy(){
-        return Inertia::render('Terms/Privacy');
+        return view('webns.pages.terms_policy_and_others.privacy-policy');
     }
     public function cookies(){
-        return Inertia::render('Terms/Cookies');
+        return view('webns.pages.terms_policy_and_others.cookies');
     }
     public function sitemap(){
-        return Inertia::render('Sitemap/Index');
+        return view('webns.pages.sitemap.sitemap');
     }
 
     public function error()
     {
         try {
-            return Inertia::render('Error/NotFound');
+            return view('admin.error.error');
         }catch (DecryptException $e) {
             return abort(404);
         }

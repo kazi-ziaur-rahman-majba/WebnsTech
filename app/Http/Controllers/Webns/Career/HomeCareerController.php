@@ -10,13 +10,12 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Inertia\Inertia;
 
 class HomeCareerController extends Controller
 {
     public function career(){
         $career_jop_posts = CareerJobPost::with('career_department')->latest()->paginate(10);
-        return Inertia::render('Career/Index', [
+        return view('webns.pages.career.index', [
             'career_departments' => CareerDepartment::all(),
             'career_designations' => CareerDesignation::all(),
             'career_jop_posts' => $career_jop_posts,
@@ -43,7 +42,7 @@ class HomeCareerController extends Controller
                     ->pinterest()
                     ->linkedin();
 
-                return Inertia::render('Career/Detail', [
+                return view('webns.pages.career.detail', [
                     'career_departments' => $career_departments,
                     'career_designations' => $career_designations,
                     'career_job_post' => $career_job_post,

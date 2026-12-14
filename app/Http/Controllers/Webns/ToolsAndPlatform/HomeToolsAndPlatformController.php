@@ -5,14 +5,13 @@ namespace App\Http\Controllers\Webns\ToolsAndPlatform;
 use App\Http\Controllers\Controller;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 class HomeToolsAndPlatformController extends Controller
 {
     public function index()
     {
         try {
-            return Inertia::render('Tools/Index');
+            return view('webns.pages.tools_and_platform.index');
         }catch (DecryptException $e){
             return view('admin.error.error');
         }
@@ -20,7 +19,7 @@ class HomeToolsAndPlatformController extends Controller
     public function toolsSingle()
     {
         try {
-            return Inertia::render('Tools/Detail');
+            return view('webns.pages.tools_and_platform.detail');
         }catch (DecryptException $e){
             return view('admin.error.error');
         }
