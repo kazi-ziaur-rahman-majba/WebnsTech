@@ -36,7 +36,7 @@
 <link  rel="icon" type="image/x-icon" href="{{ asset('/') }}company/images/section/icons-img/favicon.png">
 
 <!-- Plugins/Components CSS -->
-<link rel="stylesheet" href="{{ asset('/') }}company/css/swiper.css">
+{{-- <link rel="stylesheet" href="{{ asset('/') }}company/css/swiper.css"> --}}
 
 <!-- Custom CSS -->
 <link rel="stylesheet" href="{{ asset('/') }}company/css/custom.css">
