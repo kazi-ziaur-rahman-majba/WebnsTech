@@ -1,6 +1,114 @@
 <!-- Header -->
 <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
 
+<!-- Top Bar -->
+<div class="top-navbar-bar">
+    <div class="w-100 d-flex flex-wrap justify-content-between align-items-center h-100">
+        <div class="top-bar-contact d-flex align-items-center gap-3 gap-md-4">
+            <a href="tel:+880198800080001" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                <span class="top-bar-contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+                <span>+88 01988-000800-01</span>
+            </a>
+            <a href="mailto:info@webnstech.net" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                <span class="top-bar-contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+                <span>info@webnstech.net</span>
+            </a>
+        </div>
+        <div class="top-bar-social d-flex align-items-center gap-2">
+            <a href="https://www.linkedin.com/company/webns-tech/mycompany/" target="_blank" class="top-social-circle social-linkedin" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.facebook.com/WebnsTechnologyLtd" target="_blank" class="top-social-circle social-facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.youtube.com/@webnstechnologyltd" target="_blank" class="top-social-circle social-youtube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://www.pinterest.com/webnstechnologyltd" target="_blank" class="top-social-circle social-pinterest" title="Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+            </a>
+            <a href="https://twitter.com/WEBNSTechnology" target="_blank" class="top-social-circle social-twitter" title="X (Twitter)">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://webnstechnologyltdsspace.quora.com" target="_blank" class="top-social-circle social-quora" title="Quora">
+                <i class="fa-brands fa-quora"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .top-navbar-bar {
+        background-color: var(--yellow);
+        color: #ffffff;
+        height: 28px;
+        width: 100%;
+        padding: 0 68px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        font-size: 12px;
+    }
+    #nav {
+        top: 28px !important;
+        border-bottom: none !important;
+    }
+    .top-bar-contact-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 3px;
+        font-size: 9px;
+    }
+    .top-social-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        color: #ffffff !important;
+        font-size: 9px;
+        text-decoration: none;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .top-social-circle:hover {
+        transform: translateY(-1px);
+        opacity: 0.9;
+        color: #ffffff !important;
+    }
+    .social-linkedin { background-color: #0077b5; }
+    .social-facebook { background-color: #3b5998; }
+    .social-youtube { background-color: #ff0000; }
+    .social-pinterest { background-color: #bd081c; }
+    .social-twitter { background-color: #111111; }
+    .social-quora { background-color: #b92b27; }
+
+    @media screen and (max-width: 767px) {
+        .top-navbar-bar {
+            height: auto;
+            padding: 6px 0;
+            font-size: 12px;
+        }
+        .top-navbar-bar .container {
+            justify-content: center !important;
+            gap: 6px;
+        }
+        #nav {
+            top: 62px !important;
+        }
+    }
+</style>
+
 <nav id="nav" class="nav scrolled">
     <i class="uil uil-bars navOpenBtn"></i>
     {{--    Logo--}}
@@ -172,6 +280,13 @@
 
     window.addEventListener('scroll', function() {
         var header = document.getElementById('nav');
+        if (window.scrollY > 50) {
+            header.style.background = 'rgba(255, 255, 255, 0.75)';
+            header.style.backdropFilter = 'blur(8px)';
+        } else {
+            header.style.background = '#ffffff';
+            header.style.backdropFilter = 'none';
+        }
         if (window.scrollY >= 510) {
             header.style.height = '60px';
         } else {
