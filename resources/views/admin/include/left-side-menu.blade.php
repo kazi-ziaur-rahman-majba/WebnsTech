@@ -29,6 +29,14 @@
                     </a>
                 </li>
                 <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="{{ route('admin.header-footer-cms.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4zm0 13a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3zm1-7h16v4H4v-4z"/>
+                        </svg>
+                        <span class="side-menu__label">Header & Footer CMS</span>
+                    </a>
+                </li>
+                <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zm0 6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-8z"/>

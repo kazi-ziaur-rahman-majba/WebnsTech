@@ -1,42 +1,61 @@
 <!-- Header -->
+@php
+    $cms = \App\Models\Admin\HeaderFooterCms::getSettings();
+@endphp
 <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
 
 <!-- Top Bar -->
 <div class="top-navbar-bar">
     <div class="w-100 d-flex flex-wrap justify-content-between align-items-center h-100">
         <div class="top-bar-contact d-flex align-items-center gap-2">
-            <a href="tel:+880198800080001" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
-                <span class="top-bar-contact-icon">
-                    <i class="fa-solid fa-phone"></i>
-                </span>
-                <span>+88 01988-000800-01</span>
-            </a>
-            <a href="mailto:info@webnstech.net" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
-                <span class="top-bar-contact-icon">
-                    <i class="fa-solid fa-envelope"></i>
-                </span>
-                <span>info@webnstech.net</span>
-            </a>
+            @if(!empty($cms->header_phone))
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cms->header_phone) }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                    <span class="top-bar-contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span>{{ $cms->header_phone }}</span>
+                </a>
+            @endif
+            @if(!empty($cms->header_email))
+                <a href="mailto:{{ $cms->header_email }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                    <span class="top-bar-contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <span>{{ $cms->header_email }}</span>
+                </a>
+            @endif
         </div>
         <div class="top-bar-social d-flex align-items-center gap-2">
-            <a href="https://www.linkedin.com/company/webns-tech/mycompany/" target="_blank" class="top-social-circle social-linkedin" title="LinkedIn">
-                <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.facebook.com/WebnsTechnologyLtd" target="_blank" class="top-social-circle social-facebook" title="Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://www.youtube.com/@webnstechnologyltd" target="_blank" class="top-social-circle social-youtube" title="YouTube">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
-            <a href="https://www.pinterest.com/webnstechnologyltd" target="_blank" class="top-social-circle social-pinterest" title="Pinterest">
-                <i class="fa-brands fa-pinterest-p"></i>
-            </a>
-            <a href="https://twitter.com/WEBNSTechnology" target="_blank" class="top-social-circle social-twitter" title="X (Twitter)">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-            <a href="https://webnstechnologyltdsspace.quora.com" target="_blank" class="top-social-circle social-quora" title="Quora">
-                <i class="fa-brands fa-quora"></i>
-            </a>
+            @if(!empty($cms->linkedin_url))
+                <a href="{{ $cms->linkedin_url }}" target="_blank" class="top-social-circle social-linkedin" title="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            @endif
+            @if(!empty($cms->facebook_url))
+                <a href="{{ $cms->facebook_url }}" target="_blank" class="top-social-circle social-facebook" title="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            @endif
+            @if(!empty($cms->youtube_url))
+                <a href="{{ $cms->youtube_url }}" target="_blank" class="top-social-circle social-youtube" title="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            @endif
+            @if(!empty($cms->pinterest_url))
+                <a href="{{ $cms->pinterest_url }}" target="_blank" class="top-social-circle social-pinterest" title="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+            @endif
+            @if(!empty($cms->twitter_url))
+                <a href="{{ $cms->twitter_url }}" target="_blank" class="top-social-circle social-twitter" title="X (Twitter)">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            @endif
+            @if(!empty($cms->quora_url))
+                <a href="{{ $cms->quora_url }}" target="_blank" class="top-social-circle social-quora" title="Quora">
+                    <i class="fa-brands fa-quora"></i>
+                </a>
+            @endif
         </div>
     </div>
 </div>
@@ -117,7 +136,7 @@
     {{--    Logo--}}
     <div id="logo" class="me-lg-0 my-1">
         <a href="{{ route('home') }}" class="logo">
-            <img class="img-fluid" style="height: 50px; width: auto;" src="{{ asset('company/images/header/webns-logo.png') }}" alt="WEBNS Technology Ltd Logo">
+            <img class="img-fluid" style="height: 50px; width: auto;" src="{{ asset($cms->header_logo ?: 'company/images/header/webns-logo.png') }}" alt="WEBNS Technology Ltd Logo">
         </a>
     </div>
     <!-- #logo end -->
@@ -202,7 +221,7 @@
             </a>
         </li>
         <li class="" style="margin-top: -6px;">
-            <a href="{{ route('demo.request') }}" class="btn get-demo-btn fw-bold">Book a Demo</a>
+            <a href="{{ $cms->header_button_url ?: route('demo.request') }}" class="btn get-demo-btn fw-bold">{{ $cms->header_button_text ?: 'Book a Demo' }}</a>
         </li>
         <li class="header-social-icon" style="margin-left: -20px;">
             <ul class="navbar d-flex">

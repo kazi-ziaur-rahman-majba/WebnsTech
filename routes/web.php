@@ -4,6 +4,7 @@ use App\Models\OutsideUsers\OutsideUser;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Admin\HeaderFooterCmsController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\Admin\Users\UserController;
 use App\Http\Controllers\Webns\HomeController;
@@ -149,6 +150,10 @@ Route::middleware(['outsideUser'])->group(function (){
 Route::middleware(['userBan'])->group(function () {
 
     Route::middleware(['auth', 'verified'])->group(function () {
+
+        // Header & Footer CMS
+        Route::get('/admin/header-footer-cms', [HeaderFooterCmsController::class, 'index'])->name('admin.header-footer-cms.index');
+        Route::put('/admin/header-footer-cms', [HeaderFooterCmsController::class, 'update'])->name('admin.header-footer-cms.update');
 
         //    Admin Middleware
         Route::middleware(['super_admin','admin','hr','content_manager','viewer'])->group(function () {
