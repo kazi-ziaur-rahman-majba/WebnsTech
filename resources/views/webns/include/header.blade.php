@@ -161,7 +161,7 @@
         </li>
 
         <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 p-0 bg-white mt-0 fw-500 black-text software-menu2 d-inline-flex align-items-center gap-1" style="margin-bottom: 5px;" type="button" aria-expanded="false" aria-controls="software-menu">
+            <button class="menu-bottom-hover border-0 p-0 bg-transparent mt-0 fw-500 black-text software-menu2 d-inline-flex align-items-center gap-1" style="margin-bottom: 5px;" type="button" aria-expanded="false" aria-controls="software-menu">
                 Softwares <i class="fa-solid fa-angle-down" style="color: var(--yellow);"></i>
             </button>
             @include('webns.include.megamenu.software')
