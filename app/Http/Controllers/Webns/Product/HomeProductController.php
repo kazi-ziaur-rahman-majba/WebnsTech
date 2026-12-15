@@ -17,6 +17,9 @@ class HomeProductController extends Controller
     public function softwareSingle($software_slug)
     {
         $software = Software::where('software_slug', $software_slug)->first();
+        if (!$software) {
+            abort(404);
+        }
         return view('webns.pages.all_product.detail', [
             'software' => $software,
         ]);

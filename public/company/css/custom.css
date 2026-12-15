@@ -4526,3 +4526,50 @@ a
 /*Tools & Platform page end*/
 
 
+
+/* Navbar Products Hover Dropdown */
+.product-dropdown {
+    position: relative;
+}
+.product-dropdown > a {
+    padding-bottom: 8px;
+}
+.product-dropdown .product-arrow {
+    font-size: 12px;
+    color: var(--yellow);
+    transition: transform 0.25s ease;
+}
+.product-dropdown:hover .product-arrow {
+    transform: rotate(180deg);
+}
+.product-submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    padding: 12px 0;
+    margin-top: 0;
+    list-style: none;
+    z-index: 9999;
+}
+.product-dropdown:hover .product-submenu {
+    display: block;
+}
+.product-submenu li a {
+    display: block;
+    padding: 10px 24px;
+    color: #3d4451;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.product-submenu li a:hover {
+    background-color: #f8f9fa;
+    color: var(--yellow);
+}

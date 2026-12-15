@@ -195,11 +195,28 @@
             }
         </style>
 
-        <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.product') }}">
-                Products
+        <li class="product-dropdown">
+            <a class="menu-bottom-hover fw-500 black-text d-inline-flex align-items-center gap-1" href="javascript:void(0)">
+                Products <i class="fa-solid fa-angle-down product-arrow"></i>
             </a>
+            <ul class="product-submenu">
+                @foreach(\App\Models\Admin\Software\Software::where('status', 'active')->get() as $navSoftware)
+                    @php
+                        $navLabel = $navSoftware->short_name;
+                        if (preg_match('/^steps/i', $navLabel)) {
+                            $navLabel = preg_replace('/^steps\s*/i', 'steps', str_replace(' ', '', $navLabel));
+                        } elseif (preg_match('/^vat\s*bangla$/i', trim($navLabel))) {
+                            $navLabel = 'VATbangla';
+                        }
+                    @endphp
+                    <li><a href="{{ $navSoftware->software_slug ? route('home.software.single', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
+                    @if($loop->first)
+                        <li><a href="{{ url('/' . \App\Models\Admin\PageSlug::getSlug('cashboi.home', 'cashBoi')) }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
+                    @endif
+                @endforeach
+            </ul>
         </li>
+        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}">
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
                 Industry

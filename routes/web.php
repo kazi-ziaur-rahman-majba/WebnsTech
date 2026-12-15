@@ -53,15 +53,15 @@ use App\Http\Controllers\Admin\About\AboutDetailController;
 
 //Main Pages
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about-webns-technology-ltd', [HomeController::class, 'about'])->name('about');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('about', 'about-webns-technology-ltd'), [HomeController::class, 'about'])->name('about');
 Route::get('/about/team/detail', [HomeController::class, 'aboutSingleTeam'])->name('home.about.team.single');
 
 //Contact
-Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('contact', 'contact'), [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact.store');
 
 //Demo Request
-Route::get('/demo-request', [HomeController::class, 'demoRequest'])->name('demo.request');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('demo.request', 'demo-request'), [HomeController::class, 'demoRequest'])->name('demo.request');
 Route::post('/demo-request-message', [DemoRequestController::class, 'store'])->name('demo.request.store');
 
 //Subscribe Email
@@ -82,26 +82,25 @@ Route::get('/events/filter/{event_cat}', [HomeEventController::class, 'eventsCat
 Route::get('/events/cricket-form', [HomeEventController::class, 'eventsCricketForm'])->name('events.cricket.form');
 
 //Home Career Page
-Route::get('/career', [HomeCareerController::class, 'career'])->name('career');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('career', 'career'), [HomeCareerController::class, 'career'])->name('career');
 Route::get('/career/detail/{slug_job_title}', [HomeCareerController::class, 'jobPostDetail'])->name('career.detail');
 Route::get('/career/job/application/{slug_job_title}', [CareerJobApplicationController::class, 'create'])->name('career.job.application');
 Route::post('/career/job/application', [CareerJobApplicationController::class, 'store'])->name('career.job.application.store');
 
 //Home All Software Page
-Route::get('/softwares', [HomeProductController::class, 'index'])->name('home.product');
-Route::get('/software/detail/{software_slug}', [HomeProductController::class, 'softwareSingle'])->name('home.software.single');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('home.product', 'softwares'), [HomeProductController::class, 'index'])->name('home.product');
 
 //Home Service Page
-Route::get('/service', [HomeServiceController::class, 'index'])->name('home.service');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('home.service', 'service'), [HomeServiceController::class, 'index'])->name('home.service');
 Route::get('/service/detail', [HomeServiceController::class, 'serviceSingle'])->name('home.service.single');
 
 
 //Home Industries Page
-Route::get('/industries', [HomeIndustriesController::class, 'index'])->name('home.industries');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('home.industries', 'industries'), [HomeIndustriesController::class, 'index'])->name('home.industries');
 Route::get('/industries/detail', [HomeIndustriesController::class, 'industriesSingle'])->name('home.industries.single');
 
 //Home Blog Page
-Route::get('/blog', [HomeBlogController::class, 'blog'])->name('home.blog');
+Route::get('/' . \App\Models\Admin\PageSlug::getSlug('home.blog', 'blog'), [HomeBlogController::class, 'blog'])->name('home.blog');
 Route::get('/blog/{slug_title}', [HomeBlogController::class, 'blogSingle'])->name('blog.single');
 
 //Home Faq Pages
@@ -154,6 +153,8 @@ Route::middleware(['userBan'])->group(function () {
         // Header & Footer CMS
         Route::get('/admin/header-footer-cms', [HeaderFooterCmsController::class, 'index'])->name('admin.header-footer-cms.index');
         Route::put('/admin/header-footer-cms', [HeaderFooterCmsController::class, 'update'])->name('admin.header-footer-cms.update');
+        Route::get('/admin/page-slugs', [\App\Http\Controllers\Admin\PageSlugController::class, 'index'])->name('admin.page.slugs.index');
+        Route::post('/admin/page-slugs', [\App\Http\Controllers\Admin\PageSlugController::class, 'update'])->name('admin.page.slugs.update');
 
         //    Admin Middleware
         Route::middleware(['super_admin','admin','hr','content_manager','viewer'])->group(function () {
@@ -400,7 +401,7 @@ Route::middleware(['userBan'])->group(function () {
 
 
 
-Route::prefix('cashBoi')->name('cashboi.')->group(function () {
+Route::prefix(\App\Models\Admin\PageSlug::getSlug('cashboi.home', 'cashBoi'))->name('cashboi.')->group(function () {
     Route::redirect('/', '/cashBoi/home')->name('index');
     Route::get('/home', function () {
         \App\Models\CashboiHomeSection::ensureDefaults();
@@ -474,3 +475,5 @@ Route::any('/cashboi-cms/cms/api/public/{any}', function (\Illuminate\Http\Reque
 })->where('any', '.*');
 
 require __DIR__.'/auth.php';
+
+Route::get('/{software_slug}', [HomeProductController::class, 'softwareSingle'])->name('home.software.single');
