@@ -166,6 +166,22 @@
             </button>
             @include('webns.include.megamenu.software')
         </li>
+        <style>
+            @media screen and (min-width: 993px) {
+                .my-mega-menu .software-menu2 i {
+                    font-size: 12px;
+                    transition: transform 0.25s ease;
+                }
+                .my-mega-menu:hover .software-menu2 i {
+                    transform: rotate(180deg);
+                }
+                .my-mega-menu:hover #software-menu {
+                    display: block !important;
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                }
+            }
+        </style>
 
         <style>
             @media screen and (min-width: 993px) {
