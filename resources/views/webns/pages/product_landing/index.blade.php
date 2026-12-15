@@ -356,7 +356,7 @@
                     <div class="col-lg-4">
                         <h2 class="pl-title">Questions buyers ask</h2>
                         <p class="pl-subtitle mb-4">Quick answers about deployment, modules, migration, and support.</p>
-                        <div class="pl-feature-card" style="background: #f8fafc;">
+                        <div class="pl-feature-card p-3" style="background: #f8fafc;">
                             <h4>Need more details?</h4>
                             <p class="mb-3">Talk directly with our Dhaka team about your workflow and scope.</p>
                             <a href="{{ route('contact') }}" class="pl-btn-primary">
