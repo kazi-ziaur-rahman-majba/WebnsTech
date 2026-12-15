@@ -5,6 +5,40 @@
 @endsection
 
 @section('content')
+    <style>
+        .slide-item,
+        .sub-slide-item,
+        .side-menu__label,
+        .side-menu__item {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+        .slide-item.active,
+        .side-menu__item.active,
+        .side-menu__item.active .side-menu__label {
+            color: #f7941d !important;
+        }
+        .main-content .card-body,
+        .main-content .card-body label,
+        .main-content .card-body .form-label,
+        .main-content .card-body .form-control,
+        .main-content .card-body .form-select,
+        .main-content .card-body input,
+        .main-content .card-body textarea,
+        .main-content .card-body select,
+        .main-content .card-body h3,
+        .main-content .card-body h5,
+        .main-content .card-body span,
+        .main-content .card-header h3,
+        .main-content .card-header .card-title {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+        .main-content .card-body .form-control::placeholder {
+            color: #555555 !important;
+            opacity: 1 !important;
+        }
+    </style>
     @php
         $c = old('content', $section->content ?? []);
         $key = $section->section_key;
@@ -252,6 +286,27 @@
                         @include('admin.cashboi.home.card-row', ['idx' => '__index__', 'row' => [], 'rowLabel' => 'New Item'])
                     </template>
                 @endforeach
+                @if($key !== 'seo')
+                    <hr class="my-4">
+                    <h5 class="mb-3 fw-semibold">SEO</h5>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Meta Title</label>
+                            <input type="text"
+                                   name="content[meta_title]"
+                                   class="form-control"
+                                   value="{{ old('content.meta_title', $c['meta_title'] ?? '') }}"
+                                   placeholder="Enter meta title">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Meta Description</label>
+                            <textarea name="content[meta_description]"
+                                      rows="3"
+                                      class="form-control"
+                                      placeholder="Enter meta description">{{ old('content.meta_description', $c['meta_description'] ?? '') }}</textarea>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <div class="card-footer text-end">

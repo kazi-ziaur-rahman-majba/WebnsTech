@@ -1,8 +1,10 @@
 <div class="card border shadow-none mb-3 repeater-row">
     <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center">
         <span class="fw-semibold text-dark small">{{ $rowLabel }}</span>
-        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 remove-repeater-row">
-            <i class="fa fa-trash me-1"></i> Remove
+        <button type="button"
+                class="btn btn-sm btn-outline-danger rounded-2 fw-medium d-inline-flex align-items-center gap-1 remove-repeater-row"
+                style="padding: 0.375rem 0.875rem; font-size: 0.8125rem;">
+            <i class="fa fa-trash"></i> Remove
         </button>
     </div>
     <div class="card-body p-3">
