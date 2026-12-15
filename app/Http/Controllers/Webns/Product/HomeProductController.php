@@ -24,4 +24,18 @@ class HomeProductController extends Controller
             'software' => $software,
         ]);
     }
+
+    public function productLanding($software_slug)
+    {
+        $software = Software::where('software_slug', $software_slug)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        $allSoftwares = Software::where('status', 'active')->get();
+
+        return view('webns.pages.product_landing.index', [
+            'software' => $software,
+            'allSoftwares' => $allSoftwares,
+        ]);
+    }
 }

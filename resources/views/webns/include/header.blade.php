@@ -180,6 +180,15 @@
                     opacity: 1 !important;
                     visibility: visible !important;
                 }
+                #software-menu::before {
+                    content: "";
+                    position: absolute;
+                    top: -40px;
+                    left: 0;
+                    right: 0;
+                    height: 40px;
+                    background: transparent;
+                }
             }
         </style>
 
@@ -225,14 +234,14 @@
                             $navLabel = 'VATbangla';
                         }
                     @endphp
-                    <li><a href="{{ $navSoftware->software_slug ? route('home.software.single', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
+                    <li><a href="{{ $navSoftware->software_slug ? route('home.product.landing', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
                     @if($loop->first)
                         <li><a href="{{ url('/' . \App\Models\Admin\PageSlug::getSlug('cashboi.home', 'cashBoi')) }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
                     @endif
                 @endforeach
             </ul>
         </li>
-        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}">
+        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.2">
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
                 Industry

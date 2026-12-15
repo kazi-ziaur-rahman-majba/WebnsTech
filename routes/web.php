@@ -476,4 +476,5 @@ Route::any('/cashboi-cms/cms/api/public/{any}', function (\Illuminate\Http\Reque
 
 require __DIR__.'/auth.php';
 
+Route::get('/product/{software_slug}', [HomeProductController::class, 'productLanding'])->name('home.product.landing');
 Route::get('/{software_slug}', [HomeProductController::class, 'softwareSingle'])->name('home.software.single');
