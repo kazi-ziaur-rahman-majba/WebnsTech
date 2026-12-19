@@ -1,15 +1,19 @@
 {
-  "_chevron-down-rn_34BOc.js": {
-    "file": "assets/chevron-down-rn_34BOc.js",
+  "_chevron-down-avJKzcF1.js": {
+    "file": "assets/chevron-down-avJKzcF1.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
   },
-  "_clock-qZLRYwRF.js": {
-    "file": "assets/clock-qZLRYwRF.js",
+  "_clock-fa7Suc9Z.js": {
+    "file": "assets/clock-fa7Suc9Z.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
+  },
+  "public/assets/cashboi web blog-03.svg": {
+    "file": "assets/cashboi web blog-03-VXRIN8Oh.svg",
+    "src": "public/assets/cashboi web blog-03.svg"
   },
   "resources/css/app.css": {
     "file": "assets/app-9KMKaMp2.css",
@@ -17,7 +21,7 @@
     "src": "resources/css/app.css"
   },
   "resources/js/Pages/About/Index.jsx": {
-    "file": "assets/Index-v1SznlET.js",
+    "file": "assets/Index-jO81bhYJ.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -25,7 +29,7 @@
     "src": "resources/js/Pages/About/Index.jsx"
   },
   "resources/js/Pages/About/TeamDetail.jsx": {
-    "file": "assets/TeamDetail-wbw8eId9.js",
+    "file": "assets/TeamDetail-B_GP34kR.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -33,7 +37,7 @@
     "src": "resources/js/Pages/About/TeamDetail.jsx"
   },
   "resources/js/Pages/Blog/Index.jsx": {
-    "file": "assets/Index-hW9VGLoW.js",
+    "file": "assets/Index-1eMs7D0I.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -41,7 +45,7 @@
     "src": "resources/js/Pages/Blog/Index.jsx"
   },
   "resources/js/Pages/Career/Application.jsx": {
-    "file": "assets/Application-3EFicTuA.js",
+    "file": "assets/Application--d-Sqo1k.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -49,7 +53,7 @@
     "src": "resources/js/Pages/Career/Application.jsx"
   },
   "resources/js/Pages/Career/Detail.jsx": {
-    "file": "assets/Detail-PA3p9-3D.js",
+    "file": "assets/Detail-GcDTmiU5.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -57,7 +61,7 @@
     "src": "resources/js/Pages/Career/Detail.jsx"
   },
   "resources/js/Pages/Career/Index.jsx": {
-    "file": "assets/Index-JdMhZfP9.js",
+    "file": "assets/Index-YUAS24DZ.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -65,7 +69,7 @@
     "src": "resources/js/Pages/Career/Index.jsx"
   },
   "resources/js/Pages/CashBoi/Blog.jsx": {
-    "file": "assets/Blog-ANdNbFUf.js",
+    "file": "assets/Blog-xTrxDFsf.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -73,16 +77,16 @@
     "src": "resources/js/Pages/CashBoi/Blog.jsx"
   },
   "resources/js/Pages/CashBoi/BlogPost.jsx": {
-    "file": "assets/BlogPost-SQ4Tvd-G.js",
+    "file": "assets/BlogPost-ZIaqmZNI.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-qZLRYwRF.js"
+      "_clock-fa7Suc9Z.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/BlogPost.jsx"
   },
   "resources/js/Pages/CashBoi/Business.jsx": {
-    "file": "assets/Business-PkHIIhee.js",
+    "file": "assets/Business-c4V1U1fM.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -90,34 +94,34 @@
     "src": "resources/js/Pages/CashBoi/Business.jsx"
   },
   "resources/js/Pages/CashBoi/Contact.jsx": {
-    "file": "assets/Contact-XCwc48tW.js",
+    "file": "assets/Contact-j7BZflwc.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-qZLRYwRF.js"
+      "_clock-fa7Suc9Z.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Contact.jsx"
   },
   "resources/js/Pages/CashBoi/Home.jsx": {
-    "file": "assets/Home-8TjElIcg.js",
+    "file": "assets/Home-rCkh3kLF.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_chevron-down-rn_34BOc.js"
+      "_chevron-down-avJKzcF1.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Home.jsx"
   },
   "resources/js/Pages/CashBoi/Personal.jsx": {
-    "file": "assets/Personal-i09RV8pk.js",
+    "file": "assets/Personal-j8UVG5Ct.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_chevron-down-rn_34BOc.js"
+      "_chevron-down-avJKzcF1.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Personal.jsx"
   },
   "resources/js/Pages/CashBoi/PricingPage.jsx": {
-    "file": "assets/PricingPage-7zWcpyMN.js",
+    "file": "assets/PricingPage-o05akIpK.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -125,7 +129,7 @@
     "src": "resources/js/Pages/CashBoi/PricingPage.jsx"
   },
   "resources/js/Pages/Contact/Index.jsx": {
-    "file": "assets/Index-sELB19na.js",
+    "file": "assets/Index-6ZlTgcqK.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -133,7 +137,7 @@
     "src": "resources/js/Pages/Contact/Index.jsx"
   },
   "resources/js/Pages/DemoRequest/Index.jsx": {
-    "file": "assets/Index-5mKUny0d.js",
+    "file": "assets/Index-GWwQHSM8.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -141,7 +145,7 @@
     "src": "resources/js/Pages/DemoRequest/Index.jsx"
   },
   "resources/js/Pages/Error/NotFound.jsx": {
-    "file": "assets/NotFound-0SWayjI_.js",
+    "file": "assets/NotFound-Kz6ZOKVx.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -149,7 +153,7 @@
     "src": "resources/js/Pages/Error/NotFound.jsx"
   },
   "resources/js/Pages/Home/Index.jsx": {
-    "file": "assets/Index-S-TjMs51.js",
+    "file": "assets/Index-uifp5dZ_.js",
     "imports": [
       "resources/js/inertia.jsx",
       "resources/js/Pages/Home/Sections/HeroSection.jsx",
@@ -159,7 +163,7 @@
     "src": "resources/js/Pages/Home/Index.jsx"
   },
   "resources/js/Pages/Home/Sections/HeroSection.jsx": {
-    "file": "assets/HeroSection-9FLG4NWi.js",
+    "file": "assets/HeroSection-5Ww9oImi.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -167,7 +171,7 @@
     "src": "resources/js/Pages/Home/Sections/HeroSection.jsx"
   },
   "resources/js/Pages/Home/Sections/ProductLogos.jsx": {
-    "file": "assets/ProductLogos-HrYDpIUN.js",
+    "file": "assets/ProductLogos-DkTc7IWd.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -175,7 +179,7 @@
     "src": "resources/js/Pages/Home/Sections/ProductLogos.jsx"
   },
   "resources/js/Pages/PressRelease/Detail.jsx": {
-    "file": "assets/Detail-8OddEAgP.js",
+    "file": "assets/Detail-kGXDPxCf.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -183,7 +187,7 @@
     "src": "resources/js/Pages/PressRelease/Detail.jsx"
   },
   "resources/js/Pages/PressRelease/Index.jsx": {
-    "file": "assets/Index-D3yIQ7AX.js",
+    "file": "assets/Index-7rOZRe8A.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -191,7 +195,7 @@
     "src": "resources/js/Pages/PressRelease/Index.jsx"
   },
   "resources/js/Pages/Product/Detail.jsx": {
-    "file": "assets/Detail-0FLeGxCx.js",
+    "file": "assets/Detail-IYpV8nJY.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -199,7 +203,7 @@
     "src": "resources/js/Pages/Product/Detail.jsx"
   },
   "resources/js/Pages/Product/Index.jsx": {
-    "file": "assets/Index-vOOGY7Rr.js",
+    "file": "assets/Index-C1M5XcqW.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -207,7 +211,7 @@
     "src": "resources/js/Pages/Product/Index.jsx"
   },
   "resources/js/Pages/Sitemap/Index.jsx": {
-    "file": "assets/Index-R_7ndWo2.js",
+    "file": "assets/Index-coJqpVfh.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -215,7 +219,7 @@
     "src": "resources/js/Pages/Sitemap/Index.jsx"
   },
   "resources/js/Pages/Support/Index.jsx": {
-    "file": "assets/Index-4mEoVSbr.js",
+    "file": "assets/Index-PjeNv73b.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -223,7 +227,7 @@
     "src": "resources/js/Pages/Support/Index.jsx"
   },
   "resources/js/Pages/Terms/Cookies.jsx": {
-    "file": "assets/Cookies-HumW-yT2.js",
+    "file": "assets/Cookies-T-4u3HRE.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -231,7 +235,7 @@
     "src": "resources/js/Pages/Terms/Cookies.jsx"
   },
   "resources/js/Pages/Terms/Privacy.jsx": {
-    "file": "assets/Privacy-G0GXy3Zg.js",
+    "file": "assets/Privacy-_0Ug1GPj.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -239,7 +243,7 @@
     "src": "resources/js/Pages/Terms/Privacy.jsx"
   },
   "resources/js/Pages/Terms/Terms.jsx": {
-    "file": "assets/Terms-8QhgJMcD.js",
+    "file": "assets/Terms-CNxZTzFc.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -247,7 +251,7 @@
     "src": "resources/js/Pages/Terms/Terms.jsx"
   },
   "resources/js/Pages/Tools/Detail.jsx": {
-    "file": "assets/Detail-wwZ0s5TJ.js",
+    "file": "assets/Detail-G50mljlu.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -255,7 +259,7 @@
     "src": "resources/js/Pages/Tools/Detail.jsx"
   },
   "resources/js/Pages/Tools/Index.jsx": {
-    "file": "assets/Index-MiJvK1Cz.js",
+    "file": "assets/Index-i7oRKYpq.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -268,8 +272,11 @@
     "src": "resources/js/app.js"
   },
   "resources/js/inertia.jsx": {
+    "assets": [
+      "assets/cashboi web blog-03-VXRIN8Oh.svg"
+    ],
     "css": [
-      "assets/inertia-b9xaNsSN.css"
+      "assets/inertia-MygFfePQ.css"
     ],
     "dynamicImports": [
       "resources/js/Pages/About/Index.jsx",
@@ -303,7 +310,7 @@
       "resources/js/Pages/Tools/Detail.jsx",
       "resources/js/Pages/Tools/Index.jsx"
     ],
-    "file": "assets/inertia-uqfta4Ub.js",
+    "file": "assets/inertia-wP3SfBxe.js",
     "isEntry": true,
     "src": "resources/js/inertia.jsx"
   }
