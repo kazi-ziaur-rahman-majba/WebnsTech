@@ -131,6 +131,7 @@
     }
 </style>
 
+<link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=2.3">
 <nav id="nav" class="nav scrolled">
     <i class="uil uil-bars navOpenBtn"></i>
     {{--    Logo--}}
@@ -221,25 +222,8 @@
         </style>
 
         <li class="product-dropdown">
-            <a class="menu-bottom-hover fw-500 black-text d-inline-flex align-items-center gap-1" href="javascript:void(0)">
-                Products <i class="fa-solid fa-angle-down product-arrow"></i>
-            </a>
-            <ul class="product-submenu">
-                @foreach($navProducts as $navSoftware)
-                    @php
-                        $navLabel = $navSoftware->short_name;
-                        if (preg_match('/^steps/i', $navLabel)) {
-                            $navLabel = preg_replace('/^steps\s*/i', 'steps', str_replace(' ', '', $navLabel));
-                        } elseif (preg_match('/^vat\s*bangla$/i', trim($navLabel))) {
-                            $navLabel = 'VATbangla';
-                        }
-                    @endphp
-                    <li><a href="{{ $navSoftware->software_slug ? route('home.product.landing', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
-                @endforeach
-                <li><a href="{{ route('cashboi.index') }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
-            </ul>
+            @include('webns.include.megamenu.products')
         </li>
-        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.3">
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
                 Industry
