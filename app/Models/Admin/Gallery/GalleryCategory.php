@@ -11,12 +11,18 @@ class GalleryCategory extends Model
 {
     use HasFactory;
 
-    private static $gallery_category, $gallery_categories, $galleryCategory, $gallery;
+    private static $gallery_category;
+
+    private static $gallery_categories;
+
+    private static $galleryCategory;
+
+    private static $gallery;
 
     public static function createGalleryCategory($request)
     {
         try {
-            self::$gallery_category       = new GalleryCategory();
+            self::$gallery_category = new GalleryCategory();
             self::saveBasicInfo(self::$gallery_category, $request);
             self::$gallery_category->save();
         } catch (ModelNotFoundException $e) {
@@ -42,11 +48,10 @@ class GalleryCategory extends Model
             self::$gallery_category = GalleryCategory::find($id);
 
             // Delete related gallery
-//            self::$gallery_category->gallery()->delete();
+            //            self::$gallery_category->gallery()->delete();
             foreach (self::$gallery_category->gallery as $gallery) {
                 // Delete images from storage
-                if (file_exists($gallery->image))
-                {
+                if (file_exists($gallery->image)) {
                     unlink($gallery->image);
                 }
                 // Delete gallery
@@ -62,32 +67,31 @@ class GalleryCategory extends Model
     public static function boot()
     {
         parent::boot();
-        self::creating(function($gallery_category){
+        self::creating(function ($gallery_category) {
             $gallery_category->gallery_cat = Str::slug($gallery_category->name, '-');
         });
-        self::updating(function($gallery_category){
+        self::updating(function ($gallery_category) {
             $gallery_category->gallery_cat = Str::slug($gallery_category->name, '-');
         });
     }
 
     private static function saveBasicInfo($gallery_category, $request)
     {
-        self::$gallery_category->name     = $request->name;
+        self::$gallery_category->name = $request->name;
     }
 
-//    public function galleries()
-//    {
-//        return $this->belongsToMany(Gallery::class);
-//    }
+    //    public function galleries()
+    //    {
+    //        return $this->hasMany(Gallery::class);
+    //    }
 
     public function galleries()
     {
-        return $this->belongsToMany(Gallery::class);
+        return $this->hasMany(Gallery::class);
     }
 
     public function gallery()
     {
         return $this->hasMany(Gallery::class);
     }
-
 }

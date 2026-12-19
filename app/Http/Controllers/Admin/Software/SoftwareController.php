@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin\Software;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\PageSeo;
 use App\Models\Admin\Software\Software;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Crypt;
 
 class SoftwareController extends Controller
 {
@@ -18,11 +18,11 @@ class SoftwareController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['software_all']['softwares']['software_manage']) && $permissionData['software_all']['softwares']['software_manage'] == 'software_manage'){
-                return view('admin.software.manage',[
+            if ($permissionData && isset($permissionData['software_all']['softwares']['software_manage']) && $permissionData['software_all']['softwares']['software_manage'] == 'software_manage') {
+                return view('admin.software.manage', [
                     'software' => Software::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -37,9 +37,9 @@ class SoftwareController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['software_all']['softwares']['software_create']) && $permissionData['software_all']['softwares']['software_create'] == 'software_create'){
+            if ($permissionData && isset($permissionData['software_all']['softwares']['software_create']) && $permissionData['software_all']['softwares']['software_create'] == 'software_create') {
                 return view('admin.software.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -53,7 +53,10 @@ class SoftwareController extends Controller
     public function store(Request $request)
     {
         try {
+            $request->validate(PageSeo::FIELD_RULES);
             $this->software = Software::createSoftware($request);
+            PageSeo::saveFor(PageSeo::softwareKey($this->software->software_slug), $this->software->name, $request->meta_title, $request->meta_description);
+
             return back()->with('message', 'Software saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -67,7 +70,7 @@ class SoftwareController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['software_all']['softwares']['software_detail']) && $permissionData['software_all']['softwares']['software_detail'] == 'software_detail'){
+            if ($permissionData && isset($permissionData['software_all']['softwares']['software_detail']) && $permissionData['software_all']['softwares']['software_detail'] == 'software_detail') {
                 $software = Software::where('software_slug', $software_slug)->first();
 
                 if ($software) {
@@ -77,7 +80,7 @@ class SoftwareController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -92,17 +95,18 @@ class SoftwareController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit'){
+            if ($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit') {
                 $software = Software::where('software_slug', $software_slug)->first();
 
                 if ($software) {
                     return view('admin.software.edit', [
-                        'software'       => $software,
+                        'software' => $software,
+                        'seo' => PageSeo::forKey(PageSeo::softwareKey($software->software_slug)),
                     ]);
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -116,8 +120,14 @@ class SoftwareController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-            Software::updateSoftware($request, $id);
-            return redirect('/admin/software')->with('message','Software update successfully.');
+            $request->validate(PageSeo::FIELD_RULES);
+            $oldSlug = Software::findOrFail($id)->software_slug;
+            $software = Software::updateSoftware($request, $id);
+            // The slug follows the name, so keep the SEO entry on the page's current URL.
+            PageSeo::rekey(PageSeo::softwareKey($oldSlug), PageSeo::softwareKey($software->software_slug));
+            PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
+
+            return redirect('/admin/software')->with('message', 'Software update successfully.');
 
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -131,17 +141,15 @@ class SoftwareController extends Controller
     public function changeSoftwareStatus($id)
     {
         try {
-            $software = Software::select('status')->where('id',$id)->first();
-            if($software->status == 'active')
-            {
+            $software = Software::select('status')->where('id', $id)->first();
+            if ($software->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($software->status == 'inActive')
-            {
+            } elseif ($software->status == 'inActive') {
                 $status = 'active';
             }
-            Software::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected software status changed successfully.');
+            Software::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected software status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -153,17 +161,15 @@ class SoftwareController extends Controller
     public function changePopularSoftwareStatus($id)
     {
         try {
-            $popular_software = Software::select('popular_status')->where('id',$id)->first();
-            if($popular_software->popular_status == 'active')
-            {
+            $popular_software = Software::select('popular_status')->where('id', $id)->first();
+            if ($popular_software->popular_status == 'active') {
                 $popular_status = 'inActive';
-            }
-            elseif($popular_software->popular_status == 'inActive')
-            {
+            } elseif ($popular_software->popular_status == 'inActive') {
                 $popular_status = 'active';
             }
-            Software::where('id',$id)->update(['popular_status' => $popular_status ]);
-            return back()->with('message','Selected popular software status changed successfully.');
+            Software::where('id', $id)->update(['popular_status' => $popular_status]);
+
+            return back()->with('message', 'Selected popular software status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -175,8 +181,11 @@ class SoftwareController extends Controller
     public function destroy(string $id)
     {
         try {
+            $software = Software::findOrFail($id);
+            PageSeo::where('route_name', PageSeo::softwareKey($software->software_slug))->delete();
             Software::deleteSoftware($id);
-            return redirect('/admin/software')->with('message','Software delete successfully.');
+
+            return redirect('/admin/software')->with('message', 'Software delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('pop_multiples')) {
+        if (! Schema::hasTable('pop_multiples')) {
             Schema::create('pop_multiples', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('pop_category_id');

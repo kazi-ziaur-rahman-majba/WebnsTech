@@ -1,4 +1,7 @@
 <!-- Footer-->
+@php
+    $cms = $cms ?? \App\Models\Admin\HeaderFooterCms::getSettings();
+@endphp
 <footer class="bg-white border-width-1 border-f5 block-footer-1"  style="overflow: hidden;">
 
     <div class="container ">
@@ -11,17 +14,16 @@
 
                     <div class="widget footer-logo">
                         <a href="{{ route('home') }}">
-                            <img src="{{asset('/')}}company/images/footer/images/webns-logo.png" alt="Image" class="footer-logo " height="65">
+                            <img src="{{ asset($cms->footer_logo ?: 'company/images/footer/images/webns-logo.png') }}" alt="Image" class="footer-logo " height="65">
                         </a>
                     </div>
                     <div class="lh-2 footer-contact">
                         <p class="fs-6 text-color">
-                            <div class="fw-bolder black-text" style="font-size: 28px;">Contact Us</div>
-                            Contact: +88 01988-000800-01
+                            <div class="fw-bolder black-text" style="font-size: 28px;">{{ $cms->footer_contact_title ?: 'Contact Us' }}</div>
+                            Contact: {{ $cms->footer_phone ?: '+88 01988-000800-01' }}
                             <br>
                             Address:
-                            69/1, Chandrashila Suvastu Tower, Suite #7-B, 
-                            Panthapath, Dhaka-1205.
+                            {{ $cms->footer_address ?: '69/1, Chandrashila Suvastu Tower, Suite #7-B, Panthapath, Dhaka-1205.' }}
                         </p>
                     </div>
 
@@ -133,8 +135,8 @@
 
                         <div class="col-lg-6 col-md-12 col-sm-12">
                             <div class="footer-subscribe">
-                                <p class="fw-bolder black-text" style="font-size: 16px;">Subscribe</p>
-                                <p class="fw-400 text-color" style="font-size: 14px;"><strong>Subscribe</strong> to our newsletter for essential news, exclusive offers, and insider insights!</p>
+                                <p class="fw-bolder black-text" style="font-size: 16px;">{{ $cms->footer_subscribe_title ?: 'Subscribe' }}</p>
+                                <p class="fw-400 text-color" style="font-size: 14px;">{!! $cms->footer_subscribe_subtitle ?: '<strong>Subscribe</strong> to our newsletter for essential news, exclusive offers, and insider insights!' !!}</p>
                                 <form class="subscription" action="{{ route('subscribe.email.store') }}" method="post">
                                     @csrf
                                     @method('POST')
@@ -151,11 +153,11 @@
                                     <x-input-error :messages="$errors->get('email')" class="mt-2 text-decoration-none" />
                                 </form>
                                 <div class="">
-                                    <a href="https://nbr.gov.bd/nbr-enlisted/eng" target="_blank">
-                                        <img class="img-fluid px-1" src="{{ asset('/') }}company/images/footer/images/national_board_of_revenue_bangladesh_webns_technology_ltd.png" alt="national_board_of_revenue_bangladesh_webns_technology_ltd" style="height: 60px; width: auto;">
+                                    <a href="{{ $cms->footer_nbr_url ?: 'https://nbr.gov.bd/nbr-enlisted/eng' }}" target="_blank">
+                                        <img class="img-fluid px-1" src="{{ asset($cms->footer_nbr_logo ?: 'company/images/footer/images/national_board_of_revenue_bangladesh_webns_technology_ltd.png') }}" alt="national_board_of_revenue_bangladesh_webns_technology_ltd" style="height: 60px; width: auto;">
                                     </a>
-                                    <a href="https://basis.org.bd/company-profile/19-05-1023" target="_blank">
-                                        <img class="img-fluid px-1" src="{{ asset('/') }}company/images/footer/images/Basis.png" alt="Basis Logo" style="height: 60px; width: auto;">
+                                    <a href="{{ $cms->footer_basis_url ?: 'https://basis.org.bd/company-profile/19-05-1023' }}" target="_blank">
+                                        <img class="img-fluid px-1" src="{{ asset($cms->footer_basis_logo ?: 'company/images/footer/images/Basis.png') }}" alt="Basis Logo" style="height: 60px; width: auto;">
                                     </a>
                                 </div>
                             </div>
@@ -186,8 +188,9 @@
                                 <div class="row align-items-center">
 
                                     <ul id="top-social" class="justify-content-center justify-content-lg-end">
+                                            @if(!empty($cms->linkedin_url))
                                             <li>
-                                                <a href="https://www.linkedin.com/company/webns-tech/mycompany/" target="_blank" class="h-bg-linkedin">
+                                                <a href="{{ $cms->linkedin_url }}" target="_blank" class="h-bg-linkedin">
                                                     <span class="ts-icon">
                                                         <i class="fa-brands fa-linkedin-in"></i>
                                                     </span>
@@ -196,6 +199,7 @@
                                                     </span>
                                                 </a>
                                             </li>
+                                            @endif
 
                                         <style>
                                             footer #top-social .ts-icon i{
@@ -206,8 +210,9 @@
                                             }
                                         </style>
 
+                                            @if(!empty($cms->facebook_url))
                                             <li>
-                                                <a href="https://www.facebook.com/WebnsTechnologyLtd" target="_blank" class="h-bg-facebook">
+                                                <a href="{{ $cms->facebook_url }}" target="_blank" class="h-bg-facebook">
                                                     <span class="ts-icon">
                                                         <i class="fa-brands fa-facebook-f"></i>
                                                     </span>
@@ -216,18 +221,11 @@
                                                     </span>
                                                 </a>
                                             </li>
-{{--                                            <li>--}}
-{{--                                                <a href="#" target="_blank" class="h-bg-instagram">--}}
-{{--                                                    <span class="ts-icon">--}}
-{{--                                                        <i class="fa-brands fa-instagram"></i>--}}
-{{--                                                    </span>--}}
-{{--                                                    <span class="ts-text">--}}
-{{--                                                        Instagram--}}
-{{--                                                    </span>--}}
-{{--                                                </a>--}}
-{{--                                            </li>--}}
+                                            @endif
+
+                                        @if(!empty($cms->youtube_url))
                                         <li>
-                                            <a href="https://www.youtube.com/@webnstechnologyltd" target="_blank" class="h-bg-youtube">
+                                            <a href="{{ $cms->youtube_url }}" target="_blank" class="h-bg-youtube">
                                                 <span class="ts-icon">
                                                     <i class="fa-brands fa-youtube" style="font-size: 18px;"></i>
                                                 </span>
@@ -236,8 +234,10 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        @endif
+                                        @if(!empty($cms->pinterest_url))
                                         <li>
-                                            <a href="https://www.pinterest.com/webnstechnologyltd" target="_blank" class="h-bg-pinterest">
+                                            <a href="{{ $cms->pinterest_url }}" target="_blank" class="h-bg-pinterest">
                                                 <span class="ts-icon">
                                                     <i class="fa-brands fa-pinterest-p" style="font-size: 18px;"></i>
                                                 </span>
@@ -246,8 +246,10 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        @endif
+                                            @if(!empty($cms->twitter_url))
                                             <li>
-                                                <a href="https://twitter.com/WEBNSTechnology" target="_blank" class="h-bg-x-twitter">
+                                                <a href="{{ $cms->twitter_url }}" target="_blank" class="h-bg-x-twitter">
                                                     <span class="ts-icon">
                                                         <i class="fa-brands fa-x-twitter"></i>
                                                     </span>
@@ -256,19 +258,11 @@
                                                     </span>
                                                 </a>
                                             </li>
-{{--                                            <li>--}}
-{{--                                                <a href="#" target="_blank" class="h-bg-reddit">--}}
-{{--                                                    <span class="ts-icon">--}}
-{{--                                                        <i class="fa-brands fa-reddit"></i>--}}
-{{--                                                    </span>--}}
-{{--                                                    <span class="ts-text">--}}
-{{--                                                        Reddit--}}
-{{--                                                    </span>--}}
-{{--                                                </a>--}}
-{{--                                            </li>--}}
+                                            @endif
 
+                                        @if(!empty($cms->quora_url))
                                         <li>
-                                            <a href="https://webnstechnologyltdsspace.quora.com" target="_blank" class="h-bg-quora">
+                                            <a href="{{ $cms->quora_url }}" target="_blank" class="h-bg-quora">
                                                     <span class="ts-icon">
                                                         <i class="fa-brands fa-quora"></i>
                                                     </span>
@@ -277,6 +271,7 @@
                                                     </span>
                                             </a>
                                         </li>
+                                        @endif
 
 
                                         <style>
@@ -301,7 +296,7 @@
                 </div>
 
                 <div class="col-md-4 order-md-2 text-center footer-copyright text-md-center text-color">
-                    &copy; 2024 All Rights Reserved by <br> WEBNS Technology Ltd.
+                    {!! $cms->footer_copyright ?: '&copy; 2024 All Rights Reserved by <br> WEBNS Technology Ltd.' !!}
                 </div>
 
                 <div class="col-md-4 order-md-3" style="font-size: 16px;">

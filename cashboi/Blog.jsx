@@ -1,0 +1,70 @@
+import { useEffect, useMemo, useState } from 'react';
+import { publicApi, withFallback } from '../api';
+import { FALLBACK_BLOG } from '../data/fallbackContent';
+import BlogCard from '../components/BlogCard';
+import Seo from '../components/Seo';
+
+export default function Blog() {
+  const [data, setData] = useState(FALLBACK_BLOG);
+  const [activeCategory, setActiveCategory] = useState('সব');
+
+  useEffect(() => {
+    withFallback(() => publicApi.blog(), FALLBACK_BLOG).then(setData);
+  }, []);
+
+  const filteredPosts = useMemo(() => {
+    if (!data?.posts) return [];
+    if (activeCategory === 'সব') return data.posts;
+    return data.posts.filter((p) => p.category?.name === activeCategory);
+  }, [data, activeCategory]);
+
+  const { hero, categories } = data;
+
+  return (
+    <div>
+      <Seo
+        title="ব্লগ"
+        description="হিসাব-নিকাশ, ব্যবসা পরিচালনা ও আর্থিক ব্যবস্থাপনা নিয়ে ক্যাশবইয়ের ব্লগ পড়ুন।"
+        path="/blog"
+      />
+      {hero && (
+        <div className="page-hero" style={{ background: 'linear-gradient(135deg,#0a3d5c 0%,var(--teal) 100%)' }}>
+          <h1>{hero.title}</h1>
+          <p>{hero.subtitle}</p>
+        </div>
+      )}
+
+      <div className="section">
+        <div className="section-inner">
+          <div className="blog-filter-bar">
+            <button
+              className={`blog-filter-btn ${activeCategory === 'সব' ? 'active' : ''}`}
+              onClick={() => setActiveCategory('সব')}
+            >
+              সব
+            </button>
+            {categories?.map((c) => (
+              <button
+                key={c.id}
+                className={`blog-filter-btn ${activeCategory === c.name ? 'active' : ''}`}
+                onClick={() => setActiveCategory(c.name)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          {filteredPosts.length === 0 ? (
+            <div className="empty-state">এই ক্যাটাগরিতে এখনো কোনো পোস্ট নেই।</div>
+          ) : (
+            <div className="blog-grid">
+              {filteredPosts.map((p) => (
+                <BlogCard key={p.id} post={p} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

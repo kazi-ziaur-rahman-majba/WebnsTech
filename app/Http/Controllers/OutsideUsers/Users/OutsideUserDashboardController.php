@@ -4,7 +4,6 @@ namespace App\Http\Controllers\OutsideUsers\Users;
 
 use App\Http\Controllers\Controller;
 use App\Models\OutsideUsers\OutsideUser;
-use Illuminate\Http\Request;
 use Session;
 
 class OutsideUserDashboardController extends Controller
@@ -20,7 +19,7 @@ class OutsideUserDashboardController extends Controller
             if ($outside_user) {
                 return view('outside_users.dashboard.dashboard.dashboard', [
                     'outside_user' => $outside_user,
-                ],compact('outside_user'));
+                ], compact('outside_user'));
             } else {
                 // Handle case where user is not found
                 return redirect()->route('outsider.login')->with('message', 'User not found.');
@@ -31,5 +30,4 @@ class OutsideUserDashboardController extends Controller
         }
 
     }
-
 }

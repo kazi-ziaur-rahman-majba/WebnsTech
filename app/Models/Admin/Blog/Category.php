@@ -11,12 +11,14 @@ class Category extends Model
 {
     use HasFactory;
 
-    private static $category, $categories;
+    private static $category;
+
+    private static $categories;
 
     public static function createCategory($request)
     {
         try {
-            self::$category       = new Category();
+            self::$category = new Category();
             self::saveBasicInfo(self::$category, $request);
             self::$category->save();
         } catch (ModelNotFoundException $e) {
@@ -49,27 +51,26 @@ class Category extends Model
     public static function boot()
     {
         parent::boot();
-        self::creating(function($category){
+        self::creating(function ($category) {
             $category->category_slug = Str::slug($category->name, '-');
         });
-        self::updating(function($category){
+        self::updating(function ($category) {
             $category->category_slug = Str::slug($category->name, '-');
         });
     }
 
     private static function saveBasicInfo($category, $request)
     {
-        self::$category->name                   = $request->name;
+        self::$category->name = $request->name;
     }
 
     public function blogs()
     {
-        return $this->belongsToMany(Blog::class);
+        return $this->hasMany(Blog::class);
     }
 
     public function blogCategories()
     {
-        return $this->belongsToMany(Blog::class);
+        return $this->hasMany(Blog::class);
     }
-
 }

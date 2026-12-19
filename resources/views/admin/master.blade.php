@@ -17,6 +17,71 @@
 
     @include('admin.include.css')
 
+    <style>
+        .slide-item,
+        .sub-slide-item,
+        .side-menu__label,
+        .side-menu__item {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+        .slide-item.active,
+        .side-menu__item.active,
+        .side-menu__item.active .side-menu__label {
+            color: #f7941d !important;
+        }
+        .card-body,
+        .card-body label,
+        .card-body .form-label,
+        .card-body .form-control,
+        .card-body .form-select,
+        .card-body input,
+        .card-body textarea,
+        .card-body select,
+        .card-body h3,
+        .card-body h5,
+        .card-header h3,
+        .card-header .card-title {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+        .card-body .form-control::placeholder {
+            color: #555555 !important;
+            opacity: 1 !important;
+        }
+        /* Compact form & card spacing across admin panel */
+        .main-content .card {
+            margin-bottom: 1rem !important;
+        }
+        .main-content .card-header,
+        .main-content .card-footer {
+            padding: 0.75rem 1.25rem !important;
+        }
+        .main-content .card-body {
+            padding: 1rem 1.25rem !important;
+        }
+        .main-content .card-body .form-group,
+        .main-content .card-body .mb-3,
+        .main-content .card-body .mb-4 {
+            margin-bottom: 0.75rem !important;
+        }
+        .main-content .card-body .form-label,
+        .main-content .card-body label {
+            margin-bottom: 0.25rem !important;
+        }
+        .main-content .card-body .row.g-3,
+        .main-content .card-body .row.g-4 {
+            --bs-gutter-y: 0.75rem !important;
+            --bs-gutter-x: 0.75rem !important;
+        }
+        .main-content .card-body hr {
+            margin: 1rem 0 !important;
+        }
+        .main-content,
+        .app-content {
+            padding-bottom: 5.5rem !important;
+        }
+    </style>
 </head>
 <body class="ltr app sidebar-mini">
 
@@ -41,7 +106,7 @@
 
         <!--app-content open-->
         <div class="app-content main-content mt-0">
-            <div class="side-app">
+            <div class="side-app" style="padding-top: 10px;">
 
                 <!-- CONTAINER -->
                 @yield('content')

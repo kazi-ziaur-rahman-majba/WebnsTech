@@ -5,158 +5,119 @@ namespace App\Http\Controllers\Admin\Client;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Client\Client;
 use App\Models\Admin\Client\ClientCategory;
-use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class ClientController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function (Request $request, $next) {
+            $permissions = json_decode($request->user()->permission ?? '{}', true);
+            abort_unless(data_get($permissions, 'clients_all.client_manage') === 'client_manage', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
-        try {
-//            $permissionData = json_decode(Auth::user()->permission, true);
-//            if($permissionData && isset($permissionData['event_all']['event_category']['category_manage']) && $permissionData['event_all']['event_category']['category_manage'] == 'category_manage'){
-            return view('admin.client.client.manage',[
-                'clients' => Client::all(),
-            ]);
-//            }else{
-//                return view('admin.error.error');
-//            }
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
-        }
+        return view('admin.client.client.manage', [
+            'clients' => Client::with('category')->latest('id')->paginate(20),
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        try {
-//            $permissionData = json_decode(Auth::user()->permission, true);
-//            if($permissionData && isset($permissionData['event_all']['event_category']['category_create']) && $permissionData['event_all']['event_category']['category_create'] == 'category_create'){
-            return view('admin.client.client.index');
-//            }else{
-//                return view('admin.error.error');
-//            }
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
-        }
+        return $this->form(new Client);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    public function edit(Client $client)
+    {
+        return $this->form($client);
+    }
+
+    private function form(Client $client)
+    {
+        return view($client->exists ? 'admin.client.client.edit' : 'admin.client.client.index', [
+            'client' => $client,
+            'categories' => ClientCategory::orderBy('name')->get(),
+        ]);
+    }
+
+    public function show(Client $client)
+    {
+        return view('admin.client.client.detail', compact('client'));
+    }
+
     public function store(Request $request)
     {
-        try {
-            Client::createClient($request);
-            return redirect('/admin/client')->with('message', 'Client saved successfully.');
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
-        }
+        return $this->save($request, new Client);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function update(Request $request, Client $client)
     {
-        try {
-//            $permissionData = json_decode(Auth::user()->permission, true);
-//            if($permissionData && isset($permissionData['event_all']['event_category']['category_detail']) && $permissionData['event_all']['event_category']['category_detail'] == 'category_detail'){
-            $decryptID = Crypt::decryptString($id);
-            $client = Client::find($decryptID);
+        return $this->save($request, $client);
+    }
 
-            if ($client) {
-                return view('admin.client.client.detail', [
-                    'client' => $client,
-                ]);
-            } else {
-                return view('admin.error.error');
+    private function save(Request $request, Client $client)
+    {
+        $fields = $request->validate([
+            'client_category_id' => ['required', 'integer', 'exists:client_categories,id'],
+            'company_name' => ['required', 'string', 'max:255'],
+            'website_url' => ['required', 'url:http,https', 'max:2048'],
+            'company_logo' => [$client->exists ? 'nullable' : 'required', 'image', 'mimes:jpeg,png,webp', 'max:4096'],
+            'company_logo_alt' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string', 'max:10000'],
+            'status' => ['required', 'in:Publish,Draft'],
+        ]);
+
+        $old = $client->company_logo;
+        $file = $request->file('company_logo');
+        unset($fields['company_logo']);
+        if ($file) {
+            $fields['company_logo'] = $file->store('clients', 'public');
+            if (! $fields['company_logo']) {
+                return back()->withInput()->withErrors(['company_logo' => 'Could not save logo.']);
             }
-//            }else{
-//                return view('admin.error.error');
-//            }
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
         }
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
         try {
-//            $permissionData = json_decode(Auth::user()->permission, true);
-//            if($permissionData && isset($permissionData['event_all']['event_category']['category_edit']) && $permissionData['event_all']['event_category']['category_edit'] == 'category_edit'){
-            $decryptID = Crypt::decryptString($id);
-            $client = Client::find($decryptID);
-
-            if ($client) {
-                return view('admin.client.client.edit', [
-                    'client' => $client,
-                ]);
-            } else {
-                return view('admin.error.error');
+            $client->fill($fields)->saveOrFail();
+        } catch (Throwable $exception) {
+            if ($file) {
+                $this->removeLogo($fields['company_logo']);
             }
-//            }else{
-//                return view('admin.error.error');
-//            }
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
-        }
-    }
-
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        try {
-            $decryptID = Crypt::decryptString($id);
-            Client::updateClient($request, $decryptID);
-            return redirect('/admin/client')->with('message','Client update successfully.');
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
+            throw $exception;
         }
 
-    }
-
-    /**
-     * Change Status the specified resource.
-     */
-    public function changeClientStatus($id)
-    {
-        try {
-            $client = Client::select('status')->where('id',$id)->first();
-            if($client->status == 'Publish')
-            {
-                $status = 'Draft';
-            }
-            elseif($client->status == 'Draft')
-            {
-                $status = 'Publish';
-            }
-            Client::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected client status changed successfully.');
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
+        if ($file) {
+            $this->removeLogo($old);
         }
+
+        return to_route('client.index')->with('message', 'Client saved.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function changeClientStatus(Client $client)
     {
-        try {
-            Client::deleteClient($id);
-            return back()->with('message','Client delete successfully.');
-        } catch (DecryptException $e) {
-            return view('admin.error.error');
+        $client->update(['status' => $client->status === 'Publish' ? 'Draft' : 'Publish']);
+
+        return back()->with('message', 'Client status updated.');
+    }
+
+    public function destroy(Client $client)
+    {
+        $client->deleteOrFail();
+        $this->removeLogo($client->company_logo);
+
+        return to_route('client.index')->with('message', 'Client deleted.');
+    }
+
+    private function removeLogo(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'clients/')) {
+            Storage::disk('public')->delete($path);
         }
     }
 }

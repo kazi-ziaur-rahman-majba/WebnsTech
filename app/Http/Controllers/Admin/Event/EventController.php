@@ -19,12 +19,12 @@ class EventController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['events']['event_manage']) && $permissionData['event_all']['events']['event_manage'] == 'event_manage'){
-                return view('admin.event.event.manage',[
+            if ($permissionData && isset($permissionData['event_all']['events']['event_manage']) && $permissionData['event_all']['events']['event_manage'] == 'event_manage') {
+                return view('admin.event.event.manage', [
                     'events' => Event::all(),
                     'event_categories' => EventCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -39,11 +39,11 @@ class EventController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['events']['event_create']) && $permissionData['event_all']['events']['event_create'] == 'event_create'){
-                return view('admin.event.event.index',[
-                    'event_categories'    => EventCategory::all(),
+            if ($permissionData && isset($permissionData['event_all']['events']['event_create']) && $permissionData['event_all']['events']['event_create'] == 'event_create') {
+                return view('admin.event.event.index', [
+                    'event_categories' => EventCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -58,6 +58,7 @@ class EventController extends Controller
     {
         try {
             Event::createEvent($request);
+
             return back()->with('message', 'Event saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -71,7 +72,7 @@ class EventController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['events']['event_detail']) && $permissionData['event_all']['events']['event_detail'] == 'event_detail'){
+            if ($permissionData && isset($permissionData['event_all']['events']['event_detail']) && $permissionData['event_all']['events']['event_detail'] == 'event_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $event = Event::find($decryptID);
 
@@ -82,7 +83,7 @@ class EventController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -97,19 +98,19 @@ class EventController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['events']['event_edit']) && $permissionData['event_all']['events']['event_edit'] == 'event_edit'){
+            if ($permissionData && isset($permissionData['event_all']['events']['event_edit']) && $permissionData['event_all']['events']['event_edit'] == 'event_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $event = Event::find($decryptID);
 
                 if ($event) {
                     return view('admin.event.event.edit', [
-                        'event'            => $event,
+                        'event' => $event,
                         'event_categories' => EventCategory::all(),
                     ]);
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -125,7 +126,8 @@ class EventController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             Event::updateEvent($request, $decryptID);
-            return back()->with('message','Event update successfully.');
+
+            return back()->with('message', 'Event update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -138,17 +140,15 @@ class EventController extends Controller
     public function changeEventStatus($id)
     {
         try {
-            $event = Event::select('status')->where('id',$id)->first();
-            if($event->status == 'Publish')
-            {
+            $event = Event::select('status')->where('id', $id)->first();
+            if ($event->status == 'Publish') {
                 $status = 'Draft';
-            }
-            elseif($event->status == 'Draft')
-            {
+            } elseif ($event->status == 'Draft') {
                 $status = 'Publish';
             }
-            Event::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Event status changed successfully.');
+            Event::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Event status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -160,17 +160,15 @@ class EventController extends Controller
     public function changePopularEventStatus($id)
     {
         try {
-            $event = Event::select('popular_status')->where('id',$id)->first();
-            if($event->popular_status == 'active')
-            {
+            $event = Event::select('popular_status')->where('id', $id)->first();
+            if ($event->popular_status == 'active') {
                 $popular_status = 'inActive';
-            }
-            elseif($event->popular_status == 'inActive')
-            {
+            } elseif ($event->popular_status == 'inActive') {
                 $popular_status = 'active';
             }
-            Event::where('id',$id)->update(['popular_status' => $popular_status ]);
-            return back()->with('message','Selected Event status changed successfully.');
+            Event::where('id', $id)->update(['popular_status' => $popular_status]);
+
+            return back()->with('message', 'Selected Event status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -183,7 +181,8 @@ class EventController extends Controller
     {
         try {
             Event::deleteEvent($id);
-            return back()->with('message','Event delete successfully.');
+
+            return back()->with('message', 'Event delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

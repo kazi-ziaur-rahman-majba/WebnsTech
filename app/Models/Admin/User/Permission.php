@@ -11,7 +11,13 @@ class Permission extends Model
 {
     use HasFactory;
 
-    private static $user, $users, $permission, $permissions;
+    private static $user;
+
+    private static $users;
+
+    private static $permission;
+
+    private static $permissions;
 
     public static function updatePermission($request, $id)
     {
@@ -27,8 +33,6 @@ class Permission extends Model
 
     private static function saveBasicInfo($user, $request)
     {
-        self::$user->permission                  = $request->permission;
+        self::$user->permission = $request->permission;
     }
-
-
 }

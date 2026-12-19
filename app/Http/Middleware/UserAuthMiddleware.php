@@ -16,18 +16,16 @@ class UserAuthMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->ban_status)
-        {
-            $banned = Auth::user()->ban_status == "1";
+        if (Auth::check() && Auth::user()->ban_status) {
+            $banned = Auth::user()->ban_status == '1';
             Auth::guard('web')->logout();
 
-            if ($banned == 1)
-            {
+            if ($banned == 1) {
                 $message = 'Your account has been Restricted. Please contact administrator.';
             }
+
             return redirect('/login')
-                ->with('status', $message)
-                ;
+                ->with('status', $message);
         }
 
         return $next($request);

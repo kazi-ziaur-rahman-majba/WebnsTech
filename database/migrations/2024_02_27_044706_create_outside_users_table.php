@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('outside_users')) {
+        if (! Schema::hasTable('outside_users')) {
             Schema::create('outside_users', function (Blueprint $table) {
                 $table->id();
                 $table->string('company_name')->unique();

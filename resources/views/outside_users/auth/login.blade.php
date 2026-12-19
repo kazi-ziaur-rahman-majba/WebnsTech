@@ -14,7 +14,7 @@
                         <!-- Session Status -->
                         <x-auth-session-status class="mb-4" style="color: #ff0000 !important" :status="session('message')" />
 
-                        <form method="POST" action="{{ route('outsider.login') }}">
+                        <form method="POST" action="{{ route('outsider.login.submit') }}">
                             @csrf
 
                             <div class="">
@@ -61,4 +61,3 @@
     </section>
 
 @endsection
-

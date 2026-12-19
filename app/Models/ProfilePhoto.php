@@ -5,22 +5,32 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Support\Facades\Hash;
 
 class ProfilePhoto extends Model
 {
     use HasFactory;
 
-    private static $user, $users, $photo, $directory, $photoName, $photoUrl;
+    private static $user;
+
+    private static $users;
+
+    private static $photo;
+
+    private static $directory;
+
+    private static $photoName;
+
+    private static $photoUrl;
 
     public static function uploadPhoto($request)
     {
         try {
             self::$photo = $request->file('photo');
             self::$photoName = self::$photo->getClientOriginalName();
-            self::$directory = "admin/save_images/profile_photo/";
+            self::$directory = 'admin/save_images/profile_photo/';
             self::$photo->move(self::$directory, self::$photoName);
             self::$photoUrl = self::$directory.self::$photoName;
+
             return self::$directory.self::$photoName;
         } catch (ModelNotFoundException $e) {
             return view('error');
@@ -30,10 +40,11 @@ class ProfilePhoto extends Model
     public static function createProfilePhoto($request)
     {
         try {
-            self::$user                          = new User();
+            self::$user = new User();
             self::saveBasicInfo(new User(), $request, self::$photoUrl);
             self::$user->photo = self::$photoUrl;
             self::$user->save();
+
             return self::$user;
         } catch (ModelNotFoundException $e) {
             return view('error');
@@ -44,14 +55,12 @@ class ProfilePhoto extends Model
     {
         try {
             self::$user = User::find($id);
-            if($request->file('photo'))
-            {
-                if(file_exists(self::$user->photo)){
+            if ($request->file('photo')) {
+                if (file_exists(self::$user->photo)) {
                     unlink(self::$user->photo);
                 }
                 self::$photoUrl = self::uploadPhoto($request);
-            }
-            else{
+            } else {
                 self::$photoUrl = self::$user->photo;
             }
             self::saveBasicInfo(self::$user, $request, self::$photoUrl);
@@ -78,15 +87,14 @@ class ProfilePhoto extends Model
 
     private static function saveBasicInfo($user, $request, $photoUrl)
     {
-        self::$user->photo                  = $photoUrl;
-        self::$user->name                  = $request->name;
-        self::$user->email                  = $request->email;
-        self::$user->number                  = $request->number;
-        self::$user->address                  = $request->address;
-        self::$user->officer_id                  = $request->officer_id;
-        self::$user->role                  = $request->role;
-        self::$user->department_id                  = $request->department_id;
-        self::$user->designation_id                  = $request->designation_id;
+        self::$user->photo = $photoUrl;
+        self::$user->name = $request->name;
+        self::$user->email = $request->email;
+        self::$user->number = $request->number;
+        self::$user->address = $request->address;
+        self::$user->officer_id = $request->officer_id;
+        self::$user->role = $request->role;
+        self::$user->department_id = $request->department_id;
+        self::$user->designation_id = $request->designation_id;
     }
-
 }

@@ -1,16 +1,5 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    {{ $software->short_name }} | WEBNS Technology Ltd.
-@endsection
-
 @section('content')
 
     {{--    Left Side Social Icon--}}
@@ -18,28 +7,27 @@
         @include('webns.include.left-side-social-icon')
     </section>
 
-    <section class="py-3">
-        <div class="container-fluid pb-3 mb-2">
-            <div class="row">
-                <div class="col-md-12 p-0 text-center">
-                    <div class="top-text" style="height: 100px; position: relative; overflow: hidden;">
-                        <p class="fw-900 text-uppercase heading-down-style">Software</p>
-                        <p class="fw-900 top-contact text-capitalize heading-top-style">Detail</p>
-                    </div>
-                    <nav aria-label="breadcrumb" style="margin-top: -20px;">
-                        <ol class="breadcrumb justify-content-center p-0 m-0">
-                            <li class="breadcrumb-item"><a href="{{ route('home') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Home</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('home.product') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Softwares</a></li>
-                            <li class="breadcrumb-item active">
-                                <span class="fw-bold" style="font-size: 14px; position: relative; z-index: 3;">
-                                    {{ $software->name }}
-                                </span>
-                            </li>
-                        </ol>
-                    </nav>
+    {{-- Top Orange Breadcrumb Banner --}}
+    <section class="blog-hero-banner">
+        <div class="container text-center position-relative" style="z-index: 2;">
+            <h1 class="blog-hero-title mb-2">{{ $software->short_name }}</h1>
+            <nav aria-label="breadcrumb" style="background: transparent; border: none;">
+                <div class="d-flex justify-content-center align-items-center gap-2" style="font-size: 14px; font-weight: 500;">
+                    <a href="{{ route('home') }}" style="color: rgba(255, 255, 255, 0.92); text-decoration: none;">
+                        Home
+                    </a>
+                    <span style="color: rgba(255, 255, 255, 0.85); font-size: 13px;">::</span>
+                    <a href="{{ route('home.product') }}" style="color: rgba(255, 255, 255, 0.92); text-decoration: none;">
+                        Softwares
+                    </a>
+                    <span style="color: rgba(255, 255, 255, 0.85); font-size: 13px;">::</span>
+                    <span style="color: #ffffff; font-weight: 700;">{{ $software->name }}</span>
                 </div>
-            </div>
+            </nav>
         </div>
+    </section>
+
+    <section class="py-3">
 
         <div class="container">
             <div class="row">

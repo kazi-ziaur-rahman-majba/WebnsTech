@@ -17,3 +17,8 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+/admin/pdf/career/
+/public/admin/pdf/career/
+/storage/app/resumes/
+/public/storage/clients/

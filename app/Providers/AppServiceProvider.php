@@ -5,39 +5,27 @@ namespace App\Providers;
 use App\Models\Admin\Pop\PopCategory;
 use App\Models\Admin\Pop\PopMultiple;
 use App\Models\Admin\Pop\PopUp;
-use App\Models\OutsideUsers\OutsideUser;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\Software\ProductLandingPage;
+use App\Models\Admin\Software\Software;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use View;
-use Session;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        View::composer('*', function ($view){
-            $view->with('outside_users', OutsideUser::all());
-        });
-        View::composer('*', function ($view){
-            $view->with('pop_multiples', PopMultiple::all());
-        });
-        View::composer('*', function ($view){
-            $view->with('pop_ups', PopUp::all());
-        });
-        View::composer('*', function ($view){
-            $view->with('pop_categories', PopCategory::all());
+        View::composer('webns.include.header', function ($view) {
+            $view->with('navProducts', Software::where('status', 'active')
+                ->whereNotIn('id', ProductLandingPage::where('is_active', false)->select('software_id'))
+                ->get(['short_name', 'software_slug']));
         });
 
+        View::composer('webns.include.pop-up', function ($view) {
+            $view->with([
+                'pop_categories' => PopCategory::all(),
+                'pop_multiples' => PopMultiple::where('status', 'Publish')->get(),
+                'pop_ups' => PopUp::where('status', 'Publish')->get(),
+            ]);
+        });
     }
 }

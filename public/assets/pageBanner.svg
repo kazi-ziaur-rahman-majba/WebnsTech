@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 210">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9 {
+        stroke-width: 0px;
+      }
+
+      .cls-10 {
+        mix-blend-mode: overlay;
+        opacity: .49;
+      }
+
+      .cls-2 {
+        fill: #bf7c2a;
+      }
+
+      .cls-2, .cls-3, .cls-8 {
+        fill-rule: evenodd;
+      }
+
+      .cls-11 {
+        isolation: isolate;
+      }
+
+      .cls-3 {
+        fill: #f2ac1d;
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-7 {
+        fill: url(#radial-gradient);
+      }
+
+      .cls-8 {
+        fill: #f5bb4e;
+      }
+
+      .cls-9 {
+        fill: url(#linear-gradient-4);
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="542.59" cy="-24.65" fx="542.59" fy="-24.65" r="1009.88" gradientTransform="translate(261.05 126.69) scale(.7 .88)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2ac1d"/>
+      <stop offset=".15" stop-color="#f2ad22"/>
+      <stop offset=".33" stop-color="#f3b230"/>
+      <stop offset=".53" stop-color="#f4bb49"/>
+      <stop offset=".73" stop-color="#f6c76b"/>
+      <stop offset=".95" stop-color="#f9d696"/>
+      <stop offset="1" stop-color="#fadaa2"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient" x1="911.15" y1="2361.74" x2="1345.52" y2="2361.74" gradientTransform="translate(-913.51 -1439.04) rotate(-30)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="943.03" y1="2316.92" x2="1424.01" y2="2316.92" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="961.16" y1="144.01" x2="1155.8" y2="144.01" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="1121.15" y1="200.39" x2="1180.19" y2="200.39" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="1155.8" y1="165.97" x2="1468.09" y2="165.97" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#linear-gradient"/>
+  </defs>
+  <g class="cls-11">
+    <g id="Layer_1" data-name="Layer 1">
+      <rect class="cls-7" width="1280" height="210"/>
+      <g class="cls-10">
+        <polygon class="cls-1" points="1280 29.52 1040.56 59.43 1014.48 78.01 1155.81 190.79 1280 121.94 1280 29.52"/>
+        <polygon class="cls-5" points="1124.28 0 1040.56 59.43 1280 29.52 1280 0 1124.28 0"/>
+        <polygon class="cls-6" points="1155.8 190.79 1121.15 210 1017.74 210 961.16 115.87 1014.48 78.01 1155.8 190.79"/>
+        <polygon class="cls-9" points="1179.83 210 1121.15 210 1155.8 190.79 1179.83 210"/>
+        <polygon class="cls-4" points="1280 121.95 1280 210 1179.83 210 1155.8 190.79 1280 121.95"/>
+      </g>
+      <g>
+        <polygon class="cls-3" points="0 47.08 65.78 0 0 0 0 47.08"/>
+        <polygon class="cls-8" points="65.78 0 0 47.08 30.67 84.1 65.78 0"/>
+        <polygon class="cls-3" points="65.78 0 30.67 84.1 98.15 89.06 65.78 0"/>
+        <polygon class="cls-3" points="30.67 84.1 0 47.08 0 122.42 30.67 84.1"/>
+        <polygon class="cls-3" points="30.67 84.1 0 122.42 65.08 176.32 30.67 84.1"/>
+        <polygon class="cls-8" points="30.67 84.1 107.2 113.97 98.15 89.06 30.67 84.1"/>
+        <polygon class="cls-3" points="107.2 113.97 30.67 84.1 112.82 159.44 107.2 113.97"/>
+        <polygon class="cls-8" points="112.82 159.44 30.67 84.1 65.08 176.32 112.82 159.44"/>
+        <polygon class="cls-8" points="65.08 176.32 0 122.42 0 162.69 65.08 176.32"/>
+        <polygon class="cls-3" points="65.08 176.32 0 162.69 0 210 44.01 210 65.08 176.32"/>
+        <polygon class="cls-3" points="112.82 159.44 65.08 176.32 108.61 210 124.76 176.32 112.82 159.44"/>
+        <polygon class="cls-8" points="124.76 176.32 108.61 210 151.44 210 124.76 176.32"/>
+        <polygon class="cls-8" points="108.61 210 65.08 176.32 44.01 210 108.61 210"/>
+        <polygon class="cls-8" points="98.15 89.06 105.32 0 65.78 0 98.15 89.06"/>
+        <polygon class="cls-3" points="98.15 89.06 135.15 62.41 110.58 0 105.32 0 98.15 89.06"/>
+        <polygon class="cls-2" points="135.15 62.41 99.57 71.42 98.15 89.06 135.15 62.41"/>
+      </g>
+    </g>
+  </g>
+</svg>

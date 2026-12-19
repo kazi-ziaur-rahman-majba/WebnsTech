@@ -342,7 +342,7 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        var softwareButton = document.querySelector('.menu-bottom-hover');
+        var softwareButton = document.querySelector('.software-menu2');
         var megaMenu = document.querySelector('.my-megamenu');
         var icon = softwareButton.querySelector('i');
 

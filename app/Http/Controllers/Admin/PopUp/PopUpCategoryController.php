@@ -15,11 +15,11 @@ class PopUpCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['campaign']['campaign_manage']) && $permissionData['popups_all']['campaign']['campaign_manage'] == 'campaign_manage'){
-                return view('admin.pop.category.manage',[
+            if ($permissionData && isset($permissionData['popups_all']['campaign']['campaign_manage']) && $permissionData['popups_all']['campaign']['campaign_manage'] == 'campaign_manage') {
+                return view('admin.pop.category.manage', [
                     'pop_categories' => PopCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -34,9 +34,9 @@ class PopUpCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['campaign']['campaign_create']) && $permissionData['popups_all']['campaign']['campaign_create'] == 'campaign_create'){
+            if ($permissionData && isset($permissionData['popups_all']['campaign']['campaign_create']) && $permissionData['popups_all']['campaign']['campaign_create'] == 'campaign_create') {
                 return view('admin.pop.category.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -51,7 +51,8 @@ class PopUpCategoryController extends Controller
     {
         try {
             PopCategory::createPopCategory($request);
-            return redirect('/admin/pop-up-category')->with('message','Popup campaign save successfully.');
+
+            return redirect('/admin/pop-up-category')->with('message', 'Popup campaign save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -64,7 +65,7 @@ class PopUpCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['campaign']['campaign_detail']) && $permissionData['popups_all']['campaign']['campaign_detail'] == 'campaign_detail'){
+            if ($permissionData && isset($permissionData['popups_all']['campaign']['campaign_detail']) && $permissionData['popups_all']['campaign']['campaign_detail'] == 'campaign_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $pop_category = PopCategory::find($decryptID);
 
@@ -75,7 +76,7 @@ class PopUpCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -90,7 +91,7 @@ class PopUpCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['campaign']['campaign_edit']) && $permissionData['popups_all']['campaign']['campaign_edit'] == 'campaign_edit'){
+            if ($permissionData && isset($permissionData['popups_all']['campaign']['campaign_edit']) && $permissionData['popups_all']['campaign']['campaign_edit'] == 'campaign_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $pop_category = PopCategory::find($decryptID);
 
@@ -101,14 +102,13 @@ class PopUpCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -118,7 +118,8 @@ class PopUpCategoryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             PopCategory::updatePopCategory($request, $decryptID);
-            return redirect('/admin/pop-up-category')->with('message','Popup campaign update successfully.');
+
+            return redirect('/admin/pop-up-category')->with('message', 'Popup campaign update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -131,17 +132,15 @@ class PopUpCategoryController extends Controller
     public function changePopCategoryStatus($id)
     {
         try {
-            $pop_category = PopCategory::select('status')->where('id',$id)->first();
-            if($pop_category->status == 'active')
-            {
+            $pop_category = PopCategory::select('status')->where('id', $id)->first();
+            if ($pop_category->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($pop_category->status == 'inActive')
-            {
+            } elseif ($pop_category->status == 'inActive') {
                 $status = 'active';
             }
-            PopCategory::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Popup campaign status changed successfully.');
+            PopCategory::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Popup campaign status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -154,7 +153,8 @@ class PopUpCategoryController extends Controller
     {
         try {
             PopCategory::deletePopCategory($id);
-            return back()->with('message','Popup campaign delete successfully.');
+
+            return back()->with('message', 'Popup campaign delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

@@ -109,6 +109,11 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div class="col-12">
+                                                                <label for="slug" class="form-label"> Blog Slug / Endpoint </label>
+                                                                <input class="form-control" type="text" name="slug" id="slug" value="{{ $blog->slug }}" placeholder="Enter custom slug / endpoint (optional)" />
+                                                            </div>
+
                                                             <div class="col-12 form-group">
                                                                 <label class="form-label"> Blog Category </label>
                                                                 <select class="form-control select2 form-select" name="category_id" data-placeholder="Choose one category" required>
@@ -131,7 +136,7 @@
 
                                                             <div class="col-12">
                                                                 <label for="short_description" class="form-label"> Blog Short Description </label>
-                                                                <textarea class="form-control" name="short_description" id="short_description" placeholder="Enter short description" required >{{ $blog->short_description }}</textarea>
+                                                                <textarea class="form-control summernote" name="short_description" id="short_description" placeholder="Enter short description" required >{{ $blog->short_description }}</textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-short-description"></span>
@@ -144,7 +149,7 @@
 
                                                             <div class="col-12">
                                                                 <label for="summernote" class="form-label"> Blog Description </label>
-                                                                <textarea class="form-control" name="description" id="editor" placeholder="Enter description" >{{ $blog->description }}</textarea>
+                                                                <textarea class="form-control summernote" name="description" id="editor" placeholder="Enter description" >{{ $blog->description }}</textarea>
                                                             </div>
 
                                                             <div class="col-12">
@@ -163,6 +168,7 @@
 
                                                         <div id="form-two" >
                                                             <h4 class="text-center py-2">Meta Info</h4>
+
                                                             <div class="col-12">
                                                                 <label for="meta_title" class="form-label"> Meta Title </label>
                                                                 <input class="form-control" type="text" name="meta_title" id="meta_title" value="{{ $blog->meta_title }}" placeholder="Enter meta title" required />
@@ -257,6 +263,11 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div class="col-12">
+                                                                <label for="bangla-slug" class="form-label"> ব্লগ স্লাগ / এন্ডপয়েন্ট (Slug / Endpoint) </label>
+                                                                <input class="form-control" type="text" name="slug" id="bangla-slug" value="{{ $blog->slug }}" placeholder="কাস্টম স্লাগ / এন্ডপয়েন্ট লিখুন (ঐচ্ছিক)" />
+                                                            </div>
+
                                                             <div class="col-12 form-group">
                                                                 <label class="form-label"> ব্লগ ক্যাটেগরি</label>
                                                                 <select class="form-control select2 form-select" name="category_id" data-placeholder="ব্লগ ক্যাটেগরি নির্বাচন করুন " required>
@@ -279,7 +290,7 @@
 
                                                             <div class="col-12">
                                                                 <label for="bangla_short_description" class="form-label"> ব্লগ সংক্ষিপ্ত বিবরণ </label>
-                                                                <textarea class="form-control" name="short_description" id="bangla_short_description" placeholder="ব্লগ সংক্ষিপ্ত বিবরণ লিখুন" required >{{ $blog->short_description }}</textarea>
+                                                                <textarea class="form-control summernote" name="short_description" id="bangla_short_description" placeholder="ব্লগ সংক্ষিপ্ত বিবরণ লিখুন" required >{{ $blog->short_description }}</textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-bangla-short-description"></span>
@@ -292,7 +303,7 @@
 
                                                             <div class="col-12">
                                                                 <label for="description" class="form-label"> ব্লগ বিবরণ </label>
-                                                                <textarea class="form-control" name="description" id="editor1" placeholder="ব্লগ বিবরণ লিখুন" >{{ $blog->description }}</textarea>
+                                                                <textarea class="form-control summernote" name="description" id="editor1" placeholder="ব্লগ বিবরণ লিখুন" >{{ $blog->description }}</textarea>
                                                             </div>
 
                                                             <div class="col-12">
@@ -311,6 +322,7 @@
 
                                                         <div id="form-four" >
                                                             <h4 class="text-center py-2"> মেটা তথ্য</h4>
+
                                                             <div class="col-12">
                                                                 <label for="bangla-meta-title" class="form-label"> মেটা শিরোনাম </label>
                                                                 <input class="form-control" type="text" name="meta_title" id="bangla-meta-title" value="{{ $blog->meta_title }}" placeholder="মেটা শিরোনাম লিখুন" required />
@@ -381,4 +393,5 @@
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.0/jquery.easing.js" type="text/javascript"></script>
 
+    @include('admin.blogs.blog._single-page-form')
 @endsection

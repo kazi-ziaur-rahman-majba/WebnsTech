@@ -36,7 +36,7 @@
                     </div>
                     <div class="card-body">
                         <div class="border p-3 ">
-                            <form class="row" method="post" action="{{route('career-job.store')}}">
+                            <form class="row" method="post" action="{{route('career-job.store')}}" enctype="multipart/form-data">
                                 @csrf
                                 @method('post')
 
@@ -128,7 +128,7 @@
                                 <div class="mb-3 row">
                                     <label for="job_description" class="col-sm-2 col-form-label">Job Post Details</label>
                                     <div class="col-sm-10">
-                                        <textarea class="form-control" name="job_description" id="editor" placeholder="Enter description" ></textarea>
+                                        <textarea class="form-control summernote" name="job_description" id="editor" placeholder="Enter description" ></textarea>
                                         <x-input-error :messages="$errors->get('job_description')" class="mt-2" />
                                     </div>
                                 </div>
@@ -138,6 +138,22 @@
                                     <div class="col-sm-10">
                                         <input class="form-control" name="deadline" placeholder="MM/DD/YYYY" type="date">
                                         <x-input-error :messages="$errors->get('deadline')" class="mt-2" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label for="image" id="thumbnail-label" class="col-sm-2 col-form-label">Thumbnail (Optional)</label>
+                                    <div class="col-sm-10">
+                                        <input class="form-control" name="image" id="image" type="file" accept="image/*">
+                                        <x-input-error :messages="$errors->get('image')" class="mt-2" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row">
+                                    <label for="video_url" class="col-sm-2 col-form-label">Video URL (Optional)</label>
+                                    <div class="col-sm-10">
+                                        <input class="form-control" name="video_url" id="video_url" type="url" placeholder="https://www.youtube.com/watch?v=...">
+                                        <x-input-error :messages="$errors->get('video_url')" class="mt-2" />
                                     </div>
                                 </div>
 
@@ -157,6 +173,25 @@
                                 </div>
 
                             </form>
+                            <script>
+                                (function () {
+                                    const videoInput = document.getElementById('video_url');
+                                    const imageInput = document.getElementById('image');
+                                    const label = document.getElementById('thumbnail-label');
+                                    if (!videoInput || !imageInput || !label) return;
+
+                                    function syncThumbnailRequirement() {
+                                        const hasVideo = videoInput.value.trim() !== '';
+                                        imageInput.required = hasVideo;
+                                        label.innerHTML = hasVideo
+                                            ? 'Thumbnail <span class="text-danger">*</span> (Required with Video)'
+                                            : 'Thumbnail (Optional)';
+                                    }
+
+                                    videoInput.addEventListener('input', syncThumbnailRequirement);
+                                    syncThumbnailRequirement();
+                                })();
+                            </script>
                         </div>
                     </div>
                 </div>

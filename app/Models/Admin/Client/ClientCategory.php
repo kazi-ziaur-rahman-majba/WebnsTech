@@ -11,12 +11,18 @@ class ClientCategory extends Model
 {
     use HasFactory;
 
-    private static $client_category, $client_categories, $clientCategory, $client;
+    private static $client_category;
+
+    private static $client_categories;
+
+    private static $clientCategory;
+
+    private static $client;
 
     public static function createClientCategory($request)
     {
         try {
-            self::$client_category       = new ClientCategory();
+            self::$client_category = new ClientCategory();
             self::saveBasicInfo(self::$client_category, $request);
             self::$client_category->save();
         } catch (ModelNotFoundException $e) {
@@ -48,22 +54,21 @@ class ClientCategory extends Model
     protected static function boot()
     {
         parent::boot();
-        self::creating(function($client_category){
+        self::creating(function ($client_category) {
             $client_category->client_cat = Str::slug($client_category->name, '-');
         });
-        self::updating(function($client_category){
+        self::updating(function ($client_category) {
             $client_category->client_cat = Str::slug($client_category->name, '-');
         });
     }
 
     private static function saveBasicInfo($client_category, $request)
     {
-        self::$client_category->name     = $request->name;
+        self::$client_category->name = $request->name;
     }
 
-    public function client()
+    public function clients()
     {
-        return $this->belongsToMany(Client::class);
+        return $this->hasMany(Client::class);
     }
-
 }

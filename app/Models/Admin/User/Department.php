@@ -15,37 +15,40 @@ class Department extends Model
         'name',
     ];
 
-    private static $department, $departments;
+    private static $department;
+
+    private static $departments;
 
     public static function createDepartment($request)
     {
-        try{
-            self::$department     = new Department();
+        try {
+            self::$department = new Department();
             self::saveBasicInfo(self::$department, $request);
             self::$department->save();
+
             return self::$department;
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
 
     public static function updateDepartment($request, $id)
     {
-        try{
+        try {
             self::$department = Department::find($id);
             self::saveBasicInfo(self::$department, $request);
             self::$department->update();
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
 
     public static function deleteDepartment($id)
     {
-        try{
+        try {
             self::$department = Department::find($id);
             self::$department->delete();
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -54,6 +57,7 @@ class Department extends Model
     {
         self::$department->name = $request->name;
     }
+
     public function designations()
     {
         return $this->hasMany(Designation::class);

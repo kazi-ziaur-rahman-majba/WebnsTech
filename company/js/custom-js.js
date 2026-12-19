@@ -221,6 +221,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const cancelButton = document.getElementById('cancelButton');
     let currentIndex = 0;
 
+    if (!galleryControls) return;
+
     // Hide gallery controls initially
     galleryControls.style.display = 'none';
 

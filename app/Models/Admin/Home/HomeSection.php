@@ -1,0 +1,222 @@
+<?php
+
+namespace App\Models\Admin\Home;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class HomeSection extends Model
+{
+    use HasFactory;
+
+    protected $table = 'home_sections';
+
+    protected $fillable = [
+        'section_key',
+        'group_name',
+        'title',
+        'subtitle',
+        'description',
+        'image',
+        'video',
+        'button_text',
+        'button_link',
+        'sort_order',
+        'status',
+    ];
+
+    public static function defaultRows(): array
+    {
+        return [
+            [
+                'section_key' => 'features_header',
+                'group_name' => 'features',
+                'title' => 'What you get in WEBNS?',
+                'subtitle' => 'WEBNS?',
+                'description' => 'Best-selling, most trusted, and 100% secured ERP software for your company and business, Serving since 2005 with pride.',
+                'image' => null,
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 1,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'feature_1',
+                'group_name' => 'features',
+                'title' => 'Workable Features',
+                'subtitle' => null,
+                'description' => 'Outstanding dynamic features to manage every section and smart view to monitor easily.',
+                'image' => 'company/images/section/icons-img/features.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 2,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'feature_2',
+                'group_name' => 'features',
+                'title' => '100% Secured',
+                'subtitle' => null,
+                'description' => 'Strong encryption guarantees total security for both software and databases.',
+                'image' => 'company/images/section/icons-img/secure.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 3,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'feature_3',
+                'group_name' => 'features',
+                'title' => 'Well Optimized',
+                'subtitle' => null,
+                'description' => 'The system is well-optimized and ensures maximum efficiency and performance.',
+                'image' => 'company/images/section/icons-img/optimised.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 4,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'feature_4',
+                'group_name' => 'features',
+                'title' => '24/7 Support',
+                'subtitle' => null,
+                'description' => 'The dedicated support team offers round-the-clock assistance for all requirements.',
+                'image' => 'company/images/section/icons-img/support.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 5,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'services_header',
+                'group_name' => 'services',
+                'title' => 'Services',
+                'subtitle' => 'our Exclusive',
+                'description' => null,
+                'image' => null,
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 10,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'service_1',
+                'group_name' => 'services',
+                'title' => 'Software Customization',
+                'subtitle' => null,
+                'description' => "WEBNS Technology Ltd leads the way in ERP software in Bangladesh, offering tailored software customizations for all industries. Our solutions are precisely crafted to meet client's needs, delivering personalization and functionalities. Whether it's improving user experience, integrating specialized modules, or enhancing overall professional performance, our skilled team are ready to help you.",
+                'image' => 'company/images/section/section-images/Software_Customisation.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 11,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'service_2',
+                'group_name' => 'services',
+                'title' => 'Installation & Implement',
+                'subtitle' => null,
+                'description' => "WEBNS Technology Ltd is offering seamless installation and implementation of ERP software and other software solutions. Our expert team ensures smooth setup and integration tailored to your business needs, minimizing downtime and maximizing efficiency. Trust us to streamline your operations and unlock your software's full potential.",
+                'image' => 'company/images/section/section-images/software_install.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 12,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'service_3',
+                'group_name' => 'services',
+                'title' => 'Data Migration',
+                'subtitle' => null,
+                'description' => 'WEBNS Technology Ltd guarantees seamless data migration as a vital component of our software, including ERP software implementation. Our team of experts meticulously handles the transfer of data from legacy systems to the desired software and ERP systems with precision and top-notch security measures, thus minimizing disruptions and preserving the integrity of your data. Trust us for a smooth data migration process that lays a solid foundation for a successful ERP deployment.',
+                'image' => 'company/images/section/section-images/Data_Migration.png',
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 13,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'platform_independent',
+                'group_name' => 'platform',
+                'title' => "Linux, Windows, Mac?\nWe've got it all covered for you.",
+                'subtitle' => 'Platform Independent',
+                'description' => 'With our cutting-edge and inherently platform-independent architecture approach, you have the unparalleled flexibility to deploy on the platform that suits you best.',
+                'image' => null,
+                'video' => 'company/video/home-page/webns_technology_ltd_platform.mp4',
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 20,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'who_we_are',
+                'group_name' => 'about',
+                'title' => 'Who We Are',
+                'subtitle' => null,
+                'description' => 'WEBNS Technology, established in 2005, is a pioneering ERP software provider in Bangladesh, offering tailored solutions for various sectors. With a focus on innovation and client satisfaction, we deliver reliable and efficient business solutions, including automated manufacturing, financial management, HRMS and more.',
+                'image' => null,
+                'video' => 'company/video/home-page/webns_technology_ltd_Who_we_are.mp4',
+                'button_text' => 'Learn More',
+                'button_link' => '/about',
+                'sort_order' => 30,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'schedule_demo',
+                'group_name' => 'demo',
+                'title' => 'Schedule a Live Demo',
+                'subtitle' => null,
+                'description' => 'Discover the user-friendly platform of WEBNS Technology Ltd through a complimentary practical demonstration.',
+                'image' => 'company/images/section/icons-img/Schedule-demo_2.png',
+                'video' => 'company/video/home-page/webns_technology_ltd_erp_software_demo_instruction.mp4',
+                'button_text' => 'Request a Demo',
+                'button_link' => '/demo-request',
+                'sort_order' => 40,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'clients_header',
+                'group_name' => 'clients',
+                'title' => 'Clients',
+                'subtitle' => 'our honorable',
+                'description' => null,
+                'image' => null,
+                'video' => null,
+                'button_text' => null,
+                'button_link' => null,
+                'sort_order' => 50,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'lets_talk',
+                'group_name' => 'contact',
+                'title' => '"Let\'s Talk"',
+                'subtitle' => 'Together, we can unlock new ideas and insights.',
+                'description' => null,
+                'image' => 'company/images/section/section-images/contact-back-1.png',
+                'video' => null,
+                'button_text' => 'Click Here',
+                'button_link' => '/contact',
+                'sort_order' => 60,
+                'status' => 'active',
+            ],
+        ];
+    }
+
+    public static function ensureSeeded(): void
+    {
+        foreach (self::defaultRows() as $row) {
+            self::firstOrCreate(['section_key' => $row['section_key']], $row);
+        }
+    }
+}

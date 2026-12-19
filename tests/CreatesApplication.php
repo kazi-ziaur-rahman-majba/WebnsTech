@@ -16,6 +16,11 @@ trait CreatesApplication
 
         $app->make(Kernel::class)->bootstrap();
 
+        $connection = $app['db']->connection();
+        if ($connection->getDriverName() !== 'sqlite' || $connection->getDatabaseName() !== ':memory:') {
+            throw new \LogicException('The test suite requires an in-memory SQLite connection.');
+        }
+
         return $app;
     }
 }

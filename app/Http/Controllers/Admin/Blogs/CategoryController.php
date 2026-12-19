@@ -15,11 +15,11 @@ class CategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_categories']['manage_category']) && $permissionData['blogs_all']['blog_categories']['manage_category'] == 'manage_category'){
-                return view('admin.blogs.category.manage',[
+            if ($permissionData && isset($permissionData['blogs_all']['blog_categories']['manage_category']) && $permissionData['blogs_all']['blog_categories']['manage_category'] == 'manage_category') {
+                return view('admin.blogs.category.manage', [
                     'categories' => Category::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -34,9 +34,9 @@ class CategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_create']) && $permissionData['blogs_all']['blog_categories']['category_create'] == 'category_create'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_create']) && $permissionData['blogs_all']['blog_categories']['category_create'] == 'category_create') {
                 return view('admin.blogs.category.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -51,7 +51,8 @@ class CategoryController extends Controller
     {
         try {
             Category::createCategory($request);
-            return back()->with('message','Category save successfully.');
+
+            return back()->with('message', 'Category save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -64,7 +65,7 @@ class CategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_detail']) && $permissionData['blogs_all']['blog_categories']['category_detail'] == 'category_detail'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_detail']) && $permissionData['blogs_all']['blog_categories']['category_detail'] == 'category_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $category = Category::find($decryptID);
 
@@ -75,7 +76,7 @@ class CategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -90,7 +91,7 @@ class CategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_edit']) && $permissionData['blogs_all']['blog_categories']['category_edit'] == 'category_edit'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_categories']['category_edit']) && $permissionData['blogs_all']['blog_categories']['category_edit'] == 'category_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $category = Category::find($decryptID);
 
@@ -101,14 +102,13 @@ class CategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -118,7 +118,8 @@ class CategoryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             Category::updateCategory($request, $decryptID);
-            return back()->with('message','Category update successfully.');
+
+            return back()->with('message', 'Category update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -131,17 +132,15 @@ class CategoryController extends Controller
     public function changeCategoryStatus($id)
     {
         try {
-            $category = Category::select('status')->where('id',$id)->first();
-            if($category->status == 'active')
-            {
+            $category = Category::select('status')->where('id', $id)->first();
+            if ($category->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($category->status == 'inActive')
-            {
+            } elseif ($category->status == 'inActive') {
                 $status = 'active';
             }
-            Category::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected category status changed successfully.');
+            Category::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected category status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -154,7 +153,8 @@ class CategoryController extends Controller
     {
         try {
             Category::deleteCategory($id);
-            return back()->with('message','Category delete successfully.');
+
+            return back()->with('message', 'Category delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

@@ -15,11 +15,11 @@ class EventCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_category']['category_manage']) && $permissionData['event_all']['event_category']['category_manage'] == 'category_manage'){
-                return view('admin.event.category.manage',[
+            if ($permissionData && isset($permissionData['event_all']['event_category']['category_manage']) && $permissionData['event_all']['event_category']['category_manage'] == 'category_manage') {
+                return view('admin.event.category.manage', [
                     'event_categories' => EventCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -34,9 +34,9 @@ class EventCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_category']['category_create']) && $permissionData['event_all']['event_category']['category_create'] == 'category_create'){
+            if ($permissionData && isset($permissionData['event_all']['event_category']['category_create']) && $permissionData['event_all']['event_category']['category_create'] == 'category_create') {
                 return view('admin.event.category.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -51,7 +51,8 @@ class EventCategoryController extends Controller
     {
         try {
             EventCategory::createEventCategory($request);
-            return back()->with('message','Event Category save successfully.');
+
+            return back()->with('message', 'Event Category save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -64,7 +65,7 @@ class EventCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_category']['category_detail']) && $permissionData['event_all']['event_category']['category_detail'] == 'category_detail'){
+            if ($permissionData && isset($permissionData['event_all']['event_category']['category_detail']) && $permissionData['event_all']['event_category']['category_detail'] == 'category_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $event_category = EventCategory::find($decryptID);
 
@@ -75,7 +76,7 @@ class EventCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -90,7 +91,7 @@ class EventCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_category']['category_edit']) && $permissionData['event_all']['event_category']['category_edit'] == 'category_edit'){
+            if ($permissionData && isset($permissionData['event_all']['event_category']['category_edit']) && $permissionData['event_all']['event_category']['category_edit'] == 'category_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $event_category = EventCategory::find($decryptID);
 
@@ -101,14 +102,13 @@ class EventCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -118,7 +118,8 @@ class EventCategoryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             EventCategory::updateEventCategory($request, $decryptID);
-            return redirect('/admin/event-category')->with('message','Event Category update successfully.');
+
+            return redirect('/admin/event-category')->with('message', 'Event Category update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -131,17 +132,15 @@ class EventCategoryController extends Controller
     public function changeEventCategoryStatus($id)
     {
         try {
-            $event_category = EventCategory::select('status')->where('id',$id)->first();
-            if($event_category->status == 'active')
-            {
+            $event_category = EventCategory::select('status')->where('id', $id)->first();
+            if ($event_category->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($event_category->status == 'inActive')
-            {
+            } elseif ($event_category->status == 'inActive') {
                 $status = 'active';
             }
-            EventCategory::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected event category status changed successfully.');
+            EventCategory::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected event category status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -154,7 +153,8 @@ class EventCategoryController extends Controller
     {
         try {
             EventCategory::deleteEventCategory($id);
-            return back()->with('message','Event Category delete successfully.');
+
+            return back()->with('message', 'Event Category delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

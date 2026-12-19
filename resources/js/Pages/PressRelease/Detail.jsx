@@ -1,0 +1,24 @@
+import React from 'react';
+import { Link } from '@inertiajs/react';
+import FrontendLayout from '../../Layouts/FrontendLayout';
+import { FaArrowLeft } from 'react-icons/fa';
+
+export default function PressReleaseDetail() {
+    return (
+        <FrontendLayout title="Press Release Detail">
+            <section className="py-5 bg-light">
+                <div className="container">
+                    <Link
+                        href="/press-release"
+                        className="btn btn-outline-dark mb-4 tw-inline-flex tw-items-center tw-gap-2"
+                    >
+                        <FaArrowLeft /> Back to Press Releases
+                    </Link>
+                    <div className="card border-0 shadow-sm p-4">
+                        <h1 className="fw-bold black-text">Press Release</h1>
+                    </div>
+                </div>
+            </section>
+        </FrontendLayout>
+    );
+}

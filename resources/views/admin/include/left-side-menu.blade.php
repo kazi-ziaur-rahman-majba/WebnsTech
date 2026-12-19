@@ -28,6 +28,57 @@
                         <span class="side-menu__label">Dashboard</span>
                     </a>
                 </li>
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="{{ route('admin.header-footer-cms.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4zm0 13a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3zm1-7h16v4H4v-4z"/>
+                        </svg>
+                        <span class="side-menu__label">Header & Footer CMS</span>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="{{ route('admin.page.slugs.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24zm2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.42l-.47.48a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24.973.973 0 0 1 0-1.42z"/>
+                        </svg>
+                        <span class="side-menu__label">Page Slugs</span>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="18" width="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zm0 6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-8z"/>
+                        </svg>
+                        <span class="side-menu__label">Home Page</span>
+                        <i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1">
+                            <a href="javascript:void(0)">Home Page</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index') }}" class="slide-item">All Home Sections</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'features']) }}" class="slide-item">What You Get (Features)</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'services']) }}" class="slide-item">Exclusive Services</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'platform']) }}" class="slide-item">Platform Independent</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'about']) }}" class="slide-item">Who We Are</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'demo']) }}" class="slide-item">Schedule Live Demo</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.home-sections.index', ['group' => 'contact']) }}" class="slide-item">Let's Talk Banner</a>
+                        </li>
+                    </ul>
+                </li>
                 @php
                     $permissionData = json_decode(Auth::user()->permission, true);
                 @endphp
@@ -287,6 +338,12 @@
                         </ul>
                     </li>
                 @endif
+                <li class="slide">
+                    <a class="side-menu__item" href="{{ route('team-members.index') }}">
+                        <i class="fe fe-users side-menu__icon"></i>
+                        <span class="side-menu__label">Team Members</span>
+                    </a>
+                </li>
                 @if($permissionData && isset($permissionData['press_release_all']))
                 <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">
@@ -337,13 +394,8 @@
                             </a>
                         </li>
                         @endif
-                        @if($permissionData && isset($permissionData['clients_all']['multiple_popup']['multiple_popup_manage']) && $permissionData['clients_all']['multiple_popup']['multiple_popup_manage'] == 'multiple_popup_manage')
-                        <li class="sub-slide">
-                            <a class="sub-side-menu__item" data-bs-toggle="sub-slide" href="#"><span
-                                    class="sub-side-menu__label">Manage Clients</span><i
-                                    class="sub-angle fa fa-angle-right"></i>
-                            </a>
-                        </li>
+                        @if(data_get($permissionData, 'clients_all.client_manage') === 'client_manage')
+                            <li><a class="sub-side-menu__item" href="{{ route('client.index') }}">Manage Clients</a></li>
                         @endif
                     </ul>
                 </li>
@@ -426,7 +478,7 @@
                     </ul>
                 </li>
                 @endif
-                <li class="slide" style="margin-bottom: 100px;">
+                <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" height="16" width="14" viewBox="0 0 448 512">
                             <path d="M128 0c13.3 0 24 10.7 24 24V64H296V24c0-13.3 10.7-24 24-24s24 10.7 24 24V64h40c35.3 0 64 28.7 64 64v16 48V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V192 144 128C0 92.7 28.7 64 64 64h40V24c0-13.3 10.7-24 24-24zM400 192H48V448c0 8.8 7.2 16 16 16H384c8.8 0 16-7.2 16-16V192zM329 297L217 409c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47 95-95c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/>
@@ -445,6 +497,46 @@
                             <a href="https://www.ticket.webnstech.net/login" target="_blank" class="slide-item">Ticket Login</a>
                         </li>
                     </ul>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 0v12h12V6H6zm2 3h8v2H8V9zm0 4h5v2H8v-2z"/>
+                        </svg>
+                        <span class="side-menu__label">Cashboi</span>
+                        <i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Cashboi</a></li>
+                        <li><a href="{{ route('admin.cashboi.layout.edit') }}" class="slide-item">Header &amp; Footer CMS</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.index') }}" class="slide-item">Home (All Sections)</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'hero') }}" class="slide-item">Hero Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'about') }}" class="slide-item">About Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'problem') }}" class="slide-item">Problem Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'features') }}" class="slide-item">Features Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'offline') }}" class="slide-item">Offline Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'control') }}" class="slide-item">Accounts / Control</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'ways') }}" class="slide-item">Ways to Start</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'setup') }}" class="slide-item">Setup Band</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'audience') }}" class="slide-item">Audience</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'know') }}" class="slide-item">Know Your Business</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'why') }}" class="slide-item">Why CashBoi</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'trust') }}" class="slide-item">Trust Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'testimonials') }}" class="slide-item">Testimonials</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'pricing') }}" class="slide-item">Pricing Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'faq') }}" class="slide-item">FAQ Section</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'cta') }}" class="slide-item">CTA Band</a></li>
+                        <li><a href="{{ route('admin.cashboi.home.edit', 'seo') }}" class="slide-item">SEO Settings</a></li>
+                        <li><a href="{{ route('admin.cashboi.blog.index') }}" class="slide-item">Blog</a></li>
+                    </ul>
+                </li>
+                <li class="slide" style="margin-top: 0 !important;">
+                    <a class="side-menu__item" href="{{ route('admin.product-landing.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 0v4h14V5H5zm0 6v8h6v-8H5zm8 0v8h6v-8h-6z"/>
+                        </svg>
+                        <span class="side-menu__label">Product Landing Pages</span>
+                    </a>
                 </li>
             </ul>
             <div class="slide-right" id="slide-right"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191"

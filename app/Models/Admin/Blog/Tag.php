@@ -10,12 +10,14 @@ class Tag extends Model
 {
     use HasFactory;
 
-    private static $tag, $tags;
+    private static $tag;
+
+    private static $tags;
 
     public static function createTag($request)
     {
         try {
-            self::$tag       = new Tag();
+            self::$tag = new Tag();
             self::saveBasicInfo(self::$tag, $request);
             self::$tag->save();
         } catch (ModelNotFoundException $e) {
@@ -34,7 +36,6 @@ class Tag extends Model
         }
     }
 
-
     public static function deleteTag($id)
     {
         try {
@@ -47,13 +48,11 @@ class Tag extends Model
 
     private static function saveBasicInfo($tag, $request)
     {
-        self::$tag->name      = $request->name;
+        self::$tag->name = $request->name;
     }
 
     public function blogs()
     {
         return $this->belongsToMany(Blog::class);
     }
-
-
 }

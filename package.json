@@ -16,6 +16,12 @@
         "vite": "^5.0.0"
     },
     "dependencies": {
-        "@ckeditor/ckeditor5-alignment": "^41.1.0"
+        "@ckeditor/ckeditor5-alignment": "^41.1.0",
+        "@inertiajs/react": "^3.11.0",
+        "@vitejs/plugin-react": "^4.7.0",
+        "lucide-react": "^1.88.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-icons": "^5.7.0"
     }
 }

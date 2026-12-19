@@ -15,11 +15,11 @@ class FaqCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_manage']) && $permissionData['faqs_all']['faq_categories_all']['category_manage'] == 'category_manage'){
-                return view('admin.faq.category.manage',[
+            if ($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_manage']) && $permissionData['faqs_all']['faq_categories_all']['category_manage'] == 'category_manage') {
+                return view('admin.faq.category.manage', [
                     'faq_categories' => FaqCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -34,9 +34,9 @@ class FaqCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_create']) && $permissionData['faqs_all']['faq_categories_all']['category_create'] == 'category_create'){
+            if ($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_create']) && $permissionData['faqs_all']['faq_categories_all']['category_create'] == 'category_create') {
                 return view('admin.faq.category.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -51,7 +51,8 @@ class FaqCategoryController extends Controller
     {
         try {
             FaqCategory::createFaqCategory($request);
-            return back()->with('message','Faq Category save successfully.');
+
+            return back()->with('message', 'Faq Category save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -64,7 +65,7 @@ class FaqCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_detail']) && $permissionData['faqs_all']['faq_categories_all']['category_detail'] == 'category_detail'){
+            if ($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_detail']) && $permissionData['faqs_all']['faq_categories_all']['category_detail'] == 'category_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $faq_category = FaqCategory::find($decryptID);
 
@@ -75,7 +76,7 @@ class FaqCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -90,7 +91,7 @@ class FaqCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_edit']) && $permissionData['faqs_all']['faq_categories_all']['category_edit'] == 'category_edit'){
+            if ($permissionData && isset($permissionData['faqs_all']['faq_categories_all']['category_edit']) && $permissionData['faqs_all']['faq_categories_all']['category_edit'] == 'category_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $faq_category = FaqCategory::find($decryptID);
 
@@ -101,14 +102,13 @@ class FaqCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -118,7 +118,8 @@ class FaqCategoryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             FaqCategory::updateFaqCategory($request, $decryptID);
-            return redirect('/faq-category')->with('message','Faq Category update successfully.');
+
+            return redirect('/faq-category')->with('message', 'Faq Category update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -131,17 +132,15 @@ class FaqCategoryController extends Controller
     public function changeFaqCategoryStatus($id)
     {
         try {
-            $faq_category = FaqCategory::select('status')->where('id',$id)->first();
-            if($faq_category->status == 'active')
-            {
+            $faq_category = FaqCategory::select('status')->where('id', $id)->first();
+            if ($faq_category->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($faq_category->status == 'inActive')
-            {
+            } elseif ($faq_category->status == 'inActive') {
                 $status = 'active';
             }
-            FaqCategory::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected faq category status changed successfully.');
+            FaqCategory::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected faq category status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -154,7 +153,8 @@ class FaqCategoryController extends Controller
     {
         try {
             FaqCategory::deleteFaqCategory($id);
-            return back()->with('message','Faq Category delete successfully.');
+
+            return back()->with('message', 'Faq Category delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

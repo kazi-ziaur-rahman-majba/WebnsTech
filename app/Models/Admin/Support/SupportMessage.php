@@ -10,7 +10,9 @@ class SupportMessage extends Model
 {
     use HasFactory;
 
-    private static $support_message, $support_messages;
+    private static $support_message;
+
+    private static $support_messages;
 
     public static function createSupportMessage($request)
     {
@@ -18,6 +20,7 @@ class SupportMessage extends Model
             self::$support_message = new SupportMessage();
             self::saveBasicInfo(self::$support_message, $request);
             self::$support_message->save();
+
             return self::$support_message;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -30,12 +33,12 @@ class SupportMessage extends Model
             self::$support_message = SupportMessage::find($id);
             self::saveBasicInfo(self::$support_message, $request);
             self::$support_message->save();
+
             return self::$support_message;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
         }
     }
-
 
     public static function deleteSupportMessage($id)
     {
@@ -49,14 +52,13 @@ class SupportMessage extends Model
 
     private static function saveBasicInfo($support_message, $request)
     {
-        $support_message->full_name              = $request->full_name;
-        $support_message->company_name           = $request->company_name;
-        $support_message->designation            = $request->designation;
-        $support_message->email                  = $request->email;
-        $support_message->number                 = $request->number;
-        $support_message->choose_product         = $request->choose_product;
-        $support_message->message                = $request->message;
-        $support_message->note                   = $request->note;
+        $support_message->full_name = $request->full_name;
+        $support_message->company_name = $request->company_name;
+        $support_message->designation = $request->designation;
+        $support_message->email = $request->email;
+        $support_message->number = $request->number;
+        $support_message->choose_product = $request->choose_product;
+        $support_message->message = $request->message;
+        $support_message->note = $request->note;
     }
-
 }

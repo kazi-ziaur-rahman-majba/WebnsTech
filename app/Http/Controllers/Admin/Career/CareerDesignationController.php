@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Validator;
 
 class CareerDesignationController extends Controller
 {
@@ -18,14 +17,14 @@ class CareerDesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_designation']['designation_manage']) && $permissionData['career_all']['career_designation']['designation_manage'] == 'designation_manage'){
+            if ($permissionData && isset($permissionData['career_all']['career_designation']['designation_manage']) && $permissionData['career_all']['career_designation']['designation_manage'] == 'designation_manage') {
                 return view('admin.career.designation.manage', [
                     'career_designations' => CareerDesignation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
 
@@ -35,14 +34,14 @@ class CareerDesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_designation']['designation_create']) && $permissionData['career_all']['career_designation']['designation_create'] == 'designation_create'){
-                return view('admin.career.designation.create',[
+            if ($permissionData && isset($permissionData['career_all']['career_designation']['designation_create']) && $permissionData['career_all']['career_designation']['designation_create'] == 'designation_create') {
+                return view('admin.career.designation.create', [
                     'career_departments' => CareerDepartment::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -59,8 +58,9 @@ class CareerDesignationController extends Controller
             ]);
 
             CareerDesignation::createCareerDesignation($request);
-            return back()->with('message','Career Designation create successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Career Designation create successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -72,15 +72,16 @@ class CareerDesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_designation']['designation_detail']) && $permissionData['career_all']['career_designation']['designation_detail'] == 'designation_detail'){
+            if ($permissionData && isset($permissionData['career_all']['career_designation']['designation_detail']) && $permissionData['career_all']['career_designation']['designation_detail'] == 'designation_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.career.designation.detail',[
+
+                return view('admin.career.designation.detail', [
                     'career_designation' => CareerDesignation::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -92,13 +93,14 @@ class CareerDesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_designation']['designation_edit']) && $permissionData['career_all']['career_designation']['designation_edit'] == 'designation_edit'){
+            if ($permissionData && isset($permissionData['career_all']['career_designation']['designation_edit']) && $permissionData['career_all']['career_designation']['designation_edit'] == 'designation_edit') {
                 $decryptID = Crypt::decryptString($id);
+
                 return view('admin.career.designation.edit', [
                     'career_departments' => CareerDepartment::all(),
                     'career_designation' => CareerDesignation::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -106,21 +108,21 @@ class CareerDesignationController extends Controller
         }
     }
 
-
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
     {
         try {
-//            $request->validate([
-//                'name' => ['required', 'max:50', Rule::unique('career_designations')->ignore($id)],
-//                'career_department_id' => ['required'],
-//            ]);
+            //            $request->validate([
+            //                'name' => ['required', 'max:50', Rule::unique('career_designations')->ignore($id)],
+            //                'career_department_id' => ['required'],
+            //            ]);
             $decryptID = Crypt::decryptString($id);
             CareerDesignation::updateCareerDesignation($request, $decryptID);
-            return redirect('/admin/career-designation')->with('message','Career Designation update successfully.');
-        }catch (DecryptException $e){
+
+            return redirect('/admin/career-designation')->with('message', 'Career Designation update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -132,8 +134,9 @@ class CareerDesignationController extends Controller
     {
         try {
             CareerDesignation::deleteCareerDesignation($id);
+
             return redirect('/admin/career-designation')->with('message', 'Career Designation delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

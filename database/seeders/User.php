@@ -2,11 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Psy\Util\Str;
 
 class User extends Seeder
 {
@@ -23,7 +21,7 @@ class User extends Seeder
             'role' => 'super_admin',
         ]);
 
-//        use this command for seed
-//        php artisan migrate:fresh --seed --seeder=User
+        //        use this command for seed
+        //        php artisan migrate:fresh --seed --seeder=User
     }
 }

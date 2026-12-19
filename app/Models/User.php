@@ -55,7 +55,9 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    private static $user, $users;
+    private static $user;
+
+    private static $users;
 
     public static function updateUser($request, $id)
     {
@@ -70,14 +72,14 @@ class User extends Authenticatable
 
     private static function saveBasicInfo($user, $request)
     {
-        self::$user->name                   = $request->name;
-        self::$user->email                   = $request->email;
-        self::$user->role                   = $request->role;
-        self::$user->officer_id             = $request->officer_id;
-        self::$user->number                 = $request->number;
-        self::$user->address                = $request->address;
-        self::$user->department_id          = $request->department_id;
-        self::$user->designation_id         = $request->designation_id;
+        self::$user->name = $request->name;
+        self::$user->email = $request->email;
+        self::$user->role = $request->role;
+        self::$user->officer_id = $request->officer_id;
+        self::$user->number = $request->number;
+        self::$user->address = $request->address;
+        self::$user->department_id = $request->department_id;
+        self::$user->designation_id = $request->designation_id;
     }
 
     public function department()
@@ -92,6 +94,6 @@ class User extends Authenticatable
 
     public function blogs()
     {
-        return $this->belongsToMany(Blog::class);
+        return $this->hasMany(Blog::class);
     }
 }

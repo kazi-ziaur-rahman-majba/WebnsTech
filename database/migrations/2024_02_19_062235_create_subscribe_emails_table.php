@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('subscribe_emails')) {
+        if (! Schema::hasTable('subscribe_emails')) {
             Schema::create('subscribe_emails', function (Blueprint $table) {
                 $table->id();
                 $table->string('email')->unique();

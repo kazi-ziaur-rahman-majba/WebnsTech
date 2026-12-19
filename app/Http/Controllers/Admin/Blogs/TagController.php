@@ -18,11 +18,11 @@ class TagController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_tags']['manage_tag']) && $permissionData['blogs_all']['blog_tags']['manage_tag'] == 'manage_tag'){
-                return view('admin.blogs.tag.manage',[
+            if ($permissionData && isset($permissionData['blogs_all']['blog_tags']['manage_tag']) && $permissionData['blogs_all']['blog_tags']['manage_tag'] == 'manage_tag') {
+                return view('admin.blogs.tag.manage', [
                     'tags' => Tag::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -37,9 +37,9 @@ class TagController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_create']) && $permissionData['blogs_all']['blog_tags']['tag_create'] == 'tag_create'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_create']) && $permissionData['blogs_all']['blog_tags']['tag_create'] == 'tag_create') {
                 return view('admin.blogs.tag.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -54,7 +54,8 @@ class TagController extends Controller
     {
         try {
             Tag::createTag($request);
-            return back()->with('message','Tag save successfully.');
+
+            return back()->with('message', 'Tag save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -67,7 +68,7 @@ class TagController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_detail']) && $permissionData['blogs_all']['blog_tags']['tag_detail'] == 'tag_detail'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_detail']) && $permissionData['blogs_all']['blog_tags']['tag_detail'] == 'tag_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $category = Tag::find($decryptID);
 
@@ -78,7 +79,7 @@ class TagController extends Controller
                 } else {
                     return abort(404);
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -93,7 +94,7 @@ class TagController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_edit']) && $permissionData['blogs_all']['blog_tags']['tag_edit'] == 'tag_edit'){
+            if ($permissionData && isset($permissionData['blogs_all']['blog_tags']['tag_edit']) && $permissionData['blogs_all']['blog_tags']['tag_edit'] == 'tag_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $category = Tag::find($decryptID);
 
@@ -104,14 +105,13 @@ class TagController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
-            return view('admin.error.error');
+            } else {
+                return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -121,7 +121,8 @@ class TagController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             Tag::updateTag($request, $decryptID);
-            return back()->with('message','Tag update successfully.');
+
+            return back()->with('message', 'Tag update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -133,22 +134,19 @@ class TagController extends Controller
     public function changeTagStatus($id)
     {
         try {
-            $tag = Tag::select('status')->where('id',$id)->first();
-            if($tag->status == 'active')
-            {
+            $tag = Tag::select('status')->where('id', $id)->first();
+            if ($tag->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($tag->status == 'inActive')
-            {
+            } elseif ($tag->status == 'inActive') {
                 $status = 'active';
             }
-            Tag::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected tag status changed successfully.');
+            Tag::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected tag status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -157,7 +155,8 @@ class TagController extends Controller
     {
         try {
             Tag::deleteTag($id);
-            return back()->with('message','Tag delete successfully.');
+
+            return back()->with('message', 'Tag delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

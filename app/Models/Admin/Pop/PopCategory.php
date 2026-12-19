@@ -11,12 +11,14 @@ class PopCategory extends Model
 {
     use HasFactory;
 
-    private static $pop_category, $pop_categories;
+    private static $pop_category;
+
+    private static $pop_categories;
 
     public static function createPopCategory($request)
     {
         try {
-            self::$pop_category       = new PopCategory();
+            self::$pop_category = new PopCategory();
             self::saveBasicInfo(self::$pop_category, $request);
             self::$pop_category->save();
         } catch (ModelNotFoundException $e) {
@@ -39,10 +41,10 @@ class PopCategory extends Model
     public static function boot()
     {
         parent::boot();
-        self::creating(function($pop_category){
+        self::creating(function ($pop_category) {
             $pop_category->category_slug = Str::slug($pop_category->name, '-');
         });
-        self::updating(function($pop_category){
+        self::updating(function ($pop_category) {
             $pop_category->category_slug = Str::slug($pop_category->name, '-');
         });
     }
@@ -59,7 +61,6 @@ class PopCategory extends Model
 
     private static function saveBasicInfo($pop_category, $request)
     {
-        self::$pop_category->name     = $request->name;
+        self::$pop_category->name = $request->name;
     }
-
 }

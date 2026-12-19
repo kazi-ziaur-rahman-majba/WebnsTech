@@ -7,13 +7,11 @@ use App\Models\OutsideUsers\OutsideUser;
 use App\Models\OutsideUsers\OutsideUserCoach;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Session;
 
 class OutsideUserCoachController extends Controller
 {
-
     /**
      * Show the form for creating a new resource.
      */
@@ -23,7 +21,8 @@ class OutsideUserCoachController extends Controller
 
         // Use the retrieved ID to fetch the corresponding user
         $outside_user = OutsideUser::find($outsideUserId);
-        return view('outside_users.dashboard.coach.index',[
+
+        return view('outside_users.dashboard.coach.index', [
             'outside_user_coaches' => OutsideUserCoach::all(),
         ], compact('outside_user'));
     }
@@ -35,6 +34,7 @@ class OutsideUserCoachController extends Controller
     {
         try {
             $outside_user_coach = OutsideUserCoach::createOutsideUserCoach($request);
+
             return back()->with('message', 'Coach registration done successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -48,7 +48,8 @@ class OutsideUserCoachController extends Controller
     {
         try {
             $decryptID = Crypt::decryptString($id);
-            return view('admin.users.outside_user.coach.detail',[
+
+            return view('admin.users.outside_user.coach.detail', [
                 'outside_user_coach' => OutsideUserCoach::find($decryptID),
             ]);
         } catch (DecryptException $e) {
@@ -63,7 +64,8 @@ class OutsideUserCoachController extends Controller
     {
         try {
             $decryptID = Crypt::decryptString($id);
-            return view('admin.users.outside_user.coach.edit',[
+
+            return view('admin.users.outside_user.coach.edit', [
                 'outside_user_coach' => OutsideUserCoach::find($decryptID),
             ]);
         } catch (DecryptException $e) {
@@ -78,7 +80,8 @@ class OutsideUserCoachController extends Controller
     {
         try {
             OutsideUserCoach::updateOutsideUserCoach($request, $id);
-            return redirect('/admin/company/user')->with('message','Company Coach Info update successfully.');
+
+            return redirect('/admin/company/user')->with('message', 'Company Coach Info update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -92,7 +95,8 @@ class OutsideUserCoachController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             $outside_user = OutsideUser::first();
-            return view('outside_users.dashboard.coach.edit',[
+
+            return view('outside_users.dashboard.coach.edit', [
                 'outside_user_coach' => OutsideUserCoach::find($decryptID),
             ], compact('outside_user'));
         } catch (DecryptException $e) {
@@ -107,7 +111,8 @@ class OutsideUserCoachController extends Controller
     {
         try {
             OutsideUserCoach::updateOutsideUserCoach($request, $id);
-            return redirect('/company/coach/create')->with('message','Coach Info update successfully.');
+
+            return redirect('/company/coach/create')->with('message', 'Coach Info update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -119,22 +124,18 @@ class OutsideUserCoachController extends Controller
     public function status(Request $request, string $id)
     {
         try {
-            $status = OutsideUserCoach::select('status')->where('id',$id)->first();
-            if($status->status == 'Waiting')
-            {
+            $status = OutsideUserCoach::select('status')->where('id', $id)->first();
+            if ($status->status == 'Waiting') {
                 $status = 'Approved';
-            }
-            elseif($status->status == 'Approved')
-            {
+            } elseif ($status->status == 'Approved') {
                 $status = 'Rejected';
-            }
-            elseif($status->status == 'Rejected')
-            {
+            } elseif ($status->status == 'Rejected') {
                 $status = 'Waiting';
             }
-            OutsideUserCoach::where('id',$id)->update(['status'=>$status]);
-            return back()->with('message','Selected company coach status changed successfully.');
-        }catch (DecryptException $e) {
+            OutsideUserCoach::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected company coach status changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -146,8 +147,9 @@ class OutsideUserCoachController extends Controller
     {
         try {
             OutsideUserCoach::deleteOutsideUserCoach($id);
+
             return redirect('/admin/company/user')->with('message', 'Company Coach delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

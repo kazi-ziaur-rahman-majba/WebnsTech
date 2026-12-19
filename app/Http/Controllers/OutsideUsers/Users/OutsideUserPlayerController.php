@@ -4,10 +4,9 @@ namespace App\Http\Controllers\OutsideUsers\Users;
 
 use App\Http\Controllers\Controller;
 use App\Models\OutsideUsers\OutsideUser;
-use Illuminate\Http\Request;
 use App\Models\OutsideUsers\OutsideUserPlayer;
 use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Session;
 
@@ -22,7 +21,8 @@ class OutsideUserPlayerController extends Controller
 
         // Use the retrieved ID to fetch the corresponding user
         $outside_user = OutsideUser::find($outsideUserId);
-        return view('outside_users.dashboard.player.index',[
+
+        return view('outside_users.dashboard.player.index', [
             'outside_user_players' => OutsideUserPlayer::all(),
         ], compact('outside_user'));
     }
@@ -34,6 +34,7 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             $outside_user_player = OutsideUserPlayer::createOutsideUserPlayer($request);
+
             return back()->with('message', 'Player registration done successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -47,7 +48,8 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             $decryptID = Crypt::decryptString($id);
-            return view('admin.users.outside_user.player.detail',[
+
+            return view('admin.users.outside_user.player.detail', [
                 'outside_user_player' => OutsideUserPlayer::find($decryptID),
             ]);
         } catch (DecryptException $e) {
@@ -62,7 +64,8 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             $decryptID = Crypt::decryptString($id);
-            return view('admin.users.outside_user.player.edit',[
+
+            return view('admin.users.outside_user.player.edit', [
                 'outside_user_player' => OutsideUserPlayer::find($decryptID),
             ]);
         } catch (DecryptException $e) {
@@ -77,7 +80,8 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             OutsideUserPlayer::updateOutsideUserPlayer($request, $id);
-            return redirect('/admin/company/user')->with('message','Company Player Info update successfully.');
+
+            return redirect('/admin/company/user')->with('message', 'Company Player Info update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -91,7 +95,8 @@ class OutsideUserPlayerController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             $outside_user = OutsideUser::first();
-            return view('outside_users.dashboard.player.edit',[
+
+            return view('outside_users.dashboard.player.edit', [
                 'outside_user_player' => OutsideUserPlayer::find($decryptID),
             ], compact('outside_user'));
         } catch (DecryptException $e) {
@@ -106,7 +111,8 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             OutsideUserPlayer::updateOutsideUserPlayer($request, $id);
-            return redirect('/company/player/create')->with('message','Player Info update successfully.');
+
+            return redirect('/company/player/create')->with('message', 'Player Info update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -118,22 +124,18 @@ class OutsideUserPlayerController extends Controller
     public function status(Request $request, string $id)
     {
         try {
-            $status = OutsideUserPlayer::select('status')->where('id',$id)->first();
-            if($status->status == 'Waiting')
-            {
+            $status = OutsideUserPlayer::select('status')->where('id', $id)->first();
+            if ($status->status == 'Waiting') {
                 $status = 'Approved';
-            }
-            elseif($status->status == 'Approved')
-            {
+            } elseif ($status->status == 'Approved') {
                 $status = 'Rejected';
-            }
-            elseif($status->status == 'Rejected')
-            {
+            } elseif ($status->status == 'Rejected') {
                 $status = 'Waiting';
             }
-            OutsideUserPlayer::where('id',$id)->update(['status'=>$status]);
-            return back()->with('message','Selected company player status changed successfully.');
-        }catch (DecryptException $e) {
+            OutsideUserPlayer::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected company player status changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -145,8 +147,9 @@ class OutsideUserPlayerController extends Controller
     {
         try {
             OutsideUserPlayer::deleteOutsideUserPlayer($id);
+
             return redirect('/admin/company/user')->with('message', 'Company Player delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

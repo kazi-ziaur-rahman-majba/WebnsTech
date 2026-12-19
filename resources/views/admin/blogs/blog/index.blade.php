@@ -90,9 +90,14 @@
                                                                         <span id="error-title"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-title">60</span> /60 characters
+                                                                        <span id="char-count-title">0</span> characters
                                                                     </div>
                                                                 </div>
+                                                            </div>
+
+                                                            <div class="col-12">
+                                                                <label for="slug" class="form-label"> Blog Slug / Endpoint </label>
+                                                                <input class="form-control" type="text" name="slug" id="slug" placeholder="Enter custom slug / endpoint (optional)" />
                                                             </div>
 
                                                             <div class="col-12 form-group">
@@ -117,20 +122,20 @@
 
                                                             <div class="col-12">
                                                                 <label for="short_description" class="form-label"> Blog Short Description </label>
-                                                                <textarea class="form-control" name="short_description" id="short_description" placeholder="Enter short description" required ></textarea>
+                                                                <textarea class="form-control summernote" name="short_description" id="short_description" placeholder="Enter short description"></textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-short-description"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-short-description">220</span> / 220 characters
+                                                                        <span id="char-count-short-description">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
 
                                                             <div class="col-12">
                                                                 <label for="summernote" class="form-label"> Blog Description </label>
-                                                                <textarea class="form-control" name="description" id="editor1" style="min-height: 200px;" placeholder="Enter description" ></textarea>
+                                                                <textarea class="form-control summernote" name="description" id="editor1" style="min-height: 200px;" placeholder="Enter description" ></textarea>
                                                             </div>
 
                                                             <div class="col-12">
@@ -148,28 +153,29 @@
 
                                                         <div id="form-two" >
                                                             <h4 class="text-center py-2">Meta Info</h4>
+
                                                             <div class="col-12">
-                                                                <label for="meta_title" class="form-label"> Meta Title </label>
-                                                                <input class="form-control" type="text" name="meta_title" id="meta_title" placeholder="Enter meta title" required />
+                                                                <label for="meta_title" class="form-label"> Meta Title <small class="text-muted">(Optional)</small></label>
+                                                                <input class="form-control" type="text" name="meta_title" id="meta_title" placeholder="Enter meta title" />
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-meta-title"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-meta-title">60</span> / 60 characters
+                                                                        <span id="char-count-meta-title">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
 
                                                             <div class="col-12">
-                                                                <label for="meta_description" class="form-label"> Meta Description</label>
-                                                                <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter meta description" required ></textarea>
+                                                                <label for="meta_description" class="form-label"> Meta Description <small class="text-muted">(Optional)</small></label>
+                                                                <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter meta description"></textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-meta-description"></span>
                                                                     </div>
                                                                     <div class="">
-                                                                        <span id="char-count-meta-description">160</span> / 160 characters
+                                                                        <span id="char-count-meta-description">0</span> characters
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -240,6 +246,11 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div class="col-12">
+                                                                <label for="bangla-slug" class="form-label"> ব্লগ স্লাগ / এন্ডপয়েন্ট (Slug / Endpoint) </label>
+                                                                <input class="form-control" type="text" name="slug" id="bangla-slug" placeholder="কাস্টম স্লাগ / এন্ডপয়েন্ট লিখুন (ঐচ্ছিক)" />
+                                                            </div>
+
                                                             <div class="col-12 form-group">
                                                                 <label class="form-label"> ব্লগ ক্যাটেগরি</label>
                                                                 <select class="form-control select2 form-select" name="category_id" data-placeholder="ব্লগ ক্যাটেগরি নির্বাচন করুন " required>
@@ -262,7 +273,7 @@
 
                                                             <div class="col-12">
                                                                 <label for="bangla_short_description" class="form-label"> ব্লগ সংক্ষিপ্ত বিবরণ </label>
-                                                                <textarea class="form-control" name="short_description" id="bangla_short_description" placeholder="ব্লগ সংক্ষিপ্ত বিবরণ লিখুন" required ></textarea>
+                                                                <textarea class="form-control summernote" name="short_description" id="bangla_short_description" placeholder="ব্লগ সংক্ষিপ্ত বিবরণ লিখুন" required ></textarea>
                                                                 <div class="justify-content-between d-flex my-1">
                                                                     <div class="">
                                                                         <span id="error-bangla-short-description"></span>
@@ -276,7 +287,7 @@
                                                             <div class="col-12">
                                                                 <label for="summernote" class="form-label"> ব্লগ বিবরণ </label>
 {{--                                                                <textarea class="form-control" name="description" id="note2" placeholder="ব্লগ বিবরণ লিখুন" ></textarea>--}}
-                                                                <textarea class="form-control" name="description" id="editor" placeholder="ব্লগ বিবরণ লিখুন" ></textarea>
+                                                                <textarea class="form-control summernote" name="description" id="editor" placeholder="ব্লগ বিবরণ লিখুন" ></textarea>
                                                             </div>
 
                                                             <div class="col-12">
@@ -294,6 +305,7 @@
 
                                                         <div id="form-four" >
                                                             <h4 class="text-center py-2"> মেটা তথ্য</h4>
+
                                                             <div class="col-12">
                                                                 <label for="bangla-meta-title" class="form-label"> মেটা শিরোনাম </label>
                                                                 <input class="form-control" type="text" name="meta_title" id="bangla-meta-title" placeholder="মেটা শিরোনাম লিখুন" required />
@@ -363,4 +375,5 @@
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.0/jquery.easing.js" type="text/javascript"></script>
 
+    @include('admin.blogs.blog._single-page-form')
 @endsection

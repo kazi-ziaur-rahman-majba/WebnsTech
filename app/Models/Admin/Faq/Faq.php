@@ -2,7 +2,6 @@
 
 namespace App\Models\Admin\Faq;
 
-use App\Models\Admin\Blog\Blog;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +11,17 @@ class Faq extends Model
 {
     use HasFactory;
 
-    private static $faq, $faqs, $image, $directory, $imageName, $imageUrl;
+    private static $faq;
+
+    private static $faqs;
+
+    private static $image;
+
+    private static $directory;
+
+    private static $imageName;
+
+    private static $imageUrl;
 
     public static function uploadImage($request)
     {
@@ -20,12 +29,14 @@ class Faq extends Model
             if ($request->hasFile('single_image') && $request->file('single_image')->isValid()) {
                 self::$image = $request->file('single_image');
                 self::$imageName = rand(10000, 20000).self::$image->getClientOriginalName();
-                self::$directory = "admin/images/faq/";
+                self::$directory = 'admin/images/faq/';
                 self::$image->move(self::$directory, self::$imageName);
-                self::$imageUrl = self::$directory . self::$imageName;
+                self::$imageUrl = self::$directory.self::$imageName;
+
                 return self::$imageUrl;
             } else {
                 self::$imageUrl = null;
+
                 return self::$imageUrl;
             }
         } catch (\Exception $e) {
@@ -41,6 +52,7 @@ class Faq extends Model
             self::$faq = new Faq();
             self::saveBasicInfo(self::$faq, $request, self::$imageUrl);
             self::$faq->save();
+
             return self::$faq;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -51,18 +63,17 @@ class Faq extends Model
     {
         try {
             self::$faq = Faq::find($id);
-            if($request->file('single_image'))
-            {
-                if(file_exists(self::$faq->single_image)){
+            if ($request->file('single_image')) {
+                if (file_exists(self::$faq->single_image)) {
                     unlink(self::$faq->single_image);
                 }
                 self::$imageUrl = self::uploadImage($request);
-            }
-            else{
+            } else {
                 self::$imageUrl = self::$faq->single_image;
             }
             self::saveBasicInfo(self::$faq, $request, self::$imageUrl);
             self::$faq->save();
+
             return self::$faq;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -73,8 +84,7 @@ class Faq extends Model
     {
         try {
             self::$faq = Faq::find($id);
-            if (file_exists(self::$faq->single_image))
-            {
+            if (file_exists(self::$faq->single_image)) {
                 unlink(self::$faq->single_image);
             }
             self::$faq->delete();
@@ -85,11 +95,11 @@ class Faq extends Model
 
     private static function saveBasicInfo($faq, $request, $imageUrl)
     {
-        $faq->single_image              = $imageUrl;
-        $faq->user_id                   = $request->user_id;
-        $faq->faq_category_id           = $request->faq_category_id;
-        $faq->question                  = $request->question;
-        $faq->answer                    = $request->answer;
+        $faq->single_image = $imageUrl;
+        $faq->user_id = $request->user_id;
+        $faq->faq_category_id = $request->faq_category_id;
+        $faq->question = $request->question;
+        $faq->answer = $request->answer;
     }
 
     public function faq_images()
@@ -104,7 +114,6 @@ class Faq extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class,'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
-
 }

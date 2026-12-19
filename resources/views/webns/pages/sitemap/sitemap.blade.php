@@ -51,11 +51,7 @@
                                         Softwares
                                     </a>
                                 </li>
-                                <li>
-                                    <a class="btn btn-warning border-0" href="{{ route('home.tools') }}">
-                                        Tools & Platform
-                                    </a>
-                                </li>
+
                                 <li>
                                     <a class="btn btn-warning border-0" href="{{ route('about') }}">
                                         About

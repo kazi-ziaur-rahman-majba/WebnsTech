@@ -30,6 +30,13 @@ return [
 
     'disks' => [
 
+        'resumes' => [
+            'driver' => 'local',
+            'root' => env('RESUME_STORAGE_PATH', storage_path('app/resumes')),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app'),
