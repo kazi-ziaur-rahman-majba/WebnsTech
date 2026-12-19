@@ -78,7 +78,7 @@
         border-bottom: none !important;
     }
     #software-menu {
-        margin-top: 36px !important;
+        margin-top: 50px !important;
     }
     @media screen and (min-width: 993px) {
         #nav {
@@ -221,10 +221,10 @@
                 #software-menu::before {
                     content: "";
                     position: absolute;
-                    top: -40px;
+                    top: -55px;
                     left: 0;
                     right: 0;
-                    height: 40px;
+                    height: 55px;
                     background: transparent;
                 }
             }
