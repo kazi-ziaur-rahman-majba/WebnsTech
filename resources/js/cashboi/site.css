@@ -858,7 +858,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-cta-eyebrow { color: var(--ws-blue) !important; }
 
 /* Inner page headers: plain, left-aligned */
-.ws-page-hero, .ws-page-hero--green { background-image: url('/assets/cashboi%20web%20blog-03.svg'); background-size: cover; background-position: center; text-align: center; padding: 64px 0; border-bottom: 0; }
+.ws-page-hero, .ws-page-hero--green { background-image: url('../../../public/assets/cashboi web blog-03.svg'); background-size: cover; background-position: center; text-align: center; padding: 64px 0; border-bottom: 0; }
 .ws-page-hero h1, .ws-page-hero p { margin-left: auto; margin-right: auto; text-align: center; }
 .ws-page-hero h1 { color: #ffffff !important; }
 .ws-page-hero p { color: rgba(255, 255, 255, 0.92) !important; }

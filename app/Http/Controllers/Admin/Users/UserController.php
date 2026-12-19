@@ -20,18 +20,19 @@ class UserController extends Controller
     public function users()
     {
         try {
-//            $permissionData = json_decode(Auth::user()->permission, true);
-//            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_manage']) && $permissionData['users_all']['employ_all']['employ_manage'] == 'employ_manage'){
-                return view('admin.users.user.manage',[
+            //            $permissionData = json_decode(Auth::user()->permission, true);
+            //            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_manage']) && $permissionData['users_all']['employ_all']['employ_manage'] == 'employ_manage'){
+            return view('admin.users.user.manage', [
                 'users' => User::all(),
-                ]);
-//            }else{
-//                return view('admin.error.error');
-//            }
-        }catch (DecryptException $e) {
+            ]);
+            //            }else{
+            //                return view('admin.error.error');
+            //            }
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
+
     /**
      * Show all users resource.
      */
@@ -39,15 +40,15 @@ class UserController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_create']) && $permissionData['users_all']['employ_all']['employ_create'] == 'employ_create'){
-                return view('admin.users.user.registration',[
+            if ($permissionData && isset($permissionData['users_all']['employ_all']['employ_create']) && $permissionData['users_all']['employ_all']['employ_create'] == 'employ_create') {
+                return view('admin.users.user.registration', [
                     'departments' => Department::all(),
                     'designations' => Designation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e) {
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -59,10 +60,11 @@ class UserController extends Controller
     {
         try {
             $decryptID = Crypt::decryptString($id);
-            return view('admin.dashboard.profile',[
+
+            return view('admin.dashboard.profile', [
                 'user' => User::find($decryptID),
             ]);
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -72,21 +74,22 @@ class UserController extends Controller
      */
     public function profileEdit($id)
     {
-        try{
+        try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['user_profile']['profile_edit']) && $permissionData['user_profile']['profile_edit'] == 'profile_edit'){
+            if ($permissionData && isset($permissionData['user_profile']['profile_edit']) && $permissionData['user_profile']['profile_edit'] == 'profile_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $department = Department::all();
                 $designation = Designation::all();
-                return view('admin.dashboard.edit',[
+
+                return view('admin.dashboard.edit', [
                     'user' => User::find($decryptID),
                     'departments' => $department,
                     'designations' => $designation,
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -97,9 +100,10 @@ class UserController extends Controller
     public function changeRole($id)
     {
         try {
-            User::where('id',$id)->update(['role'=>$role]);
-            return back()->with('message','Role changed successfully.');
-        }catch (DecryptException $e){
+            User::where('id', $id)->update(['role' => $role]);
+
+            return back()->with('message', 'Role changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -110,18 +114,16 @@ class UserController extends Controller
     public function changeBanStatus($id)
     {
         try {
-            $banned = User::select('ban_status')->where('id',$id)->first();
-            if($banned->ban_status == 1)
-            {
+            $banned = User::select('ban_status')->where('id', $id)->first();
+            if ($banned->ban_status == 1) {
                 $banStatus = 0;
-            }
-            elseif($banned->ban_status == 0)
-            {
+            } elseif ($banned->ban_status == 0) {
                 $banStatus = 1;
             }
-            User::where('id',$id)->update(['ban_status'=>$banStatus]);
-            return back()->with('message','Selected user restriction status changed successfully.');
-        }catch (DecryptException $e) {
+            User::where('id', $id)->update(['ban_status' => $banStatus]);
+
+            return back()->with('message', 'Selected user restriction status changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -133,24 +135,24 @@ class UserController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_detail']) && $permissionData['users_all']['employ_all']['employ_detail'] == 'employ_detail'){
+            if ($permissionData && isset($permissionData['users_all']['employ_all']['employ_detail']) && $permissionData['users_all']['employ_all']['employ_detail'] == 'employ_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $user = User::with('department', 'designation')->find($decryptID);
 
-                if (!$user) {
+                if (! $user) {
                     // Handle the case where the user is not found
                     return view('admin.error.error');
                 }
 
-                return view('admin.users.user.detail',[
+                return view('admin.users.user.detail', [
                     'user' => $user,
                     'departments' => Department::all(),
                     'designations' => Designation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -162,16 +164,17 @@ class UserController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_password']) && $permissionData['users_all']['employ_all']['employ_password'] == 'employ_password'){
+            if ($permissionData && isset($permissionData['users_all']['employ_all']['employ_password']) && $permissionData['users_all']['employ_all']['employ_password'] == 'employ_password') {
                 $decryptID = Crypt::decryptString($id);
                 $this->user = User::find($decryptID);
-                return view('admin.users.user.password',[
+
+                return view('admin.users.user.password', [
                     'user' => $this->user,
                 ]);
-            }else {
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -190,13 +193,13 @@ class UserController extends Controller
                     'min:8',
                     'max:25',
                     'confirmed',
-                    ],
+                ],
             ]);
 
             // Retrieve the user by ID
             $user = User::find($id);
 
-            if (!$user) {
+            if (! $user) {
                 // Handle the case where the user is not found
                 return back()->with('message', 'User not found.');
             }
@@ -226,17 +229,18 @@ class UserController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['employ_all']['employ_edit']) && $permissionData['users_all']['employ_all']['employ_edit'] == 'employ_edit'){
+            if ($permissionData && isset($permissionData['users_all']['employ_all']['employ_edit']) && $permissionData['users_all']['employ_all']['employ_edit'] == 'employ_edit') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.users.user.edit',[
+
+                return view('admin.users.user.edit', [
                     'user' => User::find($decryptID),
                     'departments' => Department::all(),
                     'designations' => Designation::all(),
                 ]);
-            }else {
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -248,8 +252,9 @@ class UserController extends Controller
     {
         try {
             User::updateUser($request, $id);
-            return back()->with('message','User info update successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'User info update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -262,14 +267,14 @@ class UserController extends Controller
         try {
             $user = User::find($id);
 
-            if (!$user) {
+            if (! $user) {
                 return redirect('/users')->with('message', 'User not found.');
             }
 
             $user->delete();
 
             return redirect('/users')->with('message', 'User delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -278,9 +283,8 @@ class UserController extends Controller
     {
         try {
             return view('admin.error.error');
-        }catch (DecryptException $e) {
+        } catch (DecryptException $e) {
             return abort(404);
         }
     }
-
 }

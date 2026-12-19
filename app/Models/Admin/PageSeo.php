@@ -39,16 +39,20 @@ class PageSeo extends Model
      */
     public static function forRequest(Request $request): ?self
     {
-        $path = '/' . ltrim($request->path(), '/');
+        $path = '/'.ltrim($request->path(), '/');
         $routeName = $request->route()?->getName();
 
-        $keys = array_values(array_filter([$path, $routeName]));
+        // Keep the stored software key usable across both current URL formats.
+        $productKey = $request->routeIs('home.software.single', 'home.product.landing')
+            ? self::softwareKey($request->route('software_slug'))
+            : null;
+        $keys = array_values(array_filter([$path, $productKey, $routeName]));
 
         return static::query()
             ->where('status', 1)
             ->whereIn('route_name', $keys)
             ->get()
-            ->sortBy(fn (self $seo) => $seo->route_name === $path ? 0 : 1)
+            ->sortBy(fn (self $seo) => array_search($seo->route_name, $keys, true))
             ->first();
     }
 
@@ -61,7 +65,7 @@ class PageSeo extends Model
     /** Key of a software detail page (route home.software.single). */
     public static function softwareKey(string $slug): string
     {
-        return '/software/detail/' . $slug;
+        return '/software/detail/'.$slug;
     }
 
     /** SEO entry for a page key, or an empty one for the form. */

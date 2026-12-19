@@ -10,7 +10,17 @@ class PopMultiple extends Model
 {
     use HasFactory;
 
-    private static $pop_multiple, $pop_multiples, $image, $directory, $imageName, $imageUrl;
+    private static $pop_multiple;
+
+    private static $pop_multiples;
+
+    private static $image;
+
+    private static $directory;
+
+    private static $imageName;
+
+    private static $imageUrl;
 
     public static function uploadImage($request)
     {
@@ -18,9 +28,10 @@ class PopMultiple extends Model
 
             self::$image = $request->file('image');
             self::$imageName = rand(10000, 20000).self::$image->getClientOriginalName();
-            self::$directory = "admin/images/popup/multiple_popup/";
+            self::$directory = 'admin/images/popup/multiple_popup/';
             self::$image->move(self::$directory, self::$imageName);
-            self::$imageUrl = self::$directory . self::$imageName;
+            self::$imageUrl = self::$directory.self::$imageName;
+
             return self::$imageUrl;
 
         } catch (\Exception $e) {
@@ -32,8 +43,8 @@ class PopMultiple extends Model
     public static function createMultiplePopUp($request)
     {
         try {
-            self::$imageUrl     = self::uploadImage($request);
-            self::$pop_multiple       = new PopMultiple();
+            self::$imageUrl = self::uploadImage($request);
+            self::$pop_multiple = new PopMultiple();
             self::saveBasicInfo(self::$pop_multiple, $request, self::$imageUrl);
             self::$pop_multiple->save();
         } catch (ModelNotFoundException $e) {
@@ -46,14 +57,12 @@ class PopMultiple extends Model
     {
         try {
             self::$pop_multiple = PopMultiple::find($id);
-            if($request->file('image'))
-            {
-                if(file_exists(self::$pop_multiple->image)){
+            if ($request->file('image')) {
+                if (file_exists(self::$pop_multiple->image)) {
                     unlink(self::$pop_multiple->image);
                 }
                 self::$imageUrl = self::uploadImage($request);
-            }
-            else{
+            } else {
                 self::$imageUrl = self::$pop_multiple->image;
             }
             self::saveBasicInfo(self::$pop_multiple, $request, self::$imageUrl);
@@ -67,8 +76,7 @@ class PopMultiple extends Model
     {
         try {
             self::$pop_multiple = PopMultiple::find($id);
-            if (file_exists(self::$pop_multiple->image))
-            {
+            if (file_exists(self::$pop_multiple->image)) {
                 unlink(self::$pop_multiple->image);
             }
             self::$pop_multiple->delete();
@@ -79,16 +87,15 @@ class PopMultiple extends Model
 
     private static function saveBasicInfo($pop_multiple, $request, $imageUrl)
     {
-        self::$pop_multiple->pop_category_id      = $request->pop_category_id;
-        self::$pop_multiple->image                = $imageUrl;
-        self::$pop_multiple->alt                  = $request->alt;
-        self::$pop_multiple->slug                 = $request->slug;
-        self::$pop_multiple->btn_name             = $request->btn_name;
+        self::$pop_multiple->pop_category_id = $request->pop_category_id;
+        self::$pop_multiple->image = $imageUrl;
+        self::$pop_multiple->alt = $request->alt;
+        self::$pop_multiple->slug = $request->slug;
+        self::$pop_multiple->btn_name = $request->btn_name;
     }
 
     public function pop_category()
     {
         return $this->belongsTo(PopCategory::class);
     }
-
 }

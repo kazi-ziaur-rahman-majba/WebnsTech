@@ -4,13 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ProfilePhoto;
 use App\Models\User;
-use Illuminate\Support\Facades\File;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class ProfilePhotoController extends Controller
 {
@@ -20,8 +15,8 @@ class ProfilePhotoController extends Controller
     public function index()
     {
         try {
-            return view('admin.dashboard.setting',['users' => User::all()]);
-        }catch (DecryptException $e){
+            return view('admin.dashboard.setting', ['users' => User::all()]);
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -33,7 +28,7 @@ class ProfilePhotoController extends Controller
     {
         try {
             return view('admin.dashboard.setting');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -47,19 +42,19 @@ class ProfilePhotoController extends Controller
             $request->validate([
                 'photo' => [
                     'required',
-                    'unique:' . User::class . ',photo,NULL,id', // Adjust the column names and table name as needed
+                    'unique:'.User::class.',photo,NULL,id', // Adjust the column names and table name as needed
                 ],
             ], [
                 'photo.unique' => 'This image already taken.',
             ]);
 
             ProfilePhoto::createProfilePhoto($request);
-            return back()->with('message','Profile info save successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Profile info save successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Show the form for editing the specified resource.
@@ -67,10 +62,10 @@ class ProfilePhotoController extends Controller
     public function edit(string $id)
     {
         try {
-            return view('admin.dashboard.settings',[
+            return view('admin.dashboard.setting', [
                 'user' => User::find($id),
             ]);
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -82,6 +77,7 @@ class ProfilePhotoController extends Controller
     {
         try {
             ProfilePhoto::updateProfilePhoto($request, $id);
+
             return back()->with('message', 'Profile info updated successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -95,8 +91,9 @@ class ProfilePhotoController extends Controller
     {
         try {
             ProfilePhoto::deleteProfilePhoto($id);
+
             return back()->with('message', 'Profile info remove successfully.');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

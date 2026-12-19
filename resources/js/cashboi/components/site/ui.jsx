@@ -1,9 +1,11 @@
+import { useCashboiPath } from '../../useCashboiPath';
 import { Link } from '@inertiajs/react';
 import { PLAY_STORE_URL } from '../Seo';
 
 /** Internal paths use the router; full URLs open in a new tab. */
 export function SmartLink({ to, className, children, ...rest }) {
-  const href = to || '/';
+  const cashboiPath = useCashboiPath();
+  const href = cashboiPath(to || '/');
   if (/^(https?:|mailto:|tel:)/i.test(href)) {
     return <a href={href} className={className} target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer" {...rest}>{children}</a>;
   }

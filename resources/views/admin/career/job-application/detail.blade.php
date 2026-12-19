@@ -94,10 +94,10 @@
                                     <tr>
                                         <th> Resume</th>
                                         <td>
-                                            <a href="/{{$career_job_application->resume}}" class="btn all-btn-same" target="_blank">
+                                            <a href="{{ route('career-job-application.resume', $career_job_application) }}" class="btn all-btn-same" target="_blank">
                                                 Preview
                                             </a>
-                                            <a href="/{{$career_job_application->resume}}" class="btn all-btn-same" download>
+                                            <a href="{{ route('career-job-application.resume', ['application' => $career_job_application, 'download' => 1]) }}" class="btn all-btn-same" download>
                                                 Download
                                             </a>
                                         </td>

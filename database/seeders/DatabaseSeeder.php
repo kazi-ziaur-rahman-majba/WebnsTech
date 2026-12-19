@@ -2,22 +2,16 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Admin\PageSlug;
+use App\Models\CashboiHomeSection;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-//         \App\Models\User::factory(10)->create();
-
-//         \App\Models\User::factory()->create([
-//             'name' => 'Super Admin',
-//             'email' => 'superadmin@webnstech.net',
-//             'password' => '87654321',
-//         ]);
+        PageSlug::syncDefaults();
+        CashboiHomeSection::ensureDefaults();
+        PageSlug::clearCache();
     }
 }

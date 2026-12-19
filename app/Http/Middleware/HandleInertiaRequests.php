@@ -41,7 +41,8 @@ class HandleInertiaRequests extends Middleware
             // Admin-managed SEO for the current page (Admin > Page SEO), or null.
             'seo' => fn () => PageSeo::forRequest($request)?->toMeta(),
             // Admin-managed Header & Footer for CashBoi pages.
-            'cashboiLayout' => fn () => $request->is('cashBoi*')
+            'cashboiBase' => fn () => $request->routeIs('cashboi.*') ? route('cashboi.index', [], false) : null,
+            'cashboiLayout' => fn () => $request->routeIs('cashboi.*')
                 ? (\App\Models\CashboiHomeSection::where('section_key', 'layout')->value('content') ?? [])
                 : null,
         ];

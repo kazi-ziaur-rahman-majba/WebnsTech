@@ -18,14 +18,14 @@ class DemoRequestController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['demo_request_all']['demo_request_manage']) && $permissionData['query_all']['demo_request_all']['demo_request_manage'] == 'demo_request_manage'){
-                return view('admin.demo-request.demo-request-message.index',[
+            if ($permissionData && isset($permissionData['query_all']['demo_request_all']['demo_request_manage']) && $permissionData['query_all']['demo_request_all']['demo_request_manage'] == 'demo_request_manage') {
+                return view('admin.demo-request.demo-request-message.index', [
                     'demo_requests' => DemoRequest::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -45,8 +45,9 @@ class DemoRequestController extends Controller
     {
         try {
             DemoRequest::createDemoRequest($request);
-            return back()->with('message','Your message sent successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Your message sent successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -58,15 +59,16 @@ class DemoRequestController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['demo_request_all']['demo_request_detail']) && $permissionData['query_all']['demo_request_all']['demo_request_detail'] == 'demo_request_detail'){
+            if ($permissionData && isset($permissionData['query_all']['demo_request_all']['demo_request_detail']) && $permissionData['query_all']['demo_request_all']['demo_request_detail'] == 'demo_request_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.demo-request.demo-request-message.detail',[
+
+                return view('admin.demo-request.demo-request-message.detail', [
                     'demo_request' => DemoRequest::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -86,8 +88,9 @@ class DemoRequestController extends Controller
     {
         try {
             DemoRequest::updateDemoRequest($request, $id);
-            return back()->with('message','Demo request message note update successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Demo request message note update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -98,17 +101,15 @@ class DemoRequestController extends Controller
     public function changeDemoRequestStatus($id)
     {
         try {
-            $demo_request = DemoRequest::select('status')->where('id',$id)->first();
-            if($demo_request->status == 'Read')
-            {
+            $demo_request = DemoRequest::select('status')->where('id', $id)->first();
+            if ($demo_request->status == 'Read') {
                 $status = 'UnRead';
-            }
-            elseif($demo_request->status == 'UnRead')
-            {
+            } elseif ($demo_request->status == 'UnRead') {
                 $status = 'Read';
             }
-            DemoRequest::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Demo Request message status changed successfully.');
+            DemoRequest::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Demo Request message status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -121,8 +122,9 @@ class DemoRequestController extends Controller
     {
         try {
             DemoRequest::deleteDemoRequest($id);
+
             return redirect('/admin/demo-request')->with('message', 'Demo Request Message delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

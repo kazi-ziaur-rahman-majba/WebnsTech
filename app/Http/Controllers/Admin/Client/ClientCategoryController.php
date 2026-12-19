@@ -15,11 +15,11 @@ class ClientCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['clients_all']['categories_all']['category_manage']) && $permissionData['clients_all']['categories_all']['category_manage'] == 'category_manage'){
-                return view('admin.client.category.manage',[
+            if ($permissionData && isset($permissionData['clients_all']['categories_all']['category_manage']) && $permissionData['clients_all']['categories_all']['category_manage'] == 'category_manage') {
+                return view('admin.client.category.manage', [
                     'client_categories' => ClientCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -34,9 +34,9 @@ class ClientCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['clients_all']['categories_all']['category_create']) && $permissionData['clients_all']['categories_all']['category_create'] == 'category_create'){
+            if ($permissionData && isset($permissionData['clients_all']['categories_all']['category_create']) && $permissionData['clients_all']['categories_all']['category_create'] == 'category_create') {
                 return view('admin.client.category.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -51,6 +51,7 @@ class ClientCategoryController extends Controller
     {
         try {
             ClientCategory::createClientCategory($request);
+
             return redirect('/admin/client-category')->with('message', 'Client Category saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -64,7 +65,7 @@ class ClientCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['clients_all']['categories_all']['category_detail']) && $permissionData['clients_all']['categories_all']['category_detail'] == 'category_detail'){
+            if ($permissionData && isset($permissionData['clients_all']['categories_all']['category_detail']) && $permissionData['clients_all']['categories_all']['category_detail'] == 'category_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $client_category = ClientCategory::find($decryptID);
 
@@ -75,7 +76,7 @@ class ClientCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -90,7 +91,7 @@ class ClientCategoryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['clients_all']['categories_all']['category_edit']) && $permissionData['clients_all']['categories_all']['category_edit'] == 'category_edit'){
+            if ($permissionData && isset($permissionData['clients_all']['categories_all']['category_edit']) && $permissionData['clients_all']['categories_all']['category_edit'] == 'category_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $client_category = ClientCategory::find($decryptID);
 
@@ -101,14 +102,13 @@ class ClientCategoryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -118,7 +118,8 @@ class ClientCategoryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             ClientCategory::updateClientCategory($request, $decryptID);
-            return redirect('/admin/client-category')->with('message','Client Category update successfully.');
+
+            return redirect('/admin/client-category')->with('message', 'Client Category update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -131,17 +132,15 @@ class ClientCategoryController extends Controller
     public function changeClientCategoryStatus($id)
     {
         try {
-            $client_category = ClientCategory::select('status')->where('id',$id)->first();
-            if($client_category->status == 'active')
-            {
+            $client_category = ClientCategory::select('status')->where('id', $id)->first();
+            if ($client_category->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($client_category->status == 'inActive')
-            {
+            } elseif ($client_category->status == 'inActive') {
                 $status = 'active';
             }
-            ClientCategory::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected client category status changed successfully.');
+            ClientCategory::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected client category status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -153,8 +152,13 @@ class ClientCategoryController extends Controller
     public function destroy(string $id)
     {
         try {
-            ClientCategory::deleteClientCategory($id);
-            return back()->with('message','Client Category delete successfully.');
+            $category = ClientCategory::findOrFail($id);
+            if ($category->clients()->exists()) {
+                return back()->with('message', 'Move the clients to another category before deleting this category.');
+            }
+            $category->delete();
+
+            return back()->with('message', 'Client Category delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

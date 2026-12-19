@@ -14,29 +14,35 @@
 
 @php
     $pageSeo = \App\Models\Admin\PageSeo::forRequest(request());
+    $productPage = request()->routeIs('home.software.single', 'home.product.landing');
+    $fallbackTitle = $productPage ? $software->short_name.' | WEBNS Technology Ltd.' : 'WEBNS Technology Ltd.';
+    $description = $pageSeo?->meta_description ?: ($productPage ? $software->short_description : null);
 @endphp
 
 {{--Meta Infos--}}
     @hasSection('meta-info')
         @yield('meta-info')
-    @elseif($pageSeo)
-        @if($pageSeo->meta_title)
-            <meta name="title" content="{{ $pageSeo->meta_title }}">
+    @else
+        <meta name="author" content="WEBNS Technology Ltd.">
+        @if($description)
+            <meta name="description" content="{{ $description }}">
         @endif
-        @if($pageSeo->meta_description)
-            <meta name="description" content="{{ $pageSeo->meta_description }}">
-        @endif
-        @if($pageSeo->meta_keywords)
-            <meta name="keywords" content="{{ $pageSeo->meta_keywords }}">
-        @endif
-        @if($pageSeo->meta_robots)
-            <meta name="robots" content="{{ $pageSeo->meta_robots }}">
-        @endif
-        @if($pageSeo->og_title || $pageSeo->meta_title)
-            <meta property="og:title" content="{{ $pageSeo->og_title ?? $pageSeo->meta_title }}">
-        @endif
-        @if($pageSeo->og_description || $pageSeo->meta_description)
-            <meta property="og:description" content="{{ $pageSeo->og_description ?? $pageSeo->meta_description }}">
+        @if($pageSeo)
+            @if($pageSeo->meta_title)
+                <meta name="title" content="{{ $pageSeo->meta_title }}">
+            @endif
+            @if($pageSeo->meta_keywords)
+                <meta name="keywords" content="{{ $pageSeo->meta_keywords }}">
+            @endif
+            @if($pageSeo->meta_robots)
+                <meta name="robots" content="{{ $pageSeo->meta_robots }}">
+            @endif
+            @if($pageSeo->og_title || $pageSeo->meta_title)
+                <meta property="og:title" content="{{ $pageSeo->og_title ?? $pageSeo->meta_title }}">
+            @endif
+            @if($pageSeo->og_description || $pageSeo->meta_description)
+                <meta property="og:description" content="{{ $pageSeo->og_description ?? $pageSeo->meta_description }}">
+            @endif
         @endif
     @endif
 
@@ -45,7 +51,7 @@
 
     <!-- Document Title
     ============================================= -->
-    <title>@hasSection('title')@yield('title')@elseif($pageSeo && $pageSeo->meta_title){{ $pageSeo->meta_title }}@else{{ config('app.name', 'Webns Technology') }}@endif</title>
+    <title>@hasSection('title')@yield('title')@elseif($pageSeo && $pageSeo->meta_title){{ $pageSeo->meta_title }}@else{{ $fallbackTitle }}@endif</title>
 
 </head>
 

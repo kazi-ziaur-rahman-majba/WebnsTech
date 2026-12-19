@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('career_job_applications')) {
+        if (! Schema::hasTable('career_job_applications')) {
             Schema::create('career_job_applications', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('career_job_post_id');

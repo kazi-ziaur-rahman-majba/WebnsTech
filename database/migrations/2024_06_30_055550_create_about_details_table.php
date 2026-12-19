@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('about_details')) {
+        if (! Schema::hasTable('about_details')) {
             Schema::create('about_details', function (Blueprint $table) {
                 $table->id();
                 $table->text('image')->nullable();

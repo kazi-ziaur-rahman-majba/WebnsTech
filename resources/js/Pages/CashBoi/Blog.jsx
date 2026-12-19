@@ -1,9 +1,11 @@
+import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useMemo, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { FaArrowRight } from 'react-icons/fa6';
 import Seo, { JsonLd, SITE_URL } from '../../cashboi/components/Seo';
 
 export default function Blog({ blogs = [], categories = [] }) {
+  const cashboiPath = useCashboiPath();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -48,11 +50,11 @@ export default function Blog({ blogs = [], categories = [] }) {
         '@context': 'https://schema.org',
         '@type': 'Blog',
         name: 'CashBoi Blog',
-        url: `${SITE_URL}/cashBoi/blog`,
+        url: SITE_URL + cashboiPath(`/blog`),
         blogPost: blogs.slice(0, 20).map((b) => ({
           '@type': 'BlogPosting',
           headline: b.title,
-          url: `${SITE_URL}/cashBoi/blog/${b.slug}`,
+          url: SITE_URL + cashboiPath(`/blog/${b.slug}`),
           datePublished: b.published_at || b.created_at,
         })),
       }
@@ -64,7 +66,7 @@ export default function Blog({ blogs = [], categories = [] }) {
         title="Blog | CashBoi"
         description="CashBoi Blog - Tips, guides, and updates for personal and business accounting."
         keywords={['CashBoi', 'Blog', 'Accounting']}
-        path="/cashBoi/blog"
+        path={cashboiPath('/blog')}
       />
       <JsonLd id="cashboi-blog-list" data={listLd} />
 
@@ -289,7 +291,7 @@ export default function Blog({ blogs = [], categories = [] }) {
           <h1 className="cb-blog-hero-title">Our Blog</h1>
           <nav aria-label="breadcrumb">
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 500 }}>
-              <Link href="/cashBoi/home" style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
+              <Link href={cashboiPath('/home')} style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
                 Home
               </Link>
               <span style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '13px' }}>::</span>
@@ -347,7 +349,7 @@ export default function Blog({ blogs = [], categories = [] }) {
                 <div className="cb-blog-grid">
                   {filteredBlogs.map((blog) => (
                     <article key={blog.id} className="cb-blog-card">
-                      <Link href={`/cashBoi/blog/${blog.slug}`} className="cb-blog-card-img">
+                      <Link href={cashboiPath(`/blog/${blog.slug}`)} className="cb-blog-card-img">
                         <img src={getImageUrl(blog.image)} alt={blog.alt || blog.title} />
                       </Link>
                       <div className="cb-blog-card-body">
@@ -366,7 +368,7 @@ export default function Blog({ blogs = [], categories = [] }) {
                         </div>
 
                         <h2 className="cb-blog-title">
-                          <Link href={`/cashBoi/blog/${blog.slug}`}>
+                          <Link href={cashboiPath(`/blog/${blog.slug}`)}>
                             {blog.title?.length >= 85 ? `${blog.title.slice(0, 82)}...` : blog.title}
                           </Link>
                         </h2>
@@ -376,7 +378,7 @@ export default function Blog({ blogs = [], categories = [] }) {
                         </p>
 
                         <div>
-                          <Link href={`/cashBoi/blog/${blog.slug}`} className="cb-blog-readmore" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <Link href={cashboiPath(`/blog/${blog.slug}`)} className="cb-blog-readmore" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                             Read More <FaArrowRight size={12} aria-hidden="true" />
                           </Link>
                         </div>

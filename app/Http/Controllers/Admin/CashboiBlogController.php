@@ -42,7 +42,7 @@ class CashboiBlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
         ]);
 
-        $slugSource = !empty($validated['slug']) ? $validated['slug'] : $validated['title'];
+        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['title'];
         $slug = $this->generateUniqueSlug($slugSource);
 
         $imagePath = null;
@@ -96,7 +96,7 @@ class CashboiBlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
         ]);
 
-        $slugSource = !empty($validated['slug']) ? $validated['slug'] : $validated['title'];
+        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['title'];
         $slug = $this->generateUniqueSlug($slugSource, $blog->id);
 
         $imagePath = $blog->image;
@@ -137,7 +137,7 @@ class CashboiBlogController extends Controller
     {
         $blog = CashboiBlog::findOrFail($id);
         $blog->status = $blog->status === 'Publish' ? 'Draft' : 'Publish';
-        if ($blog->status === 'Publish' && !$blog->published_at) {
+        if ($blog->status === 'Publish' && ! $blog->published_at) {
             $blog->published_at = now();
         }
         $blog->save();
@@ -154,12 +154,12 @@ class CashboiBlogController extends Controller
 
         $slug = Str::slug($validated['name']);
         if (empty($slug)) {
-            $slug = 'cat-' . time();
+            $slug = 'cat-'.time();
         }
         $baseSlug = $slug;
         $counter = 1;
         while (CashboiBlogCategory::where('slug', $slug)->exists()) {
-            $slug = $baseSlug . '-' . $counter++;
+            $slug = $baseSlug.'-'.$counter++;
         }
 
         CashboiBlogCategory::create([
@@ -200,7 +200,7 @@ class CashboiBlogController extends Controller
     {
         $slug = Str::slug($title);
         if (empty($slug)) {
-            $slug = 'post-' . time();
+            $slug = 'post-'.time();
         }
 
         $baseSlug = $slug;
@@ -210,7 +210,7 @@ class CashboiBlogController extends Controller
                 ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
                 ->exists()
         ) {
-            $slug = $baseSlug . '-' . $counter++;
+            $slug = $baseSlug.'-'.$counter++;
         }
 
         return $slug;
@@ -219,18 +219,18 @@ class CashboiBlogController extends Controller
     private function uploadImage($file): string
     {
         $dir = public_path('uploads/cashboi/blogs');
-        if (!is_dir($dir)) {
+        if (! is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
-        $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+        $filename = time().'_'.Str::random(8).'.'.$file->getClientOriginalExtension();
         $file->move($dir, $filename);
 
-        return 'uploads/cashboi/blogs/' . $filename;
+        return 'uploads/cashboi/blogs/'.$filename;
     }
 
     private function deleteImageFile(?string $path): void
     {
-        if (!$path) {
+        if (! $path) {
             return;
         }
         $fullPath = public_path(ltrim($path, '/'));

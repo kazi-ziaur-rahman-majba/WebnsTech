@@ -54,12 +54,12 @@
                         <input type="text" class="form-control" value="{{ $software->short_name }} (/product/{{ $software->software_slug }})" disabled>
                     </div>
                     <div class="col-md-4">
-                        <label for="page_slug_id" class="form-label fw-semibold">Connect Page Slug (Optional)</label>
+                        <label for="page_slug_id" class="form-label fw-semibold">Parent page for breadcrumb (optional)</label>
                         <select name="page_slug_id" id="page_slug_id" class="form-select">
-                            <option value="">-- Default ({{ $software->software_slug }}) --</option>
+                            <option value="">-- No parent page --</option>
                             @foreach($pageSlugs as $ps)
                                 <option value="{{ $ps->id }}" {{ old('page_slug_id', optional($landing)->page_slug_id) == $ps->id ? 'selected' : '' }}>
-                                    {{ $ps->page_name ?? $ps->route_name ?? $ps->slug }} ({{ $ps->slug }})
+                                    {{ $ps->page_label }} ({{ $ps->custom_slug ?: $ps->default_slug }})
                                 </option>
                             @endforeach
                         </select>

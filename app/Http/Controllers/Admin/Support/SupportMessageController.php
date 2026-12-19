@@ -18,14 +18,14 @@ class SupportMessageController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['support_massage_all']['support_massage_manage']) && $permissionData['query_all']['support_massage_all']['support_massage_manage'] == 'support_massage_manage'){
-                return view('admin.support.support-message.index',[
+            if ($permissionData && isset($permissionData['query_all']['support_massage_all']['support_massage_manage']) && $permissionData['query_all']['support_massage_all']['support_massage_manage'] == 'support_massage_manage') {
+                return view('admin.support.support-message.index', [
                     'support_messages' => SupportMessage::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -37,8 +37,9 @@ class SupportMessageController extends Controller
     {
         try {
             SupportMessage::createSupportMessage($request);
-            return back()->with('message','Your message sent successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Your message sent successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -50,15 +51,16 @@ class SupportMessageController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['support_massage_all']['support_massage_detail']) && $permissionData['query_all']['support_massage_all']['support_massage_detail'] == 'support_massage_detail'){
+            if ($permissionData && isset($permissionData['query_all']['support_massage_all']['support_massage_detail']) && $permissionData['query_all']['support_massage_all']['support_massage_detail'] == 'support_massage_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.support.support-message.details',[
+
+                return view('admin.support.support-message.details', [
                     'support_message' => SupportMessage::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -70,8 +72,9 @@ class SupportMessageController extends Controller
     {
         try {
             SupportMessage::updateSupportMessage($request, $id);
-            return back()->with('message','Support message note update successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Support message note update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -82,22 +85,19 @@ class SupportMessageController extends Controller
     public function changeSupportStatus($id)
     {
         try {
-            $support_message = SupportMessage::select('status')->where('id',$id)->first();
-            if($support_message->status == 'Read')
-            {
+            $support_message = SupportMessage::select('status')->where('id', $id)->first();
+            if ($support_message->status == 'Read') {
                 $status = 'UnRead';
-            }
-            elseif($support_message->status == 'UnRead')
-            {
+            } elseif ($support_message->status == 'UnRead') {
                 $status = 'Read';
             }
-            SupportMessage::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected support message status changed successfully.');
+            SupportMessage::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected support message status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -106,8 +106,9 @@ class SupportMessageController extends Controller
     {
         try {
             SupportMessage::deleteSupportMessage($id);
+
             return redirect('/admin/support')->with('message', 'Support Message delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

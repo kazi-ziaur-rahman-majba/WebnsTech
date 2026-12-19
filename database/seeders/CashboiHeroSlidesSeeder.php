@@ -11,7 +11,7 @@ class CashboiHeroSlidesSeeder extends Seeder
     {
         CashboiHomeSection::ensureDefaults();
         $section = CashboiHomeSection::where('section_key', 'hero')->first();
-        if (!$section) {
+        if (! $section) {
             return;
         }
 

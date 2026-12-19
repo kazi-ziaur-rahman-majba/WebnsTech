@@ -60,7 +60,7 @@
                                 <td><code>/{{ $soft->software_slug }}</code></td>
                                 <td>
                                     @if($landing && $landing->pageSlug)
-                                        <span class="badge bg-info text-dark">{{ $landing->pageSlug->page_name ?? $landing->pageSlug->slug }}</span>
+                                        <span class="badge bg-info text-dark">{{ $landing->pageSlug->page_label }}</span>
                                     @else
                                         <span class="text-muted">Default ({{ $soft->software_slug }})</span>
                                     @endif
@@ -79,7 +79,7 @@
                                     <a href="{{ route('admin.product-landing.edit', $soft->id) }}" class="btn btn-sm btn-primary">
                                         <i class="fe fe-edit"></i> Configure
                                     </a>
-                                    @if($soft->software_slug)
+                                    @if($soft->software_slug && (!$landing || $landing->is_active))
                                         <a href="{{ route('home.product.landing', $soft->software_slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
                                             <i class="fe fe-external-link"></i> View
                                         </a>

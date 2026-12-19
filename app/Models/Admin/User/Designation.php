@@ -16,16 +16,19 @@ class Designation extends Model
         'name',
     ];
 
-    private static $designation, $designations;
+    private static $designation;
+
+    private static $designations;
 
     public static function createDesignation($request)
     {
-        try{
-            self::$designation     = new Designation();
+        try {
+            self::$designation = new Designation();
             self::saveBasicInfo(self::$designation, $request);
             self::$designation->save();
+
             return self::$designation;
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -36,6 +39,7 @@ class Designation extends Model
             self::$designation = Designation::find($id);
             self::saveBasicInfo(self::$designation, $request);
             self::$designation->save();
+
             return self::$designation;
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -44,18 +48,18 @@ class Designation extends Model
 
     public static function deleteDesignation($id)
     {
-        try{
+        try {
             self::$designation = Designation::find($id);
             self::$designation->delete();
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
 
     public static function saveBasicInfo($designation, $request)
     {
-        self::$designation->department_id   = $request->department_id;
-        self::$designation->name            = $request->name;
+        self::$designation->department_id = $request->department_id;
+        self::$designation->name = $request->name;
     }
 
     public function department()

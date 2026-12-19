@@ -1,16 +1,12 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="{{ $software->short_name }} | WEBNS Technology Ltd.">
-    <meta name="description" content="{{ $software->short_description ?? ($software->short_name . ' - Connected business software from WEBNS Technology Ltd., Dhaka, Bangladesh.') }}">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    {{ $software->short_name }} | WEBNS Technology Ltd.
-@endsection
-
 @section('content')
+    @if($parentPage)
+        <nav class="container py-2" aria-label="Breadcrumb">
+            <a href="{{ url($parentPage->custom_slug ?: $parentPage->default_slug) }}">{{ $parentPage->page_label }}</a>
+            <span aria-current="page"> / {{ $software->short_name }}</span>
+        </nav>
+    @endif
     <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.2">
     @php
         $productName = $software->short_name ?? 'Steps ERP';

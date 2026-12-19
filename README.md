@@ -1,66 +1,41 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# WEBNS Technology
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 11 serves the WEBNS Blade site and admin panel. CashBoi uses Inertia, React and Vite. The review at [CODEBASE_REVIEW.bn.md](CODEBASE_REVIEW.bn.md) records the original findings and a follow-up summary.
 
-## About Laravel
+## Local setup
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Use PHP 8.3 with Composer, PDO for your application database, SQLite, GD, Fileinfo and Mbstring. Use Node 22 or 24 and npm. Work from the repository root.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. Copy `.env.example` to `.env` for a new checkout. Configure `APP_URL` and an empty local database. Keep the existing application key on established installations.
+2. Run `composer install`. For a new installation only, generate the application key with `php artisan key:generate`.
+3. Run `php artisan migrate` and `php artisan db:seed`. The default seeder syncs menu defaults and adds missing CashBoi sections. It preserves custom URLs and existing section content.
+4. Run `php artisan storage:link` for public client logos, banners and blog images. Configure `RESUME_STORAGE_PATH` on persistent private storage outside the document root. Its default is `storage/app/resumes`. The public link must point only to `storage/app/public`.
+5. Run `npm ci` and `npm run build`. For ongoing frontend development use `npm run dev` with the PHP server running.
+6. Use `php artisan serve` or point the web server at `public/`. Preserve the existing static-file mappings for `company/` and `admin/` on older installations. Check legacy images in staging. The root entry point and tracked `build/` folder are legacy files. Vite generates its manifest under `public/build/`.
+7. Assign **Manage client records** in the staff permissions form to staff who maintain clients. Existing job application management or detail permission allows resume access.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Verification
 
-## Learning Laravel
+```sh
+composer validate --no-check-publish
+composer check-platform-reqs
+php vendor/bin/phpunit
+node --test tests/js/cashboi-path.test.js
+php vendor/bin/pint --test app routes database tests config bootstrap/app.php
+npm run build
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The PHPUnit configuration selects in-memory SQLite and a separate route and config cache. The test bootstrap checks the resolved connection before database refresh. Never run a database reset against an existing environment. CI additionally builds the route and view caches in a disposable checkout.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Releasing an existing installation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Take a restorable database and media backup. Test the career migration on a sanitized staging copy. It adds department slugs and application prefixes as needed, retains historical `post_id` values and converts phone numbers to strings. Zeros already lost in integer storage cannot be reconstructed. The migration leaves these fields in place during rollback to avoid data loss.
+- Install the locked dependencies, build the frontend, configure persistent media and run `php artisan migrate --force`. Run `php artisan db:seed --force` with the default seeder and refresh the configuration, route and view caches. Run route caching against the intended database after slug changes. Long-running workers should reload the application.
+- Check the active URLs for About, Blog and CashBoi. Changing a public slug does not create historical redirects. The product URL remains the software slug. The optional landing page association controls a parent breadcrumb. Switching the landing page off returns HTTP 404 on the custom product URL.
+- Confirm that submitted applications are visible to authorized staff and that a new PDF opens through the application. Verify client logos, blog updates, landing banners, SEO output and the category and tag menus.
 
-## Laravel Sponsors
+## Existing resumes
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+`php artisan career:copy-resumes` counts eligible and skipped files for database rows referencing `admin/pdf/career/`. It writes no files. After checking the backup and private disk, `php artisan career:copy-resumes --apply` copies each eligible PDF, compares the file digests and updates the row only if the original reference is unchanged. It keeps source files and skips rows already migrated. A nonzero exit indicates skipped rows or an operation that requires review.
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Check unmatched files separately. Block direct serving of legacy CV folders at the web server. After confirming access to the private copies, coordinate retention, retirement of old copies and removal from Git tracking with the repository owner. Ignore rules do not remove existing tracked files or earlier commits. Do not use a history rewrite as a deployment step.

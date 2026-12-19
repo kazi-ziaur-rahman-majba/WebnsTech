@@ -20,13 +20,13 @@ class EventGalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_manage']) && $permissionData['event_all']['event_gallery']['event_gallery_manage'] == 'event_gallery_manage'){
-                return view('admin.event.event-gallery.manage',[
-                    'event_categories'  => EventCategory::all(),
-                    'events'            => Event::all(),
-                    'event_galleries'   => EventGallery::all(),
+            if ($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_manage']) && $permissionData['event_all']['event_gallery']['event_gallery_manage'] == 'event_gallery_manage') {
+                return view('admin.event.event-gallery.manage', [
+                    'event_categories' => EventCategory::all(),
+                    'events' => Event::all(),
+                    'event_galleries' => EventGallery::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -41,12 +41,12 @@ class EventGalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_create']) && $permissionData['event_all']['event_gallery']['event_gallery_create'] == 'event_gallery_create'){
-                return view('admin.event.event-gallery.index',[
-                    'event_categories'  => EventCategory::all(),
-                    'events'            => Event::all(),
+            if ($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_create']) && $permissionData['event_all']['event_gallery']['event_gallery_create'] == 'event_gallery_create') {
+                return view('admin.event.event-gallery.index', [
+                    'event_categories' => EventCategory::all(),
+                    'events' => Event::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -61,6 +61,7 @@ class EventGalleryController extends Controller
     {
         try {
             EventGallery::createEventGallery($request);
+
             return back()->with('message', 'Event gallery image saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -74,7 +75,7 @@ class EventGalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_detail']) && $permissionData['event_all']['event_gallery']['event_gallery_detail'] == 'event_gallery_detail'){
+            if ($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_detail']) && $permissionData['event_all']['event_gallery']['event_gallery_detail'] == 'event_gallery_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $event_gallery = EventGallery::find($decryptID);
 
@@ -85,7 +86,7 @@ class EventGalleryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -100,20 +101,20 @@ class EventGalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_edit']) && $permissionData['event_all']['event_gallery']['event_gallery_edit'] == 'event_gallery_edit'){
+            if ($permissionData && isset($permissionData['event_all']['event_gallery']['event_gallery_edit']) && $permissionData['event_all']['event_gallery']['event_gallery_edit'] == 'event_gallery_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $event_gallery = EventGallery::find($decryptID);
 
                 if ($event_gallery) {
                     return view('admin.event.event-gallery.edit', [
-                        'event_gallery'     => $event_gallery,
-                        'event_categories'  => EventCategory::all(),
-                        'events'            => Event::all(),
+                        'event_gallery' => $event_gallery,
+                        'event_categories' => EventCategory::all(),
+                        'events' => Event::all(),
                     ]);
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -129,7 +130,8 @@ class EventGalleryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             EventGallery::updateEventGallery($request, $decryptID);
-            return back()->with('message','Event gallery image update successfully.');
+
+            return back()->with('message', 'Event gallery image update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -142,17 +144,15 @@ class EventGalleryController extends Controller
     public function changeEventGalleryStatus($id)
     {
         try {
-            $event_gallery = EventGallery::select('status')->where('id',$id)->first();
-            if($event_gallery->status == 'active')
-            {
+            $event_gallery = EventGallery::select('status')->where('id', $id)->first();
+            if ($event_gallery->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($event_gallery->status == 'inActive')
-            {
+            } elseif ($event_gallery->status == 'inActive') {
                 $status = 'active';
             }
-            EventGallery::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected event gallery image status changed successfully.');
+            EventGallery::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected event gallery image status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -165,7 +165,8 @@ class EventGalleryController extends Controller
     {
         try {
             EventGallery::deleteEventGallery($id);
-            return back()->with('message','Event gallery image delete successfully.');
+
+            return back()->with('message', 'Event gallery image delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -178,5 +179,4 @@ class EventGalleryController extends Controller
 
         return response()->json($Events);
     }
-
 }

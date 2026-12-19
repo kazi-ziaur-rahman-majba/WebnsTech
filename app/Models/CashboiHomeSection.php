@@ -10,7 +10,9 @@ class CashboiHomeSection extends Model
     use HasFactory;
 
     public const BUSINESS_ICONS = ['Store', 'ShoppingBag', 'Pill', 'Smartphone', 'Shirt', 'Wrench', 'Truck'];
+
     public const REPORT_ICONS = ['ShoppingCart', 'ChartColumnIncreasing', 'Users', 'FileText'];
+
     public const REPORT_COLORS = ['green', 'violet', 'orange', 'sky'];
 
     protected $fillable = [
@@ -134,7 +136,7 @@ class CashboiHomeSection extends Model
                     'subtitle' => 'প্রতিমাসে আপনি কোথায় কত টাকা খরচ করছেন, তা জেনে নিন। সঞ্চয় বাড়ানোর জন্য ও অপ্রয়োজনীয় খরচ কমানোর জন্য এই সহজ ধাপগুলো অনুসরণ করুন।',
                     'bullets' => "দৈনিক আয়-ব্যয়ের সহজ এন্ট্রি\nসঞ্চয় লক্ষ্যমাত্রা নির্ধারণ\nক্যাটাগরি অনুযায়ী খরচের চার্ট\nমাসিক বাজেট ট্র্যাকিং",
                     'ctaText' => 'পার্সোনাল ফিচার দেখুন',
-                    'ctaUrl' => '/cashBoi/personal',
+                    'ctaUrl' => '/personal',
                     'demoVideoUrl' => '',
                     'image' => '/assets/c4.png',
                 ],
@@ -330,7 +332,7 @@ class CashboiHomeSection extends Model
     {
         $existingKeys = static::pluck('section_key')->toArray();
         foreach (static::defaultSections() as $key => $def) {
-            if (!in_array($key, $existingKeys, true)) {
+            if (! in_array($key, $existingKeys, true)) {
                 static::create([
                     'section_key' => $key,
                     'title' => $def['title'],

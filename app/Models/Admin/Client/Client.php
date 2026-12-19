@@ -2,69 +2,24 @@
 
 namespace App\Models\Admin\Client;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Support\Str;
 
 class Client extends Model
 {
-    use HasFactory;
+    protected $fillable = [
+        'client_category_id', 'company_name', 'website_url', 'company_logo',
+        'company_logo_alt', 'description', 'status',
+    ];
 
-
-    private static $client_category, $client_categories, $clientCategory, $client;
-
-    public static function createClientCategory($request)
+    public function getLogoUrlAttribute(): string
     {
-        try {
-            self::$client_category       = new ClientCategory();
-            self::saveBasicInfo(self::$client_category, $request);
-            self::$client_category->save();
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
+        return str_starts_with($this->company_logo, 'clients/')
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($this->company_logo)
+            : asset($this->company_logo);
     }
 
-    public static function updateClientCategory($request, $id)
+    public function category()
     {
-        try {
-            self::$client_category = ClientCategory::find($id);
-            self::saveBasicInfo(self::$client_category, $request);
-            self::$client_category->save();
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
+        return $this->belongsTo(ClientCategory::class, 'client_category_id');
     }
-
-    public static function deleteClientCategory($id)
-    {
-        try {
-            self::$client_category = ClientCategory::find($id);
-            self::$client_category->delete();
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
-    }
-
-    protected static function boot()
-    {
-        parent::boot();
-        self::creating(function($client_category){
-            $client_category->client_cat = Str::slug($client_category->name, '-');
-        });
-        self::updating(function($client_category){
-            $client_category->client_cat = Str::slug($client_category->name, '-');
-        });
-    }
-
-    private static function saveBasicInfo($client_category, $request)
-    {
-        self::$client_category->name     = $request->name;
-    }
-
-    public function client()
-    {
-        return $this->belongsToMany(Clientt::class);
-    }
-
 }

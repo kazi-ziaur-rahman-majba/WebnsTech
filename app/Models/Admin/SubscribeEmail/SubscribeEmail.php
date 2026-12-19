@@ -10,8 +10,9 @@ class SubscribeEmail extends Model
 {
     use HasFactory;
 
+    private static $subscribe_email;
 
-    private static $subscribe_email, $subscribe_emails;
+    private static $subscribe_emails;
 
     public static function createSubscribeEmail($request)
     {
@@ -19,6 +20,7 @@ class SubscribeEmail extends Model
             self::$subscribe_email = new SubscribeEmail();
             self::saveBasicInfo(self::$subscribe_email, $request);
             self::$subscribe_email->save();
+
             return self::$subscribe_email;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -37,7 +39,6 @@ class SubscribeEmail extends Model
 
     private static function saveBasicInfo($subscribe_email, $request)
     {
-        $subscribe_email->email             = $request->email;
+        $subscribe_email->email = $request->email;
     }
-
 }

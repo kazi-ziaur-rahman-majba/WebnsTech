@@ -7,6 +7,7 @@ use App\Models\Admin\PageSlug;
 use App\Models\Admin\Software\ProductLandingPage;
 use App\Models\Admin\Software\Software;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductLandingPageController extends Controller
 {
@@ -43,6 +44,9 @@ class ProductLandingPageController extends Controller
 
         $request->validate([
             'page_slug_id' => 'nullable|exists:page_slugs,id',
+            'hero_banner_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
+            'sections' => 'required|array',
+            'sections.*' => 'array',
         ]);
 
         $defaults = ProductLandingPage::defaultSections($software->short_name);
@@ -52,7 +56,7 @@ class ProductLandingPageController extends Controller
         foreach ($defaults as $key => $def) {
             $secInput = $inputSections[$key] ?? [];
             $secData = $def;
-            $secData['is_active'] = !empty($secInput['is_active']);
+            $secData['is_active'] = ! empty($secInput['is_active']);
 
             foreach ($def as $field => $defaultVal) {
                 if ($field === 'is_active') {
@@ -66,6 +70,7 @@ class ProductLandingPageController extends Controller
                             if (is_array($row)) {
                                 return count(array_filter($row, fn ($v) => trim((string) $v) !== '')) > 0;
                             }
+
                             return trim((string) $row) !== '';
                         });
                         $secData[$field] = array_values($filtered);
@@ -81,33 +86,37 @@ class ProductLandingPageController extends Controller
         }
 
         $existingLanding = ProductLandingPage::where('software_id', $software->id)->first();
-        $existingBanner = $existingLanding ? ($existingLanding->sections['hero']['banner_image'] ?? null) : null;
-
-        if ($request->boolean('remove_hero_banner_image')) {
-            $existingBanner = null;
-        }
-
-        if ($request->hasFile('hero_banner_image')) {
-            $file = $request->file('hero_banner_image');
-            $dir = public_path('company/images/product_landing');
-            if (!is_dir($dir)) {
-                mkdir($dir, 0755, true);
+        $oldBanner = $existingLanding?->sections['hero']['banner_image'] ?? null;
+        $banner = $request->boolean('remove_hero_banner_image') ? null : $oldBanner;
+        $file = $request->file('hero_banner_image');
+        if ($file) {
+            $path = $file->store('product-banners', 'public');
+            if (! $path) {
+                return back()->withInput()->withErrors(['hero_banner_image' => 'Could not save the banner.']);
             }
-            $filename = $software->id . '_' . time() . '.' . $file->getClientOriginalExtension();
-            $file->move($dir, $filename);
-            $existingBanner = 'company/images/product_landing/' . $filename;
+            $banner = 'storage/'.$path;
         }
 
-        $processed['hero']['banner_image'] = $existingBanner;
+        $processed['hero']['banner_image'] = $banner;
 
-        ProductLandingPage::updateOrCreate(
-            ['software_id' => $software->id],
-            [
-                'page_slug_id' => $request->input('page_slug_id') ?: null,
-                'is_active' => $request->boolean('is_active'),
-                'sections' => $processed,
-            ]
-        );
+        try {
+            ProductLandingPage::updateOrCreate(
+                ['software_id' => $software->id],
+                [
+                    'page_slug_id' => $request->input('page_slug_id') ?: null,
+                    'is_active' => $request->boolean('is_active'),
+                    'sections' => $processed,
+                ]
+            );
+        } catch (\Throwable $exception) {
+            if ($file) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
+        if ($oldBanner !== $banner && str_starts_with($oldBanner ?? '', 'storage/product-banners/')) {
+            Storage::disk('public')->delete(substr($oldBanner, strlen('storage/')));
+        }
 
         return redirect()
             ->route('admin.product-landing.edit', $software->id)

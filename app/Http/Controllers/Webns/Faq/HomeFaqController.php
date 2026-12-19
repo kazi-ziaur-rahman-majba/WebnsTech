@@ -7,12 +7,11 @@ use App\Models\Admin\Faq\Faq;
 use App\Models\Admin\Faq\FaqCategory;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Http\JsonResponse;
 
 class HomeFaqController extends Controller
 {
-    public function faq() {
+    public function faq()
+    {
         $faq_images = Faq::with('faq_images');
         $faq_categories = FaqCategory::all();
 
@@ -31,15 +30,15 @@ class HomeFaqController extends Controller
             $searchQuery = $request->input('faq_search');
 
             if ($searchQuery) {
-                $searchFaqs = Faq::where('question', 'LIKE', '%' . $searchQuery . '%')
-                    ->orWhere('answer', 'LIKE', '%' . $searchQuery . '%')
+                $searchFaqs = Faq::where('question', 'LIKE', '%'.$searchQuery.'%')
+                    ->orWhere('answer', 'LIKE', '%'.$searchQuery.'%')
                     ->latest()
                     ->get();
 
                 if ($searchFaqs->isEmpty()) {
                     return redirect()->back()->with('message', 'No matching result found.');
                 } else {
-                    return view('webns.pages.faq.search.search',[
+                    return view('webns.pages.faq.search.search', [
                         'faqs' => Faq::all(),
                         'faq_categories' => $faq_categories,
                         'faq_images' => $faq_images,
@@ -48,9 +47,8 @@ class HomeFaqController extends Controller
             } else {
                 return redirect()->back()->with('message', 'Please enter a search query.');
             }
-        }catch (DecryptException $e) {
+        } catch (DecryptException $e) {
             return abort(404);
         }
     }
-
 }

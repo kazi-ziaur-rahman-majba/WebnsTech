@@ -1,16 +1,5 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    {{ $software->short_name }} | WEBNS Technology Ltd.
-@endsection
-
 @section('content')
 
     {{--    Left Side Social Icon--}}

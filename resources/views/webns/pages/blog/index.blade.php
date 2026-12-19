@@ -57,72 +57,30 @@
         </div>
     </section>
 
-    @php
-        $publishedBlogs = $blogs->filter(function ($blog) {
-            return $blog->status === 'Publish' && $blog->category && $blog->category->status === 'active';
-        })->sortByDesc('created_at');
-
-        $activeCategories = $categories->filter(function ($cat) {
-            return $cat->status === 'active';
-        });
-    @endphp
 
     {{-- Main Content --}}
     <section class="py-5" style="background-color: #f5f6f8; min-height: 60vh;">
         <div class="container">
+            <form action="{{ route('home.blog') }}" method="get" role="search" class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                <div class="d-flex gap-2 flex-wrap me-auto">
+                    <a href="{{ route('home.blog', ['q' => $search]) }}"
+                       class="btn rounded-pill {{ $selectedCategory ? 'btn-outline-secondary' : 'btn-warning' }}">All</a>
+                    @foreach($activeCategories as $cat)
+                        <a href="{{ route('home.blog', ['category' => $cat->category_slug, 'q' => $search]) }}"
+                           class="btn rounded-pill {{ $selectedCategory === $cat->category_slug ? 'btn-warning' : 'btn-outline-secondary' }}">
+                            {{ $cat->name }}
+                        </a>
+                    @endforeach
+                </div>
+                @if($selectedCategory)
+                    <input type="hidden" name="category" value="{{ $selectedCategory }}">
+                @endif
+                <input type="search" class="form-control rounded-pill w-auto" name="q" value="{{ $search }}" aria-label="Search blogs" placeholder="Search blogs..." maxlength="150">
+                <button type="submit" class="btn btn-dark rounded-pill">Search</button>
+            </form>
             @if($publishedBlogs->isEmpty())
-                <div class="row">
-                    <div class="col-md-10 mx-auto">
-                        <div class="card shadow-sm border-0 p-4 text-center">
-                            <p class="fs-3 black-text mb-2">
-                                No Blogs are Available Right Now
-                            </p>
-                            <p class="text-color mb-0">
-                                Currently no Blogs are available.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <p class="card p-4 text-center">No matching blogs found.</p>
             @else
-                {{-- Category Filter Bar & Search --}}
-                <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
-                    <div class="d-flex flex-wrap align-items-center gap-2" id="blog-category-filters">
-                        <button
-                            type="button"
-                            data-category="all"
-                            class="btn btn-sm rounded-pill px-3 py-2 fw-semibold border-0 blog-cat-btn active"
-                            style="background-color: #ea580c; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.2s ease;"
-                        >
-                            All
-                        </button>
-                        @foreach($activeCategories as $cat)
-                            <button
-                                type="button"
-                                data-category="{{ $cat->category_slug }}"
-                                class="btn btn-sm rounded-pill px-3 py-2 fw-semibold border-0 blog-cat-btn"
-                                style="background-color: #ffffff; color: #374151; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.2s ease;"
-                            >
-                                {{ $cat->name ?? $cat->category_name }}
-                            </button>
-                        @endforeach
-                    </div>
-
-                    <div style="min-width: 240px; max-width: 320px; width: 100%;">
-                        <input
-                            type="text"
-                            id="blog-search-input"
-                            class="form-control shadow-sm"
-                            placeholder="Search blogs..."
-                            style="border-radius: 999px; padding: 8px 16px; font-size: 14px; border: 1px solid #ea580c;"
-                        />
-                    </div>
-                </div>
-
-                {{-- Empty Search State --}}
-                <div id="blog-empty-state" class="card shadow-sm border-0 p-5 text-center bg-white d-none">
-                    <p class="mb-0 text-color">No matching blogs found.</p>
-                </div>
-
                 {{-- 3-Column Blog Card Grid --}}
                 <div class="row g-4" id="blogs">
                     @foreach($publishedBlogs as $blog)
@@ -203,65 +161,8 @@
                         </div>
                     @endforeach
                 </div>
+                {{ $publishedBlogs->links('pagination::bootstrap-5') }}
             @endif
         </div>
     </section>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const filterBtns = document.querySelectorAll('.blog-cat-btn');
-            const searchInput = document.getElementById('blog-search-input');
-            const cards = document.querySelectorAll('.blog-card-item');
-            const emptyState = document.getElementById('blog-empty-state');
-            let selectedCategory = 'all';
-
-            function applyFilters() {
-                const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-                let visibleCount = 0;
-
-                cards.forEach(function (card) {
-                    const cat = card.getAttribute('data-category') || '';
-                    const title = card.getAttribute('data-title') || '';
-                    const desc = card.getAttribute('data-desc') || '';
-
-                    const matchesCategory = selectedCategory === 'all' || cat === selectedCategory;
-                    const matchesSearch = !query || title.includes(query) || desc.includes(query);
-
-                    if (matchesCategory && matchesSearch) {
-                        card.classList.remove('d-none');
-                        card.classList.add('d-flex');
-                        visibleCount++;
-                    } else {
-                        card.classList.add('d-none');
-                        card.classList.remove('d-flex');
-                    }
-                });
-
-                if (emptyState) {
-                    if (visibleCount === 0) {
-                        emptyState.classList.remove('d-none');
-                    } else {
-                        emptyState.classList.add('d-none');
-                    }
-                }
-            }
-
-            filterBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    selectedCategory = btn.getAttribute('data-category');
-                    filterBtns.forEach(function (b) {
-                        b.style.backgroundColor = '#ffffff';
-                        b.style.color = '#374151';
-                    });
-                    btn.style.backgroundColor = '#ea580c';
-                    btn.style.color = '#ffffff';
-                    applyFilters();
-                });
-            });
-
-            if (searchInput) {
-                searchInput.addEventListener('input', applyFilters);
-            }
-        });
-    </script>
 @endsection

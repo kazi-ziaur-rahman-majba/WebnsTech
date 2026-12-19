@@ -1,3 +1,4 @@
+import { useCashboiPath } from '../../useCashboiPath';
 import { ArrowRight, Check, Info, Monitor, Play, Smartphone } from 'lucide-react';
 import { SmartLink } from './ui';
 
@@ -26,9 +27,10 @@ function OverviewHeading({ tag, title, accentWords, description, twoLine = false
 }
 
 export default function AccountsOverview({ personal, control }) {
+  const cashboiPath = useCashboiPath();
   const bullets = String(personal?.bullets || '').split('\n').map((item) => item.trim()).filter(Boolean);
   const midpoint = Math.ceil(bullets.length / 2);
-  const personalUrl = personal?.ctaUrl?.replace(/^\/personal(?=[/?#]|$)/, '/cashBoi/personal') || '/cashBoi/personal';
+  const personalUrl = cashboiPath(personal?.ctaUrl || '/personal');
 
   return (
     <div className="tw-bg-white tw-text-left">

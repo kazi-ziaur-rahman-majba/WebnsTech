@@ -1,3 +1,4 @@
+import { useCashboiPath } from '../useCashboiPath';
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Clock } from 'lucide-react';
 import BlogThumbnail from './BlogThumbnail';
@@ -15,8 +16,9 @@ export function excerptOf(text, max = 160) {
 }
 
 export default function BlogCard({ post, featured = false }) {
+  const cashboiPath = useCashboiPath();
   return (
-    <Link href={`/cashBoi/blog/${post.id}`} className={`ws-post ws-reveal${featured ? ' ws-post--featured' : ''}`}>
+    <Link href={cashboiPath(`/blog/${post.id}`)} className={`ws-post ws-reveal${featured ? ' ws-post--featured' : ''}`}>
       <BlogThumbnail post={post} className="ws-post-thumb" />
       <div className="ws-post-body">
         {post.category?.name && <span className="ws-post-tag">{post.category.name}</span>}

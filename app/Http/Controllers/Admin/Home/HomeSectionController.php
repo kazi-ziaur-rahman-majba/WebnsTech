@@ -84,24 +84,24 @@ class HomeSectionController extends Controller
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
-            $filename = time() . '_' . preg_replace('/\s+/', '_', $file->getClientOriginalName());
+            $filename = time().'_'.preg_replace('/\s+/', '_', $file->getClientOriginalName());
             $dest = public_path('company/images/home-sections');
-            if (!is_dir($dest)) {
+            if (! is_dir($dest)) {
                 mkdir($dest, 0755, true);
             }
             $file->move($dest, $filename);
-            $data['image'] = 'company/images/home-sections/' . $filename;
+            $data['image'] = 'company/images/home-sections/'.$filename;
         }
 
         if ($request->hasFile('video')) {
             $file = $request->file('video');
-            $filename = time() . '_' . preg_replace('/\s+/', '_', $file->getClientOriginalName());
+            $filename = time().'_'.preg_replace('/\s+/', '_', $file->getClientOriginalName());
             $dest = public_path('company/video/home-page');
-            if (!is_dir($dest)) {
+            if (! is_dir($dest)) {
                 mkdir($dest, 0755, true);
             }
             $file->move($dest, $filename);
-            $data['video'] = 'company/video/home-page/' . $filename;
+            $data['video'] = 'company/video/home-page/'.$filename;
         }
 
         $section->update($data);

@@ -225,7 +225,7 @@
                 Products <i class="fa-solid fa-angle-down product-arrow"></i>
             </a>
             <ul class="product-submenu">
-                @foreach(\App\Models\Admin\Software\Software::where('status', 'active')->get() as $navSoftware)
+                @foreach($navProducts as $navSoftware)
                     @php
                         $navLabel = $navSoftware->short_name;
                         if (preg_match('/^steps/i', $navLabel)) {
@@ -235,10 +235,8 @@
                         }
                     @endphp
                     <li><a href="{{ $navSoftware->software_slug ? route('home.product.landing', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
-                    @if($loop->first)
-                        <li><a href="{{ url('/' . \App\Models\Admin\PageSlug::getSlug('cashboi.home', 'cashBoi')) }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
-                    @endif
                 @endforeach
+                <li><a href="{{ route('cashboi.index') }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
             </ul>
         </li>
         <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.3">

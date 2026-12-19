@@ -11,38 +11,41 @@ class CareerDepartment extends Model
 {
     use HasFactory;
 
-    private static $career_department, $career_departments;
+    private static $career_department;
+
+    private static $career_departments;
 
     public static function createCareerDepartment($request)
     {
-        try{
-            self::$career_department     = new CareerDepartment();
+        try {
+            self::$career_department = new CareerDepartment();
             self::saveBasicInfo(self::$career_department, $request);
             self::$career_department->save();
+
             return self::$career_department;
-        }catch (ModelNotFoundException $e){
+        } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
         }
     }
 
     public static function updateCareerDepartment($request, $id)
     {
-        try{
+        try {
             self::$career_department = CareerDepartment::find($id);
             self::saveBasicInfo(self::$career_department, $request);
             self::$career_department->update();
-        }catch (ModelNotFoundException $e){
+        } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
         }
     }
 
-     public static function boot()
+    public static function boot()
     {
         parent::boot();
-        self::creating(function($career_department){
+        self::creating(function ($career_department) {
             $career_department->slug = Str::slug($career_department->name, '-');
         });
-        self::updating(function($career_department){
+        self::updating(function ($career_department) {
             $career_department->slug = Str::slug($career_department->name, '-');
         });
     }
@@ -61,11 +64,6 @@ class CareerDepartment extends Model
                             // Delete related job applications
                             if ($jobPost->career_job_applications()->exists()) {
                                 foreach ($jobPost->career_job_applications as $application) {
-                                    // Delete images from storage
-                                    if (file_exists($application->resume)) {
-                                        unlink($application->resume);
-                                    }
-                                    // Delete job application
                                     $application->delete();
                                 }
                             }
@@ -84,7 +82,6 @@ class CareerDepartment extends Model
         }
     }
 
-
     public static function saveBasicInfo($career_department, $request)
     {
         self::$career_department->name = $request->name;
@@ -100,10 +97,8 @@ class CareerDepartment extends Model
         return $this->hasMany(CareerJobPost::class);
     }
 
-
     public function career_job_applications()
     {
-        return $this->hasMany(CareerJobApplication::class);
+        return $this->hasManyThrough(CareerJobApplication::class, CareerJobPost::class, 'career_department_id', 'career_job_post_id');
     }
-
 }

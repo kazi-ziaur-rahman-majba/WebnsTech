@@ -18,14 +18,14 @@ class ContactMessageController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['contact_massage_all']['contact_massage_manage']) && $permissionData['query_all']['contact_massage_all']['contact_massage_manage'] == 'contact_massage_manage'){
-                return view('admin.contact.contact-message.index',[
+            if ($permissionData && isset($permissionData['query_all']['contact_massage_all']['contact_massage_manage']) && $permissionData['query_all']['contact_massage_all']['contact_massage_manage'] == 'contact_massage_manage') {
+                return view('admin.contact.contact-message.index', [
                     'contact_messages' => ContactMessage::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -45,8 +45,9 @@ class ContactMessageController extends Controller
     {
         try {
             ContactMessage::createContactMessage($request);
-            return back()->with('message','Your message sent successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Your message sent successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -58,15 +59,16 @@ class ContactMessageController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['contact_massage_all']['contact_massage_detail']) && $permissionData['query_all']['contact_massage_all']['contact_massage_detail'] == 'contact_massage_detail'){
+            if ($permissionData && isset($permissionData['query_all']['contact_massage_all']['contact_massage_detail']) && $permissionData['query_all']['contact_massage_all']['contact_massage_detail'] == 'contact_massage_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.contact.contact-message.details',[
+
+                return view('admin.contact.contact-message.details', [
                     'contact_message' => ContactMessage::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -85,9 +87,10 @@ class ContactMessageController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-           ContactMessage::updateContactMessage($request, $id);
-           return back()->with('message','Contact message note update successfully.');
-        }catch (DecryptException $e){
+            ContactMessage::updateContactMessage($request, $id);
+
+            return back()->with('message', 'Contact message note update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -98,17 +101,15 @@ class ContactMessageController extends Controller
     public function changeContactMessageStatus($id)
     {
         try {
-            $contact_message = ContactMessage::select('status')->where('id',$id)->first();
-            if($contact_message->status == 'Read')
-            {
+            $contact_message = ContactMessage::select('status')->where('id', $id)->first();
+            if ($contact_message->status == 'Read') {
                 $status = 'UnRead';
-            }
-            elseif($contact_message->status == 'UnRead')
-            {
+            } elseif ($contact_message->status == 'UnRead') {
                 $status = 'Read';
             }
-            ContactMessage::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Contact Message status changed successfully.');
+            ContactMessage::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Contact Message status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -121,8 +122,9 @@ class ContactMessageController extends Controller
     {
         try {
             ContactMessage::deleteContactMessage($id);
+
             return redirect('/admin/contact-message')->with('message', 'Contact Message delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

@@ -1,16 +1,12 @@
+import { useCashboiPath } from '../useCashboiPath';
 import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { Download, LogIn, Menu, X } from 'lucide-react';
 import { useContent } from '../content/useContent';
 import { PLAY_STORE_URL } from './Seo';
 
-const toCashBoiPath = (url) => {
-  if (!url || /^https?:/i.test(url) || url.startsWith('#') || url.startsWith('/cashBoi')) return url;
-  if (url === '/') return '/cashBoi/home';
-  return `/cashBoi${url.startsWith('/') ? url : '/' + url}`;
-};
-
 export default function Navbar({ siteSettings }) {
+  const cashboiPath = useCashboiPath();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { navbar } = useContent('global');
@@ -33,7 +29,7 @@ export default function Navbar({ siteSettings }) {
   return (
     <header className={`ws-nav${scrolled ? ' is-scrolled' : ''}`}>
       <div className="ws-container ws-nav-inner">
-        <Link href="/cashBoi/home" className="ws-logo" aria-label={siteSettings?.siteNameBn || 'ক্যাশবই'}>
+        <Link href={cashboiPath('/home')} className="ws-logo" aria-label={siteSettings?.siteNameBn || 'ক্যাশবই'}>
           <img src={layout.headerLogo || '/logo.jpeg'} alt={layout.headerLogoAlt || 'ক্যাশবই (CashBoi) লোগো'} width="120" height="40" />
         </Link>
 
@@ -47,8 +43,8 @@ export default function Navbar({ siteSettings }) {
               if (/^https?:/i.test(l.url)) {
                 return <a key={l.url + l.label} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>;
               }
-              const targetUrl = toCashBoiPath(l.url);
-              const isActive = targetUrl === '/cashBoi/home' ? currentUrl === '/cashBoi/home' || currentUrl === '/cashBoi' : currentUrl.startsWith(targetUrl);
+              const targetUrl = cashboiPath(l.url);
+              const isActive = currentUrl.split(/[?#]/)[0] === targetUrl || currentUrl.startsWith(targetUrl + '/');
               return <Link key={l.url + l.label} href={targetUrl} className={isActive ? 'active' : ''}>{l.label}</Link>;
             })}
           </nav>

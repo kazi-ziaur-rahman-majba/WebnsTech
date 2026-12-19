@@ -32,7 +32,7 @@ class CashboiHomeController extends Controller
         $section = CashboiHomeSection::where('section_key', $sectionKey)->firstOrFail();
 
         $content = $request->input('content', []);
-        if (!is_array($content)) {
+        if (! is_array($content)) {
             $content = [];
         }
 
@@ -54,9 +54,10 @@ class CashboiHomeController extends Controller
                     $allNumericKeys = count($val) > 0 && collect(array_keys($val))->every(fn ($k) => is_numeric($k));
                     if ($allNumericKeys) {
                         $content[$key] = array_values(array_filter($val, function ($row) {
-                            if (!is_array($row)) {
+                            if (! is_array($row)) {
                                 return trim((string) $row) !== '';
                             }
+
                             return collect($row)->some(fn ($v) => trim((string) $v) !== '');
                         }));
                     }
@@ -69,12 +70,12 @@ class CashboiHomeController extends Controller
             $request->validate(['image_file' => 'image|mimes:jpg,jpeg,png,webp,gif']);
             $file = $request->file('image_file');
             $dir = public_path('uploads/cashboi');
-            if (!is_dir($dir)) {
+            if (! is_dir($dir)) {
                 mkdir($dir, 0755, true);
             }
-            $filename = $sectionKey . '_' . $file->hashName();
+            $filename = $sectionKey.'_'.$file->hashName();
             $file->move($dir, $filename);
-            $imagePath = '/uploads/cashboi/' . $filename;
+            $imagePath = '/uploads/cashboi/'.$filename;
 
             if ($sectionKey === 'hero') {
                 $content['heroImage'] = $imagePath;
@@ -88,12 +89,12 @@ class CashboiHomeController extends Controller
             $request->validate(['video_file' => 'file|mimes:mp4,webm,ogg,mov|max:51200']);
             $vFile = $request->file('video_file');
             $dir = public_path('uploads/cashboi');
-            if (!is_dir($dir)) {
+            if (! is_dir($dir)) {
                 mkdir($dir, 0755, true);
             }
-            $vFilename = $sectionKey . '_video_' . $vFile->hashName();
+            $vFilename = $sectionKey.'_video_'.$vFile->hashName();
             $vFile->move($dir, $vFilename);
-            $videoPath = '/uploads/cashboi/' . $vFilename;
+            $videoPath = '/uploads/cashboi/'.$vFilename;
 
             if ($sectionKey === 'hero') {
                 $content['heroVideo'] = $videoPath;
@@ -105,30 +106,30 @@ class CashboiHomeController extends Controller
         // Handle repeater item icon uploads
         if ($request->hasFile('repeater_icons')) {
             $iconDir = public_path('uploads/cashboi/icons');
-            if (!is_dir($iconDir)) {
+            if (! is_dir($iconDir)) {
                 mkdir($iconDir, 0755, true);
             }
             foreach ($request->file('repeater_icons') as $repKey => $files) {
-                if (!is_array($files)) {
+                if (! is_array($files)) {
                     continue;
                 }
                 foreach ($files as $idx => $file) {
                     if ($file && $file->isValid() && isset($content[$repKey][$idx])) {
-                        $filename = $sectionKey . '_' . $repKey . '_' . $idx . '_' . time() . '.' . $file->getClientOriginalExtension();
+                        $filename = $sectionKey.'_'.$repKey.'_'.$idx.'_'.time().'.'.$file->getClientOriginalExtension();
                         $file->move($iconDir, $filename);
-                        $content[$repKey][$idx]['iconImage'] = '/uploads/cashboi/icons/' . $filename;
+                        $content[$repKey][$idx]['iconImage'] = '/uploads/cashboi/icons/'.$filename;
                     }
                 }
             }
         }
 
-        if ($sectionKey === 'hero' && !array_key_exists('slides', $content)) {
+        if ($sectionKey === 'hero' && ! array_key_exists('slides', $content)) {
             $existingContent = $section->content ?? [];
             if (isset($existingContent['slides'])) {
                 $content['slides'] = $existingContent['slides'];
             }
         }
-        if ($sectionKey === 'testimonials' && !array_key_exists('items', $content)) {
+        if ($sectionKey === 'testimonials' && ! array_key_exists('items', $content)) {
             $existingContent = $section->content ?? [];
             if (isset($existingContent['items'])) {
                 $content['items'] = $existingContent['items'];
@@ -143,7 +144,7 @@ class CashboiHomeController extends Controller
 
         return redirect()
             ->route('admin.cashboi.home.edit', $sectionKey)
-            ->with('success', $section->title . ' updated successfully.');
+            ->with('success', $section->title.' updated successfully.');
     }
 
     private function validateCardSection(string $sectionKey, array $content): array
@@ -176,15 +177,16 @@ class CashboiHomeController extends Controller
         } else {
             $rules['lead'] = 'nullable|string';
         }
+
         return Validator::make($content, $rules)->validate();
     }
 
     public function toggleStatus(string $sectionKey)
     {
         $section = CashboiHomeSection::where('section_key', $sectionKey)->firstOrFail();
-        $section->update(['is_active' => !$section->is_active]);
+        $section->update(['is_active' => ! $section->is_active]);
 
-        return back()->with('success', $section->title . ' status updated.');
+        return back()->with('success', $section->title.' status updated.');
     }
 
     public function storeSlide(Request $request)
@@ -223,7 +225,7 @@ class CashboiHomeController extends Controller
         $content = $section->content ?? [];
         $slides = is_array($content['slides'] ?? null) ? $content['slides'] : [];
 
-        if (!isset($slides[$index])) {
+        if (! isset($slides[$index])) {
             return back()->with('error', 'Slide not found.');
         }
 
@@ -278,12 +280,12 @@ class CashboiHomeController extends Controller
         if ($request->hasFile('avatar_file')) {
             $file = $request->file('avatar_file');
             $dir = public_path('uploads/cashboi/testimonials');
-            if (!is_dir($dir)) {
+            if (! is_dir($dir)) {
                 mkdir($dir, 0755, true);
             }
-            $filename = 'testimonial_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $filename = 'testimonial_'.time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $avatarUrl = '/uploads/cashboi/testimonials/' . $filename;
+            $avatarUrl = '/uploads/cashboi/testimonials/'.$filename;
         }
 
         $items[] = [
@@ -319,7 +321,7 @@ class CashboiHomeController extends Controller
         $content = $section->content ?? [];
         $items = is_array($content['items'] ?? null) ? $content['items'] : [];
 
-        if (!isset($items[$index])) {
+        if (! isset($items[$index])) {
             return back()->with('error', 'Testimonial not found.');
         }
 
@@ -327,12 +329,12 @@ class CashboiHomeController extends Controller
         if ($request->hasFile('avatar_file')) {
             $file = $request->file('avatar_file');
             $dir = public_path('uploads/cashboi/testimonials');
-            if (!is_dir($dir)) {
+            if (! is_dir($dir)) {
                 mkdir($dir, 0755, true);
             }
-            $filename = 'testimonial_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $filename = 'testimonial_'.time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $avatarUrl = '/uploads/cashboi/testimonials/' . $filename;
+            $avatarUrl = '/uploads/cashboi/testimonials/'.$filename;
         }
 
         $items[$index] = [
@@ -450,7 +452,7 @@ class CashboiHomeController extends Controller
         );
 
         $content = $request->input('content', []);
-        if (!is_array($content)) {
+        if (! is_array($content)) {
             $content = [];
         }
 
@@ -467,32 +469,32 @@ class CashboiHomeController extends Controller
 
         // Handle Header & Footer Logo uploads
         $dir = public_path('uploads/cashboi/layout');
-        if (!is_dir($dir)) {
+        if (! is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
         if ($request->hasFile('header_logo_file')) {
             $file = $request->file('header_logo_file');
-            $filename = 'header_logo_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'header_logo_'.time().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $content['headerLogo'] = '/uploads/cashboi/layout/' . $filename;
+            $content['headerLogo'] = '/uploads/cashboi/layout/'.$filename;
         }
         if ($request->hasFile('footer_logo_file')) {
             $file = $request->file('footer_logo_file');
-            $filename = 'footer_logo_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'footer_logo_'.time().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $content['footerLogo'] = '/uploads/cashboi/layout/' . $filename;
+            $content['footerLogo'] = '/uploads/cashboi/layout/'.$filename;
         }
         if ($request->hasFile('payment_desktop_file')) {
             $file = $request->file('payment_desktop_file');
-            $filename = 'payment_desktop_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'payment_desktop_'.time().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $content['paymentDesktopImage'] = '/uploads/cashboi/layout/' . $filename;
+            $content['paymentDesktopImage'] = '/uploads/cashboi/layout/'.$filename;
         }
         if ($request->hasFile('payment_mobile_file')) {
             $file = $request->file('payment_mobile_file');
-            $filename = 'payment_mobile_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'payment_mobile_'.time().'.'.$file->getClientOriginalExtension();
             $file->move($dir, $filename);
-            $content['paymentMobileImage'] = '/uploads/cashboi/layout/' . $filename;
+            $content['paymentMobileImage'] = '/uploads/cashboi/layout/'.$filename;
         }
 
         $section->update(['content' => $content]);

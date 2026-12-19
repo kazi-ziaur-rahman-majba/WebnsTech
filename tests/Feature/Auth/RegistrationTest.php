@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Providers\RouteServiceProvider;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -10,23 +10,29 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered(): void
+    public function test_guest_registration_is_unavailable(): void
     {
-        $response = $this->get('/register');
-
-        $response->assertStatus(200);
+        $this->get('/register')->assertViewIs('admin.error.error');
+        $this->post('/register')->assertRedirect(route('login'));
+        $this->assertGuest();
     }
 
-    public function test_new_users_can_register(): void
+    public function test_staff_can_create_an_account_without_switching_sessions(): void
     {
-        $response = $this->post('/register', [
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $staff = User::factory()->create(['role' => 'super_admin']);
+        $this->actingAs($staff)->post('/register', [
+            'name' => 'New employee',
+            'email' => 'new@example.org',
             'password' => 'password',
             'password_confirmation' => 'password',
-        ]);
+            'officer_id' => 'A100',
+            'address' => 'Dhaka',
+            'department_id' => 1,
+            'designation_id' => 1,
+            'role' => 'viewer',
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertDatabaseHas('users', ['email' => 'new@example.org']);
+        $this->assertAuthenticatedAs($staff);
     }
 }

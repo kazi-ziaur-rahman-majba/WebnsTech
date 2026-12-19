@@ -10,7 +10,9 @@ class ContactMessage extends Model
 {
     use HasFactory;
 
-    private static $contact_message, $contact_messages;
+    private static $contact_message;
+
+    private static $contact_messages;
 
     public static function createContactMessage($request)
     {
@@ -18,6 +20,7 @@ class ContactMessage extends Model
             self::$contact_message = new ContactMessage();
             self::saveBasicInfo(self::$contact_message, $request);
             self::$contact_message->save();
+
             return self::$contact_message;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
@@ -30,12 +33,12 @@ class ContactMessage extends Model
             self::$contact_message = ContactMessage::find($id);
             self::saveBasicInfo(self::$contact_message, $request);
             self::$contact_message->save();
+
             return self::$contact_message;
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
         }
     }
-
 
     public static function deleteContactMessage($id)
     {
@@ -49,13 +52,12 @@ class ContactMessage extends Model
 
     private static function saveBasicInfo($contact_message, $request)
     {
-        $contact_message->name              = $request->name;
-        $contact_message->email             = $request->email;
-        $contact_message->number            = $request->number;
-        $contact_message->company_name      = $request->company_name;
-        $contact_message->subject           = $request->subject;
-        $contact_message->message           = $request->message;
-        $contact_message->note              = $request->note;
+        $contact_message->name = $request->name;
+        $contact_message->email = $request->email;
+        $contact_message->number = $request->number;
+        $contact_message->company_name = $request->company_name;
+        $contact_message->subject = $request->subject;
+        $contact_message->message = $request->message;
+        $contact_message->note = $request->note;
     }
-
 }

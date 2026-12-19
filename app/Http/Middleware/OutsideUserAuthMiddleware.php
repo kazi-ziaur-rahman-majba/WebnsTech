@@ -5,8 +5,8 @@ namespace App\Http\Middleware;
 use App\Models\OutsideUsers\OutsideUser;
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Session;
+use Symfony\Component\HttpFoundation\Response;
 
 class OutsideUserAuthMiddleware
 {
@@ -28,7 +28,7 @@ class OutsideUserAuthMiddleware
                 } else {
                     return redirect()->route('outsider.login')->with('message', 'Please contact organizer.');
                 }
-            }else {
+            } else {
                 return redirect()->route('outsider.login')->with('message', 'Account Restricted.');
             }
         }

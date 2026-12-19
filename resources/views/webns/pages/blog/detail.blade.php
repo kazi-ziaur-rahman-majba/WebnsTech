@@ -125,9 +125,6 @@
                     <aside class="blog-sidebar-card">
                         <h3 class="blog-sidebar-title">Recent Blog Posts</h3>
                         <div class="blog-sidebar-list">
-                            @php
-                                $sidebarBlogs = $blogs->where('status', 'Publish')->where('id', '!=', $blog->id)->sortByDesc('created_at')->take(6);
-                            @endphp
                             @forelse($sidebarBlogs as $recentBlog)
                                 <a href="{{ route('blog.single', $recentBlog->slug) }}" class="blog-sidebar-item">
                                     <div class="blog-sidebar-thumb">

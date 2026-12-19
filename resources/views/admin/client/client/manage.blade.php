@@ -1,94 +1,45 @@
 @extends('admin.master')
 
-@section('title')
-    Client Categories
-@endsection
+@section('title', 'Clients')
 
 @section('content')
-
-    <section class="py-5">
-        <!--breadcrumb-->
-        <div class="d-flex justify-content-between">
-            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3">
-                    <a href="{{ route('dashboard') }}">Dashboard</a>
-                </div>
-                <div class="ps-3">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-                            </li>
-                            <li class="breadcrumb-item active" aria-current="page">Manage Client Categories</li>
-                        </ol>
-                    </nav>
-                </div>
-            </div>
-            {{-- Commented out permission check for brevity --}}
-            <div class="">
-                <a class="btn all-btn-same rounded-3" href="{{ route('client-category.create') }}">Add Client Category</a>
-            </div>
-        </div>
-        <!--end breadcrumb-->
-
-        {{-- message --}}
-        @if(session('message'))
-            <p class="text-center text-muted">{{ session('message') }}</p>
-        @endif
-        <hr/>
-        <div class="card">
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered text-nowrap border-bottom w-100" id="file-datatable" style="width:100%">
-                        <thead>
+<section class="py-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h4 mb-4">Clients</h2>
+            @if(session('message'))
+                <div role="status" class="alert alert-success">{{ session('message') }}</div>
+            @endif
+            <a class="btn btn-primary mb-3" href="{{ route('client.create') }}">Add client</a>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Company</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                    @forelse($clients as $client)
                         <tr>
-                            <th> SL </th>
-                            <th> Category ID </th>
-                            <th> Category Name </th>
-                            <th> Category Status </th>
-                            <th> Actions </th>
+                            <td><a href="{{ route('client.show', $client) }}">{{ $client->company_name }}</a></td>
+                            <td>{{ $client->category?->name ?? 'Unassigned' }}</td>
+                            <td>{{ $client->status }}</td>
+                            <td class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-primary" href="{{ route('client.edit', $client) }}">Edit</a>
+                                <form action="{{ route('change.status.client', $client) }}" method="post">
+                                    @csrf @method('PATCH')
+                                    <button class="btn btn-sm btn-outline-secondary">{{ $client->status === 'Publish' ? 'Unpublish' : 'Publish' }}</button>
+                                </form>
+                                <form action="{{ route('client.destroy', $client) }}" method="post" onsubmit="return confirm('Delete this client?')">
+                                    @csrf @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
                         </tr>
-                        </thead>
-                        <tbody id="category-table">
-                        @foreach($client_categories as $client_category)
-                            <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{$client_category->id}}</td>
-                                <td>{{$client_category->name}}</td>
-                                <td>
-                                    @if($client_category->status == 'active')
-                                        <a href="{{ route('change.status.client.category', $client_category->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn btn-success">Active</a>
-                                    @else($client_category->status == 'inActive')
-                                        <a href="{{ route('change.status.client.category', $client_category->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">InActive</a>
-                                    @endif
-                                </td>
-                                <td>
-                                    <div class="table-actions d-flex align-items-center gap-3 fs-6">
-                                        {{-- Commented out permission check for brevity --}}
-                                        <span class="d-inline-block ms-2" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="View">
-                                            <a href="{{route('client-category.show', Crypt::encryptString($client_category->id))}}" class="text-primary mx-1"><i class="fa fa-eye"></i></a>
-                                        </span>
-                                        <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Edit">
-                                            <a href="{{route('client-category.edit', Crypt::encryptString($client_category->id))}}" class="text-warning mx-1"><i class="fa fa-edit"></i></a>
-                                        </span>
-                                        <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Delete">
-                                            <form action="{{ route('client-category.destroy', $client_category->id )}}" method="post" id="deleteForm{{ $client_category->id }}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="text-danger border-0" type="button" onclick="return deleteAction('{{ $client_category->id }}', 'Are you sure to delete this category?', 'btn-danger')">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </span>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                    @empty
+                        <tr><td colspan="4">No clients yet.</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
             </div>
+            {{ $clients->links('pagination::bootstrap-5') }}
         </div>
-
-    </section>
-
+    </div>
+</section>
 @endsection

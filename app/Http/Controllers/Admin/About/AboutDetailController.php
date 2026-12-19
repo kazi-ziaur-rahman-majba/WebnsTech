@@ -18,11 +18,11 @@ class AboutDetailController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_manage']) && $permissionData['abouts_all']['about_details_all']['about_manage'] == 'about_manage'){
-                return view('admin.about.about-detail.manage',[
+            if ($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_manage']) && $permissionData['abouts_all']['about_details_all']['about_manage'] == 'about_manage') {
+                return view('admin.about.about-detail.manage', [
                     'about_details' => AboutDetail::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -37,9 +37,9 @@ class AboutDetailController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_create']) && $permissionData['abouts_all']['about_details_all']['about_create'] == 'about_create'){
+            if ($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_create']) && $permissionData['abouts_all']['about_details_all']['about_create'] == 'about_create') {
                 return view('admin.about.about-detail.index');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -54,6 +54,7 @@ class AboutDetailController extends Controller
     {
         try {
             AboutDetail::createAboutDetail($request);
+
             return redirect('/admin/about')->with('message', 'About saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -67,7 +68,7 @@ class AboutDetailController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_detail']) && $permissionData['abouts_all']['about_details_all']['about_detail'] == 'about_detail'){
+            if ($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_detail']) && $permissionData['abouts_all']['about_details_all']['about_detail'] == 'about_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $about_detail = AboutDetail::find($decryptID);
 
@@ -78,7 +79,7 @@ class AboutDetailController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -93,7 +94,7 @@ class AboutDetailController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_edit']) && $permissionData['abouts_all']['about_details_all']['about_edit'] == 'about_edit'){
+            if ($permissionData && isset($permissionData['abouts_all']['about_details_all']['about_edit']) && $permissionData['abouts_all']['about_details_all']['about_edit'] == 'about_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $about_detail = AboutDetail::find($decryptID);
 
@@ -104,7 +105,7 @@ class AboutDetailController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -120,7 +121,8 @@ class AboutDetailController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             AboutDetail::updateAboutDetail($request, $decryptID);
-            return redirect('/admin/about')->with('message','About update successfully.');
+
+            return redirect('/admin/about')->with('message', 'About update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -133,17 +135,15 @@ class AboutDetailController extends Controller
     public function changeAboutDetailStatus($id)
     {
         try {
-            $about_detail = AboutDetail::select('status')->where('id',$id)->first();
-            if($about_detail->status == 'Publish')
-            {
+            $about_detail = AboutDetail::select('status')->where('id', $id)->first();
+            if ($about_detail->status == 'Publish') {
                 $status = 'Draft';
-            }
-            elseif($about_detail->status == 'Draft')
-            {
+            } elseif ($about_detail->status == 'Draft') {
                 $status = 'Publish';
             }
-            AboutDetail::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected About status changed successfully.');
+            AboutDetail::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected About status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -156,7 +156,8 @@ class AboutDetailController extends Controller
     {
         try {
             AboutDetail::deleteAboutDetail($id);
-            return back()->with('message','About delete successfully.');
+
+            return back()->with('message', 'About delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

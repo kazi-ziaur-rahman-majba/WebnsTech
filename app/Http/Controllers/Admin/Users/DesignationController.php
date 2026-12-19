@@ -20,14 +20,14 @@ class DesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_designation']['designation_manage']) && $permissionData['users_all']['user_designation']['designation_manage'] == 'designation_manage'){
-                return view('admin.users.designation.manage',[
-                'designations' => Designation::all(),
+            if ($permissionData && isset($permissionData['users_all']['user_designation']['designation_manage']) && $permissionData['users_all']['user_designation']['designation_manage'] == 'designation_manage') {
+                return view('admin.users.designation.manage', [
+                    'designations' => Designation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -39,14 +39,14 @@ class DesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_designation']['designation_create']) && $permissionData['users_all']['user_designation']['designation_create'] == 'designation_create'){
-                return view('admin.users.designation.create',[
-                'departments' => Department::all(),
+            if ($permissionData && isset($permissionData['users_all']['user_designation']['designation_create']) && $permissionData['users_all']['user_designation']['designation_create'] == 'designation_create') {
+                return view('admin.users.designation.create', [
+                    'departments' => Department::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -58,12 +58,13 @@ class DesignationController extends Controller
     {
         try {
             $request->validate([
-                'name' => ['required', 'max:50', 'unique:' . Designation::class],
+                'name' => ['required', 'max:50', 'unique:'.Designation::class],
                 'department_id' => ['required'],
             ]);
             Designation::createDesignation($request);
-            return back()->with('message','Designation create successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Designation create successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -75,15 +76,16 @@ class DesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_designation']['designation_detail']) && $permissionData['users_all']['user_designation']['designation_detail'] == 'designation_detail'){
+            if ($permissionData && isset($permissionData['users_all']['user_designation']['designation_detail']) && $permissionData['users_all']['user_designation']['designation_detail'] == 'designation_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.users.designation.detail',[
+
+                return view('admin.users.designation.detail', [
                     'designation' => Designation::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -94,18 +96,16 @@ class DesignationController extends Controller
     public function changeStatusDesignation($id)
     {
         try {
-            $designation = Designation::select('status')->where('id',$id)->first();
-            if($designation->status == 'active')
-            {
+            $designation = Designation::select('status')->where('id', $id)->first();
+            if ($designation->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($designation->status == 'inActive')
-            {
+            } elseif ($designation->status == 'inActive') {
                 $status = 'active';
             }
-            Designation::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected designation status changed successfully.');
-        }catch (DecryptException $e){
+            Designation::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected designation status changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -117,16 +117,17 @@ class DesignationController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_designation']['designation_edit']) && $permissionData['users_all']['user_designation']['designation_edit'] == 'designation_edit'){
+            if ($permissionData && isset($permissionData['users_all']['user_designation']['designation_edit']) && $permissionData['users_all']['user_designation']['designation_edit'] == 'designation_edit') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.users.designation.edit',[
+
+                return view('admin.users.designation.edit', [
                     'designation' => Designation::find($decryptID),
                     'departments' => Department::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -143,12 +144,12 @@ class DesignationController extends Controller
                 'department_id' => ['required'],
             ]);
             Designation::updateDesignation($request, $decryptID);
+
             return redirect('/designation')->with('message', 'Designation updated successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -157,8 +158,9 @@ class DesignationController extends Controller
     {
         try {
             Designation::deleteDesignation($id);
+
             return redirect('/designation')->with('message', 'Designation delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

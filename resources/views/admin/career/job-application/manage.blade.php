@@ -478,7 +478,7 @@
                                             </a>
                                         @endif
                                         @if($job_application->resume)
-                                            <a href="{{ asset($job_application->resume) }}"
+                                            <a href="{{ route('career-job-application.resume', ['application' => $job_application, 'download' => 1]) }}"
                                                download
                                                class="action-icon-btn"
                                                title="Download Resume">

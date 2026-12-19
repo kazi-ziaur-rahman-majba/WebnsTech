@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Webns\Product;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Software\Software;
-use Illuminate\Http\Request;
 
 class HomeProductController extends Controller
 {
@@ -14,12 +13,14 @@ class HomeProductController extends Controller
             'software' => Software::all(),
         ]);
     }
+
     public function softwareSingle($software_slug)
     {
         $software = Software::where('software_slug', $software_slug)->first();
-        if (!$software) {
+        if (! $software) {
             abort(404);
         }
+
         return view('webns.pages.all_product.detail', [
             'software' => $software,
         ]);
@@ -31,8 +32,8 @@ class HomeProductController extends Controller
             ->where('status', 'active')
             ->firstOrFail();
 
-        $allSoftwares = Software::where('status', 'active')->get();
-        $landing = \App\Models\Admin\Software\ProductLandingPage::where('software_id', $software->id)->first();
+        $landing = \App\Models\Admin\Software\ProductLandingPage::with('pageSlug')->where('software_id', $software->id)->first();
+        abort_if($landing && ! $landing->is_active, 404);
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $landing
             ? $landing->resolvedSections($productName)
@@ -40,7 +41,7 @@ class HomeProductController extends Controller
 
         return view('webns.pages.product_landing.index', [
             'software' => $software,
-            'allSoftwares' => $allSoftwares,
+            'parentPage' => $landing?->pageSlug,
             'sections' => $sections,
         ]);
     }

@@ -19,11 +19,11 @@ class GalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_manage']) && $permissionData['gallery_all']['gallery']['gallery_manage'] == 'gallery_manage'){
-                return view('admin.gallery.gallery.manage',[
+            if ($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_manage']) && $permissionData['gallery_all']['gallery']['gallery_manage'] == 'gallery_manage') {
+                return view('admin.gallery.gallery.manage', [
                     'galleries' => Gallery::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -38,11 +38,11 @@ class GalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_create']) && $permissionData['gallery_all']['gallery']['gallery_create'] == 'gallery_create'){
-                return view('admin.gallery.gallery.index',[
-                    'gallery_categories'    => GalleryCategory::all(),
+            if ($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_create']) && $permissionData['gallery_all']['gallery']['gallery_create'] == 'gallery_create') {
+                return view('admin.gallery.gallery.index', [
+                    'gallery_categories' => GalleryCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -57,6 +57,7 @@ class GalleryController extends Controller
     {
         try {
             $this->gallery = Gallery::createGallery($request);
+
             return redirect('/admin/gallery')->with('message', 'Gallery saved successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -70,7 +71,7 @@ class GalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_detail']) && $permissionData['gallery_all']['gallery']['gallery_detail'] == 'gallery_detail'){
+            if ($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_detail']) && $permissionData['gallery_all']['gallery']['gallery_detail'] == 'gallery_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $gallery = Gallery::find($decryptID);
 
@@ -81,7 +82,7 @@ class GalleryController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -96,19 +97,19 @@ class GalleryController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_edit']) && $permissionData['gallery_all']['gallery']['gallery_edit'] == 'gallery_edit'){
+            if ($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_edit']) && $permissionData['gallery_all']['gallery']['gallery_edit'] == 'gallery_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $gallery = Gallery::find($decryptID);
 
                 if ($gallery) {
                     return view('admin.gallery.gallery.edit', [
-                        'gallery'       => $gallery,
+                        'gallery' => $gallery,
                         'gallery_categories' => GalleryCategory::all(),
                     ]);
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -124,7 +125,8 @@ class GalleryController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             $gallery = Gallery::updateGallery($request, $decryptID);
-            return redirect('/admin/gallery')->with('message','Gallery update successfully.');
+
+            return redirect('/admin/gallery')->with('message', 'Gallery update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -137,17 +139,15 @@ class GalleryController extends Controller
     public function changeGalleryStatus($id)
     {
         try {
-            $gallery = Gallery::select('status')->where('id',$id)->first();
-            if($gallery->status == 'active')
-            {
+            $gallery = Gallery::select('status')->where('id', $id)->first();
+            if ($gallery->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($gallery->status == 'inActive')
-            {
+            } elseif ($gallery->status == 'inActive') {
                 $status = 'active';
             }
-            Gallery::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected gallery status changed successfully.');
+            Gallery::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected gallery status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -160,7 +160,8 @@ class GalleryController extends Controller
     {
         try {
             Gallery::deleteGallery($id);
-            return back()->with('message','Gallery delete successfully.');
+
+            return back()->with('message', 'Gallery delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

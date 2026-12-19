@@ -2,7 +2,6 @@
 
 namespace App\Models\Admin\Faq;
 
-use App\Models\Admin\Blog\Blog;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -11,12 +10,18 @@ class FaqCategory extends Model
 {
     use HasFactory;
 
-    private static $faq_category, $faq_categories, $faqCategory, $faq;
+    private static $faq_category;
+
+    private static $faq_categories;
+
+    private static $faqCategory;
+
+    private static $faq;
 
     public static function createFaqCategory($request)
     {
         try {
-            self::$faq_category       = new FaqCategory();
+            self::$faq_category = new FaqCategory();
             self::saveBasicInfo(self::$faq_category, $request);
             self::$faq_category->save();
         } catch (ModelNotFoundException $e) {
@@ -45,8 +50,7 @@ class FaqCategory extends Model
             if (self::$faq_category->faq()->exists()) {
                 foreach (self::$faq_category->faq as $faq) {
                     // Delete single_image from storage
-                    if (file_exists($faq->single_image))
-                    {
+                    if (file_exists($faq->single_image)) {
                         unlink($faq->single_image);
                     }
 
@@ -70,21 +74,22 @@ class FaqCategory extends Model
 
     private static function saveBasicInfo($faq_category, $request)
     {
-        self::$faq_category->english     = $request->english;
-        self::$faq_category->bangla      = $request->bangla;
+        self::$faq_category->english = $request->english;
+        self::$faq_category->bangla = $request->bangla;
     }
 
     public function faqs()
     {
-        return $this->belongsToMany(Faq::class);
+        return $this->hasMany(Faq::class);
     }
+
     public function faq()
     {
         return $this->hasMany(Faq::class);
     }
+
     public function faq_images()
     {
-        return $this->hasMany(FaqImage::class);
+        return $this->hasManyThrough(FaqImage::class, Faq::class);
     }
-
 }

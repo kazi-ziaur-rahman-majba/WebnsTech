@@ -16,11 +16,11 @@ class PopUpMultipleController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_manage']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_manage'] == 'multiple_popup_manage'){
-                return view('admin.pop.multiple.manage',[
+            if ($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_manage']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_manage'] == 'multiple_popup_manage') {
+                return view('admin.pop.multiple.manage', [
                     'pop_multiples' => PopMultiple::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -35,11 +35,11 @@ class PopUpMultipleController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_create']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_create'] == 'multiple_popup_create'){
-                return view('admin.pop.multiple.index',[
+            if ($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_create']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_create'] == 'multiple_popup_create') {
+                return view('admin.pop.multiple.index', [
                     'pop_categories' => PopCategory::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -54,7 +54,8 @@ class PopUpMultipleController extends Controller
     {
         try {
             PopMultiple::createMultiplePopUp($request);
-            return redirect('/admin/multiple-pop-up')->with('message','Single Popup save successfully.');
+
+            return redirect('/admin/multiple-pop-up')->with('message', 'Single Popup save successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -67,7 +68,7 @@ class PopUpMultipleController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_detail']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_detail'] == 'multiple_popup_detail'){
+            if ($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_detail']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_detail'] == 'multiple_popup_detail') {
                 $decryptID = Crypt::decryptString($id);
                 $pop_multiple = PopMultiple::find($decryptID);
 
@@ -78,7 +79,7 @@ class PopUpMultipleController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
@@ -93,7 +94,7 @@ class PopUpMultipleController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_edit']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_edit'] == 'multiple_popup_edit'){
+            if ($permissionData && isset($permissionData['popups_all']['multiple_popup']['multiple_popup_edit']) && $permissionData['popups_all']['multiple_popup']['multiple_popup_edit'] == 'multiple_popup_edit') {
                 $decryptID = Crypt::decryptString($id);
                 $pop_multiple = PopMultiple::find($decryptID);
 
@@ -105,14 +106,13 @@ class PopUpMultipleController extends Controller
                 } else {
                     return view('admin.error.error');
                 }
-            }else{
+            } else {
                 return view('admin.error.error');
             }
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -122,7 +122,8 @@ class PopUpMultipleController extends Controller
         try {
             $decryptID = Crypt::decryptString($id);
             PopMultiple::updateMultiplePopUp($request, $decryptID);
-            return redirect('/admin/multiple-pop-up')->with('message','Multiple Popup update successfully.');
+
+            return redirect('/admin/multiple-pop-up')->with('message', 'Multiple Popup update successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -135,17 +136,15 @@ class PopUpMultipleController extends Controller
     public function changePopUpStatus($id)
     {
         try {
-            $pop_multiple = PopMultiple::select('status')->where('id',$id)->first();
-            if($pop_multiple->status == 'Publish')
-            {
+            $pop_multiple = PopMultiple::select('status')->where('id', $id)->first();
+            if ($pop_multiple->status == 'Publish') {
                 $status = 'Draft';
-            }
-            elseif($pop_multiple->status == 'Draft')
-            {
+            } elseif ($pop_multiple->status == 'Draft') {
                 $status = 'Publish';
             }
-            PopMultiple::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Multiple popup status changed successfully.');
+            PopMultiple::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Multiple popup status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -157,17 +156,15 @@ class PopUpMultipleController extends Controller
     public function changePopUpFirstStatus($id)
     {
         try {
-            $pop_multiple = PopMultiple::select('first_status')->where('id',$id)->first();
-            if($pop_multiple->first_status == 'active')
-            {
+            $pop_multiple = PopMultiple::select('first_status')->where('id', $id)->first();
+            if ($pop_multiple->first_status == 'active') {
                 $first_status = 'Off';
-            }
-            elseif($pop_multiple->first_status == 'Off')
-            {
+            } elseif ($pop_multiple->first_status == 'Off') {
                 $first_status = 'active';
             }
-            PopMultiple::where('id',$id)->update(['first_status' => $first_status ]);
-            return back()->with('message','Selected Multiple popup status changed successfully.');
+            PopMultiple::where('id', $id)->update(['first_status' => $first_status]);
+
+            return back()->with('message', 'Selected Multiple popup status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -180,7 +177,8 @@ class PopUpMultipleController extends Controller
     {
         try {
             PopMultiple::deleteMultiplePopUp($id);
-            return back()->with('message','Multiple Popup delete successfully.');
+
+            return back()->with('message', 'Multiple Popup delete successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

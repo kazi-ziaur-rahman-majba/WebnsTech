@@ -3,10 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Admin\User\Department;
-use App\Models\Admin\User\Designation;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\RedirectResponse;
@@ -15,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
-use function League\Flysystem\path;
 
 class RegisteredUserController extends Controller
 {
@@ -25,10 +21,10 @@ class RegisteredUserController extends Controller
     public function create(): View
     {
         try {
-//            return view('auth.register');
+            //            return view('auth.register');
             return view('admin.error.error');
-        }catch (DecryptException $e){
-        return view('admin.error.error');
+        } catch (DecryptException $e) {
+            return view('admin.error.error');
         }
     }
 
@@ -41,8 +37,8 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
-            'officer_id' => ['required', 'string', 'max:255', 'unique:' . User::class],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
+            'officer_id' => ['required', 'string', 'max:255', 'unique:'.User::class],
             'address' => ['required', 'string', 'max:255'],
             'role' => ['required', 'string', 'max:255'],
             'department_id' => ['required', 'integer', 'max:255'],
@@ -68,11 +64,10 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-
         event(new Registered($user));
 
-//        Auth::login($user);
+        //        Auth::login($user);
 
-        return back()->with('message','User create successfully.');
+        return back()->with('message', 'User create successfully.');
     }
 }

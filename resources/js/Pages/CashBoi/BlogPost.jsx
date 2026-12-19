@@ -1,3 +1,4 @@
+import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Clock, FolderOpen, Link2, User } from 'lucide-react';
@@ -6,6 +7,7 @@ import Seo, { JsonLd, SITE_URL, PLAY_STORE_URL, DEFAULT_OG_IMAGE } from '../../c
 import { PlayButton } from '../../cashboi/components/site/ui';
 
 export default function BlogPost({ blog, relatedBlogs = [] }) {
+  const cashboiPath = useCashboiPath();
   const [copied, setCopied] = useState(false);
 
   if (!blog) {
@@ -18,7 +20,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
     );
   }
 
-  const url = `${SITE_URL}/cashBoi/blog/${blog.slug}`;
+  const url = SITE_URL + cashboiPath(`/blog/${blog.slug}`);
   const getImageUrl = (img) => {
     if (!img) return DEFAULT_OG_IMAGE;
     return img.startsWith('http') ? img : `/${img.replace(/^\/+/, '')}`;
@@ -64,7 +66,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
       <Seo
         title={blog.meta_title || `${blog.title} | CashBoi Blog`}
         description={blog.meta_description || blog.short_description || ''}
-        path={`/cashBoi/blog/${blog.slug}`}
+        path={cashboiPath(`/blog/${blog.slug}`)}
         type="article"
         image={image}
         keywords={[blog.category?.name].filter(Boolean)}
@@ -278,11 +280,11 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
           <h1 className="cb-detail-hero-title">{blog.title}</h1>
           <nav aria-label="breadcrumb">
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 500, flexWrap: 'wrap' }}>
-              <Link href="/cashBoi/home" style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
+              <Link href={cashboiPath('/home')} style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
                 Home
               </Link>
               <span style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '13px' }}>::</span>
-              <Link href="/cashBoi/blog" style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
+              <Link href={cashboiPath('/blog')} style={{ color: 'rgba(255, 255, 255, 0.92)', textDecoration: 'none' }}>
                 Blog
               </Link>
               <span style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '13px' }}>::</span>
@@ -381,7 +383,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                 ) : (
                   <div>
                     {relatedBlogs.map((item) => (
-                      <Link key={item.id} href={`/cashBoi/blog/${item.slug}`} className="cb-recent-item">
+                      <Link key={item.id} href={cashboiPath(`/blog/${item.slug}`)} className="cb-recent-item">
                         <img
                           src={item.image ? getImageUrl(item.image) : '/assets/cashboi%20web%20blog-01.svg'}
                           alt={item.alt || item.title}
@@ -398,7 +400,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
               </div>
 
               <Link
-                href="/cashBoi/blog"
+                href={cashboiPath('/blog')}
                 style={{
                   display: 'flex',
                   alignItems: 'center',

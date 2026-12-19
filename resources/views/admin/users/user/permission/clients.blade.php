@@ -13,6 +13,12 @@
                 <div class="form-check col-md-12">
                     <input class="form-check-input" type="checkbox" id="clients_all" value="clients_all" name="permission[clients_all]" />
                     <label class="form-check-label" for="clients_all">Clients All</label>
+                    <label class="d-block mt-2">
+                        <input type="checkbox" value="client_manage" name="permission[clients_all][client_manage]"
+                            data-checkem-parent="permission[clients_all]"
+                            @checked(data_get(json_decode($user->permission ?? '{}', true), 'clients_all.client_manage') === 'client_manage')>
+                        Manage client records
+                    </label>
                 </div>
             </div>
 
@@ -82,6 +88,3 @@
         </div>
     </div>
 </div>
-
-
-

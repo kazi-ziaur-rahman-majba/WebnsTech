@@ -18,16 +18,16 @@ class CareerJobPostController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_manage']) && $permissionData['career_all']['job_post_all']['job_post_manage'] == 'job_post_manage'){
-                return view('admin.career.job-post.manage',[
+            if ($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_manage']) && $permissionData['career_all']['job_post_all']['job_post_manage'] == 'job_post_manage') {
+                return view('admin.career.job-post.manage', [
                     'career_departments' => CareerDepartment::all(),
                     'career_designations' => CareerDesignation::all(),
                     'career_job_posts' => CareerJobPost::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -36,15 +36,15 @@ class CareerJobPostController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_create']) && $permissionData['career_all']['job_post_all']['job_post_create'] == 'job_post_create'){
-                return view('admin.career.job-post.index',[
+            if ($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_create']) && $permissionData['career_all']['job_post_all']['job_post_create'] == 'job_post_create') {
+                return view('admin.career.job-post.index', [
                     'career_departments' => CareerDepartment::all(),
                     'career_designations' => CareerDesignation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -63,8 +63,9 @@ class CareerJobPostController extends Controller
 
         try {
             CareerJobPost::createJobPost($request);
-            return back()->with('message','Career Job Post create successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Career Job Post create successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -76,18 +77,20 @@ class CareerJobPostController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_detail']) && $permissionData['career_all']['job_post_all']['job_post_detail'] == 'job_post_detail'){
-            $decryptID = Crypt::decryptString($id);
-            return view('admin.career.job-post.detail',[
-                'career_job_post' => CareerJobPost::find($decryptID),
-            ]);
-            }else{
+            if ($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_detail']) && $permissionData['career_all']['job_post_all']['job_post_detail'] == 'job_post_detail') {
+                $decryptID = Crypt::decryptString($id);
+
+                return view('admin.career.job-post.detail', [
+                    'career_job_post' => CareerJobPost::find($decryptID),
+                ]);
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
+
     /**
      * Display Preview the specified resource.
      */
@@ -95,17 +98,18 @@ class CareerJobPostController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_preview']) && $permissionData['career_all']['job_post_all']['job_post_preview'] == 'job_post_preview'){
-            $decryptID = Crypt::decryptString($id);
-            return view('admin.career.job-post.preview',[
-                'career_job_post' => CareerJobPost::find($decryptID),
-                'career_departments' => CareerDepartment::all(),
-                'career_designations' => CareerDesignation::all(),
-            ]);
-            }else{
+            if ($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_preview']) && $permissionData['career_all']['job_post_all']['job_post_preview'] == 'job_post_preview') {
+                $decryptID = Crypt::decryptString($id);
+
+                return view('admin.career.job-post.preview', [
+                    'career_job_post' => CareerJobPost::find($decryptID),
+                    'career_departments' => CareerDepartment::all(),
+                    'career_designations' => CareerDesignation::all(),
+                ]);
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -117,19 +121,20 @@ class CareerJobPostController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_edit']) && $permissionData['career_all']['job_post_all']['job_post_edit'] == 'job_post_edit'){
-            $decryptID = Crypt::decryptString($id);
-            $career_job_post = CareerJobPost::with(['career_department', 'career_designation'])
-                ->find($decryptID);
-            return view('admin.career.job-post.edit',[
-                'career_job_post' => $career_job_post,
-                'career_departments' => CareerDepartment::all(),
-                'career_designations' => CareerDesignation::all(),
-            ]);
-            }else{
+            if ($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_edit']) && $permissionData['career_all']['job_post_all']['job_post_edit'] == 'job_post_edit') {
+                $decryptID = Crypt::decryptString($id);
+                $career_job_post = CareerJobPost::with(['career_department', 'career_designation'])
+                    ->find($decryptID);
+
+                return view('admin.career.job-post.edit', [
+                    'career_job_post' => $career_job_post,
+                    'career_departments' => CareerDepartment::all(),
+                    'career_designations' => CareerDesignation::all(),
+                ]);
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -152,8 +157,9 @@ class CareerJobPostController extends Controller
             ]);
 
             CareerJobPost::updateJobPost($request, $id);
-            return redirect('/admin/career-job')->with('message','Career Job Post update successfully.');
-        }catch (DecryptException $e){
+
+            return redirect('/admin/career-job')->with('message', 'Career Job Post update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -164,21 +170,17 @@ class CareerJobPostController extends Controller
     public function changeJobPostStatus($id)
     {
         try {
-            $jobPost = CareerJobPost::select('status')->where('id',$id)->first();
-            if($jobPost->status == 'Publish')
-            {
+            $jobPost = CareerJobPost::select('status')->where('id', $id)->first();
+            if ($jobPost->status == 'Publish') {
                 $status = 'Draft';
-            }
-            elseif($jobPost->status == 'Draft')
-            {
+            } elseif ($jobPost->status == 'Draft') {
                 $status = 'Expired';
-            }
-            elseif($jobPost->status == 'Expired')
-            {
+            } elseif ($jobPost->status == 'Expired') {
                 $status = 'Publish';
             }
-            CareerJobPost::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected Job Post status changed successfully.');
+            CareerJobPost::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected Job Post status changed successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
@@ -191,9 +193,10 @@ class CareerJobPostController extends Controller
     {
         try {
             CareerJobPost::deleteJobPost($id);
-//            CareerJobApplication::deleteJobApplication($id);
+
+            //            CareerJobApplication::deleteJobApplication($id);
             return redirect('/admin/career-job')->with('message', 'Career Job Post delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -205,6 +208,7 @@ class CareerJobPostController extends Controller
 
         return response()->json($careerDesignations);
     }
+
     public function getPrefixIdByDesignation(Request $request)
     {
         $careerDesignationId = $request->input('career_designation_id');
@@ -212,5 +216,4 @@ class CareerJobPostController extends Controller
 
         return response()->json(['prefix_id' => $careerDesignation->prefix_id]);
     }
-
 }

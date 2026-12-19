@@ -77,7 +77,9 @@
                     @method('post')
 
                     <input type="hidden" name="career_job_post_id" value="{{ $career_job_post->id }}" />
-                    <input type="hidden" name="prefix_id" value="{{ $career_job_post->prefix_id }}" />
+                    @if($errors->any())
+                        <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+                    @endif
 
                     <div class="card border-warning">
                         <div class="p-4">
@@ -94,7 +96,7 @@
                             </div>
                             <div class=" mb-3">
                                 <label class="ps-1" for="">Phone Number <span>*</span> </label>
-                                <input type="number" class="form-control border-warning focus-ring focus-ring-warning" id="number" name="number" placeholder="Enter phone number" required />
+                                <input type="tel" class="form-control border-warning focus-ring focus-ring-warning" id="number" name="number" placeholder="Enter phone number" required />
                                 <x-input-error :messages="$errors->get('number')" class="mt-2 text-danger" />
                             </div>
                             <div class=" mb-3">
@@ -144,6 +146,3 @@
     </section>
 
 @endsection
-
-
-

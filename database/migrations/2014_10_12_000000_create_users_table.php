@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('users')) {
+        if (! Schema::hasTable('users')) {
             Schema::create('users', function (Blueprint $table) {
                 $table->id();
                 $table->string('name');
@@ -20,7 +20,7 @@ return new class extends Migration
                 $table->string('password');
                 $table->string('photo')->unique()->nullable();
                 $table->string('officer_id')->nullable();
-                $table->string('number',15)->nullable();
+                $table->string('number', 15)->nullable();
                 $table->text('address')->nullable();
                 $table->foreignId('department_id')->nullable();
                 $table->foreignId('designation_id')->nullable();

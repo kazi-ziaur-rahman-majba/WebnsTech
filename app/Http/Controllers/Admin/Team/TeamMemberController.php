@@ -32,9 +32,9 @@ class TeamMemberController extends Controller
         $imagePath = null;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+            $imageName = time().'_'.uniqid().'.'.$image->getClientOriginalExtension();
             $image->move(public_path('company/images/section/team'), $imageName);
-            $imagePath = 'company/images/section/team/' . $imageName;
+            $imagePath = 'company/images/section/team/'.$imageName;
         }
 
         TeamMember::create([
@@ -69,9 +69,9 @@ class TeamMemberController extends Controller
         $imagePath = $teamMember->image;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+            $imageName = time().'_'.uniqid().'.'.$image->getClientOriginalExtension();
             $image->move(public_path('company/images/section/team'), $imageName);
-            $imagePath = 'company/images/section/team/' . $imageName;
+            $imagePath = 'company/images/section/team/'.$imageName;
         }
 
         $teamMember->update([
@@ -90,6 +90,7 @@ class TeamMemberController extends Controller
     public function destroy(TeamMember $teamMember)
     {
         $teamMember->delete();
+
         return redirect()->route('team-members.index')->with('message', 'Team member deleted successfully.');
     }
 }

@@ -20,7 +20,7 @@ class HeaderFooterCms extends Model
      */
     public static function getSettings(): self
     {
-        if (!Schema::hasTable('header_footer_cms')) {
+        if (! Schema::hasTable('header_footer_cms')) {
             return new self();
         }
 

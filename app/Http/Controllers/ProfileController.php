@@ -19,14 +19,14 @@ class ProfileController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['user_profile']['profile_setting']) && $permissionData['user_profile']['profile_setting'] == 'profile_setting') {
+            if ($permissionData && isset($permissionData['user_profile']['profile_setting']) && $permissionData['user_profile']['profile_setting'] == 'profile_setting') {
                 return view('admin.dashboard.setting', [
                     'user' => $request->user(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
 
@@ -47,7 +47,7 @@ class ProfileController extends Controller
             $request->user()->save();
 
             return Redirect::route('profile.edit')->with('status', 'profile-updated');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
 
@@ -73,7 +73,7 @@ class ProfileController extends Controller
             $request->session()->regenerateToken();
 
             return Redirect::to('/');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
 

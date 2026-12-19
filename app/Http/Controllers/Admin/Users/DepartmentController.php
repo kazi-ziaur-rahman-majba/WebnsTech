@@ -18,14 +18,14 @@ class DepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_department']['department_manage']) && $permissionData['users_all']['user_department']['department_manage'] == 'department_manage'){
-                return view('admin.users.department.manage',[
+            if ($permissionData && isset($permissionData['users_all']['user_department']['department_manage']) && $permissionData['users_all']['user_department']['department_manage'] == 'department_manage') {
+                return view('admin.users.department.manage', [
                     'departments' => Department::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -37,12 +37,12 @@ class DepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_department']['department_create']) && $permissionData['users_all']['user_department']['department_create'] == 'department_create'){
+            if ($permissionData && isset($permissionData['users_all']['user_department']['department_create']) && $permissionData['users_all']['user_department']['department_create'] == 'department_create') {
                 return view('admin.users.department.create');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -54,11 +54,12 @@ class DepartmentController extends Controller
     {
         try {
             $request->validate([
-                'name' => ['required', 'max:50', 'unique:' . Department::class],
+                'name' => ['required', 'max:50', 'unique:'.Department::class],
             ]);
             Department::createDepartment($request);
-            return back()->with('message','Department create successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Department create successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -70,15 +71,16 @@ class DepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_department']['department_detail']) && $permissionData['users_all']['user_department']['department_detail'] == 'department_detail'){
+            if ($permissionData && isset($permissionData['users_all']['user_department']['department_detail']) && $permissionData['users_all']['user_department']['department_detail'] == 'department_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.users.department.detail',[
+
+                return view('admin.users.department.detail', [
                     'department' => Department::find($decryptID),
                 ]);
-            }else{
-            return view('admin.error.error');
+            } else {
+                return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -89,18 +91,16 @@ class DepartmentController extends Controller
     public function changeStatusDepartment($id)
     {
         try {
-            $department = Department::select('status')->where('id',$id)->first();
-            if($department->status == 'active')
-            {
+            $department = Department::select('status')->where('id', $id)->first();
+            if ($department->status == 'active') {
                 $status = 'inActive';
-            }
-            elseif($department->status == 'inActive')
-            {
+            } elseif ($department->status == 'inActive') {
                 $status = 'active';
             }
-            Department::where('id',$id)->update(['status' => $status ]);
-            return back()->with('message','Selected department status changed successfully.');
-        }catch (DecryptException $e){
+            Department::where('id', $id)->update(['status' => $status]);
+
+            return back()->with('message', 'Selected department status changed successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -112,15 +112,16 @@ class DepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['users_all']['user_department']['department_edit']) && $permissionData['users_all']['user_department']['department_edit'] == 'department_edit'){
+            if ($permissionData && isset($permissionData['users_all']['user_department']['department_edit']) && $permissionData['users_all']['user_department']['department_edit'] == 'department_edit') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.users.department.edit',[
+
+                return view('admin.users.department.edit', [
                     'department' => Department::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -132,11 +133,12 @@ class DepartmentController extends Controller
     {
         try {
             $request->validate([
-                'name' => ['required', 'max:50', 'unique:' . Department::class],
+                'name' => ['required', 'max:50', 'unique:'.Department::class],
             ]);
             Department::updateDepartment($request, $id);
-            return redirect('/department')->with('message','Department update successfully.');
-        }catch (DecryptException $e){
+
+            return redirect('/department')->with('message', 'Department update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -148,8 +150,9 @@ class DepartmentController extends Controller
     {
         try {
             Department::deleteDepartment($id);
+
             return redirect('/department')->with('message', 'Department delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

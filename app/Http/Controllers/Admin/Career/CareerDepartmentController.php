@@ -16,15 +16,15 @@ class CareerDepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_department']['department_manage']) && $permissionData['career_all']['career_department']['department_manage'] == 'department_manage'){
-                return view('admin.career.department.manage',[
+            if ($permissionData && isset($permissionData['career_all']['career_department']['department_manage']) && $permissionData['career_all']['career_department']['department_manage'] == 'department_manage') {
+                return view('admin.career.department.manage', [
                     'career_departments' => CareerDepartment::all(),
                     'career_designations' => CareerDesignation::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -33,12 +33,12 @@ class CareerDepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_department']['department_create']) && $permissionData['career_all']['career_department']['department_create'] == 'department_create'){
+            if ($permissionData && isset($permissionData['career_all']['career_department']['department_create']) && $permissionData['career_all']['career_department']['department_create'] == 'department_create') {
                 return view('admin.career.department.create');
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -50,11 +50,12 @@ class CareerDepartmentController extends Controller
     {
         try {
             $request->validate([
-                'name' => ['required', 'max:50', 'unique:' . CareerDepartment::class],
+                'name' => ['required', 'max:50', 'unique:'.CareerDepartment::class],
             ]);
             CareerDepartment::createCareerDepartment($request);
-            return back()->with('message','Career Department create successfully.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Career Department create successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -66,15 +67,16 @@ class CareerDepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_department']['department_detail']) && $permissionData['career_all']['career_department']['department_detail'] == 'department_detail'){
+            if ($permissionData && isset($permissionData['career_all']['career_department']['department_detail']) && $permissionData['career_all']['career_department']['department_detail'] == 'department_detail') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.career.department.detail',[
+
+                return view('admin.career.department.detail', [
                     'career_department' => CareerDepartment::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -86,15 +88,16 @@ class CareerDepartmentController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['career_all']['career_department']['department_edit']) && $permissionData['career_all']['career_department']['department_edit'] == 'department_edit'){
+            if ($permissionData && isset($permissionData['career_all']['career_department']['department_edit']) && $permissionData['career_all']['career_department']['department_edit'] == 'department_edit') {
                 $decryptID = Crypt::decryptString($id);
-                return view('admin.career.department.edit',[
+
+                return view('admin.career.department.edit', [
                     'career_department' => CareerDepartment::find($decryptID),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -106,11 +109,12 @@ class CareerDepartmentController extends Controller
     {
         try {
             $request->validate([
-                'name' => ['required', 'max:50', 'unique:' . CareerDepartment::class],
+                'name' => ['required', 'max:50', \Illuminate\Validation\Rule::unique(CareerDepartment::class)->ignore(CareerDepartment::findOrFail($id))],
             ]);
             CareerDepartment::updateCareerDepartment($request, $id);
-            return redirect('/admin/career-department')->with('message','Career Department update successfully.');
-        }catch (DecryptException $e){
+
+            return redirect('/admin/career-department')->with('message', 'Career Department update successfully.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -122,10 +126,10 @@ class CareerDepartmentController extends Controller
     {
         try {
             CareerDepartment::deleteCareerDepartment($id);
+
             return redirect('/admin/career-department')->with('message', 'Career Department delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
-
 }

@@ -1,0 +1,42 @@
+name: Application checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      CACHE_DRIVER: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, gd, mbstring, fileinfo
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: cp .env.example .env
+      - run: composer validate --no-check-publish
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - run: php artisan key:generate
+      - run: npm ci
+      - run: node --test tests/js/cashboi-path.test.js
+      - run: npm run build
+      - run: php vendor/bin/pint --test app routes database tests config bootstrap/app.php
+      - run: php vendor/bin/phpunit
+      - run: php artisan route:cache
+      - run: php artisan route:list --except-vendor
+      - run: php artisan view:cache

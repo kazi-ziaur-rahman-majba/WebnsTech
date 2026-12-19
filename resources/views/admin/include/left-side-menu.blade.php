@@ -394,13 +394,8 @@
                             </a>
                         </li>
                         @endif
-                        @if($permissionData && isset($permissionData['clients_all']['multiple_popup']['multiple_popup_manage']) && $permissionData['clients_all']['multiple_popup']['multiple_popup_manage'] == 'multiple_popup_manage')
-                        <li class="sub-slide">
-                            <a class="sub-side-menu__item" data-bs-toggle="sub-slide" href="#"><span
-                                    class="sub-side-menu__label">Manage Clients</span><i
-                                    class="sub-angle fa fa-angle-right"></i>
-                            </a>
-                        </li>
+                        @if(data_get($permissionData, 'clients_all.client_manage') === 'client_manage')
+                            <li><a class="sub-side-menu__item" href="{{ route('client.index') }}">Manage Clients</a></li>
                         @endif
                     </ul>
                 </li>

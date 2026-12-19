@@ -15,5 +15,4 @@ class DropdownController extends Controller
 
         return response()->json($designations);
     }
-
 }

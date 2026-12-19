@@ -17,14 +17,14 @@ class SubscribeEmailController extends Controller
     {
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
-            if($permissionData && isset($permissionData['query_all']['subscriptions_all']['subscription_manage']) && $permissionData['query_all']['subscriptions_all']['subscription_manage'] == 'subscription_manage'){
-                return view('admin.subscribe.index',[
+            if ($permissionData && isset($permissionData['query_all']['subscriptions_all']['subscription_manage']) && $permissionData['query_all']['subscriptions_all']['subscription_manage'] == 'subscription_manage') {
+                return view('admin.subscribe.index', [
                     'subscribe_emails' => SubscribeEmail::all(),
                 ]);
-            }else{
+            } else {
                 return view('admin.error.error');
             }
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -50,8 +50,9 @@ class SubscribeEmailController extends Controller
             ]);
 
             SubscribeEmail::createSubscribeEmail($request);
-            return back()->with('message','Subscription successful.');
-        }catch (DecryptException $e){
+
+            return back()->with('message', 'Subscription successful.');
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }
@@ -77,7 +78,7 @@ class SubscribeEmailController extends Controller
      */
     public function update(Request $request, string $id)
     {
-       //
+        //
     }
 
     /**
@@ -87,8 +88,9 @@ class SubscribeEmailController extends Controller
     {
         try {
             SubscribeEmail::deleteSubscribeEmail($id);
+
             return redirect('/admin/subscribe-email')->with('message', 'Subscription email delete successfully');
-        }catch (DecryptException $e){
+        } catch (DecryptException $e) {
             return view('admin.error.error');
         }
     }

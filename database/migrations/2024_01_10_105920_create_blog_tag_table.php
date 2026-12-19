@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('blog_tag')) {
+        if (! Schema::hasTable('blog_tag')) {
             Schema::create('blog_tag', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('blog_id');

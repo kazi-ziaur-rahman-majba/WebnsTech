@@ -444,7 +444,7 @@ export default function Home({ sections = {} }) {
           <div className="ws-container">
             <div className="tw-flex tw-flex-col tw-items-start tw-gap-1.5 max-[1000px]:tw-pb-4 [&>.ws-head]:tw-m-0 [&>.ws-head>h2]:tw-mb-0">
               <SectionHead align="left" tag={faqSec.tag} title={faqSec.title} />
-              <SmartLink to="/cashBoi/personal#faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink>
+              <SmartLink to="/personal#faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink>
             </div>
             <div className="ws-faq">
               {(faqSec.items || []).filter((f) => f.q).map((f, i) => (

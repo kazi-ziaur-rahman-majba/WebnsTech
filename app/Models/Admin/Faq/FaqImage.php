@@ -9,7 +9,19 @@ class FaqImage extends Model
 {
     use HasFactory;
 
-    private static $faqImage, $faqImages, $image, $imageName, $directory, $imageUrl, $extension;
+    private static $faqImage;
+
+    private static $faqImages;
+
+    private static $image;
+
+    private static $imageName;
+
+    private static $directory;
+
+    private static $imageUrl;
+
+    private static $extension;
 
     private static function getImageUrl($image)
     {
@@ -17,6 +29,7 @@ class FaqImage extends Model
         self::$imageName = rand(10000, 20000).'.'.self::$extension; // 132131.jpg
         self::$directory = 'admin/images/faq/faq-images/';
         $image->move(self::$directory, self::$imageName);
+
         return self::$directory.self::$imageName;
     }
 
@@ -38,21 +51,19 @@ class FaqImage extends Model
         self::CreateFaqImage($request, $id);
     }
 
-    public static function deleteFaqImage($id){
+    public static function deleteFaqImage($id)
+    {
         self::$faqImages = FaqImage::where('faq_id', $id)->get();
-        foreach (self::$faqImages as $faqImage)
-        {
-            if (file_exists($faqImage->image))
-            {
+        foreach (self::$faqImages as $faqImage) {
+            if (file_exists($faqImage->image)) {
                 unlink($faqImage->image);
             }
             $faqImage->delete();
         }
     }
 
-    public function faq_category()
+    public function faq()
     {
-        return $this->belongsTo(FaqCategory::class);
+        return $this->belongsTo(Faq::class);
     }
-
 }
