@@ -320,7 +320,7 @@
         transform: translateX(-50%);
         height: auto;
         justify-content: center;
-        margin-top: 20px;
+        margin-top: 34px;
         transition: opacity 0.2s ease-in-out;
         width: 75%;
     }
@@ -336,7 +336,7 @@
 
     /* Adjusted position class */
     .my-megamenu.scrolled {
-        margin-top: 10px !important; /* Adjusted margin top when scrolled */
+        margin-top: 24px !important; /* Adjusted margin top when scrolled */
     }
 </style>
 
