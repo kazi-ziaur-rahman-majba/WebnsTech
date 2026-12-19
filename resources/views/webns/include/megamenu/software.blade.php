@@ -344,7 +344,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         var softwareButton = document.querySelector('.software-menu2');
         var megaMenu = document.querySelector('.my-megamenu');
-        var icon = softwareButton.querySelector('i');
+        var icon = softwareButton.querySelector('svg');
 
         softwareButton.addEventListener('click', function(event) {
             event.stopPropagation();
