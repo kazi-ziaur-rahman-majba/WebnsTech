@@ -11,17 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('team_members', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('designation');
-            $table->string('department');
-            $table->string('image')->nullable();
-            $table->text('bio')->nullable();
-            $table->integer('sort_order')->default(0);
-            $table->string('status')->default('active');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('team_members')) {
+            Schema::create('team_members', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('designation');
+                $table->string('department');
+                $table->string('image')->nullable();
+                $table->text('bio')->nullable();
+                $table->integer('sort_order')->default(0);
+                $table->string('status')->default('active');
+                $table->timestamps();
+            });
+        }
     }
 
     /**
