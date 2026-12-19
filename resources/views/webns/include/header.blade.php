@@ -80,6 +80,42 @@
     #software-menu {
         margin-top: 36px !important;
     }
+    @media screen and (min-width: 993px) {
+        #nav {
+            flex-wrap: nowrap;
+            padding-block: 0 !important;
+        }
+        #nav .logo {
+            height: auto;
+            padding-block: 0;
+        }
+        #nav .nav-links {
+            gap: 24px;
+            padding-left: 0;
+        }
+        #nav .nav-links > li > :is(a, button) {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        #nav .nav-links > li > button {
+            gap: 5px;
+            padding: 0 2px;
+        }
+        #nav .search-container {
+            margin-block: 0;
+        }
+    }
+    @media screen and (min-width: 993px) and (max-width: 1199px) {
+        #nav {
+            padding-inline: 20px !important;
+        }
+        #nav .nav-links {
+            gap: 12px;
+        }
+    }
     .top-bar-contact-icon {
         display: inline-flex;
         align-items: center;
@@ -131,6 +167,7 @@
     }
 </style>
 
+<link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=2.3">
 <nav id="nav" class="nav scrolled">
     <i class="uil uil-bars navOpenBtn"></i>
     {{--    Logo--}}
@@ -161,18 +198,19 @@
         </li>
 
         <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 p-0 bg-transparent mt-0 fw-500 black-text software-menu2 d-inline-flex align-items-center gap-1" style="margin-bottom: 5px;" type="button" aria-expanded="false" aria-controls="software-menu">
-                Softwares <i class="fa-solid fa-angle-down" style="color: var(--yellow);"></i>
+            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu">
+                Softwares
+                <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
             </button>
             @include('webns.include.megamenu.software')
         </li>
         <style>
             @media screen and (min-width: 993px) {
-                .my-mega-menu .software-menu2 i {
-                    font-size: 12px;
+                .my-mega-menu .software-menu2 svg {
+                    color: var(--yellow);
                     transition: transform 0.25s ease;
                 }
-                .my-mega-menu:hover .software-menu2 i {
+                .my-mega-menu:hover .software-menu2 svg {
                     transform: rotate(180deg);
                 }
                 .my-mega-menu:hover #software-menu {
@@ -193,13 +231,6 @@
         </style>
 
         <style>
-            @media screen and (min-width: 993px) {
-                .nav .nav-links {
-                    display: flex;
-                    align-items: center;
-                    gap: 24px;
-                }
-            }
             .software-menu1{
                 @media screen and (max-width: 992px){
                     visibility: visible;
@@ -221,25 +252,8 @@
         </style>
 
         <li class="product-dropdown">
-            <a class="menu-bottom-hover fw-500 black-text d-inline-flex align-items-center gap-1" href="javascript:void(0)">
-                Products <i class="fa-solid fa-angle-down product-arrow"></i>
-            </a>
-            <ul class="product-submenu">
-                @foreach($navProducts as $navSoftware)
-                    @php
-                        $navLabel = $navSoftware->short_name;
-                        if (preg_match('/^steps/i', $navLabel)) {
-                            $navLabel = preg_replace('/^steps\s*/i', 'steps', str_replace(' ', '', $navLabel));
-                        } elseif (preg_match('/^vat\s*bangla$/i', trim($navLabel))) {
-                            $navLabel = 'VATbangla';
-                        }
-                    @endphp
-                    <li><a href="{{ $navSoftware->software_slug ? route('home.product.landing', $navSoftware->software_slug) : route('home.product') }}">{{ $navLabel }}</a></li>
-                @endforeach
-                <li><a href="{{ route('cashboi.index') }}" target="_blank" rel="noopener noreferrer">CashBoi</a></li>
-            </ul>
+            @include('webns.include.megamenu.products')
         </li>
-        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.3">
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
                 Industry
@@ -260,7 +274,7 @@
                 Career
             </a>
         </li>
-        <li class="" style="margin-top: -6px;">
+        <li>
             <a href="{{ $cms->header_button_url ?: route('demo.request') }}" class="btn get-demo-btn fw-bold">{{ $cms->header_button_text ?: 'Book a Demo' }}</a>
         </li>
         <li class="header-social-icon" style="margin-left: -20px;">
