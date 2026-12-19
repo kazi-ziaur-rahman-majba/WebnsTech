@@ -362,6 +362,13 @@ Route::middleware(['userBan'])->group(function () {
         Route::resource('/photo', ProfilePhotoController::class);
         Route::get('/photo/{id}', [ProfilePhotoController::class, 'show'])->name('profile.show');
 
+        // Product Landing Pages (per-product dynamic sections)
+        Route::prefix('admin/product-landing-pages')->name('admin.product-landing.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\Software\ProductLandingPageController::class, 'index'])->name('index');
+            Route::get('/{software}/edit', [\App\Http\Controllers\Admin\Software\ProductLandingPageController::class, 'edit'])->name('edit');
+            Route::post('/{software}', [\App\Http\Controllers\Admin\Software\ProductLandingPageController::class, 'update'])->name('update');
+        });
+
         // CashBoi Header & Footer CMS
         Route::get('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'editLayout'])->name('admin.cashboi.layout.edit');
         Route::put('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'updateLayout'])->name('admin.cashboi.layout.update');
@@ -476,5 +483,5 @@ Route::any('/cashboi-cms/cms/api/public/{any}', function (\Illuminate\Http\Reque
 
 require __DIR__.'/auth.php';
 
-Route::get('/product/{software_slug}', [HomeProductController::class, 'productLanding'])->name('home.product.landing');
-Route::get('/{software_slug}', [HomeProductController::class, 'softwareSingle'])->name('home.software.single');
+Route::get('/software/{software_slug}', [HomeProductController::class, 'softwareSingle'])->name('home.software.single');
+Route::get('/{software_slug}', [HomeProductController::class, 'productLanding'])->name('home.product.landing');

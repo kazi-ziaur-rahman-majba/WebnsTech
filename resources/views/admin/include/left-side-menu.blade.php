@@ -503,7 +503,7 @@
                         </li>
                     </ul>
                 </li>
-                <li class="slide" style="margin-bottom: 100px;">
+                <li class="slide">
                     <a class="side-menu__item" data-bs-toggle="slide" href="#">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 0v12h12V6H6zm2 3h8v2H8V9zm0 4h5v2H8v-2z"/>
@@ -534,6 +534,14 @@
                         <li><a href="{{ route('admin.cashboi.home.edit', 'seo') }}" class="slide-item">SEO Settings</a></li>
                         <li><a href="{{ route('admin.cashboi.blog.index') }}" class="slide-item">Blog</a></li>
                     </ul>
+                </li>
+                <li class="slide" style="margin-top: 0 !important;">
+                    <a class="side-menu__item" href="{{ route('admin.product-landing.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 0v4h14V5H5zm0 6v8h6v-8H5zm8 0v8h6v-8h-6z"/>
+                        </svg>
+                        <span class="side-menu__label">Product Landing Pages</span>
+                    </a>
                 </li>
             </ul>
             <div class="slide-right" id="slide-right"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191"

@@ -241,7 +241,7 @@
                 @endforeach
             </ul>
         </li>
-        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.2">
+        <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=1.3">
         <li>
             <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home.industries') }}">
                 Industry

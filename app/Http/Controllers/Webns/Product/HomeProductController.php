@@ -32,10 +32,16 @@ class HomeProductController extends Controller
             ->firstOrFail();
 
         $allSoftwares = Software::where('status', 'active')->get();
+        $landing = \App\Models\Admin\Software\ProductLandingPage::where('software_id', $software->id)->first();
+        $productName = $software->short_name ?? 'Steps ERP';
+        $sections = $landing
+            ? $landing->resolvedSections($productName)
+            : \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
 
         return view('webns.pages.product_landing.index', [
             'software' => $software,
             'allSoftwares' => $allSoftwares,
+            'sections' => $sections,
         ]);
     }
 }
