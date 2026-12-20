@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import '../cashboi/cashboi.css';
 import '../cashboi/site.css';
-import Navbar from '../cashboi/components/Navbar';
+import Header from '../cashboi/components/Header';
 import Footer from '../cashboi/components/Footer';
 import ChatWidget from '../cashboi/components/ChatWidget';
 import ScrollToTopButton from '../cashboi/components/ScrollToTopButton';
@@ -64,7 +64,7 @@ export default function CashBoiLayout({ children }) {
   return (
     <ToastProvider>
       <div className="ws-site" lang="bn">
-        <Navbar siteSettings={siteSettings} />
+        <Header siteSettings={siteSettings} />
         {children}
         <Footer siteSettings={siteSettings} />
       </div>

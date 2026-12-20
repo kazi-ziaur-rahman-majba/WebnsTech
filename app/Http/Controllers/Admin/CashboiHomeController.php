@@ -374,6 +374,9 @@ class CashboiHomeController extends Controller
     public static function defaultLayoutContent(): array
     {
         return [
+            'showTopBar' => true,
+            'topBarPhone' => '+৮৮০ ১৯৮৮ ০০০৮০০',
+            'topBarEmail' => 'support@cashboi.com',
             'headerLogo' => '/logo.jpeg',
             'headerLogoAlt' => 'ক্যাশবই (CashBoi) লোগো',
             'loginText' => 'লগইন',
@@ -400,7 +403,9 @@ class CashboiHomeController extends Controller
             'youtubeUrl' => '',
             'instagramUrl' => '',
             'linkedinUrl' => '',
+            'pinterestUrl' => '',
             'twitterUrl' => '',
+            'quoraUrl' => '',
             'tiktokUrl' => '',
             'whatsappNumber' => '',
             'footerLinks' => [
@@ -455,6 +460,8 @@ class CashboiHomeController extends Controller
         if (! is_array($content)) {
             $content = [];
         }
+
+        $content['showTopBar'] = filter_var($content['showTopBar'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
         // Normalize navLinks & footerLinks
         foreach (['navLinks', 'footerLinks'] as $linkKey) {
