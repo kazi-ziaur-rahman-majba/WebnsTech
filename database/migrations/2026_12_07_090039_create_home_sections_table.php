@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('home_sections')) {
+            return;
+        }
+
         Schema::create('home_sections', function (Blueprint $table) {
             $table->id();
             $table->string('section_key')->unique();
