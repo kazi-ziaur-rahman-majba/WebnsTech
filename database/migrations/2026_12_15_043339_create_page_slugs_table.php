@@ -8,14 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('page_slugs', function (Blueprint $table) {
-            $table->id();
-            $table->string('route_name')->unique();
-            $table->string('page_label');
-            $table->string('default_slug');
-            $table->string('custom_slug')->nullable()->unique();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('page_slugs')) {
+    Schema::create('page_slugs', function (Blueprint $table) {
+                $table->id();
+                $table->string('route_name')->unique();
+                $table->string('page_label');
+                $table->string('default_slug');
+                $table->string('custom_slug')->nullable()->unique();
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void
