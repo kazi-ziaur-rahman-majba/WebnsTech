@@ -46,7 +46,7 @@
                     </div>
                     <div class="col-lg-6">
                         @if(!empty($hero['banner_image']))
-                            <img src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" class="img-fluid rounded-4 shadow-sm w-100" style="border: 1px solid #e2e8f0; max-height: 580px; object-fit: cover;">
+                            <img src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" class="img-fluid rounded-4 shadow-sm w-100" style="border: 1px solid #e2e8f0; height: 385px; object-fit: cover;">
                         @else
                         <div class="pl-dashboard-card">
                             <div class="pl-dash-header">
