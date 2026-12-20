@@ -7,7 +7,7 @@
             <span aria-current="page"> / {{ $software->short_name }}</span>
         </nav>
     @endif
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.2">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.4">
     @php
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $sections ?? \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
@@ -46,7 +46,7 @@
                     </div>
                     <div class="col-lg-6">
                         @if(!empty($hero['banner_image']))
-                            <img src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" class="img-fluid rounded-4 shadow-sm w-100" style="border: 1px solid #e2e8f0;">
+                            <img src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" class="img-fluid rounded-4 shadow-sm w-100" style="border: 1px solid #e2e8f0; height: 385px; object-fit: cover;">
                         @else
                         <div class="pl-dashboard-card">
                             <div class="pl-dash-header">
@@ -165,7 +165,7 @@
                 <div class="d-flex flex-wrap flex-xl-nowrap align-items-center justify-content-between gap-3 mb-4">
                     <h2 class="pl-title mb-0">{{ $modulesSec['title'] ?? 'Modular by design' }}</h2>
 
-                    <div class="pl-filter-pills mb-0" id="plModuleFilters">
+                    <div class="pl-filter-pills mb-0 flex-xl-nowrap" id="plModuleFilters">
                         <button type="button" class="pl-filter-btn active" data-filter="all">All {{ count($modulesSec['items'] ?? []) }}</button>
                         <button type="button" class="pl-filter-btn" data-filter="finance">Finance &amp; Assets</button>
                         <button type="button" class="pl-filter-btn" data-filter="supply">Supply Chain &amp; Production</button>

@@ -52,8 +52,6 @@
                         <span class="product-name">{{ $item['name'] }}</span>
                         @if($item['active'])
                             <svg class="product-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                        @elseif(!empty($item['external']))
-                            <svg class="product-external" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
                         @else
                             <svg class="product-next" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                         @endif

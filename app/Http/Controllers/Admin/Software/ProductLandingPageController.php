@@ -89,12 +89,35 @@ class ProductLandingPageController extends Controller
         $oldBanner = $existingLanding?->sections['hero']['banner_image'] ?? null;
         $banner = $request->boolean('remove_hero_banner_image') ? null : $oldBanner;
         $file = $request->file('hero_banner_image');
+        $savedFiles = [];
         if ($file) {
-            $path = $file->store('product-banners', 'public');
-            if (! $path) {
-                return back()->withInput()->withErrors(['hero_banner_image' => 'Could not save the banner.']);
+            $relativeDir = 'company/images/product_landing';
+            $publicDir = public_path($relativeDir);
+            if (! is_dir($publicDir) && ! mkdir($publicDir, 0755, true) && ! is_dir($publicDir)) {
+                return back()->withInput()->withErrors(['hero_banner_image' => 'Could not create the banner directory.']);
             }
-            $banner = 'storage/'.$path;
+
+            $extension = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension() ?: 'png');
+            $filename = $software->id.'_'.time().'_'.uniqid().'.'.$extension;
+            $file->move($publicDir, $filename);
+            $publicFile = $publicDir.DIRECTORY_SEPARATOR.$filename;
+            $savedFiles[] = $publicFile;
+
+            // Keep root-level copy in sync when serving from project root (e.g. cPanel/shared hosting).
+            $rootDir = base_path($relativeDir);
+            if ($rootDir !== $publicDir && is_dir(base_path('company/images'))) {
+                if (! is_dir($rootDir)) {
+                    @mkdir($rootDir, 0755, true);
+                }
+                if (is_dir($rootDir)) {
+                    $rootFile = $rootDir.DIRECTORY_SEPARATOR.$filename;
+                    if (@copy($publicFile, $rootFile)) {
+                        $savedFiles[] = $rootFile;
+                    }
+                }
+            }
+
+            $banner = $relativeDir.'/'.$filename;
         }
 
         $processed['hero']['banner_image'] = $banner;
@@ -109,13 +132,24 @@ class ProductLandingPageController extends Controller
                 ]
             );
         } catch (\Throwable $exception) {
-            if ($file) {
-                Storage::disk('public')->delete($path);
+            foreach ($savedFiles as $savedFile) {
+                if (is_file($savedFile)) {
+                    @unlink($savedFile);
+                }
             }
             throw $exception;
         }
-        if ($oldBanner !== $banner && str_starts_with($oldBanner ?? '', 'storage/product-banners/')) {
-            Storage::disk('public')->delete(substr($oldBanner, strlen('storage/')));
+
+        if ($oldBanner && $oldBanner !== $banner) {
+            if (str_starts_with($oldBanner, 'storage/product-banners/')) {
+                Storage::disk('public')->delete(substr($oldBanner, strlen('storage/')));
+            } elseif (str_starts_with($oldBanner, 'company/images/product_landing/')) {
+                foreach ([public_path($oldBanner), base_path($oldBanner)] as $oldFile) {
+                    if (is_file($oldFile)) {
+                        @unlink($oldFile);
+                    }
+                }
+            }
         }
 
         return redirect()

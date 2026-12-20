@@ -139,7 +139,6 @@ class PublishingTest extends TestCase
 
     public function test_landing_banner_can_be_uploaded_and_removed(): void
     {
-        Storage::fake('public');
         $this->actingAs(User::factory()->create());
         $product = $this->product();
         $url = route('admin.product-landing.update', $product);
@@ -148,11 +147,16 @@ class PublishingTest extends TestCase
             ->assertSessionHasNoErrors()->assertRedirect(route('admin.product-landing.edit', $product));
         $landing = ProductLandingPage::sole();
         $banner = $landing->sections['hero']['banner_image'];
-        Storage::disk('public')->assertExists(substr($banner, 8));
+        $this->assertStringStartsWith('company/images/product_landing/', $banner);
+        $this->assertFileExists(public_path($banner));
+        if (is_dir(base_path('company/images'))) {
+            $this->assertFileExists(base_path($banner));
+        }
         $this->get('/my-product')->assertOk()->assertSee($banner);
         $this->post($url, $data + ['remove_hero_banner_image' => 1])->assertSessionHasNoErrors();
         $this->assertNull($landing->refresh()->sections['hero']['banner_image']);
-        Storage::disk('public')->assertMissing(substr($banner, 8));
+        $this->assertFileDoesNotExist(public_path($banner));
+        $this->assertFileDoesNotExist(base_path($banner));
     }
 
     private function product(): Software

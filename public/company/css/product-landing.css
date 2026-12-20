@@ -37,7 +37,7 @@
     font-size: 15px;
     color: #666666;
     margin-bottom: 24px;
-    max-width: 640px;
+    max-width: 100%;
 }
 
 /* Hero Section */
@@ -263,7 +263,7 @@
 .pl-filter-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 28px;
 }
 
@@ -273,7 +273,7 @@
     color: #334155;
     font-size: 13px;
     font-weight: 600;
-    padding: 7px 15px;
+    padding: 6px 13px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
