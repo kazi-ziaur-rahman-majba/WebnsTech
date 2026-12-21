@@ -6,6 +6,65 @@
 
 @section('content')
 <style>
+    .tm-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.52);
+        backdrop-filter: blur(2px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100000;
+        padding: 16px;
+    }
+    .tm-modal-overlay.show {
+        display: flex;
+    }
+    .tm-modal-card {
+        background: #ffffff;
+        border-radius: 14px;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+        animation: tmModalPop 0.16s ease-out;
+        overflow: hidden;
+    }
+    .tm-modal-card.tm-modal-delete {
+        max-width: 410px;
+        padding: 24px;
+        text-align: center;
+    }
+    @keyframes tmModalPop {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .tm-modal-icon-danger {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #fef2f2;
+        color: #dc2626;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+    .tm-btn-danger {
+        background: #dc2626;
+        border: 1px solid #dc2626;
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 8px 16px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+    }
+    .tm-btn-danger:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+    }
     .tm-page {
         padding: 16px 6px 24px;
     }
@@ -415,9 +474,9 @@
             <p class="tm-subtitle">Manage About Us team members and departments cleanly from one place.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="tm-btn-outline" onclick="switchToDepartmentTab()">
+            <a href="{{ route('team-members.index', ['tab' => 'departments']) }}" class="tm-btn-outline">
                 <i class="fe fe-folder-plus"></i> Add Department
-            </button>
+            </a>
             <a href="{{ route('team-members.create') }}" class="tm-btn-primary">
                 <i class="fe fe-user-plus"></i> Add Team Member
             </a>
@@ -494,28 +553,22 @@
     <div class="tm-main-card">
         <ul class="tm-tabs-bar" id="teamManagementTabs" role="tablist">
             <li role="presentation">
-                <button class="tm-tab-btn {{ $activeTab !== 'departments' ? 'active' : '' }}"
-                        id="members-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#members-pane"
-                        type="button"
-                        role="tab">
+                <a href="{{ route('team-members.index') }}"
+                   class="tm-tab-btn text-decoration-none {{ $activeTab !== 'departments' ? 'active' : '' }}"
+                   id="members-tab">
                     <i class="fe fe-users"></i>
                     <span>Team Members</span>
                     <span class="tm-count-pill tm-count-amber">{{ $stats['total_members'] }}</span>
-                </button>
+                </a>
             </li>
             <li role="presentation">
-                <button class="tm-tab-btn {{ $activeTab === 'departments' ? 'active' : '' }}"
-                        id="departments-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#departments-pane"
-                        type="button"
-                        role="tab">
+                <a href="{{ route('team-members.index', ['tab' => 'departments']) }}"
+                   class="tm-tab-btn text-decoration-none {{ $activeTab === 'departments' ? 'active' : '' }}"
+                   id="departments-tab">
                     <i class="fe fe-layers"></i>
                     <span>Departments</span>
                     <span class="tm-count-pill tm-count-blue">{{ $stats['total_departments'] }}</span>
-                </button>
+                </a>
             </li>
         </ul>
 
@@ -616,16 +669,15 @@
                                                 <a href="{{ route('team-members.edit', $member->id) }}" class="tm-action-btn tm-action-edit" title="Edit">
                                                     <i class="fe fe-edit"></i>
                                                 </a>
-                                                <form action="{{ route('team-members.destroy', $member->id) }}"
-                                                      method="POST"
-                                                      class="d-inline"
-                                                      onsubmit="return confirm('Delete {{ addslashes($member->name) }}?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="tm-action-btn tm-action-delete" title="Delete">
-                                                        <i class="fe fe-trash-2"></i>
-                                                    </button>
-                                                </form>
+                                                <button type="button"
+                                                        class="tm-action-btn tm-action-delete"
+                                                        title="Delete"
+                                                        data-delete-url="{{ route('team-members.destroy', $member->id) }}"
+                                                        data-delete-title="Delete Team Member?"
+                                                        data-delete-name="{{ $member->name }}"
+                                                        onclick="openTmDeleteModal(this)">
+                                                    <i class="fe fe-trash-2"></i>
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -737,16 +789,15 @@
                                                         onclick="openEditDeptModal(this)">
                                                     <i class="fe fe-edit"></i>
                                                 </button>
-                                                <form action="{{ route('team-departments.destroy', $dept->id) }}"
-                                                      method="POST"
-                                                      class="d-inline"
-                                                      onsubmit="return confirm('Delete department {{ addslashes($dept->name) }}?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="tm-action-btn tm-action-delete" title="Delete Department">
-                                                        <i class="fe fe-trash-2"></i>
-                                                    </button>
-                                                </form>
+                                                <button type="button"
+                                                        class="tm-action-btn tm-action-delete"
+                                                        title="Delete Department"
+                                                        data-delete-url="{{ route('team-departments.destroy', $dept->id) }}"
+                                                        data-delete-title="Delete Department?"
+                                                        data-delete-name="{{ $dept->name }}"
+                                                        onclick="openTmDeleteModal(this)">
+                                                    <i class="fe fe-trash-2"></i>
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -766,45 +817,64 @@
     </div>
 </div>
 
-{{-- Edit Department Modal --}}
-<div class="modal fade" id="editDepartmentModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <form id="editDepartmentForm" method="POST">
+{{-- Edit Department Modal (custom overlay — never blocked by Bootstrap backdrop) --}}
+<div class="tm-modal-overlay" id="editDepartmentModal" role="dialog" aria-modal="true" aria-labelledby="editDeptModalTitle">
+    <div class="tm-modal-card">
+        <form id="editDepartmentForm" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom" style="background: #f9fafb;">
+                <h5 class="mb-0 fw-bold" id="editDeptModalTitle" style="font-size: 15px; color: #111827;">Edit Department</h5>
+                <button type="button" class="btn-close" aria-label="Close" onclick="closeEditDeptModal()"></button>
+            </div>
+            <div class="p-3">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small" style="color: #374151;">Department Name *</label>
+                    <input type="text" name="name" id="editDeptName" class="form-control tm-control" required>
+                    <small class="text-muted">Renaming updates all assigned team members automatically.</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small" style="color: #374151;">Section Subtitle</label>
+                    <input type="text" name="subtitle" id="editDeptSubtitle" class="form-control tm-control" placeholder="OUR TEAM MEMBERS">
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label fw-semibold small" style="color: #374151;">Sort Order</label>
+                        <input type="number" name="sort_order" id="editDeptOrder" class="form-control tm-control" min="1">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-semibold small" style="color: #374151;">Status</label>
+                        <select name="status" id="editDeptStatus" class="form-select tm-control">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 px-3 py-2 border-top" style="background: #f9fafb;">
+                <button type="button" class="tm-btn-outline" onclick="closeEditDeptModal()">Cancel</button>
+                <button type="submit" class="tm-btn-primary">Update Department</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{-- Delete Confirmation Modal --}}
+<div class="tm-modal-overlay" id="tmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="tmDeleteModalTitle">
+    <div class="tm-modal-card tm-modal-delete">
+        <div class="tm-modal-icon-danger">
+            <i class="fe fe-trash-2"></i>
+        </div>
+        <h5 class="fw-bold mb-2" id="tmDeleteModalTitle" style="font-size: 17px; color: #0f172a;">Confirm Delete?</h5>
+        <p class="mb-4" style="font-size: 13.5px; color: #64748b; line-height: 1.5;">
+            Are you sure you want to delete <strong id="tmDeleteTargetName" style="color: #111827;">this item</strong>? This action cannot be undone.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="tm-btn-outline" onclick="closeTmDeleteModal()">Cancel</button>
+            <form id="tmDeleteForm" method="POST" action="" class="m-0">
                 @csrf
-                @method('PUT')
-                <div class="modal-header py-2 px-3">
-                    <h5 class="modal-title fw-bold fs-6">Edit Department</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-3">
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold small">Department Name *</label>
-                        <input type="text" name="name" id="editDeptName" class="form-control tm-control" required>
-                        <small class="text-muted">Renaming updates all assigned team members automatically.</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold small">Section Subtitle</label>
-                        <input type="text" name="subtitle" id="editDeptSubtitle" class="form-control tm-control" placeholder="OUR TEAM MEMBERS">
-                    </div>
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <label class="form-label fw-semibold small">Sort Order</label>
-                            <input type="number" name="sort_order" id="editDeptOrder" class="form-control tm-control" min="1">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label fw-semibold small">Status</label>
-                            <select name="status" id="editDeptStatus" class="form-select tm-control">
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer py-2 px-3">
-                    <button type="button" class="tm-btn-outline" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="tm-btn-primary">Update Department</button>
-                </div>
+                @method('DELETE')
+                <button type="submit" class="tm-btn-danger">Yes, Delete</button>
             </form>
         </div>
     </div>
@@ -824,22 +894,60 @@
 
     function openEditDeptModal(button) {
         var dept = JSON.parse(button.getAttribute('data-dept') || '{}');
+        var modalEl = document.getElementById('editDepartmentModal');
+        if (modalEl.parentElement !== document.body) {
+            document.body.appendChild(modalEl);
+        }
+
         var form = document.getElementById('editDepartmentForm');
         form.action = "{{ url('/team-departments') }}/" + dept.id;
         document.getElementById('editDeptName').value = dept.name || '';
         document.getElementById('editDeptSubtitle').value = dept.subtitle || 'OUR TEAM MEMBERS';
-        document.getElementById('editDeptOrder').value = dept.sort_order ?? 0;
+        document.getElementById('editDeptOrder').value = dept.sort_order ?? 1;
         document.getElementById('editDeptStatus').value = dept.status || 'active';
 
-        var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('editDepartmentModal'));
-        modal.show();
+        modalEl.classList.add('show');
+    }
+
+    function closeEditDeptModal() {
+        document.getElementById('editDepartmentModal').classList.remove('show');
+    }
+
+    function openTmDeleteModal(button) {
+        var modalEl = document.getElementById('tmDeleteModal');
+        if (modalEl.parentElement !== document.body) {
+            document.body.appendChild(modalEl);
+        }
+
+        document.getElementById('tmDeleteForm').setAttribute('action', button.getAttribute('data-delete-url'));
+        document.getElementById('tmDeleteModalTitle').textContent = button.getAttribute('data-delete-title') || 'Confirm Delete?';
+        document.getElementById('tmDeleteTargetName').textContent = button.getAttribute('data-delete-name') || 'this item';
+
+        modalEl.classList.add('show');
+    }
+
+    function closeTmDeleteModal() {
+        document.getElementById('tmDeleteModal').classList.remove('show');
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        var editDeptModal = document.getElementById('editDepartmentModal');
-        if (editDeptModal) {
-            document.body.appendChild(editDeptModal);
-        }
+        ['editDepartmentModal', 'tmDeleteModal'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            document.body.appendChild(el);
+            el.addEventListener('click', function (e) {
+                if (e.target === el) {
+                    el.classList.remove('show');
+                }
+            });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeEditDeptModal();
+                closeTmDeleteModal();
+            }
+        });
 
         var membersTab = document.getElementById('members-tab');
         var deptTab = document.getElementById('departments-tab');

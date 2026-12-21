@@ -11,8 +11,9 @@
             <h4 class="mb-1 fw-bold">Add Team Member</h4>
             <p class="text-muted mb-0 small">Add a new member to appear on the About Us page.</p>
         </div>
-        <a href="{{ route('team-members.index') }}" class="btn btn-secondary btn-sm">
-            <i class="fe fe-arrow-left me-1"></i> Back
+        <a href="{{ route('team-members.index') }}" class="btn btn-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <i class="fe fe-arrow-left" style="line-height: 1;"></i>
+            <span>Back</span>
         </a>
     </div>
 
@@ -81,10 +82,11 @@
                         <textarea name="bio" rows="3" class="form-control" placeholder="Optional short bio shown in the member details popup...">{{ old('bio') }}</textarea>
                     </div>
                     <div class="col-12 d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fe fe-save me-1"></i> Save Team Member
+                        <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-1">
+                            <i class="fe fe-save" style="line-height: 1;"></i>
+                            <span>Save Team Member</span>
                         </button>
-                        <a href="{{ route('team-members.index') }}" class="btn btn-light">Cancel</a>
+                        <a href="{{ route('team-members.index') }}" class="btn btn-light d-inline-flex align-items-center">Cancel</a>
                     </div>
                 </div>
             </form>
