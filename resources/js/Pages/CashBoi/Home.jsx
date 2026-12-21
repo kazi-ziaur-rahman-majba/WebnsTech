@@ -176,6 +176,7 @@ export default function Home({ sections = {} }) {
 
             {hero.heroVideo ? (
               <video
+                key={hero.heroVideo}
                 className="ws-hero-image"
                 src={hero.heroVideo}
                 autoPlay

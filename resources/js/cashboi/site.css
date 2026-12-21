@@ -1138,11 +1138,19 @@ footer.ws-footer ul.ws-footer-links a { font-size: 14px; }
   color: #00306C;
 }
 .ws-header-wrap .ws-nav .ws-btn--primary {
-  background: linear-gradient(135deg, #00306C 0%, #0099DB 100%);
-  box-shadow: 0 8px 18px -10px rgba(0, 48, 108, .65);
+  background: var(--ws-navy);
+  color: #fff;
+  border: 1px solid var(--ws-navy);
+  box-shadow: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
-.ws-header-wrap .ws-nav .ws-btn--primary:hover {
-  background: linear-gradient(135deg, #002350 0%, #0082BD 100%);
+.ws-header-wrap .ws-nav .ws-btn--primary:hover,
+.ws-header-wrap .ws-nav .ws-btn--primary:focus-visible {
+  background: #fff;
+  color: var(--ws-navy);
+  border-color: var(--ws-blue, #0099DB);
+  transform: none;
+  box-shadow: none;
 }
 .ws-header-wrap .ws-nav-toggle {
   border-color: rgba(0, 48, 108, .2);

@@ -205,6 +205,9 @@ Route::middleware(['userBan'])->group(function () {
             //             Department
             Route::resource('/department', DepartmentController::class);
             Route::resource('/team-members', \App\Http\Controllers\Admin\Team\TeamMemberController::class)->except('show');
+            Route::patch('/team-members/{teamMember}/toggle-status', [\App\Http\Controllers\Admin\Team\TeamMemberController::class, 'toggleStatus'])->name('team-members.toggle-status');
+            Route::resource('/team-departments', \App\Http\Controllers\Admin\Team\TeamDepartmentController::class)->except(['show', 'create', 'edit']);
+            Route::patch('/team-departments/{teamDepartment}/toggle-status', [\App\Http\Controllers\Admin\Team\TeamDepartmentController::class, 'toggleStatus'])->name('team-departments.toggle-status');
             Route::get('/department/change-status/{id}', [DepartmentController::class, 'changeStatusDepartment'])->name('status.department');
 
             //             Designation

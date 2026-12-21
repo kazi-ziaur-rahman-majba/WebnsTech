@@ -3,30 +3,72 @@
 namespace App\Http\Controllers\Admin\Team;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Team\TeamDepartment;
 use App\Models\Admin\Team\TeamMember;
 use Illuminate\Http\Request;
 
 class TeamMemberController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $query = TeamMember::query();
+
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('designation', 'like', "%{$search}%")
+                    ->orWhere('department', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+
+        if ($request->filled('status') && in_array($request->status, ['active', 'inactive'], true)) {
+            $query->where('status', $request->status);
+        }
+
+        $teamMembers = $query->orderBy('sort_order')->latest()->get();
+        $departments = TeamDepartment::withCount('members')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        $allMembers = TeamMember::query();
+        $stats = [
+            'total_members' => (clone $allMembers)->count(),
+            'active_members' => (clone $allMembers)->where('status', 'active')->count(),
+            'inactive_members' => (clone $allMembers)->where('status', 'inactive')->count(),
+            'total_departments' => $departments->count(),
+        ];
+
         return view('admin.team.index', [
-            'team_members' => TeamMember::orderBy('sort_order')->latest()->get(),
+            'team_members' => $teamMembers,
+            'departments' => $departments,
+            'stats' => $stats,
+            'activeTab' => $request->query('tab', 'members'),
         ]);
     }
 
     public function create()
     {
-        return view('admin.team.create');
+        return view('admin.team.create', [
+            'departments' => TeamDepartment::orderBy('sort_order')->orderBy('name')->get(),
+        ]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'required|string|max:255',
             'department' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:0',
+            'status' => 'nullable|in:active,inactive',
+            'bio' => 'nullable|string',
         ]);
 
         $imagePath = null;
@@ -38,13 +80,13 @@ class TeamMemberController extends Controller
         }
 
         TeamMember::create([
-            'name' => $request->name,
-            'designation' => $request->designation,
-            'department' => $request->department,
+            'name' => trim($validated['name']),
+            'designation' => trim($validated['designation']),
+            'department' => trim($validated['department']),
             'image' => $imagePath,
-            'bio' => $request->bio,
-            'sort_order' => $request->sort_order ?? 0,
-            'status' => $request->status ?? 'active',
+            'bio' => $validated['bio'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? 0,
+            'status' => $validated['status'] ?? 'active',
         ]);
 
         return redirect()->route('team-members.index')->with('message', 'Team member added successfully.');
@@ -54,16 +96,20 @@ class TeamMemberController extends Controller
     {
         return view('admin.team.edit', [
             'member' => $teamMember,
+            'departments' => TeamDepartment::orderBy('sort_order')->orderBy('name')->get(),
         ]);
     }
 
     public function update(Request $request, TeamMember $teamMember)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'required|string|max:255',
             'department' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'sort_order' => 'nullable|integer|min:0',
+            'status' => 'nullable|in:active,inactive',
+            'bio' => 'nullable|string',
         ]);
 
         $imagePath = $teamMember->image;
@@ -75,16 +121,24 @@ class TeamMemberController extends Controller
         }
 
         $teamMember->update([
-            'name' => $request->name,
-            'designation' => $request->designation,
-            'department' => $request->department,
+            'name' => trim($validated['name']),
+            'designation' => trim($validated['designation']),
+            'department' => trim($validated['department']),
             'image' => $imagePath,
-            'bio' => $request->bio,
-            'sort_order' => $request->sort_order ?? 0,
-            'status' => $request->status ?? 'active',
+            'bio' => $validated['bio'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? 0,
+            'status' => $validated['status'] ?? 'active',
         ]);
 
         return redirect()->route('team-members.index')->with('message', 'Team member updated successfully.');
+    }
+
+    public function toggleStatus(TeamMember $teamMember)
+    {
+        $newStatus = $teamMember->status === 'active' ? 'inactive' : 'active';
+        $teamMember->update(['status' => $newStatus]);
+
+        return redirect()->back()->with('message', 'Team member "'.$teamMember->name.'" marked as '.ucfirst($newStatus).'.');
     }
 
     public function destroy(TeamMember $teamMember)
