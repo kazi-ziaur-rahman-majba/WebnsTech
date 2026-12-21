@@ -250,7 +250,17 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small text-muted mb-1">Or Upload Video (Optional)</label>
-                            <input type="file" name="video_file" class="form-control" accept="video/*">
+                            <input type="file" name="video_file" id="cashboiVideoInput" class="form-control" accept="video/*">
+                            @if(!empty($c[$videoField]))
+                                <div class="mt-2">
+                                    <video id="cashboiVideoPreview" src="{{ $c[$videoField] }}" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
+                                    <div class="small text-muted mt-1 text-break">Current: <code>{{ $c[$videoField] }}</code></div>
+                                </div>
+                            @else
+                                <div class="mt-2 d-none" id="cashboiVideoPreviewWrap">
+                                    <video id="cashboiVideoPreview" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
+                                </div>
+                            @endif
                         </div>
                         <div class="col-md-12">
                             <label class="form-label fw-semibold small text-muted mb-1">Image Alt Text</label>
@@ -643,6 +653,19 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('#addSlideModal, #editSlideModal, #addTestimonialModal, #editTestimonialModal').forEach(function (modal) {
         document.body.appendChild(modal);
     });
+
+    const videoInput = document.getElementById('cashboiVideoInput');
+    if (videoInput) {
+        videoInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('cashboiVideoPreview');
+            const wrap = document.getElementById('cashboiVideoPreviewWrap');
+            if (file && preview) {
+                preview.src = URL.createObjectURL(file);
+                if (wrap) wrap.classList.remove('d-none');
+            }
+        });
+    }
 });
 </script>
 @endsection

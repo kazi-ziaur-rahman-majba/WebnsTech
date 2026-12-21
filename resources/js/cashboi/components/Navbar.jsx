@@ -5,23 +5,26 @@ import { Download, LogIn, Menu, X } from 'lucide-react';
 import { useContent } from '../content/useContent';
 import { PLAY_STORE_URL } from './Seo';
 
-export default function Navbar({ siteSettings }) {
+export default function Navbar({ siteSettings, scrolled: scrolledProp }) {
   const cashboiPath = useCashboiPath();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [internalScrolled, setInternalScrolled] = useState(false);
   const { navbar } = useContent('global');
   const { url: currentUrl, props } = usePage();
   const layout = props?.cashboiLayout || {};
   const clientLoginUrl = layout.clientLoginUrl ?? siteSettings?.clientLoginUrl;
   const playUrl = layout.googlePlayUrl || siteSettings?.googlePlayUrl || PLAY_STORE_URL;
 
+  const scrolled = scrolledProp !== undefined ? scrolledProp : internalScrolled;
+
   useEffect(() => { setOpen(false); }, [currentUrl]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    if (scrolledProp !== undefined) return undefined;
+    const onScroll = () => setInternalScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [scrolledProp]);
 
   const rawLinks = layout.navLinks?.length ? layout.navLinks : (navbar.links || []);
   const links = rawLinks.filter((l) => l?.label && l?.url);

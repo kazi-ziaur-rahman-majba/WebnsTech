@@ -7,7 +7,7 @@
             <span aria-current="page"> / {{ $software->short_name }}</span>
         </nav>
     @endif
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.4">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.8">
     @php
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $sections ?? \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);

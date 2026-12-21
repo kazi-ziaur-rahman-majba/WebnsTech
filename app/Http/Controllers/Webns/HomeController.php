@@ -33,10 +33,17 @@ class HomeController extends Controller
     public function about()
     {
         $about_details = AboutDetail::all();
-        $team_members = TeamMember::where('status', 'active')->orderBy('sort_order')->get();
+        $team_departments = \App\Models\Admin\Team\TeamDepartment::where('status', 'active')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+        $team_members = TeamMember::where('status', 'active')
+            ->orderBy('sort_order')
+            ->get();
 
         return view('webns.pages.about.index', [
             'about_details' => $about_details,
+            'team_departments' => $team_departments,
             'team_members' => $team_members,
         ]);
     }

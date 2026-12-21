@@ -39,6 +39,31 @@
                 <h3 class="card-title mb-0"><i class="fa fa-window-maximize me-2 text-primary"></i>Header Settings</h3>
             </div>
             <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h4 class="mb-0">Top Bar Settings</h4>
+                        <small class="text-muted">Shows phone, email, and active social links above the main navbar (matches CashBoi logo colors).</small>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                        <input type="hidden" name="content[showTopBar]" value="0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="showTopBar" name="content[showTopBar]" value="1"
+                            {{ ($layout['showTopBar'] ?? true) ? 'checked' : '' }}>
+                        <label class="form-check-label fw-semibold" for="showTopBar">Show Top Bar</label>
+                    </div>
+                </div>
+                <div class="row g-3 mb-2">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Top Bar Phone</label>
+                        <input type="text" name="content[topBarPhone]" class="form-control" value="{{ $layout['topBarPhone'] ?? ($layout['phone'] ?? '') }}" placeholder="+880 1988-000800">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Top Bar Email</label>
+                        <input type="email" name="content[topBarEmail]" class="form-control" value="{{ $layout['topBarEmail'] ?? ($layout['email'] ?? '') }}" placeholder="support@cashboi.com">
+                    </div>
+                </div>
+
+                <hr class="my-4">
+                <h4 class="mb-3">Navbar &amp; Logo Settings</h4>
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Header Logo URL</label>
@@ -155,7 +180,7 @@
                 </div>
 
                 <hr class="my-4">
-                <h4 class="mb-3">Social Links</h4>
+                <h4 class="mb-3">Social Links (Top Bar &amp; Footer)</h4>
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Facebook URL</label>
@@ -169,19 +194,27 @@
                         <label class="form-label fw-semibold">Instagram URL</label>
                         <input type="text" name="content[instagramUrl]" class="form-control" value="{{ $layout['instagramUrl'] ?? '' }}">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label class="form-label fw-semibold">LinkedIn URL</label>
                         <input type="text" name="content[linkedinUrl]" class="form-control" value="{{ $layout['linkedinUrl'] ?? '' }}">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Pinterest URL</label>
+                        <input type="text" name="content[pinterestUrl]" class="form-control" value="{{ $layout['pinterestUrl'] ?? '' }}">
+                    </div>
+                    <div class="col-md-4">
                         <label class="form-label fw-semibold">X (Twitter) URL</label>
                         <input type="text" name="content[twitterUrl]" class="form-control" value="{{ $layout['twitterUrl'] ?? '' }}">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Quora URL</label>
+                        <input type="text" name="content[quoraUrl]" class="form-control" value="{{ $layout['quoraUrl'] ?? '' }}">
+                    </div>
+                    <div class="col-md-4">
                         <label class="form-label fw-semibold">TikTok URL</label>
                         <input type="text" name="content[tiktokUrl]" class="form-control" value="{{ $layout['tiktokUrl'] ?? '' }}">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label class="form-label fw-semibold">WhatsApp Number</label>
                         <input type="text" name="content[whatsappNumber]" class="form-control" value="{{ $layout['whatsappNumber'] ?? '' }}" placeholder="8801...">
                     </div>

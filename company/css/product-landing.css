@@ -296,7 +296,7 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
-    padding: 22px 20px;
+    padding: 14px 16px;
     height: 100%;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -503,7 +503,7 @@
     background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
     border: 1px solid #e2e8f0;
     border-radius: 14px;
-    padding: 24px;
+    padding: 14px 16px;
     height: 100%;
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;

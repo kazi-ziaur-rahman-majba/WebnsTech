@@ -339,10 +339,25 @@
                     </li>
                 @endif
                 <li class="slide">
-                    <a class="side-menu__item" href="{{ route('team-members.index') }}">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="#">
                         <i class="fe fe-users side-menu__icon"></i>
                         <span class="side-menu__label">Team Members</span>
+                        <i class="angle fa fa-angle-right"></i>
                     </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1">
+                            <a href="javascript:void(0)">Team Members</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('team-members.index') }}" class="slide-item">All Team Members</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('team-members.create') }}" class="slide-item">Add Team Member</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('team-members.index', ['tab' => 'departments']) }}" class="slide-item">Departments</a>
+                        </li>
+                    </ul>
                 </li>
                 @if($permissionData && isset($permissionData['press_release_all']))
                 <li class="slide">

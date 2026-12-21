@@ -309,10 +309,11 @@
 {{--Menu hide Effect--}}
 <style>
     .my-mega-menu {
-        position: relative;
+        position: static;
     }
     .my-megamenu {
-        position: fixed;
+        position: absolute;
+        top: 100%;
         background-color: rgb(255, 255, 255);
         border-bottom-right-radius: 20px;
         border-bottom-left-radius: 20px;
@@ -320,9 +321,10 @@
         transform: translateX(-50%);
         height: auto;
         justify-content: center;
-        margin-top: 34px;
+        margin-top: 0;
         transition: opacity 0.2s ease-in-out;
         width: 75%;
+        z-index: 999;
     }
     @media screen and (min-width: 1200px) and (max-width: 1600px) {
         .my-megamenu {
@@ -334,9 +336,9 @@
         opacity: 1;
     }
 
-    /* Adjusted position class */
+    /* Keep flush with navbar bottom when scrolled */
     .my-megamenu.scrolled {
-        margin-top: 24px !important; /* Adjusted margin top when scrolled */
+        margin-top: 0 !important;
     }
 </style>
 
