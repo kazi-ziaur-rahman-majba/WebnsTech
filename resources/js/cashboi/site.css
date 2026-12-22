@@ -572,7 +572,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: #fff; }
 
 /* Eyebrow: small coloured label instead of a pill on dark */
 .ws-eyebrow, .ws-eyebrow--light { background: var(--ws-mint); color: var(--ws-green); border: 0; font-weight: 700; letter-spacing: .02em; }
-.ws-head h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.02em; }
+.ws-head h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: 0; }
 .ws-head--light h2 { color: var(--ws-ink); }
 .ws-head--light p { color: var(--ws-muted); }
 
@@ -588,7 +588,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: #fff; }
 .ws-hero { color: var(--ws-text); background: radial-gradient(720px 420px at 88% 8%, #DDF5EA 0%, transparent 62%), radial-gradient(640px 380px at 5% 0%, #E6F0FD 0%, transparent 60%), #fff; }
 .ws-hero::before { background-image: radial-gradient(rgba(15, 35, 70, .07) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(180deg, #000 0%, transparent 70%); }
 .ws-hero-inner { padding: 72px 20px 88px; }
-.ws-hero h1 { color: var(--ws-ink); font-size: clamp(36px, 5vw, 60px); letter-spacing: -.025em; line-height: 1.15; }
+.ws-hero h1 { color: var(--ws-ink); font-size: clamp(36px, 5vw, 60px); letter-spacing: 0; line-height: 1.22; }
 .ws-hero h1 em { background: linear-gradient(90deg, #009eff, #009eff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ws-hero-sub { color: var(--ws-text); font-size: 19px; }
 .ws-hero-note { color: var(--ws-muted); }
@@ -670,7 +670,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: #fff; }
 
 /* Inner page hero: light */
 .ws-page-hero, .ws-page-hero--green { color: var(--ws-text); background: radial-gradient(640px 300px at 85% 0%, #DDF5EA, transparent 62%), radial-gradient(600px 300px at 10% 0%, #E6F0FD, transparent 60%), #fff; border-bottom: 1px solid var(--ws-line); }
-.ws-page-hero h1 { color: var(--ws-ink); letter-spacing: -.02em; }
+.ws-page-hero h1 { color: var(--ws-ink); letter-spacing: 0; }
 .ws-page-hero p { color: var(--ws-text); }
 .ws-search { border: 1px solid var(--ws-line); box-shadow: 0 16px 36px -22px rgba(15, 35, 70, .35); }
 
@@ -835,7 +835,7 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 /* Plans */
 .ws-plan { border-radius: 16px; padding: 28px 26px; background: #fff; border: 1px solid #eef2f6; box-shadow: 0 10px 28px rgba(10, 32, 62, 0.10); transform: none; transition: border-color .2s ease, box-shadow .2s ease; }
 .ws-plan:hover { border-color: #cbd5e1; box-shadow: 0 10px 28px rgba(10, 32, 62, 0.10); }
-.ws-plan strong { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ws-plan strong { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .ws-plan p { font-size: 13px; font-weight: 600; color: #009eff; }
 .ws-plan--featured { border-radius: 16px; padding: 28px 26px; background: #041838; border: 1px solid #041838; color: #fff; box-shadow: 0 20px 40px -12px rgba(4, 24, 56, 0.45); }
 .ws-plan--featured:hover { border-color: #041838; box-shadow: 0 20px 40px -12px rgba(4, 24, 56, 0.45); }
@@ -1184,4 +1184,122 @@ footer.ws-footer ul.ws-footer-links a { font-size: 14px; }
 .ws-home .ws-bg-sky   { background: #F2F8FF !important; }
 .ws-home .ws-problem-section { background: #FFFFFF; }
 .ws-home .ws-band { background: #00306C; }
-.ws-home .ws-cta { background: #F8FAFC; padding-top: 40px; padding-bottom: 44px; border-top: 1px solid var(--ws-line); }
+.ws-home .ws-cta {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(to bottom, #FFFFFF 50%, var(--ws-bg) 50%);
+  padding: 14px 20px 22px;
+  border-top: 0;
+}
+.ws-home .ws-cta-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #00306C;
+  border: 0;
+  border-left: 5px solid #009eff;
+  border-radius: 12px;
+  padding: 22px 20px;
+  box-shadow: 0 12px 26px -14px rgba(0, 32, 74, .38);
+}
+.ws-home .ws-cta-inner::before {
+  display: none;
+}
+.ws-home .ws-cta .ws-cta-eyebrow {
+  color: #5CC8FF !important;
+  font-weight: 700;
+  font-size: 13px !important;
+  margin-bottom: 4px !important;
+  line-height: 1.3;
+}
+.ws-home .ws-cta h2 {
+  color: #FFFFFF !important;
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 700;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+.ws-home .ws-cta p {
+  color: #D6E4F5 !important;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.45;
+}
+.ws-home .ws-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.ws-home .ws-cta .ws-play {
+  min-height: 44px;
+  padding: 0 15px 0 12px;
+  border-radius: 8px;
+  background: #0B1220 !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+.ws-home .ws-cta .ws-play small,
+.ws-home .ws-cta .ws-play b,
+.ws-home .ws-cta .ws-play:hover,
+.ws-home .ws-cta .ws-play:focus-visible,
+.ws-home .ws-cta .ws-play:hover small,
+.ws-home .ws-cta .ws-play:hover b {
+  color: #FFFFFF !important;
+}
+.ws-home .ws-cta .ws-play:hover,
+.ws-home .ws-cta .ws-play:focus-visible {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, .38) !important;
+  transform: none;
+}
+.ws-home .ws-cta .ws-btn--ghost-light {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #FFFFFF !important;
+  border: 1px solid #FFFFFF !important;
+  color: #00306C !important;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.ws-home .ws-cta .ws-btn--ghost-light:hover,
+.ws-home .ws-cta .ws-btn--ghost-light:focus-visible {
+  background: #009eff !important;
+  border-color: #009eff !important;
+  color: #FFFFFF !important;
+  transform: none;
+}
+.ws-site:has(.ws-home) footer.ws-footer {
+  border-top: 0;
+}
+.ws-site:has(.ws-home) .ws-footer-top {
+  padding-top: 10px;
+}
+@media (max-width: 760px) {
+  .ws-home .ws-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+}
+
+/* ---------- Unified Bangla & English text spacing ---------- */
+.ws-site,
+.ws-site :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, label, small, strong, b, em) {
+  letter-spacing: 0;
+  word-spacing: normal;
+}
+.ws-site :where(h1, h2, h3, h4) {
+  line-height: 1.28;
+}
+.ws-site :where(p, li) {
+  line-height: 1.65;
+}
+
