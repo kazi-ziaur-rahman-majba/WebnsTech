@@ -1178,3 +1178,10 @@ footer.ws-footer ul.ws-footer-links a { font-size: 14px; }
   }
 }
 
+/* ---------- Home page alternating light section backgrounds ---------- */
+.ws-home .ws-bg-white { background: #FFFFFF !important; }
+.ws-home .ws-bg-slate { background: #F8FAFC !important; }
+.ws-home .ws-bg-sky   { background: #F2F8FF !important; }
+.ws-home .ws-problem-section { background: #FFFFFF; }
+.ws-home .ws-band { background: #00306C; }
+.ws-home .ws-cta { background: #F8FAFC; padding-top: 40px; padding-bottom: 44px; border-top: 1px solid var(--ws-line); }

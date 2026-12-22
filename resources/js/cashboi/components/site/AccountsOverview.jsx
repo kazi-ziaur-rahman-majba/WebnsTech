@@ -1,6 +1,19 @@
-﻿import { useCashboiPath } from '../../useCashboiPath';
-import { ArrowRight, Check, Info, Monitor, Play, Smartphone } from 'lucide-react';
+import { useCashboiPath } from '../../useCashboiPath';
+import { ArrowRight, CalendarCheck2, Check, Info, Monitor, NotebookPen, PieChart, PiggyBank, Play, Smartphone, Target, Wallet } from 'lucide-react';
 import { SmartLink } from './ui';
+
+const bulletIcons = [
+  [/এন্ট্রি|আয়|আয়|লেনদেন/, NotebookPen],
+  [/চার্ট|ক্যাটাগরি|রিপোর্ট/, PieChart],
+  [/সঞ্চয়|সঞ্চয়|লক্ষ্য/, PiggyBank],
+  [/বাজেট|মাসিক|ট্র্যাকিং/, CalendarCheck2],
+  [/টার্গেট/, Target],
+  [/খরচ|টাকা|ব্যয়|ব্যয়/, Wallet],
+];
+
+function getBulletIcon(text) {
+  return bulletIcons.find(([pattern]) => pattern.test(text))?.[1] || Check;
+}
 
 function OverviewHeading({ tag, title, accentWords, description, twoLine = false }) {
   const words = String(title || '').trim().split(/\s+/);
@@ -35,23 +48,26 @@ export default function AccountsOverview({ personal, control }) {
   return (
     <div className="tw-bg-white tw-text-left">
       {personal && (
-        <section className="tw-bg-gradient-to-r tw-from-sky-50 tw-to-white tw-py-6 lg:tw-py-8">
-          <div className="ws-container tw-grid tw-items-center tw-gap-5 md:tw-grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:tw-gap-7 lg:tw-gap-10">
-            <img src={personal.image || '/assets/c4.png'} width={1666} height={944} loading="lazy" alt="ল্যাপটপে ক্যাশবইয়ের হিসাবের ড্যাশবোর্ড" className="tw-block tw-h-auto tw-w-[90%] tw-justify-self-start tw-rounded-xl tw-shadow-[0_6px_22px_rgba(23,72,110,0.12)] md:tw-w-full" />
+        <section className="ws-bg-sky tw-bg-[#F2F8FF] tw-py-6 lg:tw-py-8">
+          <div className="ws-container tw-grid tw-items-center tw-gap-5 md:tw-grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] md:tw-gap-7 lg:tw-grid-cols-[minmax(0,0.5fr)_minmax(0,0.5fr)] lg:tw-gap-10">
+            <img src={personal.image || '/assets/c4.png'} width={1666} height={944} loading="lazy" alt="ল্যাপটপে ক্যাশবইয়ের হিসাবের ড্যাশবোর্ড" className="tw-block tw-h-auto tw-w-full tw-justify-self-start tw-rounded-xl tw-shadow-[0_6px_22px_rgba(23,72,110,0.12)]" />
             <div className="tw-min-w-0">
-            <OverviewHeading tag={personal.tag} title={personal.title} accentWords={2} description={personal.subtitle} />
+            <OverviewHeading tag={personal.tag} title={personal.title} accentWords={2} twoLine description={personal.subtitle} />
             {bullets.length > 0 && (
-              <div className="tw-mt-4 tw-grid tw-gap-2 sm:tw-grid-cols-2 sm:tw-gap-4">
+              <div className="tw-mt-4 tw-grid tw-gap-2.5 sm:tw-grid-cols-2 sm:tw-gap-4">
                 {[bullets.slice(0, midpoint), bullets.slice(midpoint)].filter((group) => group.length).map((group, index) => (
-                  <ul key={index} className={`tw-m-0 tw-grid tw-list-none tw-content-start tw-gap-2 tw-p-0 ${index === 1 ? 'tw-border-0 tw-border-solid tw-border-sky-200 sm:tw-border-l sm:tw-pl-4' : ''}`}>
-                    {group.map((item, i) => (
-                      <li key={i} className="tw-flex tw-items-start tw-gap-2 tw-text-[15px] tw-leading-snug tw-text-slate-700">
-                        <span className="tw-mt-0.5 tw-grid tw-h-[18px] tw-w-[18px] tw-shrink-0 tw-place-items-center tw-rounded tw-bg-gradient-to-br tw-from-sky-500 tw-to-blue-800 tw-text-white">
-                          <Check size={14} strokeWidth={3} aria-hidden="true" />
-                        </span>
-                        {item}
-                      </li>
-                    ))}
+                  <ul key={index} className={`tw-m-0 tw-grid tw-list-none tw-content-start tw-gap-3 tw-p-0 ${index === 1 ? 'tw-border-0 tw-border-solid tw-border-sky-200/80 sm:tw-border-l sm:tw-pl-4' : ''}`}>
+                    {group.map((item, i) => {
+                      const BulletIcon = getBulletIcon(item);
+                      return (
+                        <li key={i} className="tw-flex tw-items-center tw-gap-3 tw-text-[15px] tw-font-medium tw-leading-snug tw-text-slate-700">
+                          <span className="tw-grid tw-h-8 tw-w-8 tw-shrink-0 tw-place-items-center tw-rounded-lg tw-border tw-border-solid tw-border-sky-200/90 tw-bg-white tw-text-[#009eff] tw-shadow-[0_4px_12px_-4px_rgba(0,48,108,0.18)]">
+                            <BulletIcon size={17} strokeWidth={2.2} aria-hidden="true" />
+                          </span>
+                          {item}
+                        </li>
+                      );
+                    })}
                   </ul>
                 ))}
               </div>
