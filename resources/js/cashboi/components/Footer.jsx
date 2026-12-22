@@ -2,7 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaWhatsapp, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import { useContent } from '../content/useContent';
-import { PlayButton, SmartLink } from './site/ui';
+import { SmartLink } from './site/ui';
 import { PLAY_STORE_URL } from './Seo';
 
 export function socialLinks(s) {
@@ -39,13 +39,6 @@ export default function Footer({ siteSettings: s }) {
   return (
     <footer className="ws-footer">
       <div className="ws-container">
-        <div className="ws-footer-top">
-          <div>
-            <h3>{layout.footerCtaTitle || t(footer.ctaTitle)}</h3>
-            <p>{layout.footerCtaText || t(footer.ctaText)}</p>
-          </div>
-          <PlayButton url={playUrl} />
-        </div>
 
         <div className="ws-footer-grid">
           <div className="ws-footer-brand">

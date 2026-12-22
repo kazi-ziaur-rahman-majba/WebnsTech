@@ -74,7 +74,7 @@ export function BusinessReports({ section }) {
           ) : <ReportIllustration />}
           <div>
             {section.tag && <span className={tagStyle}>{section.tag}</span>}
-            <h2 className="tw-m-0 tw-mt-1.5 tw-text-[clamp(22px,2.6vw,29px)] tw-font-extrabold tw-leading-tight tw-tracking-tight tw-text-slate-900">{section.title}</h2>
+            <h2 className="tw-m-0 tw-mt-1.5 tw-text-[clamp(22px,2.6vw,29px)] tw-font-extrabold tw-leading-tight tw-text-slate-900">{section.title}</h2>
             <ul className="tw-m-0 tw-mt-3 tw-grid tw-list-none tw-gap-y-2 tw-p-0">
               {(section.benefits || []).map((text) => (
                 <li key={text} className="tw-flex tw-items-center tw-gap-2 tw-text-[15px] tw-text-slate-800">
@@ -97,7 +97,7 @@ export function BusinessReports({ section }) {
               return (
                 <li
                   key={index}
-                  className={`tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-solid tw-px-3.5 tw-py-3 tw-text-[14px] tw-font-semibold tw-leading-snug tw-text-slate-800 ${cardStyle}`}
+                  className={`tw-flex tw-items-center tw-gap-2.5 tw-rounded-xl tw-border tw-border-solid tw-px-2.5 tw-py-3 tw-text-[14px] tw-font-semibold tw-leading-snug tw-text-slate-800 ${cardStyle}`}
                 >
                   <span className={`tw-grid tw-h-9 tw-w-9 tw-shrink-0 tw-place-items-center tw-rounded-lg ${tint}`}><ReportIcon size={19} aria-hidden="true" /></span>
                   <span>{text}</span>
@@ -106,7 +106,7 @@ export function BusinessReports({ section }) {
             })}
           </ul>
           {section.highlight && (
-            <p className="tw-m-0 tw-mt-2.5 tw-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-sky-200 tw-border-l-[3px] tw-border-l-[#009eff] tw-bg-white tw-px-3.5 tw-py-2 tw-text-[13.5px] tw-font-semibold tw-text-[#12365c]">
+            <p className="tw-m-0 tw-mt-2.5 tw-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-sky-200 tw-border-l-[3px] tw-border-l-[#009eff] tw-bg-white tw-px-2.5 tw-py-2 tw-text-[13.5px] tw-font-semibold tw-text-[#12365c]">
               <Info size={17} className="tw-shrink-0 tw-text-[#009eff]" aria-hidden="true" />{section.highlight}
             </p>
           )}
