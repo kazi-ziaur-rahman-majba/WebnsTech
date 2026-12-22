@@ -200,7 +200,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- About (what is CashBoi) ---------------- */}
       {isSecActive('about') && (
-        <section className="ws-section">
+        <section className="ws-section ws-bg-slate">
           <div className="ws-container ws-about ws-reveal">
             <div>
               <SectionHead align="left" tag={aboutSec.tag} title={aboutSec.title} />
@@ -255,7 +255,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Features (admin: features / home) ---------------- */}
       {isSecActive('features') && features.length > 0 && (
-        <section className="ws-section" id="features">
+        <section className="ws-section ws-bg-sky" id="features">
           <div className="ws-container">
             <SectionHead tag={featuresSec.tag} title={featuresSec.title} lead={t(featuresSec.lead)} />
             <div className="ws-grid ws-grid--3">
@@ -275,7 +275,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Offline ---------------- */}
       {isSecActive('offline') && (
-        <section className={`ws-section${features.length ? ' ws-section--alt' : ''}`}>
+        <section className="ws-section ws-bg-white">
           <div className="ws-container ws-reveal tw-grid tw-grid-cols-2 tw-items-center tw-gap-6 tw-text-left tw-[overflow-wrap:anywhere] max-[640px]:tw-grid-cols-[minmax(0,3fr)_minmax(0,2fr)] max-[640px]:tw-items-start max-[640px]:tw-gap-3">
             <div className="[&>.ws-head]:tw-mb-4">
               <SectionHead align="left" tag={offlineSec.tag} title={offlineSec.title} lead={t(offlineSec.lead)} />
@@ -315,7 +315,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Ways to start ---------------- */}
       {isSecActive('ways') && (
-        <section id="cashboi-start-steps" className="ws-section ws-section--alt tw-mt-8 tw-scroll-mt-24">
+        <section id="cashboi-start-steps" className="ws-section ws-bg-slate tw-scroll-mt-24">
           <div className="ws-container">
             <SectionHead tag={<><Rocket size={14} /> {waysSec.tag}</>} title={waysSec.title} lead={t(waysSec.lead)} />
             <div className="ws-grid ws-grid--2">
@@ -366,7 +366,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Why ---------------- */}
       {isSecActive('why') && (
-        <section className="ws-section">
+        <section className="ws-section ws-bg-white">
           <div className="ws-container">
             <SectionHead tag={whySec.tag} title={whySec.title} />
             <div className="ws-grid ws-grid--3">
@@ -384,11 +384,23 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Trust ---------------- */}
       {isSecActive('trust') && (
-        <section className="ws-section ws-dark">
+        <section className="ws-section ws-dark ws-bg-slate">
           <div className="ws-container">
             <SectionHead light tag={trustSec.tag} title={trustSec.title} />
-            <div className="ws-trust ws-reveal">
-              {(trustSec.items || []).map((x) => <div key={x.text}><Icon name={x.icon} image={x.iconImage} size={20} /><span>{x.text}</span></div>)}
+            <div className="ws-trust ws-reveal tw-grid !tw-grid-cols-1 sm:!tw-grid-cols-2 lg:!tw-grid-cols-4 tw-gap-4">
+              {(trustSec.items || []).map((x, idx) => (
+                <div
+                  key={x.text}
+                  style={{
+                    border: `1.5px solid ${idx % 2 === 0 ? '#009eff' : '#00306C'}`,
+                    boxShadow: `0 5px 0 ${idx % 2 === 0 ? '#009eff' : '#00306C'}`,
+                    borderRadius: '14px',
+                  }}
+                >
+                  <Icon name={x.icon} image={x.iconImage} size={20} />
+                  <span>{x.text}</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -396,7 +408,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Testimonials ---------------- */}
       {isSecActive('testimonials') && testimonials?.length > 0 && (
-        <section className="ws-section ws-section--alt">
+        <section className="ws-section ws-bg-white">
           <div className="ws-container">
             <SectionHead tag={testimonialsSec.tag} title={testimonialsSec.title} />
             <div className="ws-grid ws-grid--3">
@@ -417,7 +429,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Pricing ---------------- */}
       {isSecActive('pricing') && (
-        <section className="ws-section">
+        <section className="ws-section ws-bg-sky">
           <div className="ws-container">
             <SectionHead tag={pricingSec.tag} title={pricingSec.title} lead={t(pricingSec.lead)} />
             <div className="ws-grid ws-grid--3">
@@ -441,7 +453,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- FAQ ---------------- */}
       {isSecActive('faq') && (
-        <section className="ws-section ws-section--alt">
+        <section className="ws-section ws-bg-white">
           <div className="ws-container">
             <div className="tw-flex tw-flex-col tw-items-start tw-gap-1.5 max-[1000px]:tw-pb-4 [&>.ws-head]:tw-m-0 [&>.ws-head>h2]:tw-mb-0">
               <SectionHead align="left" tag={faqSec.tag} title={faqSec.title} />
