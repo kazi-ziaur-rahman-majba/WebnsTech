@@ -1,4 +1,4 @@
-import { useCashboiPath } from '../../cashboi/useCashboiPath';
+﻿import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useMemo, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { FaArrowRight } from 'react-icons/fa6';
@@ -139,16 +139,16 @@ export default function Blog({ blogs = [], categories = [] }) {
         }
         .cb-blog-cat-btn:hover {
           background-color: #e0f2fe;
-          color: #0284c7;
+          color: #009eff;
         }
         .cb-blog-cat-btn.active {
-          background-color: #0284c7;
+          background-color: #009eff;
           color: #ffffff;
         }
         .cb-blog-search {
           width: 240px;
           flex-shrink: 0;
-          border: 1.5px solid #0284c7;
+          border: 1.5px solid #009eff;
           border-radius: 999px;
           padding: 8px 16px;
           font-size: 14px;
@@ -159,7 +159,7 @@ export default function Blog({ blogs = [], categories = [] }) {
           transition: border-color 0.2s ease;
         }
         .cb-blog-search:focus {
-          border-color: #0284c7;
+          border-color: #009eff;
         }
         @media (max-width: 991.98px) {
           .cb-blog-toolbar {
@@ -237,7 +237,7 @@ export default function Blog({ blogs = [], categories = [] }) {
           gap: 6px;
         }
         .cb-blog-date {
-          color: #0284c7;
+          color: #009eff;
           font-weight: 600;
         }
         .cb-blog-author {
@@ -255,7 +255,7 @@ export default function Blog({ blogs = [], categories = [] }) {
           text-decoration: none;
         }
         .cb-blog-title a:hover {
-          color: #0284c7;
+          color: #009eff;
         }
         .cb-blog-excerpt {
           font-size: 13.5px;
@@ -269,7 +269,7 @@ export default function Blog({ blogs = [], categories = [] }) {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.04em;
-          color: #0284c7;
+          color: #009eff;
           text-decoration: none;
           display: inline-flex;
           align-items: center;

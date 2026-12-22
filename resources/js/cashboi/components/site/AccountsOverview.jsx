@@ -1,15 +1,15 @@
-import { useCashboiPath } from '../../useCashboiPath';
+﻿import { useCashboiPath } from '../../useCashboiPath';
 import { ArrowRight, Check, Info, Monitor, Play, Smartphone } from 'lucide-react';
 import { SmartLink } from './ui';
 
 function OverviewHeading({ tag, title, accentWords, description, twoLine = false }) {
   const words = String(title || '').trim().split(/\s+/);
-  const accent = <span className={twoLine ? 'tw-text-[#12b89b]' : 'tw-text-[#007cdb]'}>{words.slice(-accentWords).join(' ')}</span>;
+  const accent = <span className={`nocolor ${twoLine ? 'tw-text-[#009eff]' : 'tw-text-[#009eff]'}`}>{words.slice(-accentWords).join(' ')}</span>;
   return (
     <>
       {tag && (
-        <p className="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-text-sm tw-font-bold tw-text-[#006ec2] lg:tw-text-[15px]">
-          {tag}<span aria-hidden="true" className="tw-h-px tw-w-12 tw-bg-[#1689df]" />
+        <p className="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-text-sm tw-font-bold tw-text-[#009eff] lg:tw-text-[15px]">
+          {tag}<span aria-hidden="true" className="tw-h-px tw-w-12 tw-bg-[#009eff]" />
         </p>
       )}
       <h2 className="tw-mb-2 tw-mt-1 tw-text-[clamp(22px,2.6vw,29px)] tw-font-bold tw-leading-[1.22] tw-text-[#0a203e]">
@@ -58,12 +58,12 @@ export default function AccountsOverview({ personal, control }) {
             )}
             <div className="tw-mt-5 tw-flex tw-flex-wrap tw-gap-2.5 tw-text-sm">
               {personal.ctaText && (
-                <SmartLink to={personalUrl} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-bg-[#075ba2] tw-px-4 tw-py-2.5 tw-font-bold !tw-text-white hover:tw-bg-[#07467d]">
+                <SmartLink to={personalUrl} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-bg-[#00306C] tw-px-4 tw-py-2.5 tw-font-bold !tw-text-white hover:tw-bg-[#009eff]">
                   {personal.ctaText.replace(/\s*→\s*$/, '')}<ArrowRight size={17} aria-hidden="true" />
                 </SmartLink>
               )}
-              <SmartLink to={personal.demoVideoUrl || '#cashboi-start-steps'} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-[#538ab7] tw-bg-white tw-px-4 tw-py-2.5 tw-font-bold !tw-text-[#12365c] hover:tw-bg-sky-50">
-                <span className="tw-grid tw-h-5 tw-w-5 tw-place-items-center tw-rounded-full tw-bg-[#075ba2] tw-text-white"><Play size={11} fill="currentColor" aria-hidden="true" /></span>
+              <SmartLink to={personal.demoVideoUrl || '#cashboi-start-steps'} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-[#00306C]/30 tw-bg-white tw-px-4 tw-py-2.5 tw-font-bold !tw-text-[#00306C] hover:tw-border-[#009eff] hover:tw-bg-[#009eff]/10">
+                <span className="tw-grid tw-h-5 tw-w-5 tw-place-items-center tw-rounded-full tw-bg-[#00306C] tw-text-white"><Play size={11} fill="currentColor" aria-hidden="true" /></span>
                 কিভাবে কাজ করে দেখুন
               </SmartLink>
             </div>
@@ -72,20 +72,20 @@ export default function AccountsOverview({ personal, control }) {
         </section>
       )}
       <div className="ws-container tw-py-4">
-        <section className="tw-grid tw-gap-5 tw-pt-8 lg:tw-grid-cols-[minmax(29rem,42%)_minmax(0,1fr)] lg:tw-items-center lg:tw-gap-8 lg:tw-pt-10">
+        <section className="tw-grid tw-gap-5 tw-pt-8 lg:tw-grid-cols-[minmax(22rem,35%)_minmax(0,1fr)] lg:tw-items-center lg:tw-gap-6 lg:tw-pt-10">
         <div className="tw-min-w-0 [&>p:last-child]:tw-leading-snug min-[520px]:[&>p:last-child]:tw-whitespace-pre-line">
           <OverviewHeading tag={control.tag} title={control.title} accentWords={1} twoLine description={control.lead?.replace(/\s+(থাকলেও।)$/, '\n$1')} />
         </div>
-        <div className="tw-grid tw-gap-2 tw-border-0 tw-border-solid tw-border-sky-200 lg:tw-border-l lg:tw-pl-8">
+        <div className="tw-grid tw-gap-2.5 tw-border-0 tw-border-solid tw-border-sky-200 lg:tw-border-l lg:tw-pl-6">
           {[[Smartphone, control.mobileTitle, control.mobileText], [Monitor, control.webTitle, control.webText]].map(([Device, title, text], index) => (
-            <p key={index} className="tw-m-0 tw-flex tw-items-center tw-gap-3 tw-text-[15px] tw-leading-relaxed tw-text-slate-700 lg:tw-text-base">
-              <span className="tw-grid tw-h-10 tw-w-10 tw-shrink-0 tw-place-items-center tw-rounded-xl tw-bg-sky-100 tw-text-[#0074c8]"><Device size={23} aria-hidden="true" /></span>
+            <p key={index} className="tw-m-0 tw-flex tw-items-center tw-gap-3 tw-text-[14px] tw-leading-snug tw-text-slate-700 xl:tw-text-[14.5px] lg:tw-whitespace-nowrap">
+              <span className="tw-grid tw-h-9 tw-w-9 tw-shrink-0 tw-place-items-center tw-rounded-xl tw-bg-sky-100 tw-text-[#009eff]"><Device size={21} aria-hidden="true" /></span>
               <span><strong className="tw-text-[#102b49]">{title}</strong> — {text}</span>
             </p>
           ))}
           {control.highlight && (
-            <p className="tw-m-0 tw-flex tw-items-center tw-gap-3 tw-rounded-md tw-border-0 tw-border-l-4 tw-border-solid tw-border-sky-600 tw-bg-[#d9edff] tw-px-4 tw-py-2.5 tw-text-base tw-leading-relaxed tw-text-[#12365c]">
-              <Info size={20} className="tw-shrink-0 tw-text-sky-700" aria-hidden="true" />{control.highlight}
+            <p className="tw-m-0 tw-flex tw-items-center tw-gap-2.5 tw-rounded-md tw-border-0 tw-border-l-4 tw-border-solid tw-border-sky-600 tw-bg-[#d9edff] tw-px-3.5 tw-py-2.5 tw-text-[14px] tw-leading-snug tw-text-[#12365c] xl:tw-text-[14.5px] lg:tw-whitespace-nowrap">
+              <Info size={19} className="tw-shrink-0 tw-text-[#009eff]" aria-hidden="true" />{control.highlight}
             </p>
           )}
         </div>

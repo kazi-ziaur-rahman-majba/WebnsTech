@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { router } from '@inertiajs/react';
 import { API_BASE_URL } from '../../cashboi/api';
 import { FALLBACK_PRICING } from '../../cashboi/data/fallbackContent';
@@ -547,21 +547,21 @@ export default function PricingPage() {
         .package-ribbon { background: var(--ws-blue-soft); color: var(--ws-navy); }
         .pricing-selected { border-color: var(--ws-blue); }
         .pricing-selected .card-top { background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 50%, #7dd3fc 100%); }
-        .pricing-selected .package-cta:not(.custom-cta) { background: #16466d; }
+        .pricing-selected .package-cta:not(.custom-cta) { background: #00306C; }
         .package-price-row { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
-        .package-price { font-size: 23px; font-weight: 700; color: #15803d; }
+        .package-price { font-size: 23px; font-weight: 700; color: #009eff; }
         .package-unit { font-size: 0.86rem; color: #64748b; margin-bottom: 0; }
         .package-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
         .package-per-month { color: #334155; font-size: 0.92rem; font-weight: 700; }
-        .package-save-month { color: #15803d; font-size: 0.85rem; font-weight: 700; }
-        .package-save-total { margin-top: 2px; color: #15803d; font-size: 0.88rem; font-weight: 700; }
+        .package-save-month { color: #009eff; font-size: 0.85rem; font-weight: 700; }
+        .package-save-total { margin-top: 2px; color: #009eff; font-size: 0.88rem; font-weight: 700; }
         .package-features { display: grid; gap: 7px; list-style: none; padding: 0; margin: 5px 0 0; color: #475569; font-size: .78rem; }
         .package-features li { display: flex; align-items: flex-start; gap: 6px; line-height: 1.3; }
         .package-features svg { flex: 0 0 auto; color: #16a36b; margin-top: 1px; }
         .package-footer-cost { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--ws-line); font-size: 0.85rem; }
         .cost-row { display: flex; justify-content: space-between; align-items: center; }
         .cost-label { color: #64748b; font-weight: 500; }
-        .cost-value { color: #16a34a; font-weight: 700; }
+        .cost-value { color: #009eff; font-weight: 700; }
         .package-original { color: #dc2626; font-size: 1.15rem; margin-right: 10px; text-decoration: line-through; }
         .discount-badge { margin-left: 8px; padding: 4px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; display: inline-block; }
         .discount-badge.yellow { background: #f59e0b; color: #0f172a; }
@@ -569,10 +569,10 @@ export default function PricingPage() {
         .package-discount.yellow { background: #fef3c7; color: #92400e; }
         .package-discount.red { background: #fee2e2; color: #991b1b; }
         .package-billed { margin: 0; color: #64748b; font-size: .85rem; line-height: 1.3; min-height: 16px; }
-        .package-cta { margin-top: auto; border: 1px solid transparent; border-radius: 6px; padding: 6px 10px; font-size: 14px; font-weight: 600; background: var(--ws-navy); color: #fff; align-self: stretch; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-        .package-cta:hover { background: var(--ws-navy-2); }
-        .custom-cta { background: #fff; border-color: var(--ws-line); color: var(--ws-navy); }
-        .custom-cta:hover { background: var(--ws-bg); border-color: var(--ws-navy); }
+        .package-cta { margin-top: auto; border: 1px solid transparent; border-radius: 6px; padding: 6px 10px; font-size: 14px; font-weight: 600; background: #00306C; color: #fff; align-self: stretch; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+        .package-cta:hover { background: #009eff; }
+        .custom-cta { background: #fff; border-color: rgba(0, 48, 108, .28); color: #00306C; }
+        .custom-cta:hover { background: rgba(0, 158, 255, .08); border-color: #009eff; color: #00306C; }
         .comparison-card { background: #fff; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); overflow: hidden; }
         .comparison-header { padding: 12px 14px; border-bottom: 1px solid var(--ws-line); }
         .comparison-header h2 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #0f2937; }

@@ -1,4 +1,4 @@
-import { useCashboiPath } from '../../cashboi/useCashboiPath';
+﻿import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Clock, FolderOpen, Link2, User } from 'lucide-react';
@@ -189,7 +189,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
         }
         .cb-detail-social a:hover,
         .cb-detail-social button:hover {
-          color: #0284c7;
+          color: #009eff;
         }
         .cb-detail-main-title {
           font-size: 26px;
@@ -229,7 +229,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
           color: #111827;
           margin: 0 0 16px 0;
           padding-bottom: 10px;
-          border-bottom: 2px solid #0284c7;
+          border-bottom: 2px solid #009eff;
           display: inline-block;
         }
         .cb-recent-item {
@@ -260,11 +260,11 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
           margin-bottom: 4px;
         }
         .cb-recent-item:hover .cb-recent-title {
-          color: #0284c7;
+          color: #009eff;
         }
         .cb-recent-date {
           font-size: 12px;
-          color: #0284c7;
+          color: #009eff;
           font-weight: 500;
         }
         .ws-article-cta .ws-play,
@@ -311,23 +311,23 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                 <div className="cb-detail-meta-items">
                   {blog.category?.name && (
                     <span className="cb-detail-meta-item">
-                      <FolderOpen size={15} color="#0284c7" />
+                      <FolderOpen size={15} color="#009eff" />
                       {blog.category.name}
                     </span>
                   )}
                   {(blog.published_at || blog.created_at) && (
                     <span className="cb-detail-meta-item">
-                      <CalendarDays size={15} color="#0284c7" />
+                      <CalendarDays size={15} color="#009eff" />
                       {formatDate(blog.published_at || blog.created_at)}
                     </span>
                   )}
                   <span className="cb-detail-meta-item">
-                    <User size={15} color="#0284c7" />
+                    <User size={15} color="#009eff" />
                     {blog.author || 'CashBoi Team'}
                   </span>
                   {blog.reading_minutes ? (
                     <span className="cb-detail-meta-item">
-                      <Clock size={15} color="#0284c7" />
+                      <Clock size={15} color="#009eff" />
                       {blog.reading_minutes} min read
                     </span>
                   ) : null}
@@ -361,7 +361,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                   <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy URL">
                     <Link2 size={17} />
                   </button>
-                  {copied && <small style={{ color: '#16a34a', fontWeight: 600 }}>URL Copied!</small>}
+                  {copied && <small style={{ color: '#009eff', fontWeight: 600 }}>URL Copied!</small>}
                 </div>
               </div>
 
@@ -406,7 +406,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  background: '#0284c7',
+                  background: '#009eff',
                   color: '#ffffff',
                   padding: '12px 20px',
                   borderRadius: '6px',
