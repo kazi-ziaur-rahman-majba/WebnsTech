@@ -37,7 +37,7 @@
     .wa-hero figcaption { position: absolute; bottom: 22px; left: -30px; display: grid; gap: 2px; background: var(--ink); color: white; border-left: 5px solid var(--gold); padding: 12px 20px; border-radius: 10px; font-size: 17px; }
     .wa-hero figcaption span { color: #e4ebf5; font-size: 13px; }
     .wa-company { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-block: var(--space); align-items: stretch; }
-    .wa-company article { display: flex; flex-direction: column; padding: clamp(18px,2vw,26px); border: 1px solid var(--line); border-radius: 16px; }
+    .wa-company article { display: flex; flex-direction: column; padding: clamp(14px,1.5vw,20px); border: 1px solid var(--line); border-radius: 16px; }
     .wa-section-title { display: flex; gap: 13px; align-items: center; margin-bottom: 12px; }
     .wa-section-title h2 { font-size: clamp(21px,1.8vw,26px); }
     .wa-section-title :is(img,span) { width: 44px; height: 44px; object-fit: contain; }

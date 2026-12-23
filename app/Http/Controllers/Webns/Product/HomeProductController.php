@@ -10,7 +10,10 @@ class HomeProductController extends Controller
     public function index()
     {
         return view('webns.pages.all_product.index', [
-            'software' => Software::all(),
+            'software' => Software::where('status', 'active')->get([
+                'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
+                'feature_one', 'feature_two', 'feature_three',
+            ]),
         ]);
     }
 

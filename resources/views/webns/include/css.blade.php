@@ -27,7 +27,7 @@
 <!--<link rel="stylesheet" href="{{ asset('/') }}company/boostrap_5.3/dist/css/bootstrap.min.css">-->
 
 <!-- Font Imports -->
-@if(request()->routeIs('home', 'about', 'home.software.single'))
+@if(request()->routeIs('home', 'about', 'contact', 'home.software.single', 'home.product', 'home.product.landing'))
 <link rel="preload" href="{{ asset('company/fonts/inter/files/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <style>
     @font-face {
@@ -60,6 +60,18 @@
 <!-- product carousel -->
 <link href="{{ asset('/') }}company/customize/product-carousel/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
-@if(request()->routeIs('home', 'about', 'home.software.single'))
+@if(request()->routeIs('home', 'about', 'contact', 'home.software.single', 'home.product', 'home.product.landing'))
     @include('webns.include.site-styles')
+@endif
+
+@if(request()->routeIs('home.product.landing'))
+    <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
+@endif
+@if(request()->routeIs('home.product', 'home.product.landing'))
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.0">
+@endif
+
+@if(request()->routeIs('contact'))
+    @include('webns.pages.contact.include.styles')
 @endif

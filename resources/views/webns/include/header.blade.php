@@ -251,7 +251,7 @@
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('contact') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>
                 Contact
             </a>
         </li>
@@ -284,9 +284,10 @@
     </ul>
 
     <button type="button" class="search-icon border-0 bg-transparent p-0" id="searchIcon" aria-label="Search"><x-webns-icon name="Search" size="22" /></button>
+    @php($catalogSearch = request()->routeIs('home.product', 'home.product.landing') ? route('home.product').'#catalog' : null)
     <div class="search-box">
-        <form class="d-flex" action="#" method="GET">
-            <input type="text" placeholder="Search here..." />
+        <form class="d-flex" action="{{ $catalogSearch ?? '#' }}" method="GET">
+            <input type="text" @if($catalogSearch) name="q" @endif placeholder="Search here..." aria-label="Search" />
             <button type="submit" aria-label="Submit search" class="border-0 bg-transparent">
                 <x-webns-icon name="Search" class="search-icon" />
             </button>
@@ -294,7 +295,7 @@
     </div>
 
     <div class="search-container">
-        <form action="/search" method="get">
+        <form action="{{ $catalogSearch ?? '/search' }}" method="get">
             <input class="search expandright" id="searchright" type="search" name="q" placeholder="Search">
             <label class="button searchbutton" for="searchright"><x-webns-icon name="Search" size="19" /><span class="visually-hidden">Search</span></label>
         </form>

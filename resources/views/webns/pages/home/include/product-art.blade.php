@@ -1,3 +1,13 @@
+@php
+    $productIcons = [
+        'Steps ERP' => 'LayoutGrid', 'Steps HRMS' => 'Users', 'Steps AFS' => 'Wallet',
+        'Steps SCM' => 'Truck', 'Steps IMS' => 'Boxes', 'Steps PPMS' => 'Factory',
+        'Steps SDM' => 'ChartNoAxesCombined', 'Steps DIS' => 'Warehouse', 'Steps CRM' => 'Handshake',
+        'Steps FAMS' => 'Building2', 'Steps FMS' => 'Landmark', 'Steps VMS' => 'Car',
+        'Steps POS' => 'ShoppingCart', 'VATBangla' => 'ReceiptText',
+    ];
+    $icon = $productIcons[$product->short_name] ?? 'LayoutGrid';
+@endphp
 <svg class="wn-product-art" viewBox="0 0 144 132" aria-hidden="true" focusable="false" fill="currentColor">
     <circle cx="76" cy="65" r="58" fill="#fff4d8"/>
     <ellipse cx="75" cy="111" rx="52" ry="5" opacity=".08"/>

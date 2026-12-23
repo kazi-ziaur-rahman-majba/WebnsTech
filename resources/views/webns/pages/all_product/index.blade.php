@@ -1,28 +1,16 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    Softwares
-@endsection
+@section('title', 'Software catalog | WEBNS Technology Ltd.')
 
 @section('content')
-
-    {{--    Left Side Social Icon--}}
-    <section class="left-social-icons">
-        @include('webns.include.left-side-social-icon')
-    </section>
-
-    <section class="py-3">
+    <main class="pl-page">
         @include('webns.pages.all_product.include.hero-section')
-        @include('webns.pages.all_product.include.heading')
-        @include('webns.pages.all_product.include.products')
+        <section class="pl-section pl-section-alt" id="catalog">
+            <div class="container">
+                @include('webns.pages.all_product.include.heading')
+                @include('webns.pages.all_product.include.products')
+            </div>
+        </section>
         @include('webns.pages.all_product.include.contact')
-    </section>
-
+    </main>
 @endsection

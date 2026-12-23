@@ -78,11 +78,11 @@
     .wn-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
     .wn-product {
         display: grid;
-        grid-template-columns: clamp(74px, 7.2vw, 98px) minmax(0, 1fr);
+        grid-template-columns: clamp(68px, 6.2vw, 84px) minmax(0, 1fr);
         align-content: center;
         align-items: center;
-        column-gap: 14px;
-        padding: 16px 18px 16px 13px;
+        column-gap: 10px;
+        padding: 10px 8px 10px 6px;
         border: 1px solid #dfe5ec;
         border-radius: 16px;
         background: white;
@@ -106,14 +106,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-top: 10px;
+        margin-top: 6px;
         font-size: 13px;
         font-weight: 630;
         color: #293e58;
     }
     .wn-product-arrow svg { color: var(--ink); width: 22px; height: 22px; padding: 3px; background: var(--gold); border-radius: 50%; }
     .wn-home .wn-product h3 { font-size: clamp(19px,1.55vw,22px); letter-spacing: -.035em; }
-    .wn-home .wn-product p { margin: 5px 0 0; line-height: 1.45; min-height: 2.9em; font-size: 14px; color: #43556d; overflow-wrap: anywhere; }
+    .wn-home .wn-product p { margin: 4px 0 0; line-height: 1.4; min-height: 0; font-size: clamp(11.5px, 0.88vw, 12.5px); color: #43556d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wn-home [data-results] { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 19px; overflow-wrap: anywhere; }
     .wn-home [hidden] { display: none !important; }
     .wn-product:hover { border-color: #e6ae32; }
