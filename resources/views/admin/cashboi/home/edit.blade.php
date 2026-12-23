@@ -40,10 +40,16 @@
         }
     </style>
     @php
-        $c = old('content', $section->content ?? []);
+        $defaults = \App\Models\CashboiHomeSection::defaultSections();
         $key = $section->section_key;
+        $defaultContent = $defaults[$key]['content'] ?? [];
+        $savedContent = $section->content ?? [];
+        if ($key === 'offline') {
+            unset($savedContent['visualTitle'], $savedContent['visualText']);
+        }
+        $c = old('content', array_merge($defaultContent, $savedContent));
         if ($key === 'know') {
-            $c['benefits'] ??= \App\Models\CashboiHomeSection::defaultSections()['know']['content']['benefits'];
+            $c['benefits'] ??= $defaultContent['benefits'];
         }
 
         $scalarFields = [
@@ -59,17 +65,31 @@
             'text' => ['label' => 'Body Text', 'type' => 'textarea'],
             'description' => ['label' => 'Meta Description', 'type' => 'textarea'],
             'highlight' => ['label' => 'Highlight Text', 'type' => 'textarea'],
-            'visualTitle' => ['label' => 'Visual Box Title', 'type' => 'text'],
-            'visualText' => ['label' => 'Visual Box Text', 'type' => 'textarea'],
+            'mobileTitle' => ['label' => 'Mobile Device Title', 'type' => 'text'],
+            'mobileText' => ['label' => 'Mobile Device Text', 'type' => 'textarea'],
+            'webTitle' => ['label' => 'Web Device Title', 'type' => 'text'],
+            'webText' => ['label' => 'Web Device Text', 'type' => 'textarea'],
             'selfTitle' => ['label' => 'Self-Start Column Title', 'type' => 'text'],
+            'selfBtnText' => ['label' => 'Self-Start Button Text', 'type' => 'text'],
+            'selfBtnUrl' => ['label' => 'Self-Start Button URL', 'type' => 'text'],
             'teamTitle' => ['label' => 'Team-Start Column Title', 'type' => 'text'],
+            'teamBtnText' => ['label' => 'Team-Start Button Text', 'type' => 'text'],
+            'teamBtnUrl' => ['label' => 'Team-Start Button URL', 'type' => 'text'],
             'primaryBtnText' => ['label' => 'Primary Button Text', 'type' => 'text'],
             'primaryBtnUrl' => ['label' => 'Primary Button URL', 'type' => 'text'],
             'secondaryBtnText' => ['label' => 'Secondary Button Text', 'type' => 'text'],
             'secondaryBtnUrl' => ['label' => 'Secondary Button URL', 'type' => 'text'],
             'ctaText' => ['label' => 'Button Text', 'type' => 'text'],
             'ctaUrl' => ['label' => 'Button URL', 'type' => 'text'],
+            'demoBtnText' => ['label' => 'Demo Button Text', 'type' => 'text'],
             'demoVideoUrl' => ['label' => 'Demo Video URL', 'type' => 'text'],
+            'btnText' => ['label' => 'Button Text', 'type' => 'text'],
+            'btnUrl' => ['label' => 'Button URL', 'type' => 'text'],
+            'moreBtnText' => ['label' => 'More Questions Button Text', 'type' => 'text'],
+            'moreBtnUrl' => ['label' => 'More Questions Button URL', 'type' => 'text'],
+            'playUrl' => ['label' => 'Google Play Button URL', 'type' => 'text'],
+            'playSmallText' => ['label' => 'Google Play Small Label', 'type' => 'text'],
+            'playLabel' => ['label' => 'Google Play Main Label', 'type' => 'text'],
         ];
 
         $stringListFields = [
@@ -86,6 +106,7 @@
         }
 
         $hasImage = in_array($key, ['hero', 'problem', 'offline', 'know', 'personal'], true);
+        $hasVideo = $key === 'hero';
         $imageField = $key === 'hero' ? 'heroImage' : 'image';
         $imageAltField = $key === 'hero' ? 'heroImageAlt' : 'imageAlt';
 
@@ -107,7 +128,7 @@
             }
         } elseif ($key === 'hero') {
             $repeaters['stats'] = [
-                'label' => 'Hero Stats',
+                'label' => 'Hero Stats (up to 4 shown)',
                 'fields' => [
                     'value' => ['label' => 'Value (e.g. ১০,০০০+)', 'type' => 'text'],
                     'label' => ['label' => 'Label', 'type' => 'text'],
@@ -126,7 +147,7 @@
             $repeaters['items'] = [
                 'label' => 'Problem Items',
                 'fields' => [
-                    'icon' => ['label' => 'Emoji / Icon (e.g. 💸, 🧮, 📦, 📈)', 'type' => 'text'],
+                    'icon' => ['label' => 'Lucide Icon (e.g. Wallet, Calculator, Package, BarChart3)', 'type' => 'text'],
                     'title' => ['label' => 'Problem Text', 'type' => 'text'],
                 ],
             ];
@@ -134,7 +155,7 @@
             $repeaters['items'] = [
                 'label' => 'Feature Cards',
                 'fields' => [
-                    'icon' => ['label' => 'Emoji / Icon', 'type' => 'text'],
+                    'icon' => ['label' => 'Lucide Icon (e.g. Receipt, FileText, Package, BellRing)', 'type' => 'text'],
                     'iconColor' => ['label' => 'Color (navy, green, gold)', 'type' => 'text'],
                     'title' => ['label' => 'Title', 'type' => 'text'],
                     'description' => ['label' => 'Description', 'type' => 'textarea'],
@@ -243,25 +264,27 @@
                             <label class="form-label fw-semibold small text-muted mb-1">Or Upload New Image (Optional)</label>
                             <input type="file" name="image_file" class="form-control" accept="image/*">
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold small text-muted mb-1">Video URL (Optional)</label>
-                            @php $videoField = ($section->section_key ?? '') === 'hero' ? 'heroVideo' : 'video'; @endphp
-                            <input type="text" name="content[{{ $videoField }}]" class="form-control" value="{{ $c[$videoField] ?? '' }}" placeholder="https://... or /uploads/cashboi/...">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold small text-muted mb-1">Or Upload Video (Optional)</label>
-                            <input type="file" name="video_file" id="cashboiVideoInput" class="form-control" accept="video/*">
-                            @if(!empty($c[$videoField]))
-                                <div class="mt-2">
-                                    <video id="cashboiVideoPreview" src="{{ $c[$videoField] }}" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
-                                    <div class="small text-muted mt-1 text-break">Current: <code>{{ $c[$videoField] }}</code></div>
-                                </div>
-                            @else
-                                <div class="mt-2 d-none" id="cashboiVideoPreviewWrap">
-                                    <video id="cashboiVideoPreview" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
-                                </div>
-                            @endif
-                        </div>
+                        @if($hasVideo)
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-muted mb-1">Video URL (Optional)</label>
+                                @php $videoField = 'heroVideo'; @endphp
+                                <input type="text" name="content[{{ $videoField }}]" class="form-control" value="{{ $c[$videoField] ?? '' }}" placeholder="https://... or /uploads/cashboi/...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-muted mb-1">Or Upload Video (Optional)</label>
+                                <input type="file" name="video_file" id="cashboiVideoInput" class="form-control" accept="video/*">
+                                @if(!empty($c[$videoField]))
+                                    <div class="mt-2">
+                                        <video id="cashboiVideoPreview" src="{{ $c[$videoField] }}" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
+                                        <div class="small text-muted mt-1 text-break">Current: <code>{{ $c[$videoField] }}</code></div>
+                                    </div>
+                                @else
+                                    <div class="mt-2 d-none" id="cashboiVideoPreviewWrap">
+                                        <video id="cashboiVideoPreview" controls muted playsinline style="max-height: 150px; width: 100%; border-radius: 8px; background: #000;"></video>
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
                         <div class="col-md-12">
                             <label class="form-label fw-semibold small text-muted mb-1">Image Alt Text</label>
                             <input type="text" name="content[{{ $imageAltField }}]" class="form-control" value="{{ $c[$imageAltField] ?? '' }}">

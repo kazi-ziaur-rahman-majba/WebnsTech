@@ -11,7 +11,9 @@
 ============================================= -->
 <script src="{{ asset('/') }}company/js/plugins.min.js"></script>
 <script src="{{ asset('/') }}company/js/functions.bundle.js"></script>
-<script src="{{ asset('/') }}company/js/custom-js.js"></script>
+@unless(request()->routeIs('cashboi.home'))
+    <script src="{{ asset('/') }}company/js/custom-js.js"></script>
+@endunless
 
 {{--bootstrap--}}
 {{--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>--}}

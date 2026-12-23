@@ -405,7 +405,8 @@ Route::middleware(['userBan'])->group(function () {
 Route::prefix(\App\Models\Admin\PageSlug::getSlug('cashboi.home', 'cashBoi'))->name('cashboi.')->group(function () {
     Route::get('/', fn () => to_route('cashboi.home'))->name('index');
     Route::get('/home', function () {
-        $sections = \App\Models\CashboiHomeSection::orderBy('sort_order')
+        $sections = \App\Models\CashboiHomeSection::where('section_key', '!=', 'layout')
+            ->orderBy('sort_order')
             ->get()
             ->keyBy('section_key')
             ->map(fn ($s) => [

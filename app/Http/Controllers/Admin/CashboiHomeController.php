@@ -13,7 +13,9 @@ class CashboiHomeController extends Controller
     public function index()
     {
         CashboiHomeSection::ensureDefaults();
-        $sections = CashboiHomeSection::orderBy('sort_order')->get();
+        $sections = CashboiHomeSection::where('section_key', '!=', 'layout')
+            ->orderBy('sort_order')
+            ->get();
 
         return view('admin.cashboi.home.index', compact('sections'));
     }

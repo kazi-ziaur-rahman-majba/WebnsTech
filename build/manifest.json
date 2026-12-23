@@ -1,27 +1,123 @@
 {
-  "_chevron-down-yYTrnZTe.js": {
-    "file": "assets/chevron-down-yYTrnZTe.js",
+  "_chevron-down-e1a4x1Av.js": {
+    "file": "assets/chevron-down-e1a4x1Av.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
   },
-  "_clock-drgpt3cH.js": {
-    "file": "assets/clock-drgpt3cH.js",
+  "_clock-OfNvs-kd.js": {
+    "file": "assets/clock-OfNvs-kd.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff": {
+    "file": "assets/hind-siliguri-bengali-400-normal-KrRDcNhX.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2": {
+    "file": "assets/hind-siliguri-bengali-400-normal-Kx0OwFtB.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff": {
+    "file": "assets/hind-siliguri-bengali-500-normal-g8tDu-yZ.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2": {
+    "file": "assets/hind-siliguri-bengali-500-normal-FLoU5i5a.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff": {
+    "file": "assets/hind-siliguri-bengali-600-normal-_1Ul0bso.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2": {
+    "file": "assets/hind-siliguri-bengali-600-normal-Ay2ReLPK.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff": {
+    "file": "assets/hind-siliguri-bengali-700-normal-nlQggfFu.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2": {
+    "file": "assets/hind-siliguri-bengali-700-normal-BVXe6xam.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff": {
+    "file": "assets/hind-siliguri-latin-400-normal-dptNMNnl.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-400-normal-HrBEtFO2.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-500-normal.woff": {
+    "file": "assets/hind-siliguri-latin-500-normal-OvuMP7vH.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-500-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-500-normal-EvByyFev.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-600-normal.woff": {
+    "file": "assets/hind-siliguri-latin-600-normal-oLfrO1pQ.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-600-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-600-normal-x6y32_dg.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff": {
+    "file": "assets/hind-siliguri-latin-700-normal-M99PpOU0.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-700-normal-zv9eGhz2.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-400-normal.woff": {
+    "file": "assets/hind-siliguri-latin-ext-400-normal-T3ZQHkzu.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-400-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-ext-400-normal-BCHKVsXZ.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-500-normal.woff": {
+    "file": "assets/hind-siliguri-latin-ext-500-normal-Z7lAAlI0.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-500-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-ext-500-normal-czU2LPPR.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-600-normal.woff": {
+    "file": "assets/hind-siliguri-latin-ext-600-normal-qIZtg7a9.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-600-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-ext-600-normal-ROX276xF.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-700-normal.woff": {
+    "file": "assets/hind-siliguri-latin-ext-700-normal-AHBltgry.woff",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-700-normal.woff2": {
+    "file": "assets/hind-siliguri-latin-ext-700-normal-614S9sHd.woff2",
+    "src": "node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-ext-700-normal.woff2"
   },
   "public/assets/cashboi web blog-03.svg": {
     "file": "assets/cashboi web blog-03-VXRIN8Oh.svg",
     "src": "public/assets/cashboi web blog-03.svg"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Qyu1nhpx.css",
+    "file": "assets/app-IpyQ2hHC.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
   "resources/js/Pages/About/Index.jsx": {
-    "file": "assets/Index-21CxfCTY.js",
+    "file": "assets/Index-kj-lolw3.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -29,7 +125,7 @@
     "src": "resources/js/Pages/About/Index.jsx"
   },
   "resources/js/Pages/About/TeamDetail.jsx": {
-    "file": "assets/TeamDetail-4vH2jSd9.js",
+    "file": "assets/TeamDetail-rUtd6yDc.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -37,7 +133,7 @@
     "src": "resources/js/Pages/About/TeamDetail.jsx"
   },
   "resources/js/Pages/Blog/Index.jsx": {
-    "file": "assets/Index-sBomfLPJ.js",
+    "file": "assets/Index-UyUC3fZW.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -45,7 +141,7 @@
     "src": "resources/js/Pages/Blog/Index.jsx"
   },
   "resources/js/Pages/Career/Application.jsx": {
-    "file": "assets/Application-V54xQGW9.js",
+    "file": "assets/Application-0B_xM3QO.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -53,7 +149,7 @@
     "src": "resources/js/Pages/Career/Application.jsx"
   },
   "resources/js/Pages/Career/Detail.jsx": {
-    "file": "assets/Detail-jneZfUPg.js",
+    "file": "assets/Detail-fU8kqHIi.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -61,7 +157,7 @@
     "src": "resources/js/Pages/Career/Detail.jsx"
   },
   "resources/js/Pages/Career/Index.jsx": {
-    "file": "assets/Index-WcT25SMC.js",
+    "file": "assets/Index-8U0AyEng.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -69,7 +165,7 @@
     "src": "resources/js/Pages/Career/Index.jsx"
   },
   "resources/js/Pages/CashBoi/Blog.jsx": {
-    "file": "assets/Blog-qztY7kU_.js",
+    "file": "assets/Blog-oy-iTlEh.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -77,16 +173,16 @@
     "src": "resources/js/Pages/CashBoi/Blog.jsx"
   },
   "resources/js/Pages/CashBoi/BlogPost.jsx": {
-    "file": "assets/BlogPost-tUgYKb5e.js",
+    "file": "assets/BlogPost-2DNV238V.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-drgpt3cH.js"
+      "_clock-OfNvs-kd.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/BlogPost.jsx"
   },
   "resources/js/Pages/CashBoi/Business.jsx": {
-    "file": "assets/Business-KRoufKVx.js",
+    "file": "assets/Business-GZ0ZaUJa.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -94,34 +190,63 @@
     "src": "resources/js/Pages/CashBoi/Business.jsx"
   },
   "resources/js/Pages/CashBoi/Contact.jsx": {
-    "file": "assets/Contact-pb5_nrc_.js",
+    "file": "assets/Contact-YroFfDcK.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-drgpt3cH.js"
+      "_clock-OfNvs-kd.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Contact.jsx"
   },
   "resources/js/Pages/CashBoi/Home.jsx": {
-    "file": "assets/Home-3DmhngKu.js",
+    "assets": [
+      "assets/hind-siliguri-bengali-400-normal-Kx0OwFtB.woff2",
+      "assets/hind-siliguri-bengali-400-normal-KrRDcNhX.woff",
+      "assets/hind-siliguri-latin-ext-400-normal-BCHKVsXZ.woff2",
+      "assets/hind-siliguri-latin-ext-400-normal-T3ZQHkzu.woff",
+      "assets/hind-siliguri-latin-400-normal-HrBEtFO2.woff2",
+      "assets/hind-siliguri-latin-400-normal-dptNMNnl.woff",
+      "assets/hind-siliguri-bengali-500-normal-FLoU5i5a.woff2",
+      "assets/hind-siliguri-bengali-500-normal-g8tDu-yZ.woff",
+      "assets/hind-siliguri-latin-ext-500-normal-czU2LPPR.woff2",
+      "assets/hind-siliguri-latin-ext-500-normal-Z7lAAlI0.woff",
+      "assets/hind-siliguri-latin-500-normal-EvByyFev.woff2",
+      "assets/hind-siliguri-latin-500-normal-OvuMP7vH.woff",
+      "assets/hind-siliguri-bengali-600-normal-Ay2ReLPK.woff2",
+      "assets/hind-siliguri-bengali-600-normal-_1Ul0bso.woff",
+      "assets/hind-siliguri-latin-ext-600-normal-ROX276xF.woff2",
+      "assets/hind-siliguri-latin-ext-600-normal-qIZtg7a9.woff",
+      "assets/hind-siliguri-latin-600-normal-x6y32_dg.woff2",
+      "assets/hind-siliguri-latin-600-normal-oLfrO1pQ.woff",
+      "assets/hind-siliguri-bengali-700-normal-BVXe6xam.woff2",
+      "assets/hind-siliguri-bengali-700-normal-nlQggfFu.woff",
+      "assets/hind-siliguri-latin-ext-700-normal-614S9sHd.woff2",
+      "assets/hind-siliguri-latin-ext-700-normal-AHBltgry.woff",
+      "assets/hind-siliguri-latin-700-normal-zv9eGhz2.woff2",
+      "assets/hind-siliguri-latin-700-normal-M99PpOU0.woff"
+    ],
+    "css": [
+      "assets/Home-q7IRTlM-.css"
+    ],
+    "file": "assets/Home-zLExgjvz.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_chevron-down-yYTrnZTe.js"
+      "_chevron-down-e1a4x1Av.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Home.jsx"
   },
   "resources/js/Pages/CashBoi/Personal.jsx": {
-    "file": "assets/Personal-zwbgGUeb.js",
+    "file": "assets/Personal-Ux-xeFI2.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_chevron-down-yYTrnZTe.js"
+      "_chevron-down-e1a4x1Av.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Personal.jsx"
   },
   "resources/js/Pages/CashBoi/PricingPage.jsx": {
-    "file": "assets/PricingPage-9vxVph08.js",
+    "file": "assets/PricingPage-kYVM1-dM.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -129,7 +254,7 @@
     "src": "resources/js/Pages/CashBoi/PricingPage.jsx"
   },
   "resources/js/Pages/Contact/Index.jsx": {
-    "file": "assets/Index-b6sPwSkL.js",
+    "file": "assets/Index-DUuFye-u.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -137,7 +262,7 @@
     "src": "resources/js/Pages/Contact/Index.jsx"
   },
   "resources/js/Pages/DemoRequest/Index.jsx": {
-    "file": "assets/Index-zKoLBrfN.js",
+    "file": "assets/Index-fU7-mXRg.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -145,7 +270,7 @@
     "src": "resources/js/Pages/DemoRequest/Index.jsx"
   },
   "resources/js/Pages/Error/NotFound.jsx": {
-    "file": "assets/NotFound-gLANBlzc.js",
+    "file": "assets/NotFound-FDCdPKzz.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -153,7 +278,7 @@
     "src": "resources/js/Pages/Error/NotFound.jsx"
   },
   "resources/js/Pages/Home/Index.jsx": {
-    "file": "assets/Index-Go7TKMmx.js",
+    "file": "assets/Index-6B4e632F.js",
     "imports": [
       "resources/js/inertia.jsx",
       "resources/js/Pages/Home/Sections/HeroSection.jsx",
@@ -163,7 +288,7 @@
     "src": "resources/js/Pages/Home/Index.jsx"
   },
   "resources/js/Pages/Home/Sections/HeroSection.jsx": {
-    "file": "assets/HeroSection-SbIjGi6f.js",
+    "file": "assets/HeroSection-0iP_I6Yh.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -171,7 +296,7 @@
     "src": "resources/js/Pages/Home/Sections/HeroSection.jsx"
   },
   "resources/js/Pages/Home/Sections/ProductLogos.jsx": {
-    "file": "assets/ProductLogos-0Nvk8oNP.js",
+    "file": "assets/ProductLogos-hmcopFZa.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -179,7 +304,7 @@
     "src": "resources/js/Pages/Home/Sections/ProductLogos.jsx"
   },
   "resources/js/Pages/PressRelease/Detail.jsx": {
-    "file": "assets/Detail-zMlvT275.js",
+    "file": "assets/Detail-R4efLL7V.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -187,7 +312,7 @@
     "src": "resources/js/Pages/PressRelease/Detail.jsx"
   },
   "resources/js/Pages/PressRelease/Index.jsx": {
-    "file": "assets/Index-scWzWidO.js",
+    "file": "assets/Index-umbpcWua.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -195,7 +320,7 @@
     "src": "resources/js/Pages/PressRelease/Index.jsx"
   },
   "resources/js/Pages/Product/Detail.jsx": {
-    "file": "assets/Detail-ct3FmeS6.js",
+    "file": "assets/Detail-ZoivPsig.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -203,7 +328,7 @@
     "src": "resources/js/Pages/Product/Detail.jsx"
   },
   "resources/js/Pages/Product/Index.jsx": {
-    "file": "assets/Index-2e_vQQXn.js",
+    "file": "assets/Index-RK-R5ns2.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -211,7 +336,7 @@
     "src": "resources/js/Pages/Product/Index.jsx"
   },
   "resources/js/Pages/Sitemap/Index.jsx": {
-    "file": "assets/Index-Ymys1Wrf.js",
+    "file": "assets/Index-C-Zg3I3b.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -219,7 +344,7 @@
     "src": "resources/js/Pages/Sitemap/Index.jsx"
   },
   "resources/js/Pages/Support/Index.jsx": {
-    "file": "assets/Index-iSskBMyU.js",
+    "file": "assets/Index-fQJN0H76.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -227,7 +352,7 @@
     "src": "resources/js/Pages/Support/Index.jsx"
   },
   "resources/js/Pages/Terms/Cookies.jsx": {
-    "file": "assets/Cookies-nW4bZdxb.js",
+    "file": "assets/Cookies-llSwM3df.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -235,7 +360,7 @@
     "src": "resources/js/Pages/Terms/Cookies.jsx"
   },
   "resources/js/Pages/Terms/Privacy.jsx": {
-    "file": "assets/Privacy-N4dfA3eH.js",
+    "file": "assets/Privacy-5DOhZBNG.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -243,7 +368,7 @@
     "src": "resources/js/Pages/Terms/Privacy.jsx"
   },
   "resources/js/Pages/Terms/Terms.jsx": {
-    "file": "assets/Terms-LN_EEvwE.js",
+    "file": "assets/Terms-y369A9Ac.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -251,7 +376,7 @@
     "src": "resources/js/Pages/Terms/Terms.jsx"
   },
   "resources/js/Pages/Tools/Detail.jsx": {
-    "file": "assets/Detail-Wq671n7M.js",
+    "file": "assets/Detail-x5kC5MA9.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -259,7 +384,7 @@
     "src": "resources/js/Pages/Tools/Detail.jsx"
   },
   "resources/js/Pages/Tools/Index.jsx": {
-    "file": "assets/Index-_cd0Jp4b.js",
+    "file": "assets/Index-njVY7eMy.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -276,7 +401,7 @@
       "assets/cashboi web blog-03-VXRIN8Oh.svg"
     ],
     "css": [
-      "assets/inertia-RiOzCkqR.css"
+      "assets/inertia-45yY7aGg.css"
     ],
     "dynamicImports": [
       "resources/js/Pages/About/Index.jsx",
@@ -310,7 +435,7 @@
       "resources/js/Pages/Tools/Detail.jsx",
       "resources/js/Pages/Tools/Index.jsx"
     ],
-    "file": "assets/inertia-OeONwiyY.js",
+    "file": "assets/inertia-y_zsBY9J.js",
     "isEntry": true,
     "src": "resources/js/inertia.jsx"
   }

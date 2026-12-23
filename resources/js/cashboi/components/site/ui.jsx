@@ -6,6 +6,9 @@ import { PLAY_STORE_URL } from '../Seo';
 export function SmartLink({ to, className, children, ...rest }) {
   const cashboiPath = useCashboiPath();
   const href = cashboiPath(to || '/');
+  if (href.startsWith('#')) {
+    return <a href={href} className={className} {...rest}>{children}</a>;
+  }
   if (/^(https?:|mailto:|tel:)/i.test(href)) {
     return <a href={href} className={className} target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer" {...rest}>{children}</a>;
   }
@@ -35,11 +38,11 @@ export function PlayStoreIcon({ size = 22 }) {
 }
 
 /** Google Play badge-style button. */
-export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', className = '' }) {
+export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', smallText = 'ডাউনলোড করুন', mainText = 'Google Play', className = '' }) {
   return (
     <a href={url || PLAY_STORE_URL} className={`ws-play ${className}`} target="_blank" rel="noopener noreferrer" aria-label={label}>
       <PlayStoreIcon />
-      <span><small>ডাউনলোড করুন</small><b>Google Play</b></span>
+      <span><small>{smallText}</small><b>{mainText}</b></span>
     </a>
   );
 }
@@ -59,7 +62,7 @@ export function PageHero({ tag, title, subtitle, children, variant = 'navy' }) {
 }
 
 /** Closing call-to-action band. */
-export function CtaBand({ eyebrow, title, text, playUrl, primary, secondary }) {
+export function CtaBand({ eyebrow, title, text, playUrl, playSmallText, playLabel, primary, secondary }) {
   return (
     <section className="ws-cta">
       <div className="ws-container ws-cta-inner">
@@ -69,7 +72,7 @@ export function CtaBand({ eyebrow, title, text, playUrl, primary, secondary }) {
           {text && <p>{text}</p>}
         </div>
         <div className="ws-cta-actions">
-          <PlayButton url={playUrl} />
+          <PlayButton url={playUrl} smallText={playSmallText} mainText={playLabel} />
           {primary}
           {secondary}
         </div>
