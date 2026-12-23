@@ -30,6 +30,23 @@
             border-radius: 10px;
             display: block;
         }
+        .team-dept-section .team-item img[src$="/kazi-ziaur-rahman-majba-team-clean.webp"] {
+            width: calc(100% + 16px);
+            max-width: none;
+            margin-inline: -8px;
+            height: auto;
+            aspect-ratio: 7 / 8;
+            object-position: center 15%;
+        }
+        .team-dept-section .team-item:has(img[src$="/kazi-ziaur-rahman-majba-team-clean.webp"]) {
+            padding-bottom: 20px;
+            --team-label-bottom: -8px;
+        }
+        .dynamic-team-modal-img[src$="/kazi-ziaur-rahman-majba-team-clean.webp"] {
+            height: auto;
+            max-height: 65vh;
+            object-fit: contain;
+        }
         .team-member-card-trigger {
             background: transparent;
             border: 0;
@@ -43,7 +60,7 @@
             position: absolute;
             left: 14px !important;
             right: 14px !important;
-            bottom: -24px;
+            bottom: var(--team-label-bottom, -24px);
             margin-bottom: 0 !important;
             padding: 10px 12px;
             border-radius: 8px;
