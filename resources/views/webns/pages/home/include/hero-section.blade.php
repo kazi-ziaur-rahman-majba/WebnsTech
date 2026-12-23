@@ -1,27 +1,24 @@
-<div class="bg-transparent hero-section-full border-0" style="overflow: hidden !important;">
-    <div class="hero-section-full-video" style="overflow: hidden !important;">
-        <video class="img-fluid" style="overflow: hidden !important;" poster="{{ asset('/') }}company/video/home-page/webns_technology_ltd_product_featuress_video2.mp4" preload="auto" loop autoplay muted playsinline>
-            <source style="overflow: hidden !important;" src='{{ asset('/') }}company/video/home-page/webns_technology_ltd_featured_video.mp4' type='video/mp4'>
-        </video>
-    </div>
-    <div class="container hero-section-full-text bg-transparent justify-content-start " style="min-height: 350px; max-height: 650px; overflow: hidden !important;" >
-        <div class="row">
-            <div class="col-md-12 hero-section-text">
-                <p class="fw-900 small-text black-text"><b class="fw-900 big-text">A</b> Renowned Software <br> Company In Bangladesh</p>
-                <p class="fw-500 bottom-small-text text-color">
-                    Providing industry-specific software solutions to
-                    <br>
-                    businesses across various sectors.
-                </p>
-
-                <div class="hero-section-btn-div">
-                    <a href="{{ route('about') }}" class="btn hero-section-btn custom-btn-5 button border-0 fw-500">
-                        <span class="custom-btn-1 shadow fw-bold">
-                            Know More
-                        </span>
-                    </a>
-                </div>
+<section class="wn-hero">
+    <div class="wn-wrap wn-split">
+        <div class="wn-copy">
+            <span class="wn-kicker">WEBNS Technology Ltd. <span class="wn-since">Since 2005</span></span>
+            <h1>Business software<br>built for <span>Bangladesh<svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12Q130 -8 317 7Q319 10 315 11Q148 5 2 14Z" fill="currentColor"/></svg></span></h1>
+            <p>Manage finance, inventory, sales and HR in one ERP system, with local support from our team in Bangladesh.</p>
+            <div class="wn-actions">
+                <a class="wn-btn" href="{{ $products->isNotEmpty() ? '#software' : route('home.product') }}">Explore software <span aria-hidden="true"><x-webns-icon name="ArrowDown" /></span></a>
+                <a class="wn-btn wn-outline" href="{{ route('demo.request') }}">Book a demo <span aria-hidden="true"><x-webns-icon name="ArrowRight" /></span></a>
             </div>
         </div>
+        <div class="wn-photo">
+            <img src="{{ asset('company/images/section/section-images/webns-erp-team.webp') }}" width="1536" height="1024" fetchpriority="high" alt="Colleagues reviewing business software together">
+            <button type="button" data-overview aria-haspopup="dialog">
+                <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#ffc343"/><path d="M14 11v14l12-7z" fill="#161e2c"/></svg>
+                Watch overview
+            </button>
+        </div>
     </div>
-</div>
+    <dialog aria-label="WEBNS software overview">
+        <form method="dialog"><button aria-label="Close video"><x-webns-icon name="X" size="22" /></button></form>
+        <video controls playsinline muted preload="none" src="{{ asset('company/video/home-page/webns_technology_ltd_featured_video.mp4') }}"></video>
+    </dialog>
+</section>

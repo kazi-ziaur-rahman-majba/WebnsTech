@@ -11,7 +11,7 @@
 ============================================= -->
 <script src="{{ asset('/') }}company/js/plugins.min.js"></script>
 <script src="{{ asset('/') }}company/js/functions.bundle.js"></script>
-@unless(request()->routeIs('cashboi.*'))
+@unless(request()->routeIs('cashboi.*', 'home', 'about'))
     <script src="{{ asset('/') }}company/js/custom-js.js"></script>
 @endunless
 
@@ -26,9 +26,11 @@
 <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
 
 {{--carousel slider for products--}}
+@unless(request()->routeIs('home', 'about'))
 <script src="{{ asset('/') }}company/customize/product-carousel/lib/owlcarousel/owl.carousel.min.js"></script>
 <script src="{{ asset('/') }}company/customize/product-carousel/lib/counterup/counterup.min.js"></script>
 <script src="{{ asset('/') }}company/customize/product-carousel/js/main.js"></script>
+@endunless
 
 {{--Share--}}
 {{--<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>--}}

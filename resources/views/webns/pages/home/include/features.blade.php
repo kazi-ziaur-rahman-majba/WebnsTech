@@ -1,70 +1,53 @@
-<div id="home-feature" class="container" style="overflow: hidden;">
-    <div class="row justify-content-center mx-auto">
-
-        <div class="col-md-6 text-center">
-            <h3 class="h1 feature-heading fw-bold black-text mb-3">What you get in <span style="color: var(--yellow);">WEBNS?</span></h3>
-            <p class="text-larger feature-p text-color"> Best-selling, most trusted, and 100% secured ERP software for your company and business, Serving since 2005 with pride.</p>
-        </div>
-
-        <div class="w-100 mt-4"></div>
-
-        <div class="col-md-3 mt-3">
-            <div class="feature-box fbox-center fbox-plain px-1">
-                <div class="fbox-icon mb-3">
-                    <a href="#">
-                        <img class="mx-auto" src="{{asset('/')}}company/images/section/icons-img/features.png" alt="" style="height: 45px; width: auto; object-fit: cover;">
-                    </a>
-                </div>
-                <div class="fbox-content">
-                    <h3 class="py-2 black-text">Workable Features</h3>
-                    <p class="my-0 text-color">Outstanding dynamic features to manage every section and smart view to monitor easily.</p>
-                </div>
+@if($features->isNotEmpty())
+@php
+    $heading = $homeSections->get('features_header');
+    $defaults = collect(\App\Models\Admin\Home\HomeSection::defaultRows())->keyBy('section_key');
+    // Refine only the original seed copy. Edits from the CMS take precedence.
+    $benefitCopy = [
+        'feature_1' => ['One dashboard', 'Track sales, orders and inventory across departments in one place.', 'PanelsTopLeft'],
+        'feature_2' => ['Data protection', 'Encryption helps protect your business records and databases.', 'ShieldCheck'],
+        'feature_3' => ['Everyday performance', 'Keep routine tasks moving, from posting invoices to checking stock.', 'Gauge'],
+        'feature_4' => ['24/7 support', 'Reach our support team day or night when you need help.', 'Headset'],
+    ];
+@endphp
+<section class="wn-block wn-why">
+    <div class="wn-wrap wn-why-layout">
+        @if($heading)
+            <div class="wn-why-intro">
+                <span class="wn-kicker">Why WEBNS</span>
+                <h2>
+                    @if($heading->title === $defaults['features_header']['title'])
+                        What you get <br>with <em>WEBNS</em>
+                    @else
+                        {{ $heading->title }}
+                    @endif
+                </h2>
+                <p>{{ $heading->description === $defaults['features_header']['description']
+                    ? 'We’ve helped businesses in Bangladesh manage their day-to-day operations since 2005.'
+                    : $heading->description }}</p>
+                <a href="{{ route('about') }}" class="wn-link">About WEBNS <x-webns-icon name="ArrowRight" /></a>
             </div>
+        @endif
+        <div class="wn-benefits">
+            @foreach($features as $feature)
+                @php
+                    $original = $defaults->get($feature->section_key);
+                    $copy = $benefitCopy[$feature->section_key] ?? null;
+                    $useDefaultCopy = $copy && $original && $feature->title === $original['title'] && $feature->description === $original['description'];
+                @endphp
+                <article>
+                    <div class="wn-tile">
+                        @if($feature->image && $feature->image !== ($original['image'] ?? null))
+                            <img loading="lazy" src="{{ asset($feature->image) }}" width="28" height="28" alt="">
+                        @else
+                            <x-webns-icon :name="$copy[2] ?? 'Check'" size="25" />
+                        @endif
+                    </div>
+                    <h3>{{ $useDefaultCopy ? $copy[0] : $feature->title }}</h3>
+                    <p>{{ $useDefaultCopy ? $copy[1] : $feature->description }}</p>
+                </article>
+            @endforeach
         </div>
-
-        <div class="col-md-3 mt-3">
-            <div class="feature-box fbox-center fbox-plain px-1">
-                <div class="fbox-icon mb-3">
-                    <a href="#">
-                        <img class="mx-auto" src="{{asset('/')}}company/images/section/icons-img/secure.png" alt="" style="height: 45px; width: auto; object-fit: cover;">
-                    </a>
-                </div>
-                <div class="fbox-content">
-                    <h3 class="py-2 black-text">100% Secured</h3>
-                    <p class="my-0 text-color">Strong encryption guarantees total security for both software and databases.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mt-3">
-            <div class="feature-box fbox-center fbox-plain px-1">
-                <div class="fbox-icon mb-3">
-                    <a href="#">
-                        <img class="mx-auto" src="{{asset('/')}}company/images/section/icons-img/optimised.png" alt="" style="height: 45px; width: auto; object-fit: cover;">
-                    </a>
-                </div>
-                <div class="fbox-content">
-                    <h3 class="py-2 black-text">Well Optimized</h3>
-                    <p class="my-0 text-color"> The system is well-optimized and ensures maximum efficiency and performance.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mt-3">
-            <div class="feature-box fbox-center fbox-plain px-1">
-                <div class="fbox-icon mb-3">
-                    <a href="#">
-                        <img class="mx-auto" src="{{asset('/')}}company/images/section/icons-img/support.png" alt="" style="height: 45px; width: auto; object-fit: cover;">
-                    </a>
-                </div>
-                <div class="fbox-content">
-                    <h3 class="py-2 black-text">24/7 Support</h3>
-                    <p class="my-0 text-color">The dedicated support team offers round-the-clock assistance for all requirements.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="w-100"></div>
-
     </div>
-</div>
+</section>
+@endif

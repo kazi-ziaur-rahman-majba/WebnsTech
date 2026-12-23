@@ -222,6 +222,7 @@
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         // Function to show the popup
+        if (!document.getElementById("popup")) return;
         function showPopup() {
             var popup = document.getElementById("popup");
             popup.style.display = "block";
@@ -244,8 +245,8 @@
         }
 
         // Close the popup when the close button is clicked
-        var closeBtn = document.querySelector(".close");
-        closeBtn.addEventListener("click", function() {
+        var closeBtn = document.querySelector("#popup .close");
+        closeBtn?.addEventListener("click", function() {
             var popup = document.getElementById("popup");
             popup.classList.add("hide");
             setTimeout(function() {

@@ -168,7 +168,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/human-resources-management-system-steps-hrms" target="_blank">
+                                        <a href="{{ route('home.software.single', 'human-resources-management-system-steps-hrms', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/hrms.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -203,7 +203,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/accounting-and-financial-system-steps-afs" target="_blank">
+                                        <a href="{{ route('home.software.single', 'accounting-and-financial-system-steps-afs', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/afs.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -238,7 +238,7 @@
                             <div class="row" style="">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/supply-chain-and-material-management-system-steps-scm" target="_blank">
+                                        <a href="{{ route('home.software.single', 'supply-chain-and-material-management-system-steps-scm', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/scm.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -273,7 +273,7 @@
                             <div class="row" style="">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/inventory-management-system-steps-ims" target="_blank">
+                                        <a href="{{ route('home.software.single', 'inventory-management-system-steps-ims', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/ims.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -308,7 +308,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/production-process-management-system-steps-ppms" target="_blank">
+                                        <a href="{{ route('home.software.single', 'production-process-management-system-steps-ppms', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/ppms.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -343,7 +343,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/sales-and-distribution-management-system-steps-sdm" target="_blank">
+                                        <a href="{{ route('home.software.single', 'sales-and-distribution-management-system-steps-sdm', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/sdm.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -378,7 +378,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/depot-integration-system-steps-dis" target="_blank">
+                                        <a href="{{ route('home.software.single', 'depot-integration-system-steps-dis', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/dis.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -413,7 +413,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/customer-relationship-management-system-steps-crm" target="_blank">
+                                        <a href="{{ route('home.software.single', 'customer-relationship-management-system-steps-crm', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/crm.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -448,7 +448,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/fixed-asset-management-system-steps-fams" target="_blank">
+                                        <a href="{{ route('home.software.single', 'fixed-asset-management-system-steps-fams', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/fams.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -483,7 +483,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/fund-management-system-steps-fms" target="_blank">
+                                        <a href="{{ route('home.software.single', 'fund-management-system-steps-fms', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/fms.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -518,7 +518,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/vehicle-management-system-steps-vms" target="_blank">
+                                        <a href="{{ route('home.software.single', 'vehicle-management-system-steps-vms', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/vms.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>
@@ -553,7 +553,7 @@
                             <div class="row" style="">
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                                     <section class="section-container next-slider-left-side">
-                                        <a href="https://www.webnstech.net/software/detail/point-of-sale-steps-pos" target="_blank">
+                                        <a href="{{ route('home.software.single', 'point-of-sale-steps-pos', false) }}" target="_blank">
                                             <img class="img-fluid shadow product-img" src="{{ asset('/') }}company/images/section/product/products_logo/pos.png" alt="" style="height: 260px; width: 260px;">
                                         </a>
                                     </section>

@@ -27,7 +27,19 @@
 <!--<link rel="stylesheet" href="{{ asset('/') }}company/boostrap_5.3/dist/css/bootstrap.min.css">-->
 
 <!-- Font Imports -->
+@if(request()->routeIs('home', 'about'))
+<link rel="preload" href="{{ asset('company/fonts/inter/files/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<style>
+    @font-face {
+        font-family: Inter;
+        src: url("{{ asset('company/fonts/inter/files/inter-latin-wght-normal.woff2') }}") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+    }
+</style>
+@else
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+@endif
 
 <!-- Core Style -->
 <link rel="stylesheet" href="{{ asset('/') }}company/main-folder-files/style.css">
@@ -47,3 +59,7 @@
 
 <!-- product carousel -->
 <link href="{{ asset('/') }}company/customize/product-carousel/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+@if(request()->routeIs('home', 'about'))
+    @include('webns.include.site-styles')
+@endif
