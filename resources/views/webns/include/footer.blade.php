@@ -173,7 +173,7 @@
 
     </div>
 
-    @if(request()->routeIs('home', 'about', 'contact', 'home.software.single', 'home.product', 'home.product.landing'))
+    @if(request()->routeIs('home', 'about', 'contact', 'career', 'home.software.single', 'home.product', 'home.product.landing'))
         <a class="wn-back" href="#wrapper">Back to top <x-webns-icon name="ChevronUp" /></a>
     @endif
     <!-- Copyrights -->

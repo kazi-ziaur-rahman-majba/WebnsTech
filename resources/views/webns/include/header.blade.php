@@ -20,7 +20,7 @@
             @if(!empty($cms->header_phone))
                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cms->header_phone) }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
-                        <x-webns-icon name="Phone" size="14" />
+                        <x-webns-icon name="Phone" size="10" />
                     </span>
                     <span>{{ $cms->header_phone }}</span>
                 </a>
@@ -28,7 +28,7 @@
             @if(!empty($cms->header_email))
                 <a href="mailto:{{ $cms->header_email }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
-                        <x-webns-icon name="Mail" size="14" />
+                        <x-webns-icon name="Mail" size="10" />
                     </span>
                     <span>{{ $cms->header_email }}</span>
                 </a>
@@ -38,7 +38,7 @@
             @foreach($socialLinks as $network => [$label, $icon])
                 @if($url = $cms->{$network.'_url'})
                     <a href="{{ $url }}" target="_blank" rel="noopener" class="top-social-circle social-{{ $network }}" aria-label="{{ $label }}" title="{{ $label }}">
-                        <x-webns-icon :name="$icon" size="14" />
+                        <x-webns-icon :name="$icon" size="11" />
                     </a>
                 @endif
             @endforeach
@@ -256,7 +256,7 @@
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}" @if(request()->routeIs('career')) aria-current="page" @endif>
                 Career
             </a>
         </li>

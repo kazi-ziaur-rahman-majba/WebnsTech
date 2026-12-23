@@ -11,7 +11,7 @@
 ============================================= -->
 <script src="{{ asset('/') }}company/js/plugins.min.js"></script>
 <script src="{{ asset('/') }}company/js/functions.bundle.js"></script>
-@unless(request()->routeIs('cashboi.*', 'home', 'about', 'contact', 'home.software.single', 'home.product', 'home.product.landing'))
+@unless(request()->routeIs('cashboi.*', 'home', 'about', 'contact', 'career', 'career.detail', 'home.software.single', 'home.product', 'home.product.landing'))
     <script src="{{ asset('/') }}company/js/custom-js.js"></script>
 @endunless
 
@@ -28,7 +28,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
 
 {{--carousel slider for products--}}
-@unless(request()->routeIs('home', 'about', 'contact', 'home.software.single', 'home.product', 'home.product.landing'))
+@unless(request()->routeIs('home', 'about', 'contact', 'career', 'career.detail', 'home.software.single', 'home.product', 'home.product.landing'))
 <script src="{{ asset('/') }}company/customize/product-carousel/lib/owlcarousel/owl.carousel.min.js"></script>
 <script src="{{ asset('/') }}company/customize/product-carousel/lib/counterup/counterup.min.js"></script>
 <script src="{{ asset('/') }}company/customize/product-carousel/js/main.js"></script>
