@@ -1,18 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Info, Rocket,
+  ArrowRight, BookOpenCheck, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck,
 } from 'lucide-react';
 import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_HOME } from '../../cashboi/data/fallbackContent';
 import Seo, { JsonLd, PLAY_STORE_URL } from '../../cashboi/components/Seo';
 import { toBn, useContent } from '../../cashboi/content/useContent';
+import FeatureGrid from '../../cashboi/components/site/FeatureGrid';
 import { Icon } from '../../cashboi/content/icons';
 import AccountsOverview from '../../cashboi/components/site/AccountsOverview';
 import { BusinessAudience, BusinessReports } from '../../cashboi/components/site/BusinessReports';
 import { SectionHead, SmartLink, CtaBand, PlayStoreIcon } from '../../cashboi/components/site/ui';
+import '../../cashboi/home.css';
 
 const HERO_SLIDE_MS = 5500;
-const ICON_TINT = ['', 'ws-icon--green', 'ws-icon--gold'];
+const ICON_TINT = ['navy', 'green', 'gold'];
 const PROBLEM_ICONS = { '💸': 'Wallet', '🧮': 'Calculator', '📦': 'Package', '📈': 'BarChart3' };
 
 /** Only <br>, <em> and <strong> from the admin-entered slide title are rendered as HTML. */
@@ -26,7 +28,9 @@ function safeTitle(raw) {
 export default function Home({ sections = {} }) {
   const [data, setData] = useState(() => cachedOr('/cms/api/public/home', FALLBACK_HOME));
   const [slide, setSlide] = useState(0);
-  const pausedRef = useRef(false);
+  const [hovering, setHovering] = useState(false);
+  const [failedVideo, setFailedVideo] = useState(null);
+  const [reducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const c = useContent('home');
   const { t } = c;
   const g = c.global.general;
@@ -46,17 +50,20 @@ export default function Home({ sections = {} }) {
 
   const heroDyn = sec('hero');
   const hero = { ...(data?.hero || {}), ...heroDyn };
-  const slides = (heroDyn.slides?.length ? heroDyn.slides : (data?.heroSlides?.length ? data.heroSlides : FALLBACK_HOME.heroSlides)) || [];
-  const count = slides.length || 1;
+  const slides = heroDyn.slides?.length ? heroDyn.slides : (data?.heroSlides?.length ? data.heroSlides : FALLBACK_HOME.heroSlides);
+  const count = slides.length;
+  const videoUrl = hero.heroVideo !== failedVideo ? hero.heroVideo : null;
 
+  const paused = reducedMotion || hovering;
   useEffect(() => {
-    if (count < 2) return undefined;
-    const id = setInterval(() => { if (!pausedRef.current) setSlide((s) => (s + 1) % count); }, HERO_SLIDE_MS);
-    return () => clearInterval(id);
-  }, [count]);
+    if (count < 2 || paused) return;
+    const id = setTimeout(() => setSlide((slide + 1) % count), HERO_SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [count, paused, slide]);
 
   const safeSlide = slide < count ? slide : 0;
-  const active = slides[safeSlide] || { title: hero.title, subtitle: hero.subtitle };
+  const activeSlide = slides[safeSlide];
+  const subtitle = activeSlide?.subtitle?.trim();
   const stats = heroDyn.stats?.length ? heroDyn.stats : (data?.stats?.length ? data.stats : FALLBACK_HOME.stats);
   const heroNotes = heroDyn.notes?.length ? heroDyn.notes : (c.hero.note || []);
 
@@ -125,83 +132,77 @@ export default function Home({ sections = {} }) {
   ];
 
   return (
-    <div className="ws-home">
+    <main className="ws-content ws-home">
       <Seo rawTitle={t(seoSec.title)} description={t(seoSec.description)} keywords={seoSec.keywords || []} path="/" />
       <JsonLd id="home-faq" data={faqLd.mainEntity.length ? faqLd : null} />
 
       {/* ---------------- Hero ---------------- */}
       {isSecActive('hero') && (
-        <section className="ws-hero">
+        <section className="ws-hero" aria-label="ক্যাশবই পরিচিতি">
           <div className="ws-container ws-hero-inner">
-            <div onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
-              {hero.badgeText && <span className="ws-eyebrow ws-eyebrow--light">{hero.badgeText}</span>}
-              <div key={safeSlide} className="ws-hero-slide">
-                <h1 dangerouslySetInnerHTML={{ __html: safeTitle(active.title) }} />
-                <p className="ws-hero-sub">{active.subtitle}</p>
+            <div className="ws-hero-copy"
+              onMouseEnter={() => setHovering(true)}
+              onMouseLeave={() => setHovering(false)}>
+              {hero.badgeText && <span className="ws-hero-label"><BookOpenCheck size={17} />{hero.badgeText}</span>}
+              <div className="ws-hero-slides" aria-live={paused ? 'polite' : 'off'}>
+                <div key={safeSlide} className="ws-hero-slide">
+                  <h1 className="ws-hero-title" dangerouslySetInnerHTML={{ __html: safeTitle(activeSlide?.title) }} />
+                  {subtitle && <p className="ws-hero-sub">{subtitle}</p>}
+                </div>
               </div>
-              <div className="ws-hero-actions">
+              <div className="cb-actions">
                 <SmartLink to={startUrl} className="ws-btn ws-btn--primary">
-                  {startsInPlayStore && <PlayStoreIcon size={18} />}
+                  {startsInPlayStore ? <PlayStoreIcon size={21} /> : null}
                   {startText}
-                  <ArrowRight size={18} aria-hidden="true" />
+                  {!startsInPlayStore && <ArrowRight size={18} />}
                 </SmartLink>
-                <SmartLink to={secondUrl} className="ws-btn ws-btn--ghost-light">
-                  {secondText}
-                  <Info size={16} aria-hidden="true" />
+                <SmartLink to={secondUrl} className="ws-btn ws-btn--outline">
+                  {secondText} <ArrowRight size={17} />
                 </SmartLink>
               </div>
               <ul className="ws-hero-note">
-                {heroNotes.map((n) => <li key={n}><Check size={16} /> {t(n)}</li>)}
+                {heroNotes.map((n) => <li key={n}><CircleCheck size={16} />{t(n)}</li>)}
               </ul>
-              {stats?.length > 0 && (
-                <div className="ws-proof">
-                  {stats.slice(0, 4).map((s2, i) => (
-                    <span key={s2.id ?? s2.label} style={{ display: 'contents' }}>
-                      {i > 0 && <i />}
-                      <div><b>{s2.value}</b><small>{s2.label}</small></div>
-                    </span>
-                  ))}
-                </div>
-              )}
               {count > 1 && (
-                <div className="ws-hero-dots" role="tablist" aria-label="স্লাইড">
-                  <button type="button" className="ws-arrow" aria-label="আগের স্লাইড" onClick={() => setSlide((s) => (s - 1 + count) % count)}><ChevronLeft size={16} /></button>
+                <div className="ws-hero-dots" role="group" aria-label="স্লাইড">
+                  <button type="button" aria-label="আগের স্লাইড" onClick={() => setSlide((safeSlide + count - 1) % count)}><ChevronLeft size={17} /></button>
                   {slides.map((_, i) => (
-                    <button key={i} type="button" role="tab" aria-selected={i === safeSlide} aria-label={`স্লাইড ${i + 1}`} className={i === safeSlide ? 'on' : ''} onClick={() => setSlide(i)} />
+                    <button key={i} type="button" className="cb-dot" aria-current={i === safeSlide} aria-label={`স্লাইড ${toBn(i + 1)}`} onClick={() => setSlide(i)} />
                   ))}
-                  <button type="button" className="ws-arrow" aria-label="পরের স্লাইড" onClick={() => setSlide((s) => (s + 1) % count)}><ChevronRight size={16} /></button>
+                  <button type="button" aria-label="পরের স্লাইড" onClick={() => setSlide((safeSlide + 1) % count)}><ChevronRight size={17} /></button>
                 </div>
               )}
             </div>
-
-            {hero.heroVideo ? (
-              <video
-                key={hero.heroVideo}
-                className="ws-hero-image"
-                src={hero.heroVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                style={{ width: '100%', maxWidth: '508px', borderRadius: '12px', objectFit: 'cover' }}
-              />
-            ) : (
-              <img
-                className="ws-hero-image"
-                src={hero.heroImage || '/assets/c2.gif'}
-                alt={hero.heroImageAlt || 'ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন'}
-                width={508}
-                height={337}
-              />
-            )}
+            <div className="ws-hero-media">
+              {videoUrl ? (
+                <video autoPlay={!reducedMotion} className="ws-hero-image" src={videoUrl}
+                  onError={() => setFailedVideo(videoUrl)}
+                  muted loop playsInline aria-label={hero.heroImageAlt || 'ক্যাশবই অ্যাপের পরিচিতি'} />
+              ) : (
+                <img className="ws-hero-image" src={hero.heroImage || '/assets/c2.gif'}
+                  alt={hero.heroImageAlt || 'ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন'} width={508} height={337} />
+              )}
+            </div>
           </div>
+          {stats?.length > 0 && (
+            <div className="ws-proof-band">
+              <dl className="ws-container ws-proof">
+                {stats.slice(0, 4).map((stat) => (
+                  <div key={stat.id ?? stat.label}>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </section>
       )}
 
       {/* ---------------- About (what is CashBoi) ---------------- */}
       {isSecActive('about') && (
-        <section className="ws-section ws-bg-slate">
-          <div className="ws-container ws-about ws-reveal">
+        <section className="ws-section">
+          <div className="ws-container cb-split ws-about">
             <div>
               <SectionHead align="left" tag={aboutSec.tag} title={aboutSec.title} />
               <p>{t(aboutSec.text)}</p>
@@ -210,7 +211,7 @@ export default function Home({ sections = {} }) {
             <ul className="ws-about-panel" role="list">
               {aboutPanelItems.map((x) => (
                 <li key={x.title}>
-                  <span className="ws-about-icon"><Icon name={x.icon} image={x.iconImage} size={19} aria-hidden="true" /></span>
+                  <span className="ws-about-icon"><Icon name={x.icon} image={x.iconImage} size={23} aria-hidden="true" /></span>
                   <b>{x.title}</b>
                   <small>{x.text}</small>
                 </li>
@@ -222,7 +223,7 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Problem ---------------- */}
       {isSecActive('problem') && (
-        <section className="ws-problem-section" lang="bn" aria-labelledby="cashboi-problem-heading">
+        <section className="ws-section ws-bg-slate" lang="bn" aria-labelledby="cashboi-problem-heading">
           <div className="ws-container ws-problem">
             <header className="ws-problem-heading">
               <h2 id="cashboi-problem-heading">
@@ -243,7 +244,7 @@ export default function Home({ sections = {} }) {
               {(problemSec.items || []).map((item) => (
                 <li key={item.title}>
                   <span className="ws-problem-icon" aria-hidden="true">
-                    <Icon name={PROBLEM_ICONS[item.icon] || 'HelpCircle'} size={20} strokeWidth={1.7} />
+                    <Icon name={PROBLEM_ICONS[item.icon] || item.icon || 'HelpCircle'} image={item.iconImage} size={20} strokeWidth={1.7} />
                   </span>
                   <span>{item.title}</span>
                 </li>
@@ -255,50 +256,33 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Features (admin: features / home) ---------------- */}
       {isSecActive('features') && features.length > 0 && (
-        <section className="ws-section ws-bg-sky" id="features">
+        <section className="ws-section" id="features">
           <div className="ws-container">
             <SectionHead tag={featuresSec.tag} title={featuresSec.title} lead={t(featuresSec.lead)} />
-            <div className="ws-grid ws-grid--3">
-              {features.map((f, idx) => (
-                <article className="ws-card ws-reveal" key={f.id ?? idx}>
-                  <span className={`ws-icon ws-icon--${f.iconColor || 'navy'}`}>
-                    {f.iconImage ? <img src={f.iconImage} alt="" style={{ width: 22, height: 22, objectFit: 'contain' }} /> : f.icon}
-                  </span>
-                  <h3>{String(f.title || '').trim()}</h3>
-                  <p>{f.description}</p>
-                </article>
-              ))}
-            </div>
+            <FeatureGrid features={features} />
           </div>
         </section>
       )}
 
       {/* ---------------- Offline ---------------- */}
       {isSecActive('offline') && (
-        <section className="ws-section ws-bg-white">
-          <div className="ws-container ws-reveal tw-grid tw-grid-cols-2 tw-items-center tw-gap-6 tw-text-left tw-[overflow-wrap:anywhere] max-[640px]:tw-grid-cols-[minmax(0,3fr)_minmax(0,2fr)] max-[640px]:tw-items-start max-[640px]:tw-gap-3">
-            <div className="[&>.ws-head]:tw-mb-4">
+        <section className="ws-section ws-bg-sky">
+          <div className="ws-container cb-split">
+            <div>
               <SectionHead align="left" tag={offlineSec.tag} title={offlineSec.title} lead={t(offlineSec.lead)} />
-              <ul className="tw-m-0 tw-grid tw-auto-rows-fr tw-list-none tw-gap-2 tw-p-0">
+              <ul className="cb-list">
                 {(offlineSec.points || []).map((p) => (
-                  <li key={p.text} className="tw-flex tw-items-center tw-gap-2 tw-text-base">
-                    <span className="tw-grid tw-h-6 tw-w-5 tw-flex-none tw-place-items-center tw-text-[color:var(--ws-blue)]">
+                  <li key={p.text}>
+                    <span className="cb-icon">
                       <Icon name={p.icon} image={p.iconImage} size={18} />
                     </span>
                     <span>{p.text}</span>
                   </li>
                 ))}
               </ul>
-              {(offlineSec.visualTitle || offlineSec.visualText) && (
-                <p className="ws-highlight !tw-m-0 !tw-mt-4 !tw-px-3.5 !tw-py-2.5">
-                  {offlineSec.visualTitle && <strong>{offlineSec.visualTitle}</strong>}
-                  {offlineSec.visualTitle && offlineSec.visualText && ' — '}
-                  {offlineSec.visualText}
-                </p>
-              )}
             </div>
             <img
-              className="ws-offline-image"
+              className="cb-photo"
               src={offlineSec.image || '/assets/c3.png'}
               alt={offlineSec.imageAlt || 'দোকানের কাউন্টারে ল্যাপটপে ক্যাশবইয়ের ড্যাশবোর্ড'}
               width={1774}
@@ -309,25 +293,27 @@ export default function Home({ sections = {} }) {
         </section>
       )}
 
-      {isSecActive('control') && (
-        <AccountsOverview personal={personal} control={{ ...controlSec, lead: t(controlSec.lead), highlight: t(controlSec.highlight) }} />
-      )}
+      <AccountsOverview
+        personal={personal}
+        control={isSecActive('control') ? { ...controlSec, lead: t(controlSec.lead), highlight: t(controlSec.highlight) } : null}
+        showSteps={isSecActive('ways')}
+      />
 
       {/* ---------------- Ways to start ---------------- */}
       {isSecActive('ways') && (
-        <section id="cashboi-start-steps" className="ws-section ws-bg-slate tw-scroll-mt-24">
+        <section id="cashboi-start-steps" className="ws-section">
           <div className="ws-container">
-            <SectionHead tag={<><Rocket size={14} /> {waysSec.tag}</>} title={waysSec.title} lead={t(waysSec.lead)} />
-            <div className="ws-grid ws-grid--2">
-              <div className="ws-way ws-reveal">
+            <SectionHead tag={waysSec.tag} title={waysSec.title} lead={t(waysSec.lead)} />
+            <div className="cb-grid cb-pair">
+              <div className="ws-way">
                 <h3>{waysSec.selfTitle}</h3>
-                <ol className="ws-steps">{(waysSec.selfSteps || []).map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ol>
-                <SmartLink to={startUrl} className="ws-btn ws-btn--primary hover:!tw-text-white hover:!tw-transform-none">{g.startText} <ArrowRight size={17} /></SmartLink>
+                <ol className="ws-steps">{(waysSec.selfSteps || []).map((s, i) => <li key={s}><b>{toBn(i + 1)}</b><span>{s}</span></li>)}</ol>
+                <SmartLink to={waysSec.selfBtnUrl || startUrl} className="ws-btn ws-btn--primary">{waysSec.selfBtnText || g.startText} <ArrowRight size={17} /></SmartLink>
               </div>
-              <div className="ws-way ws-way--accent ws-reveal">
+              <div className="ws-way ws-way--accent">
                 <h3>{waysSec.teamTitle}</h3>
-                <ol className="ws-steps">{(waysSec.teamSteps || []).map((s, i) => <li key={s}><b>{i + 1}</b><span>{s}</span></li>)}</ol>
-                <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
+                <ol className="ws-steps">{(waysSec.teamSteps || []).map((s, i) => <li key={s}><b>{toBn(i + 1)}</b><span>{s}</span></li>)}</ol>
+                <SmartLink to={waysSec.teamBtnUrl || g.bookingUrl} className="ws-btn ws-btn--ghost-light">{waysSec.teamBtnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
               </div>
             </div>
           </div>
@@ -344,11 +330,9 @@ export default function Home({ sections = {} }) {
               <p>{t(setupSec.text)}</p>
               {setupSec.highlight && <p className="ws-band-strong">{t(setupSec.highlight)}</p>}
             </div>
-            <div>
-              <div className="ws-band-list">
-                {(setupSec.items || []).map((x) => <span key={x}><Check size={16} /> {x}</span>)}
-                <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--light">{g.bookingText} <ArrowRight size={17} /></SmartLink>
-              </div>
+            <div className="ws-band-list">
+              {(setupSec.items || []).map((x) => <span key={x}><Check size={18} /> {x}</span>)}
+              <SmartLink to={setupSec.btnUrl || g.bookingUrl} className="ws-btn ws-btn--light">{setupSec.btnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
             </div>
           </div>
         </section>
@@ -366,13 +350,13 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Why ---------------- */}
       {isSecActive('why') && (
-        <section className="ws-section ws-bg-white">
+        <section className="ws-section">
           <div className="ws-container">
             <SectionHead tag={whySec.tag} title={whySec.title} />
-            <div className="ws-grid ws-grid--3">
+            <div className="cb-grid">
               {(whySec.items || []).map((r, i) => (
-                <article className="ws-card ws-reveal" key={r.title}>
-                  <span className={`ws-icon ${ICON_TINT[i % 3]}`}><Icon name={r.icon} image={r.iconImage} size={22} /></span>
+                <article className="cb-card" key={r.title}>
+                  <span className={`cb-icon cb-icon--${ICON_TINT[i % 3]}`}><Icon name={r.icon} image={r.iconImage} size={22} /></span>
                   <h3>{r.title}</h3>
                   <p>{r.text}</p>
                 </article>
@@ -384,19 +368,12 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Trust ---------------- */}
       {isSecActive('trust') && (
-        <section className="ws-section ws-dark ws-bg-slate">
+        <section className="ws-section ws-bg-sky">
           <div className="ws-container">
-            <SectionHead light tag={trustSec.tag} title={trustSec.title} />
-            <div className="ws-trust ws-reveal tw-grid !tw-grid-cols-1 sm:!tw-grid-cols-2 lg:!tw-grid-cols-4 tw-gap-4">
-              {(trustSec.items || []).map((x, idx) => (
-                <div
-                  key={x.text}
-                  style={{
-                    border: `1.5px solid ${idx % 2 === 0 ? '#009eff' : '#00306C'}`,
-                    boxShadow: `0 5px 0 ${idx % 2 === 0 ? '#009eff' : '#00306C'}`,
-                    borderRadius: '14px',
-                  }}
-                >
+            <SectionHead tag={trustSec.tag} title={trustSec.title} />
+            <div className="ws-trust">
+              {(trustSec.items || []).map((x) => (
+                <div key={x.text}>
                   <Icon name={x.icon} image={x.iconImage} size={20} />
                   <span>{x.text}</span>
                 </div>
@@ -408,12 +385,12 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- Testimonials ---------------- */}
       {isSecActive('testimonials') && testimonials?.length > 0 && (
-        <section className="ws-section ws-bg-white">
+        <section className="ws-section">
           <div className="ws-container">
             <SectionHead tag={testimonialsSec.tag} title={testimonialsSec.title} />
-            <div className="ws-grid ws-grid--3">
+            <div className="cb-grid">
               {testimonials.map((q, idx) => (
-                <figure className="ws-card ws-quote ws-reveal" key={q.id ?? q.name ?? idx} style={{ margin: 0 }}>
+                <figure className="cb-card ws-quote" key={q.id ?? q.name ?? idx}>
                   <div className="ws-stars" aria-label={`${q.rating} তারা`}>{'★'.repeat(q.rating || 5)}{'☆'.repeat(Math.max(0, 5 - (q.rating || 5)))}</div>
                   <blockquote>“{q.text}”</blockquote>
                   <figcaption className="ws-author">
@@ -432,13 +409,13 @@ export default function Home({ sections = {} }) {
         <section className="ws-section ws-bg-sky">
           <div className="ws-container">
             <SectionHead tag={pricingSec.tag} title={pricingSec.title} lead={t(pricingSec.lead)} />
-            <div className="ws-grid ws-grid--3">
+            <div className="cb-grid cb-plans">
               {plans.map((p) => {
                 const toNum = (s) => Number(String(s || '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^\d.]/g, '')) || 0;
                 const saved = !p.note && p.was && p.price ? toNum(p.was) - toNum(p.price) : 0;
                 const noteText = p.note || (saved > 0 ? `${toBn(saved)} টাকা সাশ্রয়` : '');
                 return (
-                <div className={`ws-plan ws-reveal${p.badge ? ' ws-plan--featured' : ''}`} key={p.name}>
+                <div className={`ws-plan${p.badge ? ' ws-plan--featured' : ''}`} key={p.name}>
                   <div className="ws-plan-name">{p.name}{p.badge && <em>{p.badge}</em>}</div>
                   <strong className={p.period ? '' : 'ws-plan-talk'}>{p.was && <del className="ws-was">{p.was}</del>}{p.price}{p.period && <small> {p.period}</small>}</strong>
                   <p>{noteText}</p>
@@ -453,11 +430,11 @@ export default function Home({ sections = {} }) {
 
       {/* ---------------- FAQ ---------------- */}
       {isSecActive('faq') && (
-        <section className="ws-section ws-bg-white">
-          <div className="ws-container">
-            <div className="tw-flex tw-flex-col tw-items-start tw-gap-1.5 max-[1000px]:tw-pb-4 [&>.ws-head]:tw-m-0 [&>.ws-head>h2]:tw-mb-0">
+        <section className="ws-section">
+          <div className="ws-container cb-questions">
+            <div>
               <SectionHead align="left" tag={faqSec.tag} title={faqSec.title} />
-              <SmartLink to="/personal#faq" className="ws-btn ws-btn--outline ws-btn--sm">আরও প্রশ্ন দেখুন <ArrowRight size={15} /></SmartLink>
+              <SmartLink to={faqSec.moreBtnUrl || '/personal#faq'} className="ws-btn ws-btn--outline ws-btn--sm">{faqSec.moreBtnText || 'আরও প্রশ্ন দেখুন'} <ArrowRight size={15} /></SmartLink>
             </div>
             <div className="ws-faq">
               {(faqSec.items || []).filter((f) => f.q).map((f, i) => (
@@ -476,10 +453,12 @@ export default function Home({ sections = {} }) {
           eyebrow={t(ctaSec.eyebrow)}
           title={t(ctaSec.title)}
           text={t(ctaSec.text)}
-          playUrl={playUrl}
-          secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+          playUrl={ctaSec.playUrl || startUrl}
+          playSmallText={ctaSec.playSmallText}
+          playLabel={ctaSec.playLabel}
+          secondary={<SmartLink to={ctaSec.secondaryBtnUrl || g.bookingUrl} className="ws-btn ws-btn--ghost-light">{ctaSec.secondaryBtnText || g.bookingText}</SmartLink>}
         />
       )}
-    </div>
+    </main>
   );
 }

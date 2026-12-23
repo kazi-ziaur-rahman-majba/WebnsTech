@@ -7,6 +7,7 @@ import { FALLBACK_CONTACT } from '../../cashboi/data/fallbackContent';
 import Seo from '../../cashboi/components/Seo';
 import { useContent } from '../../cashboi/content/useContent';
 import { PageHero } from '../../cashboi/components/site/ui';
+import '../../cashboi/blog.css';
 
 const CONTACT_INFO_PATTERN = /^(?:[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+|01[3-9]\d{8}|\+?8801[3-9]\d{8})$/;
 const EMPTY_BOOKING = { businessName: '', businessType: '', area: '', branches: '', preferredTime: '' };
@@ -78,9 +79,9 @@ export default function Contact() {
   ].filter(Boolean);
 
   return (
-    <>
+    <main className="ws-content cb-contact">
       <Seo title={t(c.seo.title)} description={t(c.seo.description)} keywords={c.seo.keywords || []} path="/contact" />
-      <PageHero variant="green" tag="যোগাযোগ" title={hero?.title || 'আমাদের সাথে যোগাযোগ করুন'} subtitle={hero?.subtitle} />
+      <PageHero icon={Mail} tag="যোগাযোগ" title={hero?.title || 'আমাদের সাথে যোগাযোগ করুন'} subtitle={hero?.subtitle} />
 
       <section className="ws-section">
         <div className="ws-container ws-contact">
@@ -132,7 +133,7 @@ export default function Contact() {
           </div>
 
           <aside className="ws-info-card">
-            <span className="ws-eyebrow ws-eyebrow--light">{c.form.infoTag}</span>
+            <span className="ws-eyebrow">{c.form.infoTag}</span>
             <h2>{c.form.infoTitle}</h2>
             <ul className="ws-info">
               {s?.phone && <li><span><Phone size={18} /></span><div><small>মোবাইল</small><a href={`tel:${s.phone.replace(/[^+0-9]/g, '')}`}>{s.phone}</a></div></li>}
@@ -148,6 +149,6 @@ export default function Contact() {
           </aside>
         </div>
       </section>
-    </>
+    </main>
   );
 }

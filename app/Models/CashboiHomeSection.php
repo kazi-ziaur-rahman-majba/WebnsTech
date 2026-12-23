@@ -44,6 +44,7 @@ class CashboiHomeSection extends Model
                     'secondaryBtnText' => 'ফ্রি ডেমো বুক করুন',
                     'secondaryBtnUrl' => '/contact',
                     'heroImage' => '/assets/c2.gif',
+                    'heroVideo' => '',
                     'heroImageAlt' => 'ক্যাশবইয়ে ব্যবসার হিসাব রাখার অ্যানিমেশন',
                     'notes' => [
                         'ইন্টারনেট ছাড়াও চলে',
@@ -88,10 +89,10 @@ class CashboiHomeSection extends Model
                     'image' => '/assets/c1.png',
                     'imageAlt' => 'দোকানের কাউন্টারে খাতায় হিসাব লিখছেন এক ব্যবসায়ী, পাশে জমে থাকা রসিদ মেলানোর দৃশ্য।',
                     'items' => [
-                        ['icon' => '💸', 'title' => 'দিনশেষে ক্যাশ মিলছে না'],
-                        ['icon' => '🧮', 'title' => 'বাকির হিসাব হারিয়ে যাচ্ছে'],
-                        ['icon' => '📦', 'title' => 'কোন পণ্য কতটা আছে জানা নেই'],
-                        ['icon' => '📈', 'title' => 'আসলে লাভ হচ্ছে নাকি ক্ষতি বোঝা দায়'],
+                        ['icon' => 'Wallet', 'title' => 'দিনশেষে ক্যাশ মিলছে না'],
+                        ['icon' => 'Calculator', 'title' => 'বাকির হিসাব হারিয়ে যাচ্ছে'],
+                        ['icon' => 'Package', 'title' => 'কোন পণ্য কতটা আছে জানা নেই'],
+                        ['icon' => 'BarChart3', 'title' => 'আসলে লাভ হচ্ছে নাকি ক্ষতি বোঝা দায়'],
                     ],
                 ],
             ],
@@ -103,9 +104,9 @@ class CashboiHomeSection extends Model
                     'title' => 'ব্যবসা পরিচালনার সব সমাধান একসাথে',
                     'lead' => 'প্রতিদিনের কাজ দ্রুত ও নির্ভুল করতে প্রয়োজনীয় সব ফিচার।',
                     'items' => [
-                        ['icon' => '🧾', 'iconColor' => 'navy', 'title' => 'দ্রুত POS বিলিং', 'description' => 'বারকোড স্ক্যান করে কয়েক সেকেন্ডেই রসিদ প্রিন্ট বা শেয়ার করুন।'],
-                        ['icon' => '📒', 'iconColor' => 'green', 'title' => 'ডিজিটাল বাকির খাতা', 'description' => 'কাস্টমার ও সাপ্লায়ারের বাকি হিসাব রাখুন এবং অটো SMS রিমাইন্ডার পাঠান।'],
-                        ['icon' => '📦', 'iconColor' => 'gold', 'title' => 'স্মার্ট স্টক ম্যানেজমেন্ট', 'description' => 'পণ্য শেষ হওয়ার আগেই লো-স্টক অ্যালার্ট পান।'],
+                        ['icon' => 'Receipt', 'iconColor' => 'navy', 'title' => 'দ্রুত POS বিলিং', 'description' => 'বারকোড স্ক্যান করে কয়েক সেকেন্ডেই রসিদ প্রিন্ট বা শেয়ার করুন।'],
+                        ['icon' => 'FileText', 'iconColor' => 'green', 'title' => 'ডিজিটাল বাকির খাতা', 'description' => 'কাস্টমার ও সাপ্লায়ারের বাকি হিসাব রাখুন এবং অটো SMS রিমাইন্ডার পাঠান।'],
+                        ['icon' => 'Package', 'iconColor' => 'gold', 'title' => 'স্মার্ট স্টক ম্যানেজমেন্ট', 'description' => 'পণ্য শেষ হওয়ার আগেই লো-স্টক অ্যালার্ট পান।'],
                     ],
                 ],
             ],
@@ -123,8 +124,6 @@ class CashboiHomeSection extends Model
                         ['icon' => 'RefreshCw', 'text' => 'নেট পেলেই অটোমেটিক ক্লাউড সিঙ্ক'],
                         ['icon' => 'ShieldCheck', 'text' => 'ডাটা হারানোর কোনো ভয় নেই'],
                     ],
-                    'visualTitle' => 'অটো সিঙ্ক',
-                    'visualText' => 'ইন্টারনেট সংযোগ ফিরলেই সব তথ্য নিরাপদে ব্যাকআপ হয়ে যায়।',
                 ],
             ],
             'personal' => [
@@ -137,23 +136,29 @@ class CashboiHomeSection extends Model
                     'bullets' => "দৈনিক আয়-ব্যয়ের সহজ এন্ট্রি\nসঞ্চয় লক্ষ্যমাত্রা নির্ধারণ\nক্যাটাগরি অনুযায়ী খরচের চার্ট\nমাসিক বাজেট ট্র্যাকিং",
                     'ctaText' => 'পার্সোনাল ফিচার দেখুন',
                     'ctaUrl' => '/personal',
+                    'demoBtnText' => 'কীভাবে কাজ করে দেখুন',
                     'demoVideoUrl' => '',
                     'image' => '/assets/c4.png',
+                    'imageAlt' => 'ল্যাপটপে ক্যাশবইয়ের হিসাবের ড্যাশবোর্ড',
                 ],
             ],
             'control' => [
                 'title' => 'Accounts / Control Section',
-                'sort_order' => 6,
+                'sort_order' => 7,
                 'content' => [
                     'tag' => 'পূর্ণ নিয়ন্ত্রণ',
                     'title' => 'ব্যক্তিগত ও ব্যবসার হিসাব আলাদা রাখুন',
                     'lead' => 'একই অ্যাপে পার্সোনাল ও বিজনেস অ্যাকাউন্ট আলাদা করে পরিচালনা করুন।',
+                    'mobileTitle' => 'মোবাইল অ্যাপ',
+                    'mobileText' => ' — দোকানে দাঁড়িয়ে দ্রুত এন্ট্রি, বাকি দেখা ও রসিদ পাঠানো।',
+                    'webTitle' => 'ওয়েব ভার্সন',
+                    'webText' => ' — কম্পিউটারের বড় স্ক্রিনে বিস্তারিত রিপোর্ট ও স্টক ম্যানেজমেন্ট।',
                     'highlight' => 'মালিকের অনুপস্থিতিতেও ব্যবসার প্রতিটি লেনদেন থাকবে আপনার হাতের মুঠোয়।',
                 ],
             ],
             'ways' => [
                 'title' => 'Ways to Start Section',
-                'sort_order' => 7,
+                'sort_order' => 8,
                 'content' => [
                     'tag' => 'শুরু করার উপায়',
                     'title' => 'নিজেই শুরু করুন অথবা আমাদের টিমের সাহায্য নিন',
@@ -164,17 +169,21 @@ class CashboiHomeSection extends Model
                         'মোবাইল নম্বর দিয়ে ফ্রি অ্যাকাউন্ট খুলুন',
                         'পণ্য যোগ করে বিক্রি শুরু করুন',
                     ],
+                    'selfBtnText' => 'ফ্রি শুরু করুন',
+                    'selfBtnUrl' => 'https://play.google.com/store/apps/details?id=com.webnstech.cashboi',
                     'teamTitle' => 'আমাদের টিমের সাথে শুরু করুন',
                     'teamSteps' => [
                         'ফ্রি ডেমো ও কনসালটেশনের জন্য বুকিং দিন',
                         'আমাদের টিম আপনার দোকান সেটআপ করে দেবে',
                         'স্টাফ ট্রেনিং ও সার্বক্ষণিক সাপোর্ট পান',
                     ],
+                    'teamBtnText' => 'ফ্রি ডেমো বুক করুন',
+                    'teamBtnUrl' => '/contact',
                 ],
             ],
             'setup' => [
                 'title' => 'Setup Band Section',
-                'sort_order' => 8,
+                'sort_order' => 9,
                 'content' => [
                     'tag' => 'সহজ সেটআপ',
                     'title' => 'পুরনো খাতার হিসাব নিয়ে চিন্তিত?',
@@ -185,11 +194,13 @@ class CashboiHomeSection extends Model
                         'প্রিন্টার ও বারকোড সেটআপ',
                         'স্টাফ অ্যাকাউন্ট তৈরি',
                     ],
+                    'btnText' => 'ফ্রি ডেমো বুক করুন',
+                    'btnUrl' => '/contact',
                 ],
             ],
             'audience' => [
                 'title' => 'Audience Section',
-                'sort_order' => 9,
+                'sort_order' => 10,
                 'content' => [
                     'tag' => 'কাদের জন্য ক্যাশবই?',
                     'title' => 'সব ধরনের ছোট ও মাঝারি ব্যবসার জন্য উপযোগী',
@@ -206,7 +217,7 @@ class CashboiHomeSection extends Model
             ],
             'know' => [
                 'title' => 'Know Your Business Section',
-                'sort_order' => 10,
+                'sort_order' => 11,
                 'content' => [
                     'tag' => 'ব্যবসাকে জানুন',
                     'title' => 'সঠিক তথ্যে নিন সঠিক সিদ্ধান্ত',
@@ -223,7 +234,7 @@ class CashboiHomeSection extends Model
             ],
             'why' => [
                 'title' => 'Why CashBoi Section',
-                'sort_order' => 11,
+                'sort_order' => 12,
                 'content' => [
                     'tag' => 'কেন ক্যাশবই?',
                     'title' => 'হাজারো ব্যবসায়ীর প্রথম পছন্দ ক্যাশবই',
@@ -236,7 +247,7 @@ class CashboiHomeSection extends Model
             ],
             'trust' => [
                 'title' => 'Trust Section',
-                'sort_order' => 12,
+                'sort_order' => 13,
                 'content' => [
                     'tag' => 'নিরাপত্তা ও বিশ্বাস',
                     'title' => 'আপনার ডাটা ১০০% নিরাপদ ও আপনারই নিয়ন্ত্রণে',
@@ -250,7 +261,7 @@ class CashboiHomeSection extends Model
             ],
             'testimonials' => [
                 'title' => 'Testimonials Section',
-                'sort_order' => 13,
+                'sort_order' => 14,
                 'content' => [
                     'tag' => 'গ্রাহকদের মতামত',
                     'title' => 'ব্যবসায়ীরা ক্যাশবই সম্পর্কে কী বলছেন',
@@ -284,7 +295,7 @@ class CashboiHomeSection extends Model
             ],
             'pricing' => [
                 'title' => 'Pricing Section',
-                'sort_order' => 14,
+                'sort_order' => 15,
                 'content' => [
                     'tag' => 'প্যাকেজ ও মূল্য',
                     'title' => 'আপনার ব্যবসার জন্য সেরা প্যাকেজটি বেছে নিন',
@@ -293,10 +304,12 @@ class CashboiHomeSection extends Model
             ],
             'faq' => [
                 'title' => 'FAQ Section',
-                'sort_order' => 15,
+                'sort_order' => 16,
                 'content' => [
                     'tag' => 'সাধারণ জিজ্ঞাসা',
                     'title' => 'আপনার মনে থাকা কিছু প্রশ্নের উত্তর',
+                    'moreBtnText' => 'আরও প্রশ্ন দেখুন',
+                    'moreBtnUrl' => '/personal#faq',
                     'items' => [
                         ['q' => 'ক্যাশবই কি ফ্রিতে ব্যবহার করা যায়?', 'a' => 'হ্যাঁ, বেসিক ফিচারগুলো সম্পূর্ণ ফ্রিতে ব্যবহার করতে পারবেন।'],
                         ['q' => 'ইন্টারনেট ছাড়া কি অ্যাপ চলবে?', 'a' => 'হ্যাঁ, অফলাইনেও বিক্রি ও হিসাব রাখা যাবে এবং নেট পেলে অটো সিঙ্ক হবে।'],
@@ -306,16 +319,21 @@ class CashboiHomeSection extends Model
             ],
             'cta' => [
                 'title' => 'CTA Band Section',
-                'sort_order' => 16,
+                'sort_order' => 17,
                 'content' => [
                     'eyebrow' => 'আজই শুরু করুন',
                     'title' => 'আপনার ব্যবসাকে দিন আধুনিকতার ছোঁয়া',
                     'text' => 'এখনই ক্যাশবই ডাউনলোড করুন অথবা আমাদের টিমের সাথে ফ্রি ডেমো বুক করুন।',
+                    'playUrl' => 'https://play.google.com/store/apps/details?id=com.webnstech.cashboi',
+                    'playSmallText' => 'ডাউনলোড করুন',
+                    'playLabel' => 'Google Play',
+                    'secondaryBtnText' => 'ফ্রি ডেমো বুক করুন',
+                    'secondaryBtnUrl' => '/contact',
                 ],
             ],
             'seo' => [
                 'title' => 'SEO Settings',
-                'sort_order' => 17,
+                'sort_order' => 18,
                 'content' => [
                     'title' => 'CashBoi — ব্যবসার হিসাব, স্টক ও বাকির খাতা এক অ্যাপে',
                     'description' => 'ক্যাশবই দিয়ে সহজেই দোকানের বিক্রি, বাকি, স্টক এবং আয়-ব্যয়ের হিসাব রাখুন। অফলাইনেও চলে।',

@@ -6,6 +6,9 @@ import { PLAY_STORE_URL } from '../Seo';
 export function SmartLink({ to, className, children, ...rest }) {
   const cashboiPath = useCashboiPath();
   const href = cashboiPath(to || '/');
+  if (href.startsWith('#')) {
+    return <a href={href} className={className} {...rest}>{children}</a>;
+  }
   if (/^(https?:|mailto:|tel:)/i.test(href)) {
     return <a href={href} className={className} target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer" {...rest}>{children}</a>;
   }
@@ -35,31 +38,49 @@ export function PlayStoreIcon({ size = 22 }) {
 }
 
 /** Google Play badge-style button. */
-export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', className = '' }) {
+export function PlayButton({ url, label = 'Google Play থেকে ডাউনলোড', smallText = 'ডাউনলোড করুন', mainText = 'Google Play', className = '' }) {
   return (
     <a href={url || PLAY_STORE_URL} className={`ws-play ${className}`} target="_blank" rel="noopener noreferrer" aria-label={label}>
       <PlayStoreIcon />
-      <span><small>ডাউনলোড করুন</small><b>Google Play</b></span>
+      <span><small>{smallText}</small><b>{mainText}</b></span>
     </a>
   );
 }
 
 /** Top banner for inner pages. */
-export function PageHero({ tag, title, subtitle, children, variant = 'navy' }) {
+export function PageHero({ tag, icon: BadgeIcon, title, subtitle, image, imageAlt, children }) {
+  const comma = image && typeof title === 'string' ? title.indexOf(', ') : -1;
   return (
-    <header className={`ws-page-hero ws-page-hero--${variant}`}>
+    <header className={image ? 'cb-intro cb-intro--split' : 'cb-intro'}>
       <div className="ws-container">
-        {tag && <span className="ws-eyebrow ws-eyebrow--light">{tag}</span>}
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
-        {children && <div className="ws-page-hero-actions">{children}</div>}
+        <div>
+          {tag && (
+            <span className="ws-hero-label">
+              {BadgeIcon && <BadgeIcon size={17} aria-hidden="true" />}{tag}
+            </span>
+          )}
+          <h1>
+            {comma > 0 ? <>{title.slice(0, comma + 1)} <span>{title.slice(comma + 2)}</span></> : title}
+          </h1>
+          {subtitle && <p>{subtitle}</p>}
+          {children && <div className="cb-actions">{children}</div>}
+        </div>
+        {image && <img className="cb-intro-image" src={image} alt={imageAlt || ''} />}
       </div>
     </header>
   );
 }
 
+export function DownloadButton({ url }) {
+  return (
+    <SmartLink to={url} className="ws-btn ws-btn--primary">
+      <PlayStoreIcon size={21} /> Google Play থেকে ডাউনলোড করুন
+    </SmartLink>
+  );
+}
+
 /** Closing call-to-action band. */
-export function CtaBand({ eyebrow, title, text, playUrl, primary, secondary }) {
+export function CtaBand({ eyebrow, title, text, playUrl, playSmallText, playLabel, primary, secondary }) {
   return (
     <section className="ws-cta">
       <div className="ws-container ws-cta-inner">
@@ -69,7 +90,7 @@ export function CtaBand({ eyebrow, title, text, playUrl, primary, secondary }) {
           {text && <p>{text}</p>}
         </div>
         <div className="ws-cta-actions">
-          <PlayButton url={playUrl} />
+          <PlayButton url={playUrl} smallText={playSmallText} mainText={playLabel} />
           {primary}
           {secondary}
         </div>

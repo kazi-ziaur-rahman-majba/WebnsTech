@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import '../cashboi/cashboi.css';
 import '../cashboi/site.css';
+import '../cashboi/theme.css';
 import Header from '../cashboi/components/Header';
 import Footer from '../cashboi/components/Footer';
 import ChatWidget from '../cashboi/components/ChatWidget';

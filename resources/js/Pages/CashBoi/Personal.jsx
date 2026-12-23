@@ -1,12 +1,11 @@
+import FeatureGrid from '../../cashboi/components/site/FeatureGrid';
 import { useEffect, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Wallet } from 'lucide-react';
 import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_PERSONAL } from '../../cashboi/data/fallbackContent';
 import Seo, { JsonLd, PLAY_STORE_URL } from '../../cashboi/components/Seo';
 import { toBn, useContent } from '../../cashboi/content/useContent';
-import { CtaBand, PageHero, PlayButton, SectionHead } from '../../cashboi/components/site/ui';
-
-const STEP_COLORS = ['#0E2A4D', '#0E9F6E', '#E9A23B'];
+import { CtaBand, DownloadButton, PageHero, SectionHead } from '../../cashboi/components/site/ui';
 
 export default function Personal() {
   const [data, setData] = useState(() => cachedOr('/cms/api/public/personal', FALLBACK_PERSONAL));
@@ -25,62 +24,58 @@ export default function Personal() {
   } : null;
 
   return (
-    <>
+    <main className="ws-content">
       <Seo title={t(c.seo.title)} description={t(c.seo.description)} keywords={c.seo.keywords || []} path="/personal" />
       <JsonLd id="personal-faq" data={faqLd} />
-      <PageHero variant="green" tag="CashBoi Personal" title={hero?.title || 'ব্যক্তিগত হিসাব'} subtitle={hero?.subtitle}>
-        <PlayButton url={hero?.primaryBtnUrl && /play\.google/.test(hero.primaryBtnUrl) ? hero.primaryBtnUrl : PLAY_STORE_URL} />
+      <PageHero tag="ক্যাশবই পার্সোনাল" icon={Wallet}
+        image={hero?.heroImage || '/assets/c4.png'} imageAlt={hero?.heroImageAlt || 'ক্যাশবইয়ে ব্যক্তিগত হিসাবের ড্যাশবোর্ড'}
+        title={hero?.title || 'ব্যক্তিগত হিসাব'} subtitle={hero?.subtitle}>
+        <DownloadButton url={hero?.primaryBtnUrl && /play\.google/.test(hero.primaryBtnUrl) ? hero.primaryBtnUrl : PLAY_STORE_URL} />
       </PageHero>
 
       {features?.length > 0 && (
         <section className="ws-section">
           <div className="ws-container">
             <SectionHead tag={c.features.tag} title={c.features.title} lead={t(c.features.lead)} />
-            <div className="ws-grid ws-grid--3">
-              {features.map((f) => (
-                <article className="ws-card ws-reveal" key={f.id}>
-                  <span className={`ws-icon ws-icon--${f.iconColor || 'navy'}`}>{f.icon}</span>
-                  <h3>{String(f.title || '').trim()}</h3>
-                  <p>{f.description}</p>
-                </article>
-              ))}
-            </div>
+            <FeatureGrid features={features} />
           </div>
         </section>
       )}
 
-      <section className="ws-section ws-section--alt">
-        <div className="ws-container ws-split" style={{ alignItems: 'start' }}>
-          {steps?.length > 0 && (
-            <div className="ws-reveal">
-              <SectionHead align="left" tag={c.steps.tag} title={t(c.steps.title, { n: toBn(steps.length) })} />
-              <ol className="ws-timeline">
-                {steps.map((s, i) => (
-                  <li key={s.id}>
-                    <span style={{ background: STEP_COLORS[i % STEP_COLORS.length] }}>{s.stepNumber || toBn(i + 1)}</span>
-                    <div><h3>{s.title}</h3><p>{s.description}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-          {faqs?.length > 0 && (
-            <div id="faq" className="ws-reveal">
-              <SectionHead align="left" tag={c.faq.tag} title={c.faq.title} />
-              <div className="ws-faq" style={{ margin: 0 }}>
-                {faqs.map((f, i) => (
-                  <details key={f.id ?? f.question} open={i === 0}>
-                    <summary>{String(f.question || '').trim()} <ChevronDown size={18} /></summary>
-                    <div>{f.answer}</div>
-                  </details>
-                ))}
+      {(steps?.length > 0 || faqs?.length > 0) && (
+        <section className="ws-section ws-bg-slate">
+          <div className="ws-container cb-personal-guide">
+            {steps?.length > 0 && (
+              <div>
+                <SectionHead align="left" tag={c.steps.tag} title={t(c.steps.title, { n: toBn(steps.length) })} />
+                <ol className="ws-timeline">
+                  {steps.map((s, i) => (
+                    <li key={s.id}>
+                      <span>{s.stepNumber || toBn(i + 1)}</span>
+                      <div><h3>{s.title}</h3><p>{s.description}</p></div>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            </div>
-          )}
-        </div>
-      </section>
+            )}
+            {faqs?.length > 0 && (
+              <div id="faq">
+                <SectionHead align="left" tag={c.faq.tag} title={c.faq.title} />
+                <div className="ws-faq">
+                  {faqs.map((f, i) => (
+                    <details key={f.id ?? f.question} open={i === 0}>
+                      <summary>{String(f.question || '').trim()} <ChevronDown size={18} /></summary>
+                      <div>{f.answer}</div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <CtaBand title={t(c.cta.title)} text={t(c.cta.text)} playUrl={PLAY_STORE_URL} />
-    </>
+    </main>
   );
 }
