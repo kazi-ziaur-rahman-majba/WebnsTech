@@ -28,6 +28,11 @@
 .ws-site .ws-nav-inner { height: 64px; }
 .ws-site .ws-logo img { height: 38px; border-radius: 0; }
 .ws-site .ws-topbar-inner { min-height: 30px; font-size: 13px; }
+.ws-topbar-link[href^="tel:"] > span:last-child {
+  font-family: 'Nirmala UI', 'Noto Sans Bengali', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
 .ws-site .ws-nav nav { margin-inline: auto; gap: clamp(4px, 1vw, 16px); }
 .ws-site .ws-nav nav a { font-size: 17px; color: var(--ws-ink); }
 .ws-site .ws-nav nav a:is(:hover,.active) { color: var(--ws-blue); }
@@ -146,6 +151,7 @@
 @media (max-width: 760px) {
   .cb-grid { grid-template-columns: minmax(0, 1fr); }
   .ws-site .ws-topbar-inner { font-size: 12px; }
+  .ws-topbar-link[href^="tel:"] > span:last-child { font-size: 14px; }
   .ws-site .ws-logo img { height: 33px; }
   .ws-site .ws-footer-bottom { padding-bottom: 82px; }
 }
