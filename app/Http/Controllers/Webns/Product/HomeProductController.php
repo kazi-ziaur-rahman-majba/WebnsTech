@@ -21,8 +21,18 @@ class HomeProductController extends Controller
             abort(404);
         }
 
+        // Older editor content links to the retired /software/detail/ paths.
+        $description = preg_replace_callback(
+            '~(\bhref\s*=\s*["\x27])https?://(?:www\.)?webnstech\.net/(?:software/detail/([a-z0-9-]+)/?)?(?=["\x27?#])~i',
+            static fn ($link) => $link[1].(isset($link[2])
+                ? route('home.software.single', $link[2], false)
+                : route('home', [], false)),
+            $software->description ?? ''
+        );
+
         return view('webns.pages.all_product.detail', [
             'software' => $software,
+            'description' => $description,
         ]);
     }
 

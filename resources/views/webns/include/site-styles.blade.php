@@ -11,7 +11,7 @@
     #wrapper #nav .get-demo-btn { box-shadow: 0 2px 4px #a977131f, inset 0 1px 0 #ffffff50; border-radius: 8px; background: #ffc343 !important; color: #161e2c !important; border: none !important; padding: 9px 16px !important; }
     #wrapper #nav .nav-links > li > .get-demo-btn:hover { color: white !important; background: #161e2c !important; }
     #wrapper #nav .searchbutton { display: grid; place-items: center; background: #f4f6f9; border: none; border-radius: 8px; color: #161e2c; }
-    #wrapper #nav .nav-links > li > a[aria-current="page"] { box-shadow: inset 0 -2px #ffc343; }
+    #wrapper #nav .nav-links > li > [aria-current="page"] { box-shadow: inset 0 -2px #ffc343; }
     #wrapper #nav { background: #fff !important; box-shadow: 0 1px 0 #161e2c12; backdrop-filter: none !important; }
     @media (min-width: 1200px) {
         #wrapper #nav { padding-inline: max(5%, (100% - 1180px)/2) !important; }

@@ -184,7 +184,7 @@
         </li>
 
         <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu">
+            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu" @if(request()->routeIs('home.software.single')) aria-current="page" @endif>
                 Software
                 <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
             </button>
