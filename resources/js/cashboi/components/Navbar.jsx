@@ -5,12 +5,17 @@ import { Download, LogIn, Menu, X } from 'lucide-react';
 import { useContent } from '../content/useContent';
 import { PLAY_STORE_URL } from './Seo';
 
+function menuPath(url) {
+  return url.split(/[?#]/)[0].replace(/\/pricing$/, '/packages');
+}
+
 export default function Navbar({ siteSettings, scrolled: scrolledProp }) {
   const cashboiPath = useCashboiPath();
   const [open, setOpen] = useState(false);
   const [internalScrolled, setInternalScrolled] = useState(false);
   const { navbar } = useContent('global');
   const { url: currentUrl, props } = usePage();
+  const activePath = menuPath(currentUrl);
   const layout = props?.cashboiLayout || {};
   const clientLoginUrl = layout.clientLoginUrl ?? siteSettings?.clientLoginUrl;
   const playUrl = layout.googlePlayUrl || siteSettings?.googlePlayUrl || PLAY_STORE_URL;
@@ -47,8 +52,9 @@ export default function Navbar({ siteSettings, scrolled: scrolledProp }) {
                 return <a key={l.url + l.label} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>;
               }
               const targetUrl = cashboiPath(l.url);
-              const isActive = currentUrl.split(/[?#]/)[0] === targetUrl || currentUrl.startsWith(targetUrl + '/');
-              return <Link key={l.url + l.label} href={targetUrl} className={isActive ? 'active' : ''}>{l.label}</Link>;
+              const targetPath = menuPath(targetUrl);
+              const isActive = activePath === targetPath || activePath.startsWith(targetPath + '/');
+              return <Link key={l.url + l.label} href={targetUrl} className={isActive ? 'active' : ''} aria-current={isActive ? 'page' : undefined}>{l.label}</Link>;
             })}
           </nav>
           <div className="ws-nav-actions">

@@ -6,13 +6,13 @@ import { publicApi, withFallback, cachedOr } from '../../cashboi/api';
 import { FALLBACK_HOME } from '../../cashboi/data/fallbackContent';
 import Seo, { JsonLd, PLAY_STORE_URL } from '../../cashboi/components/Seo';
 import { toBn, useContent } from '../../cashboi/content/useContent';
-import { Icon, ICONS } from '../../cashboi/content/icons';
+import FeatureGrid from '../../cashboi/components/site/FeatureGrid';
+import { Icon } from '../../cashboi/content/icons';
 import AccountsOverview from '../../cashboi/components/site/AccountsOverview';
 import { BusinessAudience, BusinessReports } from '../../cashboi/components/site/BusinessReports';
 import { SectionHead, SmartLink, CtaBand, PlayStoreIcon } from '../../cashboi/components/site/ui';
 import '../../cashboi/home.css';
 
-const FEATURE_ICONS = { '🧾': 'Receipt', '📒': 'FileText', '📦': 'Package', '🔔': 'BellRing', '💳': 'CreditCard', '👥': 'Users', '📊': 'BarChart3' };
 const HERO_SLIDE_MS = 5500;
 const ICON_TINT = ['navy', 'green', 'gold'];
 const PROBLEM_ICONS = { '💸': 'Wallet', '🧮': 'Calculator', '📦': 'Package', '📈': 'BarChart3' };
@@ -132,7 +132,7 @@ export default function Home({ sections = {} }) {
   ];
 
   return (
-    <main className="ws-home">
+    <main className="ws-content ws-home">
       <Seo rawTitle={t(seoSec.title)} description={t(seoSec.description)} keywords={seoSec.keywords || []} path="/" />
       <JsonLd id="home-faq" data={faqLd.mainEntity.length ? faqLd : null} />
 
@@ -259,19 +259,7 @@ export default function Home({ sections = {} }) {
         <section className="ws-section" id="features">
           <div className="ws-container">
             <SectionHead tag={featuresSec.tag} title={featuresSec.title} lead={t(featuresSec.lead)} />
-            <div className="cb-grid">
-              {features.map((f, idx) => (
-                <article className="cb-card" key={f.id ?? idx}>
-                  <span className={`cb-icon cb-icon--${f.iconColor || 'navy'}`}>
-                    {f.iconImage || FEATURE_ICONS[f.icon] || ICONS[f.icon]
-                      ? <Icon name={FEATURE_ICONS[f.icon] || f.icon} image={f.iconImage} size={25} />
-                      : f.icon}
-                  </span>
-                  <h3>{String(f.title || '').trim()}</h3>
-                  <p>{f.description}</p>
-                </article>
-              ))}
-            </div>
+            <FeatureGrid features={features} />
           </div>
         </section>
       )}

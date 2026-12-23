@@ -48,16 +48,34 @@ export function PlayButton({ url, label = 'Google Play থেকে ডাউন
 }
 
 /** Top banner for inner pages. */
-export function PageHero({ tag, title, subtitle, children, variant = 'navy' }) {
+export function PageHero({ tag, icon: BadgeIcon, title, subtitle, image, imageAlt, children }) {
+  const comma = image && typeof title === 'string' ? title.indexOf(', ') : -1;
   return (
-    <header className={`ws-page-hero ws-page-hero--${variant}`}>
+    <header className={image ? 'cb-intro cb-intro--split' : 'cb-intro'}>
       <div className="ws-container">
-        {tag && <span className="ws-eyebrow ws-eyebrow--light">{tag}</span>}
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
-        {children && <div className="ws-page-hero-actions">{children}</div>}
+        <div>
+          {tag && (
+            <span className="ws-hero-label">
+              {BadgeIcon && <BadgeIcon size={17} aria-hidden="true" />}{tag}
+            </span>
+          )}
+          <h1>
+            {comma > 0 ? <>{title.slice(0, comma + 1)} <span>{title.slice(comma + 2)}</span></> : title}
+          </h1>
+          {subtitle && <p>{subtitle}</p>}
+          {children && <div className="cb-actions">{children}</div>}
+        </div>
+        {image && <img className="cb-intro-image" src={image} alt={imageAlt || ''} />}
       </div>
     </header>
+  );
+}
+
+export function DownloadButton({ url }) {
+  return (
+    <SmartLink to={url} className="ws-btn ws-btn--primary">
+      <PlayStoreIcon size={21} /> Google Play থেকে ডাউনলোড করুন
+    </SmartLink>
   );
 }
 

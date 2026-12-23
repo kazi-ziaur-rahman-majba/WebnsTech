@@ -3,66 +3,14 @@ import { router } from '@inertiajs/react';
 import { API_BASE_URL } from '../../cashboi/api';
 import { FALLBACK_PRICING } from '../../cashboi/data/fallbackContent';
 import Seo from '../../cashboi/components/Seo';
-import { PageHero } from '../../cashboi/components/site/ui';
+import { Building2, Check, Headphones, Languages, Layers, ShieldCheck, Sparkles, Store, Wallet, X } from 'lucide-react';
+import '../../cashboi/pricing.css';
+import { PageHero, SectionHead } from '../../cashboi/components/site/ui';
 
 const API_BASE = `${API_BASE_URL}/cms/api/public/pricing`;
 
-const IconBase = ({ className, size = 20, children }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width={size}
-    height={size}
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    {children}
-  </svg>
-);
-
-const Check = (props) => (
-  <IconBase {...props}>
-    <polyline points="20 6 9 17 4 12" />
-  </IconBase>
-);
-
-const X = (props) => (
-  <IconBase {...props}>
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </IconBase>
-);
-
-const Wallet = (props) => (
-  <IconBase {...props}>
-    <path d="M21 7H3v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7z" />
-    <path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z" />
-    <path d="M18 12h.01" />
-  </IconBase>
-);
-
-const Landmark = (props) => (
-  <IconBase {...props}>
-    <path d="M12 2l8 7h-3v11h-4V12H11v8H7V9H4l8-7z" />
-  </IconBase>
-);
-
-const Sparkles = (props) => (
-  <IconBase {...props}>
-    <path d="M12 3l1.09 3.29L16 7l-2.5 1.5L12 12l-1.5-3.5L8 7l2.91-.71L12 3z" />
-    <path d="M5 19l1 1 1-1 1-1-1-1-1-1-1 1-1 1 1 1z" />
-    <path d="M18 16l2 2 2-2 2-2-2-2-2-2-2 2-2 2 2 2z" />
-  </IconBase>
-);
-
 const ICONS = {
-  FREE: Wallet,
-  PREMIUM: Sparkles,
-  BASIC: Landmark,
-  CUSTOM: Sparkles,
+  FREE: Wallet, BASIC: Store, PREMIUM: Sparkles, BUSINESS: Store, ENTERPRISE: Building2, CUSTOM: Building2,
 };
 
 const VALUE_BN = {
@@ -98,10 +46,6 @@ const T = {
   startFree: { en: 'Start free', bn: 'ফ্রি শুরু করুন' },
   subscribe: { en: 'Subscribe', bn: 'সাবস্ক্রাইব করুন' },
   popular: { en: 'MOST POPULAR', bn: 'সবচেয়ে জনপ্রিয়' },
-  footer: {
-    en: '',
-    bn: '',
-  },
   loadError: { en: "Couldn't load pricing. Retry", bn: 'মূল্য লোড করা যায়নি। আবার চেষ্টা করুন' },
 };
 
@@ -241,29 +185,14 @@ export default function PricingPage() {
   ));
 
   return (
-    <div className="pricing-page" lang="bn">
+    <main className="ws-content pricing-page">
       <Seo
         title="প্যাকেজ ও মূল্য — হিসাব, ইনভেন্টরি ও POS সফটওয়্যারের দাম"
         description="ক্যাশবই-এর ব্যক্তিগত ও ব্যবসায়িক প্যাকেজের মূল্য তালিকা দেখুন। অ্যাকাউন্টিং, ইনভেন্টরি, POS ও মানি ম্যানেজার — ফ্রি ট্রায়াল দিয়ে শুরু করুন।"
         keywords={['ক্যাশবই দাম', 'cashboi price', 'accounting software price Bangladesh', 'POS software price', 'inventory software price']}
         path="/packages"
       />
-      <style>{`
-        .pricing-inner .type-toggle,
-        .pricing-inner .cycle-row {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: center;
-          gap: 12px;
-        }
-        .pricing-inner .type-button,
-        .pricing-inner .cycle-button {
-          border-radius: 999px !important;
-          padding: 10px 24px !important;
-        }
-      `}</style>
-      <PageHero tag={T.eyebrow[lang]} title={T.heading[lang]} subtitle={T.sub[lang]} />
+      <PageHero icon={Layers} tag={T.eyebrow[lang]} title={T.heading[lang]} subtitle={T.sub[lang]} />
       <div className="ws-container pricing-inner">
 
         <div className="type-toggle">
@@ -275,7 +204,8 @@ export default function PricingPage() {
               key={option.key}
               type="button"
               onClick={() => setType(option.key)}
-              className={`type-button ${type === option.key ? 'type-active' : ''}`}
+              aria-pressed={type === option.key}
+              className="type-button"
             >
               {option.label}
             </button>
@@ -290,7 +220,8 @@ export default function PricingPage() {
                   key={cycleOption.code}
                   type="button"
                   onClick={() => setCycleCode(cycleOption.code)}
-                  className={`cycle-button ${cycleCode === cycleOption.code ? 'cycle-active' : ''}`}
+                  aria-pressed={cycleCode === cycleOption.code}
+                  className="cycle-button"
                 >
                   {cycleOption.labelBn}
                   {getCycleDiscount(cycleOption.code) > 0 && (
@@ -300,7 +231,7 @@ export default function PricingPage() {
               ))}
             </div>
 
-            <div className={`card-grid ${type === 'PERSONAL' ? 'grid-two' : 'grid-four'}`}>
+            <div className={`card-grid ${type === 'PERSONAL' ? 'grid-two' : ''}`}>
               {priced.map((p, packageIndex) => {
                 const Icon = ICONS[p.code] ?? Wallet;
                 return (
@@ -309,22 +240,14 @@ export default function PricingPage() {
                     className={`pricing-card ${p.featured ? 'pricing-featured' : ''} ${p.id === selectedPackageId ? 'pricing-selected' : ''}`}
                     onClick={() => setSelectedPackageId(p.id)}
                   >
-                    <div className="card-body">
+                    <div className="package-body">
                       <div className="package-content">
-                        {(p.featured || p.discountPct > 0) && (
-                          <div className="pricing-badges">
-                            {p.featured && <span className="package-ribbon">{T.popular[lang]}</span>}
-                            {p.discountPct > 0 && (
-                              <span className={`package-discount ${p.discountPct >= 50 ? 'red' : 'yellow'}`}>-{p.discountPct}%</span>
-                            )}
-                          </div>
-                        )}
                         <div className="package-heading-row">
-                          <span className={`package-icon-tile package-icon-${p.code.toLowerCase()}`}>
+                          <span className="package-icon-tile">
                             <Icon className="package-icon" size={22} strokeWidth={1.75} />
                           </span>
                           <div>
-                            <h3 className="package-title">{lang === 'bn' && p.nameBn ? p.nameBn : p.name}</h3>
+                            <h2 className="package-title">{lang === 'bn' && p.nameBn ? p.nameBn : p.name}</h2>
                             <p className="package-tagline">
                               {lang === 'bn' && p.taglineBn ? p.taglineBn : p.tagline || (p.code === 'FREE' ? 'শুরু করুন একদম বিনামূল্যে' : p.code === 'CUSTOM' ? 'বড় বা বিশেষ প্রয়োজনের জন্য' : type === 'BUSINESS' ? 'ছোট ব্যবসার জন্য দারুণ' : '')}
                             </p>
@@ -340,14 +263,19 @@ export default function PricingPage() {
                               )}
                               <span className="package-price">{money(p.total, lang)}</span>
                               {p.total !== null && p.total > 0 && (
-                                <>
-                                  <span className="package-unit">{cycle?.months === 1 ? '/মাস' : `/${cycle?.labelBn}`}</span>
-                                  {/* discount shown top-right; no inline badge */}
-                                </>
+                                <span className="package-unit">{cycle?.months === 1 ? '/মাস' : `/${cycle?.labelBn}`}</span>
                               )}
                             </>
                           )}
                         </div>
+                        {(p.featured || p.discountPct > 0) && (
+                          <div className="pricing-badges">
+                            {p.featured && <span className="package-ribbon">{T.popular[lang]}</span>}
+                            {p.discountPct > 0 && (
+                              <span className="package-discount">-{p.discountPct}%</span>
+                            )}
+                          </div>
+                        )}
                         <ul className="package-features">
                           {cardFeatures(packageIndex).map((feature) => (
                             <li key={feature.feature}>
@@ -370,7 +298,7 @@ export default function PricingPage() {
                         )}
                       </div>
                       {p.total === null ? (
-                        <a href="tel:+8801988000800" className={`package-cta custom-cta ${p.featured ? 'cta-featured' : ''}`}>
+                        <a href="tel:+8801988000800" className="package-cta custom-cta">
                           <span aria-hidden="true">☎</span> 8801988000800
                         </a>
                       ) : p.total === 0 ? (
@@ -378,14 +306,14 @@ export default function PricingPage() {
                           href="https://play.google.com/store/apps/details?id=com.webnstech.cashboi&hl=en"
                           target="_blank"
                           rel="noreferrer"
-                          className={`package-cta ${p.featured ? 'cta-featured' : ''}`}
+                          className="package-cta"
                         >
                           {T.startFree[lang]}
                         </a>
                       ) : (
                         <button
                           type="button"
-                          className={`package-cta ${p.featured ? 'cta-featured' : ''}`}
+                          className="package-cta"
                           onClick={() => {
                             const startDate = new Date();
                             const endDate = new Date(startDate);
@@ -416,11 +344,9 @@ export default function PricingPage() {
               })}
             </div>
 
+            <SectionHead title={T.compare[lang]} />
             <div className="comparison-card">
-              <div className="comparison-header">
-                <h2>{T.compare[lang]}</h2>
-              </div>
-              <div className="comparison-scroll">
+              <div className="comparison-scroll" role="region" tabIndex={0} aria-label={T.compare[lang]}>
                 <table className="comparison-table">
                   <thead>
                     <tr>
@@ -507,99 +433,13 @@ export default function PricingPage() {
             </div>
 
             <div className="pricing-trust-strip">
-              <div className="trust-item"><span className="trust-icon">✓</span><div><strong>১০০% নিরাপদ ও নির্ভরযোগ্য</strong><small>বাণিজ্যিক ব্যবহারের জন্য তৈরি</small></div></div>
-              <div className="trust-item"><span className="trust-icon">◌</span><div><strong>২৪/৭ গ্রাহক সহায়তা</strong><small>শুরু ও ব্যবহারে সহায়তা পাবেন</small></div></div>
-              <div className="trust-item"><span className="trust-icon">◎</span><div><strong>বাংলায় তৈরি</strong><small>সহজ ও ব্যবসাবান্ধব অভিজ্ঞতা</small></div></div>
+              <div className="trust-item"><ShieldCheck size={28} /><div><strong>১০০% নিরাপদ ও নির্ভরযোগ্য</strong><small>বাণিজ্যিক ব্যবহারের জন্য তৈরি</small></div></div>
+              <div className="trust-item"><Headphones size={28} /><div><strong>২৪/৭ গ্রাহক সহায়তা</strong><small>শুরু ও ব্যবহারে সহায়তা পাবেন</small></div></div>
+              <div className="trust-item"><Languages size={28} /><div><strong>বাংলায় তৈরি</strong><small>সহজ ও ব্যবসাবান্ধব অভিজ্ঞতা</small></div></div>
             </div>
           </>
         )}
-
-        <p className="pricing-footer">{T.footer[lang]}</p>
       </div>
-
-      <style>{`
-        .pricing-inner { padding-block: 20px 32px; }
-        .type-toggle, .cycle-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-        .type-button, .cycle-button { min-height: 38px; border: 1px solid var(--ws-line); background: #fff; color: var(--ws-navy); border-radius: 6px; padding: 5px 12px; font-size: 14px; font-weight: 600; }
-        .type-button:hover, .cycle-button:hover { border-color: var(--ws-blue); }
-        .type-active, .cycle-active { background: var(--ws-navy); color: #fff; border-color: var(--ws-navy); }
-        .status-panel { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ws-bg); border: 1px solid var(--ws-line); border-radius: var(--ws-radius); padding: 12px; color: var(--ws-text); margin-bottom: 16px; }
-        .status-error { flex-direction: column; text-align: center; }
-        .retry-button { border: none; border-radius: 999px; padding: 10px 20px; background: #eff6ff; color: #0f2937; font-weight: 700; cursor: pointer; }
-        .cycle-badge { margin-left: 4px; padding: 2px 6px; border-radius: 999px; font-size: 10px; background: #fef3c7; color: #92400e; font-weight: 700; }
-        .card-grid { display: grid; gap: 12px; margin-bottom: 16px; }
-        .grid-two, .grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        @media (min-width: 1000px) { .grid-four { grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); } }
-        .pricing-card { background: #fff; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); overflow: hidden; display: flex; flex-direction: column; }
-        .card-body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-        .package-content { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-        .package-heading-row { display: flex; align-items: flex-start; gap: 10px; }
-        .package-icon-tile { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 6px; color: #fff; }
-        .package-icon-free { background: #3b82f6; }
-        .package-icon-basic { background: #16a36b; }
-        .package-icon-premium { background: #6d43d8; }
-        .package-icon-custom { background: #f59e0b; }
-        .package-icon { color: currentColor; margin-bottom: 0; }
-        .package-title { margin: 0; font-size: 17px; font-weight: 700; color: #0f2937; }
-        .package-tagline { margin: 4px 0 0; color: #475569; font-size: .9rem; line-height: 1.35; }
-        .pricing-badges { display: flex; flex-wrap: wrap; gap: 4px; }
-        .pricing-badges span { padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; }
-        .package-ribbon { background: var(--ws-blue-soft); color: var(--ws-navy); }
-        .pricing-selected { border-color: var(--ws-blue); }
-        .pricing-selected .card-top { background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 50%, #7dd3fc 100%); }
-        .pricing-selected .package-cta:not(.custom-cta) { background: #00306C; }
-        .package-price-row { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
-        .package-price { font-size: 23px; font-weight: 700; color: #009eff; }
-        .package-unit { font-size: 0.86rem; color: #64748b; margin-bottom: 0; }
-        .package-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
-        .package-per-month { color: #334155; font-size: 0.92rem; font-weight: 700; }
-        .package-save-month { color: #009eff; font-size: 0.85rem; font-weight: 700; }
-        .package-save-total { margin-top: 2px; color: #009eff; font-size: 0.88rem; font-weight: 700; }
-        .package-features { display: grid; gap: 7px; list-style: none; padding: 0; margin: 5px 0 0; color: #475569; font-size: .78rem; }
-        .package-features li { display: flex; align-items: flex-start; gap: 6px; line-height: 1.3; }
-        .package-features svg { flex: 0 0 auto; color: #16a36b; margin-top: 1px; }
-        .package-footer-cost { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--ws-line); font-size: 0.85rem; }
-        .cost-row { display: flex; justify-content: space-between; align-items: center; }
-        .cost-label { color: #64748b; font-weight: 500; }
-        .cost-value { color: #009eff; font-weight: 700; }
-        .package-original { color: #dc2626; font-size: 1.15rem; margin-right: 10px; text-decoration: line-through; }
-        .discount-badge { margin-left: 8px; padding: 4px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; display: inline-block; }
-        .discount-badge.yellow { background: #f59e0b; color: #0f172a; }
-        .discount-badge.green { background: #16a34a; color: #ffffff; }
-        .package-discount.yellow { background: #fef3c7; color: #92400e; }
-        .package-discount.red { background: #fee2e2; color: #991b1b; }
-        .package-billed { margin: 0; color: #64748b; font-size: .85rem; line-height: 1.3; min-height: 16px; }
-        .package-cta { margin-top: auto; border: 1px solid transparent; border-radius: 6px; padding: 6px 10px; font-size: 14px; font-weight: 600; background: #00306C; color: #fff; align-self: stretch; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-        .package-cta:hover { background: #009eff; }
-        .custom-cta { background: #fff; border-color: rgba(0, 48, 108, .28); color: #00306C; }
-        .custom-cta:hover { background: rgba(0, 158, 255, .08); border-color: #009eff; color: #00306C; }
-        .comparison-card { background: #fff; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); overflow: hidden; }
-        .comparison-header { padding: 12px 14px; border-bottom: 1px solid var(--ws-line); }
-        .comparison-header h2 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #0f2937; }
-        .comparison-scroll { overflow-x: auto; }
-        .comparison-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-        .comparison-table th, .comparison-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--ws-line); line-height: 1.35; }
-        .comparison-table th { background: #0f2937; color: #fff; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
-        .comparison-cta-row td { border-bottom: none; padding: 14px 10px 16px; }
-        .comparison-cta { width: 100%; justify-content: center; }
-        .comparison-cta-cell { padding: 8px 10px 12px; }
-        .comparison-table th:first-child,
-        .comparison-table td:first-child { text-align: left; }
-        .group-row td { background: rgba(248, 250, 252, 0.92); text-align: left; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0f2937; padding: 8px 10px; }
-        .feature-row td { color: #334155; }
-        .feature-label { text-align: left; font-weight: 600; }
-        .comparison-text { color: #334155; font-size: 14px; }
-        .icon-icon { display: inline-flex; color: #0f766e; }
-        .icon-no { color: #dc2626; }
-        .pricing-footer { margin-top: 12px; text-align: center; color: var(--ws-muted); font-size: 14px; }
-        .pricing-trust-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--ws-bg); border: 1px solid var(--ws-line); border-radius: var(--ws-radius); }
-        .trust-item { display: flex; align-items: center; gap: 12px; color: #0f2937; }
-        .trust-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 2px solid #16a36b; border-radius: 50%; color: #16a36b; font-size: 20px; font-weight: 800; }
-        .trust-item strong, .trust-item small { display: block; }
-        .trust-item strong { font-size: .84rem; }
-        .trust-item small { margin-top: 3px; color: #64748b; font-size: .72rem; }
-        @media (max-width: 640px) { .pricing-inner { padding-block: 16px 24px; } .grid-two, .grid-four, .pricing-trust-strip { grid-template-columns: 1fr; } }
-      `}</style>
-    </div>
+    </main>
   );
 }

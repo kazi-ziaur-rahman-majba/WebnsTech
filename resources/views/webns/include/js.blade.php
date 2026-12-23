@@ -11,7 +11,7 @@
 ============================================= -->
 <script src="{{ asset('/') }}company/js/plugins.min.js"></script>
 <script src="{{ asset('/') }}company/js/functions.bundle.js"></script>
-@unless(request()->routeIs('cashboi.home'))
+@unless(request()->routeIs('cashboi.*'))
     <script src="{{ asset('/') }}company/js/custom-js.js"></script>
 @endunless
 

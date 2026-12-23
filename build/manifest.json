@@ -1,12 +1,47 @@
 {
-  "_chevron-down-e1a4x1Av.js": {
-    "file": "assets/chevron-down-e1a4x1Av.js",
+  "_FeatureGrid-vsS5fZsL.js": {
+    "file": "assets/FeatureGrid-vsS5fZsL.js",
+    "imports": [
+      "resources/js/inertia.jsx",
+      "_wallet-IobuQWpU.js"
+    ]
+  },
+  "_arrow-right-l_0_JsfU.js": {
+    "file": "assets/arrow-right-l_0_JsfU.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
   },
-  "_clock-OfNvs-kd.js": {
-    "file": "assets/clock-OfNvs-kd.js",
+  "_blog-!~{00z}~.js": {
+    "file": "assets/blog-OmCqEPKM.css",
+    "src": "_blog-!~{00z}~.js"
+  },
+  "_check-nN3Z71c_.js": {
+    "file": "assets/check-nN3Z71c_.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ]
+  },
+  "_chevron-down-cMkrIE9t.js": {
+    "file": "assets/chevron-down-cMkrIE9t.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ]
+  },
+  "_clock-5tvCUkNk.js": {
+    "file": "assets/clock-5tvCUkNk.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ]
+  },
+  "_search-H_z-rnag.js": {
+    "file": "assets/search-H_z-rnag.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ]
+  },
+  "_wallet-IobuQWpU.js": {
+    "file": "assets/wallet-IobuQWpU.js",
     "imports": [
       "resources/js/inertia.jsx"
     ]
@@ -117,7 +152,7 @@
     "src": "resources/css/app.css"
   },
   "resources/js/Pages/About/Index.jsx": {
-    "file": "assets/Index-kj-lolw3.js",
+    "file": "assets/Index-QTfua04J.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -125,7 +160,7 @@
     "src": "resources/js/Pages/About/Index.jsx"
   },
   "resources/js/Pages/About/TeamDetail.jsx": {
-    "file": "assets/TeamDetail-rUtd6yDc.js",
+    "file": "assets/TeamDetail-dvDgDkF3.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -133,7 +168,7 @@
     "src": "resources/js/Pages/About/TeamDetail.jsx"
   },
   "resources/js/Pages/Blog/Index.jsx": {
-    "file": "assets/Index-UyUC3fZW.js",
+    "file": "assets/Index-LLHqBJ06.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -141,7 +176,7 @@
     "src": "resources/js/Pages/Blog/Index.jsx"
   },
   "resources/js/Pages/Career/Application.jsx": {
-    "file": "assets/Application-0B_xM3QO.js",
+    "file": "assets/Application-TYuGBPFI.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -149,7 +184,7 @@
     "src": "resources/js/Pages/Career/Application.jsx"
   },
   "resources/js/Pages/Career/Detail.jsx": {
-    "file": "assets/Detail-fU8kqHIi.js",
+    "file": "assets/Detail-x2utZlLk.js",
     "imports": [
       "resources/js/inertia.jsx"
     ],
@@ -157,48 +192,254 @@
     "src": "resources/js/Pages/Career/Detail.jsx"
   },
   "resources/js/Pages/Career/Index.jsx": {
-    "file": "assets/Index-8U0AyEng.js",
+    "file": "assets/Index-awtLgd2s.js",
     "imports": [
-      "resources/js/inertia.jsx"
+      "resources/js/inertia.jsx",
+      "_search-H_z-rnag.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/Career/Index.jsx"
   },
   "resources/js/Pages/CashBoi/Blog.jsx": {
-    "file": "assets/Blog-oy-iTlEh.js",
+    "assets": [
+      "assets/cashboi web blog-03-VXRIN8Oh.svg"
+    ],
+    "css": [
+      "assets/blog-OmCqEPKM.css"
+    ],
+    "file": "assets/Blog-tcv20PT4.js",
     "imports": [
-      "resources/js/inertia.jsx"
+      "resources/js/inertia.jsx",
+      "_search-H_z-rnag.js",
+      "_arrow-right-l_0_JsfU.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Blog.jsx"
   },
   "resources/js/Pages/CashBoi/BlogPost.jsx": {
-    "file": "assets/BlogPost-2DNV238V.js",
+    "assets": [
+      "assets/cashboi web blog-03-VXRIN8Oh.svg"
+    ],
+    "css": [
+      "assets/blog-OmCqEPKM.css"
+    ],
+    "file": "assets/BlogPost-Z6u6UxID.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-OfNvs-kd.js"
+      "_clock-5tvCUkNk.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/BlogPost.jsx"
   },
   "resources/js/Pages/CashBoi/Business.jsx": {
-    "file": "assets/Business-GZ0ZaUJa.js",
+    "file": "assets/Business-Paz517Qz.js",
     "imports": [
-      "resources/js/inertia.jsx"
+      "resources/js/inertia.jsx",
+      "_FeatureGrid-vsS5fZsL.js",
+      "_wallet-IobuQWpU.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Business.jsx"
   },
   "resources/js/Pages/CashBoi/Contact.jsx": {
-    "file": "assets/Contact-YroFfDcK.js",
+    "assets": [
+      "assets/cashboi web blog-03-VXRIN8Oh.svg"
+    ],
+    "css": [
+      "assets/blog-OmCqEPKM.css"
+    ],
+    "file": "assets/Contact-aLxHyMDe.js",
     "imports": [
       "resources/js/inertia.jsx",
-      "_clock-OfNvs-kd.js"
+      "_clock-5tvCUkNk.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/CashBoi/Contact.jsx"
   },
   "resources/js/Pages/CashBoi/Home.jsx": {
+    "css": [
+      "assets/Home--A43omZ0.css"
+    ],
+    "file": "assets/Home-D5Okb33P.js",
+    "imports": [
+      "resources/js/inertia.jsx",
+      "_FeatureGrid-vsS5fZsL.js",
+      "_arrow-right-l_0_JsfU.js",
+      "_check-nN3Z71c_.js",
+      "_wallet-IobuQWpU.js",
+      "_chevron-down-cMkrIE9t.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/CashBoi/Home.jsx"
+  },
+  "resources/js/Pages/CashBoi/Personal.jsx": {
+    "file": "assets/Personal-EqO-c3Hq.js",
+    "imports": [
+      "resources/js/inertia.jsx",
+      "_FeatureGrid-vsS5fZsL.js",
+      "_wallet-IobuQWpU.js",
+      "_chevron-down-cMkrIE9t.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/CashBoi/Personal.jsx"
+  },
+  "resources/js/Pages/CashBoi/PricingPage.jsx": {
+    "css": [
+      "assets/PricingPage-k213McaW.css"
+    ],
+    "file": "assets/PricingPage-B_5qODYO.js",
+    "imports": [
+      "resources/js/inertia.jsx",
+      "_wallet-IobuQWpU.js",
+      "_check-nN3Z71c_.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/CashBoi/PricingPage.jsx"
+  },
+  "resources/js/Pages/Contact/Index.jsx": {
+    "file": "assets/Index-GmhQUUAc.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Contact/Index.jsx"
+  },
+  "resources/js/Pages/DemoRequest/Index.jsx": {
+    "file": "assets/Index-dBUm5lYW.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/DemoRequest/Index.jsx"
+  },
+  "resources/js/Pages/Error/NotFound.jsx": {
+    "file": "assets/NotFound-6D8Fi0T3.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Error/NotFound.jsx"
+  },
+  "resources/js/Pages/Home/Index.jsx": {
+    "file": "assets/Index-_IXQt1Jz.js",
+    "imports": [
+      "resources/js/inertia.jsx",
+      "resources/js/Pages/Home/Sections/HeroSection.jsx",
+      "resources/js/Pages/Home/Sections/ProductLogos.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Home/Index.jsx"
+  },
+  "resources/js/Pages/Home/Sections/HeroSection.jsx": {
+    "file": "assets/HeroSection-4BWIYVW8.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Home/Sections/HeroSection.jsx"
+  },
+  "resources/js/Pages/Home/Sections/ProductLogos.jsx": {
+    "file": "assets/ProductLogos-tQHe3auB.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Home/Sections/ProductLogos.jsx"
+  },
+  "resources/js/Pages/PressRelease/Detail.jsx": {
+    "file": "assets/Detail-v1kFvuZA.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/PressRelease/Detail.jsx"
+  },
+  "resources/js/Pages/PressRelease/Index.jsx": {
+    "file": "assets/Index-mCcubXrk.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/PressRelease/Index.jsx"
+  },
+  "resources/js/Pages/Product/Detail.jsx": {
+    "file": "assets/Detail-_7mM_ntD.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Product/Detail.jsx"
+  },
+  "resources/js/Pages/Product/Index.jsx": {
+    "file": "assets/Index-2UHKsE9d.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Product/Index.jsx"
+  },
+  "resources/js/Pages/Sitemap/Index.jsx": {
+    "file": "assets/Index-aWBPAKB4.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Sitemap/Index.jsx"
+  },
+  "resources/js/Pages/Support/Index.jsx": {
+    "file": "assets/Index-nr7nOX8e.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Support/Index.jsx"
+  },
+  "resources/js/Pages/Terms/Cookies.jsx": {
+    "file": "assets/Cookies-uuQeTVK_.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Terms/Cookies.jsx"
+  },
+  "resources/js/Pages/Terms/Privacy.jsx": {
+    "file": "assets/Privacy-TTltHvsF.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Terms/Privacy.jsx"
+  },
+  "resources/js/Pages/Terms/Terms.jsx": {
+    "file": "assets/Terms-mlKbr8iK.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Terms/Terms.jsx"
+  },
+  "resources/js/Pages/Tools/Detail.jsx": {
+    "file": "assets/Detail-FSZZIR7F.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Tools/Detail.jsx"
+  },
+  "resources/js/Pages/Tools/Index.jsx": {
+    "file": "assets/Index-7fq7CcMx.js",
+    "imports": [
+      "resources/js/inertia.jsx"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/Tools/Index.jsx"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-MfykDHF6.js",
+    "isEntry": true,
+    "src": "resources/js/app.js"
+  },
+  "resources/js/inertia.jsx": {
     "assets": [
       "assets/hind-siliguri-bengali-400-normal-Kx0OwFtB.woff2",
       "assets/hind-siliguri-bengali-400-normal-KrRDcNhX.woff",
@@ -226,182 +467,7 @@
       "assets/hind-siliguri-latin-700-normal-M99PpOU0.woff"
     ],
     "css": [
-      "assets/Home-q7IRTlM-.css"
-    ],
-    "file": "assets/Home-zLExgjvz.js",
-    "imports": [
-      "resources/js/inertia.jsx",
-      "_chevron-down-e1a4x1Av.js"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/CashBoi/Home.jsx"
-  },
-  "resources/js/Pages/CashBoi/Personal.jsx": {
-    "file": "assets/Personal-Ux-xeFI2.js",
-    "imports": [
-      "resources/js/inertia.jsx",
-      "_chevron-down-e1a4x1Av.js"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/CashBoi/Personal.jsx"
-  },
-  "resources/js/Pages/CashBoi/PricingPage.jsx": {
-    "file": "assets/PricingPage-kYVM1-dM.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/CashBoi/PricingPage.jsx"
-  },
-  "resources/js/Pages/Contact/Index.jsx": {
-    "file": "assets/Index-DUuFye-u.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Contact/Index.jsx"
-  },
-  "resources/js/Pages/DemoRequest/Index.jsx": {
-    "file": "assets/Index-fU7-mXRg.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/DemoRequest/Index.jsx"
-  },
-  "resources/js/Pages/Error/NotFound.jsx": {
-    "file": "assets/NotFound-FDCdPKzz.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Error/NotFound.jsx"
-  },
-  "resources/js/Pages/Home/Index.jsx": {
-    "file": "assets/Index-6B4e632F.js",
-    "imports": [
-      "resources/js/inertia.jsx",
-      "resources/js/Pages/Home/Sections/HeroSection.jsx",
-      "resources/js/Pages/Home/Sections/ProductLogos.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Home/Index.jsx"
-  },
-  "resources/js/Pages/Home/Sections/HeroSection.jsx": {
-    "file": "assets/HeroSection-0iP_I6Yh.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Home/Sections/HeroSection.jsx"
-  },
-  "resources/js/Pages/Home/Sections/ProductLogos.jsx": {
-    "file": "assets/ProductLogos-hmcopFZa.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Home/Sections/ProductLogos.jsx"
-  },
-  "resources/js/Pages/PressRelease/Detail.jsx": {
-    "file": "assets/Detail-R4efLL7V.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/PressRelease/Detail.jsx"
-  },
-  "resources/js/Pages/PressRelease/Index.jsx": {
-    "file": "assets/Index-umbpcWua.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/PressRelease/Index.jsx"
-  },
-  "resources/js/Pages/Product/Detail.jsx": {
-    "file": "assets/Detail-ZoivPsig.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Product/Detail.jsx"
-  },
-  "resources/js/Pages/Product/Index.jsx": {
-    "file": "assets/Index-RK-R5ns2.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Product/Index.jsx"
-  },
-  "resources/js/Pages/Sitemap/Index.jsx": {
-    "file": "assets/Index-C-Zg3I3b.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Sitemap/Index.jsx"
-  },
-  "resources/js/Pages/Support/Index.jsx": {
-    "file": "assets/Index-fQJN0H76.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Support/Index.jsx"
-  },
-  "resources/js/Pages/Terms/Cookies.jsx": {
-    "file": "assets/Cookies-llSwM3df.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Terms/Cookies.jsx"
-  },
-  "resources/js/Pages/Terms/Privacy.jsx": {
-    "file": "assets/Privacy-5DOhZBNG.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Terms/Privacy.jsx"
-  },
-  "resources/js/Pages/Terms/Terms.jsx": {
-    "file": "assets/Terms-y369A9Ac.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Terms/Terms.jsx"
-  },
-  "resources/js/Pages/Tools/Detail.jsx": {
-    "file": "assets/Detail-x5kC5MA9.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Tools/Detail.jsx"
-  },
-  "resources/js/Pages/Tools/Index.jsx": {
-    "file": "assets/Index-njVY7eMy.js",
-    "imports": [
-      "resources/js/inertia.jsx"
-    ],
-    "isDynamicEntry": true,
-    "src": "resources/js/Pages/Tools/Index.jsx"
-  },
-  "resources/js/app.js": {
-    "file": "assets/app-MfykDHF6.js",
-    "isEntry": true,
-    "src": "resources/js/app.js"
-  },
-  "resources/js/inertia.jsx": {
-    "assets": [
-      "assets/cashboi web blog-03-VXRIN8Oh.svg"
-    ],
-    "css": [
-      "assets/inertia-45yY7aGg.css"
+      "assets/inertia-Jor4tfN8.css"
     ],
     "dynamicImports": [
       "resources/js/Pages/About/Index.jsx",
@@ -435,7 +501,7 @@
       "resources/js/Pages/Tools/Detail.jsx",
       "resources/js/Pages/Tools/Index.jsx"
     ],
-    "file": "assets/inertia-y_zsBY9J.js",
+    "file": "assets/inertia-nHiPn_cU.js",
     "isEntry": true,
     "src": "resources/js/inertia.jsx"
   }
