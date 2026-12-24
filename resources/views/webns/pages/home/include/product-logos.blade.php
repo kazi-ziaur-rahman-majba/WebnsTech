@@ -1,12 +1,13 @@
 @if($products->isNotEmpty())
+@php($softwareHeading = $homeSections->get('software_header'))
 <section id="software" class="wn-block">
     <div class="wn-wrap">
         <div class="wn-heading">
             <div>
-                <span class="wn-kicker">Our software</span>
-                <h2>Software for every team</h2>
+                <span class="wn-kicker">{{ $softwareHeading?->subtitle ?: 'Our software' }}</span>
+                <h2>{{ $softwareHeading?->title ?: 'Software for every team' }}</h2>
             </div>
-            <a class="wn-link" href="{{ route('home.product') }}">View product catalog <span aria-hidden="true"><x-webns-icon name="ArrowRight" /></span></a>
+            <a class="wn-link" href="{{ $softwareHeading?->button_link ?: route('home.product') }}">{{ $softwareHeading?->button_text ?: 'View product catalog' }} <span aria-hidden="true"><x-webns-icon name="ArrowRight" /></span></a>
         </div>
         <div data-results hidden>
             <span role="status"></span>
