@@ -112,6 +112,10 @@
         --bs-btn-padding-y: 5px;
         --bs-btn-padding-x: 10px;
     }
+    #wrapper a.btn.btn-sm {
+        --bs-btn-padding-y: 3px;
+        --bs-btn-padding-x: 7px;
+    }
     #wrapper .btn[data-filter] { padding: var(--wn-filter-padding) !important; }
     #wrapper :is(.custom-btn-ticket, .custom-btn-2, .custom-btn-4, .custom-btn-8) { padding: 5px 10px; }
     #wrapper .custom-btn-contact { padding: 2px 9px !important; }

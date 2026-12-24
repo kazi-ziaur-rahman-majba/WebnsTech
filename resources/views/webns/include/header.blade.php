@@ -278,7 +278,7 @@
         </li>
         <li class="menu-copyright">
             <p class="text-black pe-3" style="font-size: 12px;">
-                &copy; 2024 All Rights Reserved by WEBNS Technology Ltd.
+                &copy; {{ date('Y') }} All Rights Reserved by WEBNS Technology Ltd.
             </p>
         </li>
     </ul>

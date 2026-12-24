@@ -29,6 +29,32 @@ class HomeSection extends Model
     {
         return [
             [
+                'section_key' => 'hero',
+                'group_name' => 'hero',
+                'title' => 'Business software built for Bangladesh',
+                'subtitle' => 'WEBNS Technology Ltd. Since 2005',
+                'description' => 'Manage finance, inventory, sales and HR in one ERP system, with local support from our team in Bangladesh.',
+                'image' => 'company/images/section/section-images/webns-erp-team.webp',
+                'video' => 'company/video/home-page/webns_technology_ltd_featured_video.mp4',
+                'button_text' => 'Explore software',
+                'button_link' => '#software',
+                'sort_order' => 0,
+                'status' => 'active',
+            ],
+            [
+                'section_key' => 'software_header',
+                'group_name' => 'software',
+                'title' => 'Software for every team',
+                'subtitle' => 'Our software',
+                'description' => null,
+                'image' => null,
+                'video' => null,
+                'button_text' => 'View product catalog',
+                'button_link' => '/softwares',
+                'sort_order' => 0,
+                'status' => 'active',
+            ],
+            [
                 'section_key' => 'features_header',
                 'group_name' => 'features',
                 'title' => 'What you get in WEBNS?',

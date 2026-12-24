@@ -20,6 +20,7 @@ class HomeController extends Controller
         return view('webns.pages.home.index', [
             'software' => Software::all(),
             'homeSections' => $homeSections,
+            'clients' => \App\Models\Admin\Client\Client::where('status', 'active')->orderBy('id')->get(),
         ]);
     }
 
