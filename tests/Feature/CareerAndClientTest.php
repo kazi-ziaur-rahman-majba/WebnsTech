@@ -28,14 +28,24 @@ class CareerAndClientTest extends TestCase
             'career_department_id' => $department->id, 'career_designation_id' => $role,
             'prefix_id' => 'DEV', 'job_title' => 'Developer', 'slug_job_title' => 'developer',
             'job_type' => 'Full time', 'experience' => '2 years', 'vacancy' => '2',
-            'location' => 'Dhaka', 'salary' => 'Negotiable', 'job_description' => 'Develop apps',
+            'location' => 'Dhaka', 'salary' => 'Negotiable',
+            'job_description' => '<p><b>About the Role:</b></p><p>Develop <strong>apps</strong> for clients.</p>',
             'deadline' => today()->addMonth(), 'created_at' => now(),
         ];
         $id = DB::table('career_job_posts')->insertGetId($job);
-        DB::table('career_job_posts')->insert(array_fill(0, 10, array_replace($job, [
-            'status' => 'Draft', 'slug_job_title' => 'draft', 'created_at' => now()->addDay(),
-        ])));
-        $this->get('/career')->assertOk()->assertViewHas('career_jop_posts', fn ($jobs) => $jobs->total() === 1);
+        foreach (range(0, 9) as $number) {
+            DB::table('career_job_posts')->insert(array_replace($job, [
+                'status' => 'Draft', 'slug_job_title' => $number ? 'draft-'.$number : 'draft', 'created_at' => now()->addDay(),
+            ]));
+        }
+        $this->get('/career')->assertOk()->assertViewHas('jobs', fn ($jobs) => $jobs->total() === 1);
+        $this->get('/career/detail/draft')->assertNotFound();
+        $this->get('/career/detail/developer')->assertOk()
+            ->assertSee('Product Team')
+            ->assertSee('2 years')
+            ->assertSee('<h2>About the Role</h2>', false)
+            ->assertSee('<p>Develop <strong>apps</strong> for clients.</p>', false)
+            ->assertSee(route('career.job.application', 'developer'));
         $this->get('/career/job/application/draft')->assertNotFound();
         $this->get('/career/job/application/developer')->assertOk();
         $fields = [

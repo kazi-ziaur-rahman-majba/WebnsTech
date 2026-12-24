@@ -256,7 +256,7 @@
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}" @if(request()->routeIs('career')) aria-current="page" @endif>
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}" @if(request()->routeIs('career', 'career.detail')) aria-current="page" @endif>
                 Career
             </a>
         </li>
