@@ -1,174 +1,113 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    job Post Detail
-@endsection
+@section('title', $career_job_post->job_title.' | Careers at WEBNS Technology Ltd.')
 
 @section('content')
+    @php
+        $job = $career_job_post;
+        $applyUrl = route('career.job.application', $job->slug_job_title);
+        $deadline = $job->deadline ? \Carbon\Carbon::parse($job->deadline, 'Asia/Dhaka') : null;
+        $experience = is_numeric($job->experience)
+            ? $job->experience.' '.Str::plural('year', (int) $job->experience)
+            : $job->experience;
+        // Older postings use standalone bold labels instead of heading tags.
+        $jobDescription = preg_replace(
+            '~<p\b[^>]*>\s*<(b|strong)\b[^>]*>([^<:]+):\s*</\1>\s*</p>~i',
+            '<h2>$2</h2>',
+            $job->job_description ?? ''
+        );
+        $summary = [
+            ['MapPin', 'Location', $job->location],
+            ['Clock', 'Employment type', $job->job_type],
+            ['ChartNoAxesCombined', 'Experience', $experience],
+            ['Wallet', 'Salary', $job->salary],
+            ['Users', 'Vacancies', $job->vacancy],
+            ['CalendarDays', 'Published on', $job->created_at?->timezone('Asia/Dhaka')->format('d M Y')],
+        ];
+        $networks = [
+            'linkedin' => ['LinkedIn', 'LinkedinIn'],
+            'facebook' => ['Facebook', 'FacebookF'],
+            'whatsapp' => ['WhatsApp', 'Whatsapp'],
+            'twitter' => ['X', 'XTwitter'],
+            'pinterest' => ['Pinterest', 'PinterestP'],
+        ];
+    @endphp
 
-    {{--    Left Side Social Icon--}}
-    <section class="left-social-icons">
-        @include('webns.include.left-side-social-icon')
-    </section>
-
-    <section class="py-5">
-
-        <div class="container-fluid pb-3 mb-2">
-            <div class="row">
-                <div class="col-md-12 p-0 text-center">
-                    <div class="top-text" style="height: 100px; position: relative; overflow: hidden;">
-                        <p class="fw-900 text-uppercase heading-down-style">Job Post</p>
-                        <p class="fw-900 top-contact text-capitalize heading-top-style">Build your career with us</p>
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb justify-content-center p-0 m-0">
-                                <li class="breadcrumb-item">
-                                    <a href="{{ route('home') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Home</a>
-                                </li>
-                                <li class="breadcrumb-item">
-                                    <a href="{{ route('career') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Career</a>
-                                </li>
-                                <li class="breadcrumb-item active">
-                                    <span style="font-size: 14px; position: relative; z-index: 3;">
-                                         Job Post
-                                    </span>
-                                </li>
-                            </ol>
-                        </nav>
+    <main class="wn-career">
+        <section class="cr-hero cr-detail-hero" aria-labelledby="job-title">
+            <div class="cr-wrap">
+                <div>
+                    <nav aria-label="Breadcrumb">
+                        <a href="{{ route('home') }}">Home</a>
+                        <x-webns-icon name="ChevronDown" size="14" />
+                        <a href="{{ route('career') }}#jobs">Careers</a>
+                        <x-webns-icon name="ChevronDown" size="14" />
+                        <span aria-current="page">Job details</span>
+                    </nav>
+                    <h1 id="job-title">{{ $job->job_title }}</h1>
+                    <ul class="cr-meta">
+                        @if($job->career_department?->name)
+                            <li><x-webns-icon name="Building2" />{{ $job->career_department->name }}</li>
+                        @endif
+                        @if($job->location)
+                            <li><x-webns-icon name="MapPin" />{{ $job->location }}</li>
+                        @endif
+                        @if($job->job_type)
+                            <li><x-webns-icon name="Clock" />{{ $job->job_type }}</li>
+                        @endif
+                    </ul>
+                    <div class="cr-actions">
+                        <a class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
+                        @if($deadline)
+                            <p>Apply by <time datetime="{{ $deadline->toDateString() }}">{{ $deadline->format('d M Y') }}</time></p>
+                        @endif
                     </div>
                 </div>
+                @include('webns.pages.career.workspace')
             </div>
+        </section>
+
+        <div class="cr-wrap cr-detail">
+            <div class="cr-main">
+                @include('webns.pages.career.media')
+                <article class="cr-description" aria-label="Job description">
+                    <div class="cr-copy">{!! $jobDescription !!}</div>
+                    <div class="cr-actions">
+                        <a href="{{ route('career') }}#jobs"><x-webns-icon name="ArrowLeft" /> All openings</a>
+                        <a class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="cr-summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Job summary</h2>
+                <dl>
+                    @foreach($summary as [$icon, $label, $value])
+                        @if(filled($value))
+                            <div>
+                                <dt><x-webns-icon :name="$icon" />{{ $label }}</dt>
+                                <dd>{{ $value }}</dd>
+                            </div>
+                        @endif
+                    @endforeach
+                    @if($deadline)
+                        <div class="cr-deadline">
+                            <dt><x-webns-icon name="CalendarDays" />Deadline</dt>
+                            <dd><time datetime="{{ $deadline->toDateString() }}">{{ $deadline->format('d M Y') }}</time></dd>
+                        </div>
+                    @endif
+                </dl>
+                <div class="cr-share">
+                    <span>Share this job</span>
+                    @foreach($networks as $provider => [$name, $icon])
+                        <a href="{{ $shareLinks[$provider] }}" target="_blank" rel="noopener noreferrer" aria-label="Share on {{ $name }}">
+                            <x-webns-icon :name="$icon" size="16" />
+                        </a>
+                    @endforeach
+                </div>
+            </aside>
         </div>
-
-
-        @if($career_job_post->status == 'Publish')
-            <div class="container">
-                <div class="row career-detail-order">
-                    <div class="col-md-4 order-md-1">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="mb-3">
-                                    <div class="">
-                                        <div class="pb-3 px-3">
-                                            <h4 class="fw-900" style="color: var(--yellow);">Job Summary</h4>
-                                        </div>
-                                        <div class="p-3">
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Published On</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->created_at->setTimezone('Asia/Dhaka')->format('M d, Y')}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Vacancy</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->vacancy}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Employment Status</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->job_type}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Experience</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->experience}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Job Location</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->location}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Salary</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">{{$career_job_post->salary}}</p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                            <div class="" style="line-height: 10px!important;">
-                                                <p class="fw-bold fw-700 black-text" style="font-size: 18px !important;">Application Deadline</p>
-                                                <p class="fw-500 text-color" style="font-size: 16px !important;">
-                                                    {{ \Carbon\Carbon::parse($career_job_post->deadline)->setTimezone('Asia/Dhaka')->format('M d, Y') }}
-                                                </p>
-                                            </div>
-                                            <div class="department-line-name mb-3" style="color: var(--ash);"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="pb-3" style="margin: -20px 0 0 0;">
-                                    <div class="text-center">
-                                        <a href="{{ route('career.job.application', $career_job_post->slug_job_title) }}" class="btn custom-btn-9 text-white">
-                                            Apply
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="card mb-3 custom-left-shadow-light">
-                                    <div class="p-2 social mx-auto" style="line-height: 10px;">
-                                        <p class="text-center pt-3 fw-700" style="font-size: 20px;">Share Job Post</p>
-                                        <ul class="navbar-nav justify-content-center" style="z-index: 1;">
-                                            <li class="nav-item">
-                                                <a href="" class="nav-link" target="_blank">
-                                                    {!! $shareButtons !!}
-                                                </a>
-                                            </li>
-
-                                            <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-
-                                            <style>
-                                                .social ul{
-                                                    display: flex !important;
-                                                    margin-top: -10px;
-                                                }
-                                                .social ul>li{
-                                                    text-decoration: none !important;
-                                                    display: flex !important;
-                                                }
-                                                .social a span{
-                                                    color: #f8c243;
-                                                    margin: 5px 20px 5px -10px !important;
-                                                    font-size: 24px !important;
-                                                }
-                                            </style>
-
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-8 order-md-2">
-                        <div class="card custom-left-shadow-light">
-                            <div class="p-5">
-                                <h4>
-                                    <div class="" style="line-height: 10px !important;">
-
-                                        <h1 class="fw-700 black-text" style="font-size: 28px!important;">
-                                            {{$career_job_post->job_title}}
-                                        </h1>
-                                        <p class="fw-500 text-color" style="font-size: 16px!important;">
-                                            {{$career_job_post->career_department->name}}
-                                        </p>
-                                    </div>
-                                </h4>
-                                <hr>
-                                <span style="line-height: 22px!important;">{!! $career_job_post->job_description !!}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif
-
-    </section>
-
+    </main>
 @endsection
 
 

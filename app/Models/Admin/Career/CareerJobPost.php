@@ -2,116 +2,73 @@
 
 namespace App\Models\Admin\Career;
 
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Str;
 
 class CareerJobPost extends Model
 {
     use HasFactory;
 
-    private static $job_post;
+    protected $fillable = [
+        'career_department_id', 'career_designation_id', 'prefix_id', 'job_title',
+        'job_type', 'vacancy', 'experience', 'location', 'salary', 'job_description',
+        'deadline', 'video_url', 'image', 'status',
+    ];
 
-    private static $job_posts;
-
-    public static function createJobPost($request)
+    public function scopeOpen(Builder $query): Builder
     {
-        try {
-            self::$job_post = new CareerJobPost();
-            self::saveBasicInfo(self::$job_post, $request);
-            self::$job_post->save();
-
-            return self::$job_post;
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
+        return $query->where('status', 'Publish')
+            ->where('deadline', '>=', now('Asia/Dhaka')->toDateString());
     }
 
-    public static function updateJobPost($request, $id)
+    public function youtubeId(): ?string
     {
-        try {
-            self::$job_post = CareerJobPost::find($id);
+        $url = parse_url($this->video_url ?? '');
+        $host = strtolower($url['host'] ?? '');
+        $path = trim($url['path'] ?? '', '/');
+        parse_str($url['query'] ?? '', $query);
 
-            //            if (!self::$job_post) {
-            //                // Handle the case where the job post is not found
-            //                return view('admin.error.error');
-            //            }
+        $id = match ($host) {
+            'youtu.be' => $path,
+            'youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com' => $path === 'watch' ? ($query['v'] ?? '') : preg_replace('~^(embed|shorts|live)/~', '', $path),
+            default => '',
+        };
 
-            self::saveBasicInfo(self::$job_post, $request);
-            self::$job_post->save(); // Use update() instead of save()
-
-            return self::$job_post;
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
+        return is_string($id) && preg_match('/^[\w-]{11}$/D', $id) ? $id : null;
     }
 
-    public static function deleteJobPost($id)
+    protected static function booted(): void
     {
-        try {
-            self::$job_post = CareerJobPost::find($id);
-            if (self::$job_post->career_job_applications()->exists()) {
-                foreach (self::$job_post->career_job_applications as $application) {
-                    $application->delete();
-                }
+        static::saving(function (self $job) {
+            if (! $job->isDirty('job_title') && filled($job->slug_job_title)) {
+                return;
             }
-            if (self::$job_post->image && file_exists(public_path(self::$job_post->image))) {
-                unlink(public_path(self::$job_post->image));
+
+            $base = substr(Str::slug($job->job_title), 0, 230) ?: 'job';
+            $slug = $base;
+            $suffix = 2;
+            $others = self::query()->when($job->exists, fn ($query) => $query->whereKeyNot($job->getKey()));
+
+            while ((clone $others)->where('slug_job_title', $slug)->exists()) {
+                $slug = $base.'-'.$suffix++;
             }
-            self::$job_post->delete();
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
-        }
-    }
 
-    private static function saveBasicInfo($job_post, $request)
-    {
-        $job_post->career_department_id = $request->career_department_id;
-        $job_post->career_designation_id = $request->career_designation_id;
-        $job_post->prefix_id = $request->prefix_id;
-        $job_post->job_title = $request->job_title;
-        $job_post->job_type = $request->job_type;
-        $job_post->vacancy = $request->vacancy;
-        $job_post->experience = $request->experience;
-        $job_post->location = $request->location;
-        $job_post->salary = $request->salary;
-        $job_post->job_description = $request->job_description;
-        $job_post->deadline = $request->deadline;
-        $job_post->video_url = $request->video_url;
-
-        if ($request->hasFile('image')) {
-            if ($job_post->image && file_exists(public_path($job_post->image))) {
-                unlink(public_path($job_post->image));
-            }
-            $image = $request->file('image');
-            $imageName = time().'_'.Str::random(8).'.'.$image->getClientOriginalExtension();
-            $directory = 'admin/images/career-job/';
-            $image->move(public_path($directory), $imageName);
-            $job_post->image = $directory.$imageName;
-        }
-
-        $job_post->status = $request->has('status') ? $request->status : 'Publish';
-    }
-
-    public static function boot()
-    {
-        parent::boot();
-        self::creating(function ($job_post) {
-            $job_post->slug_job_title = Str::slug($job_post->job_title, '-');
+            $job->slug_job_title = $slug;
         });
-        self::updating(function ($job_post) {
-            $job_post->slug_job_title = Str::slug($job_post->job_title, '-');
-        });
+    }
 
-        //        static::retrieved(function ($job_post) {
-        //            if ($job_post->deadline < Carbon::now() && $job_post->status === 'Publish') {
-        //                $job_post->status = 'Expired';
-        //                $job_post->save();
-        //            }
-        //        });
-
+    public static function deleteJobPost($id): void
+    {
+        $job = self::findOrFail($id);
+        foreach ($job->career_job_applications as $application) {
+            $application->delete();
+        }
+        if ($job->image && is_file(public_path($job->image))) {
+            unlink(public_path($job->image));
+        }
+        $job->delete();
     }
 
     public function career_department()

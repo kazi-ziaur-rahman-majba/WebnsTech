@@ -79,15 +79,13 @@
                                 @endphp
                                 @if($permissionData && isset($permissionData['career_all']['job_post_all']['job_post_status']) && $permissionData['career_all']['job_post_all']['job_post_status'] == 'job_post_status')
                                     <td>
-                                        @if(now()->greaterThan($job->deadline))
+                                        @if($job->deadline < now('Asia/Dhaka')->toDateString())
                                             Expired
                                         @else
                                                 @if($job->status == 'Publish')
                                                     <a href="{{ route('change.status.job', $job->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn btn-success">Publish</a>
-                                                @elseif($job->status == 'UnPublish')
-                                                    <a href="{{ route('change.status.job', $job->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">UnPublish</a>
-                                                @elseif($job->status == 'Draft')
-                                                    <a href="{{ route('change.status.job', $job->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">Draft</a>
+                                                @else
+                                                    <a href="{{ route('change.status.job', $job->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">{{ $job->status }}</a>
                                                 @endif
                                         @endif
                                     </td>

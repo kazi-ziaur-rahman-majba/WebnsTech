@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class CareerJobApplicationController extends Controller
@@ -61,7 +61,7 @@ class CareerJobApplicationController extends Controller
     public function create($slug_job_title)
     {
         return view('webns.pages.career.application', [
-            'career_job_post' => CareerJobPost::where('status', 'Publish')
+            'career_job_post' => CareerJobPost::open()
                 ->where('slug_job_title', $slug_job_title)->firstOrFail(),
         ]);
     }
@@ -70,7 +70,7 @@ class CareerJobApplicationController extends Controller
     {
         $request->merge(['full_name' => $request->input('full_name') ?? $request->input('name')]);
         $fields = $request->validate([
-            'career_job_post_id' => ['required', 'integer', Rule::exists('career_job_posts', 'id')->where('status', 'Publish')],
+            'career_job_post_id' => ['required', 'integer'],
             'full_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'number' => ['required', 'string', 'max:32'],
@@ -80,7 +80,12 @@ class CareerJobApplicationController extends Controller
             'cv' => ['required_without:resume', 'file', 'mimes:pdf', 'max:10240'],
         ]);
 
-        $job = CareerJobPost::where('status', 'Publish')->findOrFail($fields['career_job_post_id']);
+        $job = CareerJobPost::open()->find($fields['career_job_post_id']);
+        if (! $job) {
+            throw ValidationException::withMessages([
+                'career_job_post_id' => 'This job is no longer accepting applications.',
+            ]);
+        }
         $file = $fields['resume'] ?? $fields['cv'];
         unset($fields['cv']);
         $fields['prefix_id'] = $job->prefix_id;
