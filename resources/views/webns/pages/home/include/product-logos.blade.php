@@ -1,5 +1,7 @@
 @if($products->isNotEmpty())
-@php($softwareHeading = $homeSections->get('software_header'))
+@php
+    $softwareHeading = $homeSections->get('software_header');
+@endphp
 <section id="software" class="wn-block">
     <div class="wn-wrap">
         <div class="wn-heading">
