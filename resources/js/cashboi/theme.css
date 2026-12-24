@@ -3,7 +3,25 @@
 @import '@fontsource/hind-siliguri/600.css';
 @import '@fontsource/hind-siliguri/700.css';
 
-/* The surrounding company theme sets its own heading, list and button fonts. */
+@font-face {
+  font-family: 'Li Ador Noirrit';
+  src: url('./fonts/li-ador-noirrit-digits.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+09E6-09EF;
+}
+
+/* Only digits use Li Ador Noirrit, including in the chat and notification widgets. */
+.ws-site, .ws-site ~ :is(.chat-widget, .toast-container) {
+  font-family: 'Li Ador Noirrit', 'Hind Siliguri', 'Nirmala UI', sans-serif !important;
+}
+
+/* Override the company theme's global font rules only inside CashBoi. */
+:is(.ws-site, .ws-site ~ .chat-widget, .ws-site ~ .toast-container)
+  :is(section,div,span,ul,ol,h1,h2,h3,h4,h5,h6,p,a,button,blockquote,summary,li,input,select,textarea,label,td,th) {
+  font-family: inherit !important;
+}
+
 .ws-site {
   --ws-ink: #09294f;
   --ws-navy: #00346f;
@@ -20,16 +38,14 @@
   --heading-gap: clamp(16px, 1.6vw, 22px);
   --card-padding: clamp(15px, 1.6vw, 22px);
   --grid-gap: clamp(12px, 1.2vw, 16px);
-  font-family: 'Hind Siliguri', 'Nirmala UI', sans-serif !important;
   font-size: 17px;
 }
-.ws-site :is(section,div,ul,h1,h2,h3,h4,p,a,button,blockquote,summary,li,input,select,textarea,label,td,th) { font-family: inherit !important; }
 .ws-site .ws-container { max-width: calc(1160px + var(--gutter) * 2); padding-inline: var(--gutter); }
 .ws-site .ws-nav-inner { height: 64px; }
 .ws-site .ws-logo img { height: 38px; border-radius: 0; }
 .ws-site .ws-topbar-inner { min-height: 30px; font-size: 13px; }
-.ws-topbar-link[href^="tel:"] > span:last-child {
-  font-family: 'Nirmala UI', 'Noto Sans Bengali', sans-serif;
+.ws-phone-number {
+  font-weight: 600;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -151,7 +167,7 @@
 @media (max-width: 760px) {
   .cb-grid { grid-template-columns: minmax(0, 1fr); }
   .ws-site .ws-topbar-inner { font-size: 12px; }
-  .ws-topbar-link[href^="tel:"] > span:last-child { font-size: 14px; }
+  .ws-phone-number { font-size: 14px; }
   .ws-site .ws-logo img { height: 33px; }
   .ws-site .ws-footer-bottom { padding-bottom: 82px; }
 }

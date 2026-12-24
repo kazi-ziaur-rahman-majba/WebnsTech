@@ -302,7 +302,6 @@ footer.ws-footer { padding: 0; background: #0A1B33; color: rgba(255, 255, 255, .
 footer.ws-footer h4 { margin: 0 0 16px; color: #fff; font-size: 15.5px; }
 footer.ws-footer ul.ws-footer-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 footer.ws-footer ul.ws-footer-links a { color: rgba(255, 255, 255, .7); font-size: 15px; text-decoration: none; transition: color .15s; }
-footer.ws-footer ul.ws-footer-links a:hover { color: #fff; }
 .ws-footer .ws-social { margin-top: 18px; padding-top: 0; border-top: 0; }
 .ws-pay { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
 .ws-pay span { flex: none; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255, 255, 255, .5); }
@@ -451,7 +450,6 @@ footer.ws-footer { background: var(--ws-bg); color: var(--ws-text); border-top: 
 .ws-footer-contact a { color: var(--ws-text); }
 footer.ws-footer h4 { color: var(--ws-ink); }
 footer.ws-footer ul.ws-footer-links a { color: var(--ws-text); }
-footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-pay { border-top-color: var(--ws-line); }
 .ws-pay span { color: var(--ws-muted); }
 .ws-pay img { background: #fff; border: 1px solid var(--ws-line); }
@@ -578,7 +576,12 @@ footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-green); }
 .ws-info li > span { color: var(--ws-navy); border-radius: 8px; }
 .ws-social a { border-radius: 6px; }
 .ws-footer-contact svg { color: var(--ws-blue); }
-footer.ws-footer ul.ws-footer-links a:hover { color: var(--ws-navy); }
+.ws-footer :is(.ws-footer-contact, .ws-footer-links, .ws-footer-bottom) a:is(:hover, :focus-visible) {
+  color: var(--ws-navy);
+  text-decoration: underline !important; /* The company theme disables link underlines. */
+  text-underline-offset: 3px;
+}
+.ws-footer .ws-social a:focus-visible { background: var(--ws-ink); color: #fff; }
 
 /* No scroll-in animation */
 .ws-reveal, .ws-reveal.is-in { opacity: 1; transform: none; transition: none; }
