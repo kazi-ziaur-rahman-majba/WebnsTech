@@ -8,7 +8,7 @@
     #wrapper .top-social-circle { color: #edf2fc !important; background: transparent; width: 24px; height: 24px; }
     #wrapper .top-social-circle:hover { background: #ffffff1a; color: #ffc343 !important; }
     #wrapper #nav .nav-links > li > :is(a,button) { font-size: clamp(13px,1.05vw,15px); font-weight: 530; color: #1b2a3d !important; }
-    #wrapper #nav .get-demo-btn { box-shadow: 0 2px 4px #a977131f, inset 0 1px 0 #ffffff50; border-radius: 8px; background: #ffc343 !important; color: #161e2c !important; border: none !important; padding: 9px 16px !important; }
+    #wrapper #nav .get-demo-btn { box-shadow: 0 2px 4px #a977131f, inset 0 1px 0 #ffffff50; border-radius: 8px; background: #ffc343 !important; color: #161e2c !important; border: none !important; }
     #wrapper #nav .nav-links > li > .get-demo-btn:hover { color: white !important; background: #161e2c !important; }
     #wrapper #nav .searchbutton { display: grid; place-items: center; background: #f4f6f9; border: none; border-radius: 8px; color: #161e2c; }
     #wrapper #nav .nav-links > li > [aria-current="page"] { box-shadow: inset 0 -2px #ffc343; }
@@ -53,7 +53,7 @@
     #wrapper footer .nav-item a:hover { color: #875900 !important; }
     #wrapper footer .subscription .input-group { border: 1px solid #d7dde4; border-radius: 9px; overflow: hidden; }
     #wrapper footer .subscription :is(.form-control,.input-group-text) { border: 0; background: white; }
-    #wrapper footer .subscription button { background: #ffc343 !important; color: #161e2c !important; border-radius: 0; padding: 11px 14px; font-weight: 600; }
+    #wrapper footer .subscription button { background: #ffc343 !important; color: #161e2c !important; border-radius: 0; font-weight: 600; }
     #wrapper footer #top-bar, #wrapper footer #top-bar .container { background: transparent; margin: 0; width: 100%; }
     #wrapper footer #top-social { display: flex; gap: 10px; }
     #wrapper footer #top-social li { border: 0; }
@@ -76,7 +76,6 @@
         #wrapper footer .gutter-50 .widget > p { margin-bottom: 6px; }
         #wrapper footer .bottom-footer-terms { text-align: center; }
         #wrapper footer .subscription .input-group-text { padding-inline: 6px; }
-        #wrapper footer .subscription button { padding-inline: 10px; }
     }
 
 </style>

@@ -24,39 +24,87 @@
         @endif
         {{-- 1. Hero Section --}}
         @if(!empty($hero['is_active']))
-        <section class="pl-hero">
+        <section class="pl-hero pl-product-hero">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
-                        <div class="pl-hero-badge">
-                            <strong>{{ $productName }}</strong>
-                            <span>{{ $hero['badge'] ?? '' }}</span>
+                        <div class="pl-product-label">
+                            <strong><x-webns-icon name="LayoutGrid" size="15" />{{ $productName }}</strong>
+                            @if(!empty($hero['badge']))
+                                <span>{{ $hero['badge'] }}</span>
+                            @endif
                         </div>
-                        <h1 class="pl-hero-title">{{ $hero['title'] ?? '' }}</h1>
+                        <h1 class="pl-product-title">{{ $hero['title'] ?? '' }}</h1>
                         <p class="pl-hero-desc">{{ $hero['subtitle'] ?? '' }}</p>
                         <div class="pl-actions">
                             <a href="{{ route('demo.request') }}" class="pl-btn-primary">
-                                <i class="fa-solid fa-calendar-check"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
+                                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
                             </a>
                             <a href="tel:{{ $hero['secondary_btn_phone'] ?? '+8801988000800' }}" class="pl-btn-outline">
-                                <i class="fa-solid fa-phone"></i> {{ $hero['secondary_btn_text'] ?? 'Call 01988-000800' }}
+                                <x-webns-icon name="Phone" size="17" /> {{ $hero['secondary_btn_text'] ?? 'Call 01988-000800' }}
                             </a>
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="pl-preview">
-                            @if(!empty($hero['banner_image']) || $software->image)
-                                <img src="{{ asset(!empty($hero['banner_image']) ? $hero['banner_image'] : $software->image) }}" alt="{{ $productName }}" fetchpriority="high">
-                            @elseif($software->logo)
-                                <img class="pl-logo" src="{{ asset($software->logo) }}" alt="{{ $productName }}">
-                            @endif
-                            <ul>
-                                @foreach(array_filter([$software->feature_one, $software->feature_two, $software->feature_three]) as $feature)
-                                    <li><x-webns-icon name="Check" size="18" />{{ $feature }}</li>
-                                @endforeach
-                            </ul>
-                            <a href="{{ route('home.software.single', $software->software_slug) }}">Explore {{ $productName }} <x-webns-icon name="ArrowRight" /></a>
-                        </div>
+                        @if(!empty($hero['banner_image']))
+                            <img class="pl-hero-banner" src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" fetchpriority="high">
+                        @else
+                            <div class="pl-dashboard-card">
+                                <div class="pl-dash-header">
+                                    <span class="pl-dash-title"><i class="fa-solid fa-chart-column me-2" aria-hidden="true"></i>Management Dashboard</span>
+                                    <span class="pl-dash-note">Sample data, for illustration</span>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Sales (month)</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 1.20 Cr</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Receivables</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 34 L</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Stock value</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 78 L</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pl-dash-chart mb-3" aria-hidden="true">
+                                    <div class="pl-dash-bar" style="height: 40%;"></div>
+                                    <div class="pl-dash-bar" style="height: 55%;"></div>
+                                    <div class="pl-dash-bar" style="height: 48%;"></div>
+                                    <div class="pl-dash-bar" style="height: 70%;"></div>
+                                    <div class="pl-dash-bar" style="height: 64%;"></div>
+                                    <div class="pl-dash-bar" style="height: 82%;"></div>
+                                    <div class="pl-dash-bar is-highlight" style="height: 98%;"></div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Pending approvals</div>
+                                            <div class="pl-dash-kpi-val">12</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Open work orders</div>
+                                            <div class="pl-dash-kpi-val">8</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Low stock items</div>
+                                            <div class="pl-dash-kpi-val">5</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

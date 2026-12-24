@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
 @endif
 @if(request()->routeIs('home.product', 'home.product.landing'))
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.0">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.4">
 @endif
 
 @if(request()->routeIs('contact'))
@@ -81,6 +81,42 @@
 @endif
 
 <style>
+    /* Shared WEBNS action sizes. Keep icon controls, accordions and menu toggles independent. */
+    #wrapper {
+        --wn-button-padding: 8px 14px;
+        --wn-button-height: 40px;
+        --wn-filter-padding: 6px 10px;
+    }
+    @media (max-width: 620px) {
+        #wrapper {
+            --wn-button-padding: 7px 6px;
+            --wn-button-height: 38px;
+            --wn-filter-padding: 6px 4px;
+        }
+    }
+    #wrapper :is(.wn-btn, .wa-button, .ws-button, .pl-btn-primary, .pl-btn-outline,
+                 .cr-button, .cr-actions a, .wc-columns button[type="submit"]) {
+        padding: var(--wn-button-padding);
+        min-height: var(--wn-button-height);
+    }
+    #wrapper :is(.wa-filters button, .pl-filter-btn, .cr-head nav a) {
+        padding: var(--wn-filter-padding);
+        min-height: 36px;
+    }
+    #wrapper #nav .get-demo-btn { padding: 6px 12px !important; }
+    #wrapper footer .subscription button { padding: 6px 10px; height: 100%; }
+    #wrapper .wn-photo button { padding: 4px 12px 4px 4px; }
+
+    /* Bootstrap text buttons and the older templates with a bordered inner label. */
+    #wrapper :is(a, button, input).btn:not(.btn-sm, .rounded-circle, .accordion-button, .copyUrlButton, [data-bs-dismiss]) {
+        --bs-btn-padding-y: 5px;
+        --bs-btn-padding-x: 10px;
+    }
+    #wrapper .btn[data-filter] { padding: var(--wn-filter-padding) !important; }
+    #wrapper :is(.custom-btn-ticket, .custom-btn-2, .custom-btn-4, .custom-btn-8) { padding: 5px 10px; }
+    #wrapper .custom-btn-contact { padding: 2px 9px !important; }
+    #wrapper .custom-btn-9 { padding: 5px 14px !important; }
+
     /* Keep the individual banner layouts' smaller type on phones and tablets. */
     @media (min-width: 993px) {
         #wrapper :is(.wn-hero h1, .wa h1, .ws-detail h1, .pl-hero-title, .wn-contact h1,

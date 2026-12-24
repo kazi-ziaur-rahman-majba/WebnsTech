@@ -1,4 +1,4 @@
-﻿import { useCashboiPath } from '../../cashboi/useCashboiPath';
+import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Clock, FolderOpen, Link2, User } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
     return (
       <main className="ws-content">
         <PageHero title="লেখাটি খুঁজে পাওয়া যায়নি">
-          <SmartLink to="/blog" className="ws-btn ws-btn--outline">ব্লগে ফিরুন</SmartLink>
+          <SmartLink to="/blog" target="_blank" className="ws-btn ws-btn--outline">ব্লগে ফিরুন</SmartLink>
         </PageHero>
       </main>
     );
@@ -164,12 +164,14 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                 )}
               </div>
 
-              <Link
+              <a
                 href={cashboiPath('/blog')}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="ws-btn ws-btn--outline"
               >
                 <FaArrowLeft size={14} /> সব লেখা দেখুন
-              </Link>
+              </a>
             </aside>
           </div>
         </div>

@@ -251,7 +251,7 @@
             border-radius: .2em;
             display: inline-block;
             margin: 0 .2em .5em;
-            padding: .2em .5em;
+            padding: .15em .4em;
             position: relative;
             color: #515151;
         }
@@ -281,6 +281,14 @@
         .tree > li > code:before,
         .tree > li > a:before {
             outline: none;
+        }
+
+        @media (max-width: 620px) {
+            .tree, .tree li { display: block; }
+            .tree ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .tree ul li { padding: 0; }
+            .tree ul a { margin: 0; }
+            .tree :is(ul, li, a)::before { content: none; }
         }
     </style>
 

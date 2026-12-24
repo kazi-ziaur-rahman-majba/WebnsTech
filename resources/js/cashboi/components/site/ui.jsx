@@ -2,15 +2,19 @@ import { useCashboiPath } from '../../useCashboiPath';
 import { Link } from '@inertiajs/react';
 import { PLAY_STORE_URL } from '../Seo';
 
-/** Internal paths use the router; full URLs open in a new tab. */
-export function SmartLink({ to, className, children, ...rest }) {
+/** Internal paths use the router unless target="_blank"; full URLs open in a new tab. */
+export function SmartLink({ to, className, target, rel, children, ...rest }) {
   const cashboiPath = useCashboiPath();
   const href = cashboiPath(to || '/');
   if (href.startsWith('#')) {
     return <a href={href} className={className} {...rest}>{children}</a>;
   }
   if (/^(https?:|mailto:|tel:)/i.test(href)) {
-    return <a href={href} className={className} target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer" {...rest}>{children}</a>;
+    const resolvedTarget = /^https?:/i.test(href) ? (target ?? '_blank') : undefined;
+    return <a href={href} className={className} target={resolvedTarget} rel={resolvedTarget === '_blank' ? (rel ?? 'noopener noreferrer') : rel} {...rest}>{children}</a>;
+  }
+  if (target === '_blank') {
+    return <a href={href} className={className} target="_blank" rel={rel ?? 'noopener noreferrer'} {...rest}>{children}</a>;
   }
   return <Link href={href} className={className} {...rest}>{children}</Link>;
 }
@@ -73,7 +77,7 @@ export function PageHero({ tag, icon: BadgeIcon, title, subtitle, image, imageAl
 
 export function DownloadButton({ url }) {
   return (
-    <SmartLink to={url} className="ws-btn ws-btn--primary">
+    <SmartLink to={url} target="_blank" className="ws-btn ws-btn--primary">
       <PlayStoreIcon size={21} /> Google Play থেকে ডাউনলোড করুন
     </SmartLink>
   );
