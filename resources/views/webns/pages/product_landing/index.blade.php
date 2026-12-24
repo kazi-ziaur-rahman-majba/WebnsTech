@@ -1,13 +1,6 @@
 @extends('webns.master')
 
 @section('content')
-    @if($parentPage)
-        <nav class="container py-2" aria-label="Breadcrumb">
-            <a href="{{ url($parentPage->custom_slug ?: $parentPage->default_slug) }}">{{ $parentPage->page_label }}</a>
-            <span aria-current="page"> / {{ $software->short_name }}</span>
-        </nav>
-    @endif
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=2.8">
     @php
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $sections ?? \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
@@ -22,87 +15,95 @@
         $faqSec = $sections['faq'];
     @endphp
 
-    <div class="pl-page">
+    <main class="pl-page">
+        @if($parentPage)
+            <nav class="container py-2" aria-label="Breadcrumb">
+                <a href="{{ url($parentPage->custom_slug ?: $parentPage->default_slug) }}">{{ $parentPage->page_label }}</a>
+                <span aria-current="page"> / {{ $productName }}</span>
+            </nav>
+        @endif
         {{-- 1. Hero Section --}}
         @if(!empty($hero['is_active']))
-        <section class="pl-hero">
+        <section class="pl-hero pl-product-hero">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
-                        <div class="pl-hero-badge">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <span>{{ $hero['badge'] ?? '' }}</span>
+                        <div class="pl-product-label">
+                            <strong><x-webns-icon name="LayoutGrid" size="15" />{{ $productName }}</strong>
+                            @if(!empty($hero['badge']))
+                                <span>{{ $hero['badge'] }}</span>
+                            @endif
                         </div>
-                        <h1 class="pl-hero-title">{{ $hero['title'] ?? '' }}</h1>
+                        <h1 class="pl-product-title">{{ $hero['title'] ?? '' }}</h1>
                         <p class="pl-hero-desc">{{ $hero['subtitle'] ?? '' }}</p>
-                        <div class="d-flex flex-wrap gap-3">
+                        <div class="pl-actions">
                             <a href="{{ route('demo.request') }}" class="pl-btn-primary">
-                                <i class="fa-solid fa-calendar-check"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
+                                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
                             </a>
                             <a href="tel:{{ $hero['secondary_btn_phone'] ?? '+8801988000800' }}" class="pl-btn-outline">
-                                <i class="fa-solid fa-phone"></i> {{ $hero['secondary_btn_text'] ?? 'Call 01988-000800' }}
+                                <x-webns-icon name="Phone" size="17" /> {{ $hero['secondary_btn_text'] ?? 'Call 01988-000800' }}
                             </a>
                         </div>
                     </div>
                     <div class="col-lg-6">
                         @if(!empty($hero['banner_image']))
-                            <img src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" class="img-fluid rounded-4 shadow-sm w-100" style="border: 1px solid #e2e8f0; height: 385px; object-fit: cover;">
+                            <img class="pl-hero-banner" src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" fetchpriority="high">
                         @else
-                        <div class="pl-dashboard-card">
-                            <div class="pl-dash-header">
-                                <span class="pl-dash-title"><i class="fa-solid fa-chart-column me-2" style="color: var(--yellow);"></i>Management Dashboard</span>
-                                <span class="pl-dash-note">Sample data, for illustration</span>
+                            <div class="pl-dashboard-card">
+                                <div class="pl-dash-header">
+                                    <span class="pl-dash-title"><i class="fa-solid fa-chart-column me-2" aria-hidden="true"></i>Management Dashboard</span>
+                                    <span class="pl-dash-note">Sample data, for illustration</span>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Sales (month)</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 1.20 Cr</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Receivables</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 34 L</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Stock value</div>
+                                            <div class="pl-dash-kpi-val">&#2547; 78 L</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pl-dash-chart mb-3" aria-hidden="true">
+                                    <div class="pl-dash-bar" style="height: 40%;"></div>
+                                    <div class="pl-dash-bar" style="height: 55%;"></div>
+                                    <div class="pl-dash-bar" style="height: 48%;"></div>
+                                    <div class="pl-dash-bar" style="height: 70%;"></div>
+                                    <div class="pl-dash-bar" style="height: 64%;"></div>
+                                    <div class="pl-dash-bar" style="height: 82%;"></div>
+                                    <div class="pl-dash-bar is-highlight" style="height: 98%;"></div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Pending approvals</div>
+                                            <div class="pl-dash-kpi-val">12</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Open work orders</div>
+                                            <div class="pl-dash-kpi-val">8</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="pl-dash-kpi">
+                                            <div class="pl-dash-kpi-label">Low stock items</div>
+                                            <div class="pl-dash-kpi-val">5</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Sales (month)</div>
-                                        <div class="pl-dash-kpi-val">&#2547; 1.20 Cr</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Receivables</div>
-                                        <div class="pl-dash-kpi-val">&#2547; 34 L</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Stock value</div>
-                                        <div class="pl-dash-kpi-val">&#2547; 78 L</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pl-dash-chart mb-3">
-                                <div class="pl-dash-bar" style="height: 40%;"></div>
-                                <div class="pl-dash-bar" style="height: 55%;"></div>
-                                <div class="pl-dash-bar" style="height: 48%;"></div>
-                                <div class="pl-dash-bar" style="height: 70%;"></div>
-                                <div class="pl-dash-bar" style="height: 64%;"></div>
-                                <div class="pl-dash-bar" style="height: 82%;"></div>
-                                <div class="pl-dash-bar is-highlight" style="height: 98%;"></div>
-                            </div>
-                            <div class="row g-2">
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Pending approvals</div>
-                                        <div class="pl-dash-kpi-val">12</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Open work orders</div>
-                                        <div class="pl-dash-kpi-val">8</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="pl-dash-kpi">
-                                        <div class="pl-dash-kpi-label">Low stock items</div>
-                                        <div class="pl-dash-kpi-val">5</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         @endif
                     </div>
                 </div>
@@ -162,16 +163,22 @@
         @if(!empty($modulesSec['is_active']))
         <section class="pl-section pl-section-alt">
             <div class="container">
-                <div class="d-flex flex-wrap flex-xl-nowrap align-items-center justify-content-between gap-3 mb-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                     <h2 class="pl-title mb-0">{{ $modulesSec['title'] ?? 'Modular by design' }}</h2>
 
-                    <div class="pl-filter-pills mb-0 flex-xl-nowrap" id="plModuleFilters">
-                        <button type="button" class="pl-filter-btn active" data-filter="all">All {{ count($modulesSec['items'] ?? []) }}</button>
-                        <button type="button" class="pl-filter-btn" data-filter="finance">Finance &amp; Assets</button>
-                        <button type="button" class="pl-filter-btn" data-filter="supply">Supply Chain &amp; Production</button>
-                        <button type="button" class="pl-filter-btn" data-filter="sales">Sales &amp; Customers</button>
-                        <button type="button" class="pl-filter-btn" data-filter="people">People &amp; Operations</button>
-                    </div>
+                    @php
+                        $labels = ['finance' => 'Finance & Assets', 'supply' => 'Supply Chain & Production',
+                            'sales' => 'Sales & Customers', 'people' => 'People & Operations'];
+                        $categories = collect($modulesSec['items'] ?? [])->pluck('cat')->filter()->unique()->reject(fn($cat) => $cat === 'all');
+                    @endphp
+                    @if($categories->count() > 1)
+                        <div class="pl-filter-pills" id="plModuleFilters" role="group" aria-label="Filter modules">
+                            <button type="button" class="pl-filter-btn active" data-filter="all" aria-pressed="true">All ({{ count($modulesSec['items']) }})</button>
+                            @foreach($categories as $category)
+                                <button type="button" class="pl-filter-btn" data-filter="{{ $category }}" aria-pressed="false">{{ $labels[$category] ?? ucfirst($category) }}</button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
                 <div class="row g-3 mb-4" id="plModuleGrid">
@@ -211,7 +218,7 @@
                                 <div class="pl-flow-node">
                                     <div class="pl-flow-circle">
                                         <i class="{{ $flow['icon'] ?? 'fa-solid fa-circle-dot' }}"></i>
-                                        <span class="pl-flow-step-tag">0{{ $flow['num'] ?? ($idx + 1) }}</span>
+                                        <span class="pl-flow-step-tag">{{ str_pad($flow['num'] ?? ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
                                     </div>
                                     <h4>{{ $flow['title'] ?? '' }}</h4>
                                     <p>{{ $flow['desc'] ?? '' }}</p>
@@ -312,7 +319,7 @@
                     <div class="col-lg-8" id="plFaqAccordion">
                         @foreach($faqSec['items'] ?? [] as $idx => $faq)
                             <div class="pl-faq-item">
-                                <button class="pl-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#plFaq{{ $idx }}" aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}">
+                                <button class="pl-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#plFaq{{ $idx }}" aria-controls="plFaq{{ $idx }}" aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}">
                                     <span>{{ $faq['q'] ?? '' }}</span>
                                     <span class="pl-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
                                 </button>
@@ -326,7 +333,7 @@
             </div>
         </section>
         @endif
-    </div>
+    </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -335,8 +342,10 @@
 
             filterBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    filterBtns.forEach(function (b) { b.classList.remove('active'); });
-                    btn.classList.add('active');
+                    filterBtns.forEach(function (b) {
+                        b.classList.toggle('active', b === btn);
+                        b.setAttribute('aria-pressed', String(b === btn));
+                    });
 
                     var filter = btn.getAttribute('data-filter');
                     moduleItems.forEach(function (item) {

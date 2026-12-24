@@ -26,7 +26,7 @@ export default function Business() {
         image={hero?.heroImage || '/assets/c3.png'} imageAlt={hero?.heroImageAlt || 'দোকানের কাউন্টারে ক্যাশবইয়ের ড্যাশবোর্ড'}
         title={hero?.title || 'ব্যবসার হিসাব'} subtitle={hero?.subtitle}>
         <DownloadButton url={hero?.primaryBtnUrl && /play\.google/.test(hero.primaryBtnUrl) ? hero.primaryBtnUrl : PLAY_STORE_URL} />
-        <SmartLink to={g.bookingUrl} className="ws-btn ws-btn--outline">{g.bookingText}</SmartLink>
+        <SmartLink to={g.bookingUrl} target="_blank" className="ws-btn ws-btn--outline">{g.bookingText}</SmartLink>
       </PageHero>
 
       {features?.length > 0 && (
@@ -55,7 +55,7 @@ export default function Business() {
         title={t(c.cta.title)}
         text={t(c.cta.text)}
         playUrl={PLAY_STORE_URL}
-        secondary={<SmartLink to={g.bookingUrl} className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
+        secondary={<SmartLink to={g.bookingUrl} target="_blank" className="ws-btn ws-btn--ghost-light">{g.bookingText}</SmartLink>}
       />
     </main>
   );

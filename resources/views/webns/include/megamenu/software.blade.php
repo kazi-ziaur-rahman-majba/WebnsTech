@@ -130,7 +130,7 @@
                                         </div>
                                         <div class="col-lg-3 col-md-3">
                                             <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="https://webnstech.net/software/detail/steps-erp-enterprise-resource-planning">
+                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'steps-erp-enterprise-resource-planning', false) }}">
                                                     Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                 </a>
                                             </div>
@@ -159,7 +159,7 @@
                                         </div>
                                         <div class="col-lg-3 col-md-3">
                                             <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="https://webnstech.net/software/detail/human-resources-management-system-steps-hrms">
+                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'human-resources-management-system-steps-hrms', false) }}">
                                                     Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                 </a>
                                             </div>
@@ -188,7 +188,7 @@
                                         </div>
                                         <div class="col-lg-3 col-md-3">
                                             <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="https://webnstech.net/software/detail/accounting-and-financial-system-steps-afs">
+                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'accounting-and-financial-system-steps-afs', false) }}">
                                                     Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                 </a>
                                             </div>
@@ -217,7 +217,7 @@
                                         </div>
                                         <div class="col-lg-3 col-md-3">
                                             <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="https://webnstech.net/software/detail/sales-and-distribution-management-system-steps-sdm">
+                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'sales-and-distribution-management-system-steps-sdm', false) }}">
                                                     Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                 </a>
                                             </div>
@@ -246,7 +246,7 @@
                                         </div>
                                         <div class="col-lg-3 col-md-3">
                                             <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="https://webnstech.net/software/detail/vehicle-management-system-steps-vms">
+                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'vehicle-management-system-steps-vms', false) }}">
                                                     Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                 </a>
                                             </div>

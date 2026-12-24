@@ -1,6 +1,15 @@
+@include('webns.include.icons')
 <!-- Header -->
 @php
     $cms = \App\Models\Admin\HeaderFooterCms::getSettings();
+    $socialLinks = [
+        'linkedin' => ['LinkedIn', 'LinkedinIn'],
+        'facebook' => ['Facebook', 'FacebookF'],
+        'youtube' => ['YouTube', 'Youtube'],
+        'pinterest' => ['Pinterest', 'PinterestP'],
+        'twitter' => ['X (Twitter)', 'XTwitter'],
+        'quora' => ['Quora', 'Quora'],
+    ];
 @endphp
 <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
 
@@ -11,7 +20,7 @@
             @if(!empty($cms->header_phone))
                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cms->header_phone) }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
-                        <i class="fa-solid fa-phone"></i>
+                        <x-webns-icon name="Phone" size="10" />
                     </span>
                     <span>{{ $cms->header_phone }}</span>
                 </a>
@@ -19,43 +28,20 @@
             @if(!empty($cms->header_email))
                 <a href="mailto:{{ $cms->header_email }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
-                        <i class="fa-solid fa-envelope"></i>
+                        <x-webns-icon name="Mail" size="10" />
                     </span>
                     <span>{{ $cms->header_email }}</span>
                 </a>
             @endif
         </div>
         <div class="top-bar-social d-flex align-items-center gap-2">
-            @if(!empty($cms->linkedin_url))
-                <a href="{{ $cms->linkedin_url }}" target="_blank" class="top-social-circle social-linkedin" title="LinkedIn">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-            @endif
-            @if(!empty($cms->facebook_url))
-                <a href="{{ $cms->facebook_url }}" target="_blank" class="top-social-circle social-facebook" title="Facebook">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
-            @endif
-            @if(!empty($cms->youtube_url))
-                <a href="{{ $cms->youtube_url }}" target="_blank" class="top-social-circle social-youtube" title="YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-            @endif
-            @if(!empty($cms->pinterest_url))
-                <a href="{{ $cms->pinterest_url }}" target="_blank" class="top-social-circle social-pinterest" title="Pinterest">
-                    <i class="fa-brands fa-pinterest-p"></i>
-                </a>
-            @endif
-            @if(!empty($cms->twitter_url))
-                <a href="{{ $cms->twitter_url }}" target="_blank" class="top-social-circle social-twitter" title="X (Twitter)">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-            @endif
-            @if(!empty($cms->quora_url))
-                <a href="{{ $cms->quora_url }}" target="_blank" class="top-social-circle social-quora" title="Quora">
-                    <i class="fa-brands fa-quora"></i>
-                </a>
-            @endif
+            @foreach($socialLinks as $network => [$label, $icon])
+                @if($url = $cms->{$network.'_url'})
+                    <a href="{{ $url }}" target="_blank" rel="noopener" class="top-social-circle social-{{ $network }}" aria-label="{{ $label }}" title="{{ $label }}">
+                        <x-webns-icon :name="$icon" size="11" />
+                    </a>
+                @endif
+            @endforeach
         </div>
     </div>
 </div>
@@ -169,7 +155,7 @@
 
 <link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=2.3">
 <nav id="nav" class="nav scrolled">
-    <i class="uil uil-bars navOpenBtn"></i>
+    <button type="button" class="navOpenBtn border-0 bg-transparent p-0" aria-label="Open menu"><x-webns-icon name="Menu" size="24" /></button>
     {{--    Logo--}}
     <div id="logo" class="me-lg-0 my-1">
         <a href="{{ route('home') }}" class="logo">
@@ -179,27 +165,27 @@
     <!-- #logo end -->
 
     <ul class="nav-links">
-        <i class="uil uil-times navCloseBtn text-white"></i>
+        <button type="button" class="navCloseBtn border-0 bg-transparent p-0" aria-label="Close menu"><x-webns-icon name="X" size="24" /></button>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>
                 Home
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('about') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>
                 About Us
             </a>
         </li>
 
         <li class="software-menu1">
             <a class="fw-500 black-text" href="{{ route('home.product') }}">
-                Softwares
+                Software
             </a>
         </li>
 
         <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu">
-                Softwares
+            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu" @if(request()->routeIs('home.software.single')) aria-current="page" @endif>
+                Software
                 <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
             </button>
             @include('webns.include.megamenu.software')
@@ -265,12 +251,12 @@
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('contact') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>
                 Contact
             </a>
         </li>
         <li>
-            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}">
+            <a class="menu-bottom-hover fw-500 black-text" href="{{ route('career') }}" @if(request()->routeIs('career')) aria-current="page" @endif>
                 Career
             </a>
         </li>
@@ -279,36 +265,15 @@
         </li>
         <li class="header-social-icon" style="margin-left: -20px;">
             <ul class="navbar d-flex">
-                <li class="nav-link p-0 mx-1">
-                    <a class="nav-item" href="https://www.linkedin.com/company/webns-tech/mycompany/" target="_blank">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </li>
-                <li class="nav-link p-0 mx-1">
-                    <a class="nav-item" href="https://www.facebook.com/WebnsTech" target="_blank">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                </li>
-                <li class="nav-link p-0 mx-1">
-                    <a class="nav-item" href="https://www.youtube.com/@webnstechnologyltd" target="_blank">
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
-                </li>
-                <li class="nav-link p-0 mx-1">
-                    <a class="nav-item" href="https://www.pinterest.com/webnstechnologyltd" target="_blank">
-                        <i class="fa-brands fa-pinterest-p"></i>
-                    </a>
-                </li>
-                <li class="nav-link p-0 mx-1">
-                    <a class="nav-item" href="https://twitter.com/WEBNSTechnology" target="_blank">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                </li>
-                <li class="nav-link p-0 m-1">
-                    <a class="nav-item" href="https://webnstechnologyltdsspace.quora.com" target="_blank">
-                        <i class="fa-brands fa-quora"></i>
-                    </a>
-                </li>
+                @foreach($socialLinks as $network => [$label, $icon])
+                    @if($url = $cms->{$network.'_url'})
+                        <li class="nav-link p-0 mx-1">
+                            <a class="nav-item" href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $label }}">
+                                <x-webns-icon :name="$icon" size="16" />
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
             </ul>
         </li>
         <li class="menu-copyright">
@@ -318,20 +283,21 @@
         </li>
     </ul>
 
-    <i class="uil uil-search search-icon" id="searchIcon"></i>
+    <button type="button" class="search-icon border-0 bg-transparent p-0" id="searchIcon" aria-label="Search"><x-webns-icon name="Search" size="22" /></button>
+    @php($catalogSearch = request()->routeIs('home.product', 'home.product.landing') ? route('home.product').'#catalog' : null)
     <div class="search-box">
-        <form class="d-flex" action="#" method="GET">
-            <input type="text" placeholder="Search here..." />
-            <button type="submit" class="border-0 bg-transparent">
-                <i class="uil uil-search search-icon"></i>
+        <form class="d-flex" action="{{ $catalogSearch ?? '#' }}" method="GET">
+            <input type="text" @if($catalogSearch) name="q" @endif placeholder="Search here..." aria-label="Search" />
+            <button type="submit" aria-label="Submit search" class="border-0 bg-transparent">
+                <x-webns-icon name="Search" class="search-icon" />
             </button>
         </form>
     </div>
 
     <div class="search-container">
-        <form action="/search" method="get">
+        <form action="{{ $catalogSearch ?? '/search' }}" method="get">
             <input class="search expandright" id="searchright" type="search" name="q" placeholder="Search">
-            <label class="button searchbutton" for="searchright"><span class="mglass">&#9906;</span></label>
+            <label class="button searchbutton" for="searchright"><x-webns-icon name="Search" size="19" /><span class="visually-hidden">Search</span></label>
         </form>
     </div>
 
@@ -374,21 +340,25 @@
     searchIcon.addEventListener("click", () => {
         nav.classList.toggle("openSearch");
         nav.classList.remove("openNav"); // Close navigation menu when opening search input
-        // if (nav.classList.contains("openSearch")) {
-        //     searchIcon.classList.replace("uil-search", "uil-times");
-        // } else {
-        //     searchIcon.classList.replace("uil-times", "uil-search");
-        // }
+        if (nav.classList.contains("openSearch")) searchBox.querySelector("input").focus();
     });
 
     navOpenBtn.addEventListener("click", () => {
         nav.classList.add("openNav");
         nav.classList.remove("openSearch");
-        searchIcon.classList.replace("uil-times", "uil-search");
     });
 
     navCloseBtn.addEventListener("click", () => {
         nav.classList.remove("openNav");
+    });
+
+    nav.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const trigger = nav.classList.contains("openNav") ? navOpenBtn : searchIcon;
+        if (nav.matches(".openNav, .openSearch")) {
+            nav.classList.remove("openNav", "openSearch");
+            trigger.focus();
+        }
     });
 
     // Close header when clicking outside of it
@@ -404,7 +374,7 @@
         const isClickInsideNav = nav.contains(event.target);
         if (!isClickInsideNav) {
             nav.classList.remove("openSearch");
-            // searchIcon.classList.replace("uil-times", "uil-search",);
+
         }
     });
 

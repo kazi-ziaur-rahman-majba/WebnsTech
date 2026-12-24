@@ -30,7 +30,7 @@
     })->push(['name' => 'CashBoi', 'url' => route('cashboi.index'), 'external' => true, 'active' => false]);
 @endphp
 
-<button class="product-trigger fw-500 black-text" type="button" aria-expanded="false" aria-controls="product-panel">
+<button class="product-trigger fw-500 black-text" type="button" aria-expanded="false" aria-controls="product-panel" @if(request()->routeIs('home.product.landing', 'home.product')) aria-current="page" @endif>
     Products
     <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 </button>

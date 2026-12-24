@@ -42,12 +42,12 @@ export default function AccountsOverview({ personal, control, showSteps }) {
               )}
               <div className="cb-actions">
                 {personal.ctaText && (
-                  <SmartLink to={personal.ctaUrl || '/personal'} className="ws-btn ws-btn--primary">
+                  <SmartLink to={personal.ctaUrl || '/personal'} target="_blank" className="ws-btn ws-btn--primary">
                     {personal.ctaText.replace(/\s*→\s*$/, '')} <ArrowRight size={17} />
                   </SmartLink>
                 )}
                 {demoUrl && (
-                  <SmartLink to={demoUrl} className="ws-btn ws-btn--outline">
+                  <SmartLink to={demoUrl} target="_blank" className="ws-btn ws-btn--outline">
                     <Play size={15} fill="currentColor" /> {personal.demoBtnText || 'কীভাবে কাজ করে দেখুন'}
                   </SmartLink>
                 )}

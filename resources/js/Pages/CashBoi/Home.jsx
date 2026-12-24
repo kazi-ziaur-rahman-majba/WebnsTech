@@ -151,12 +151,12 @@ export default function Home({ sections = {} }) {
                 </div>
               </div>
               <div className="cb-actions">
-                <SmartLink to={startUrl} className="ws-btn ws-btn--primary">
+                <SmartLink to={startUrl} target="_blank" className="ws-btn ws-btn--primary">
                   {startsInPlayStore ? <PlayStoreIcon size={21} /> : null}
                   {startText}
                   {!startsInPlayStore && <ArrowRight size={18} />}
                 </SmartLink>
-                <SmartLink to={secondUrl} className="ws-btn ws-btn--outline">
+                <SmartLink to={secondUrl} target="_blank" className="ws-btn ws-btn--outline">
                   {secondText} <ArrowRight size={17} />
                 </SmartLink>
               </div>
@@ -308,12 +308,12 @@ export default function Home({ sections = {} }) {
               <div className="ws-way">
                 <h3>{waysSec.selfTitle}</h3>
                 <ol className="ws-steps">{(waysSec.selfSteps || []).map((s, i) => <li key={s}><b>{toBn(i + 1)}</b><span>{s}</span></li>)}</ol>
-                <SmartLink to={waysSec.selfBtnUrl || startUrl} className="ws-btn ws-btn--primary">{waysSec.selfBtnText || g.startText} <ArrowRight size={17} /></SmartLink>
+                <SmartLink to={waysSec.selfBtnUrl || startUrl} target="_blank" className="ws-btn ws-btn--primary">{waysSec.selfBtnText || g.startText} <ArrowRight size={17} /></SmartLink>
               </div>
               <div className="ws-way ws-way--accent">
                 <h3>{waysSec.teamTitle}</h3>
                 <ol className="ws-steps">{(waysSec.teamSteps || []).map((s, i) => <li key={s}><b>{toBn(i + 1)}</b><span>{s}</span></li>)}</ol>
-                <SmartLink to={waysSec.teamBtnUrl || g.bookingUrl} className="ws-btn ws-btn--ghost-light">{waysSec.teamBtnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
+                <SmartLink to={waysSec.teamBtnUrl || g.bookingUrl} target="_blank" className="ws-btn ws-btn--ghost-light">{waysSec.teamBtnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
               </div>
             </div>
           </div>
@@ -332,7 +332,7 @@ export default function Home({ sections = {} }) {
             </div>
             <div className="ws-band-list">
               {(setupSec.items || []).map((x) => <span key={x}><Check size={18} /> {x}</span>)}
-              <SmartLink to={setupSec.btnUrl || g.bookingUrl} className="ws-btn ws-btn--light">{setupSec.btnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
+              <SmartLink to={setupSec.btnUrl || g.bookingUrl} target="_blank" className="ws-btn ws-btn--light">{setupSec.btnText || g.bookingText} <ArrowRight size={17} /></SmartLink>
             </div>
           </div>
         </section>
@@ -419,7 +419,7 @@ export default function Home({ sections = {} }) {
                   <div className="ws-plan-name">{p.name}{p.badge && <em>{p.badge}</em>}</div>
                   <strong className={p.period ? '' : 'ws-plan-talk'}>{p.was && <del className="ws-was">{p.was}</del>}{p.price}{p.period && <small> {p.period}</small>}</strong>
                   <p>{noteText}</p>
-                  <SmartLink to={p.btnUrl || '/packages'} className={`ws-btn ${p.badge ? 'ws-btn--primary' : 'ws-btn--outline'}`}>{p.btnText || 'বিস্তারিত দেখুন'} <ArrowRight size={16} /></SmartLink>
+                  <SmartLink to={p.btnUrl || '/packages'} target="_blank" className={`ws-btn ${p.badge ? 'ws-btn--primary' : 'ws-btn--outline'}`}>{p.btnText || 'বিস্তারিত দেখুন'} <ArrowRight size={16} /></SmartLink>
                 </div>
                 );
               })}
@@ -434,7 +434,7 @@ export default function Home({ sections = {} }) {
           <div className="ws-container cb-questions">
             <div>
               <SectionHead align="left" tag={faqSec.tag} title={faqSec.title} />
-              <SmartLink to={faqSec.moreBtnUrl || '/personal#faq'} className="ws-btn ws-btn--outline ws-btn--sm">{faqSec.moreBtnText || 'আরও প্রশ্ন দেখুন'} <ArrowRight size={15} /></SmartLink>
+              <SmartLink to={faqSec.moreBtnUrl || '/personal#faq'} target="_blank" className="ws-btn ws-btn--outline ws-btn--sm">{faqSec.moreBtnText || 'আরও প্রশ্ন দেখুন'} <ArrowRight size={15} /></SmartLink>
             </div>
             <div className="ws-faq">
               {(faqSec.items || []).filter((f) => f.q).map((f, i) => (
@@ -456,7 +456,7 @@ export default function Home({ sections = {} }) {
           playUrl={ctaSec.playUrl || startUrl}
           playSmallText={ctaSec.playSmallText}
           playLabel={ctaSec.playLabel}
-          secondary={<SmartLink to={ctaSec.secondaryBtnUrl || g.bookingUrl} className="ws-btn ws-btn--ghost-light">{ctaSec.secondaryBtnText || g.bookingText}</SmartLink>}
+          secondary={<SmartLink to={ctaSec.secondaryBtnUrl || g.bookingUrl} target="_blank" className="ws-btn ws-btn--ghost-light">{ctaSec.secondaryBtnText || g.bookingText}</SmartLink>}
         />
       )}
     </main>

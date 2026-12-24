@@ -27,7 +27,19 @@
 <!--<link rel="stylesheet" href="{{ asset('/') }}company/boostrap_5.3/dist/css/bootstrap.min.css">-->
 
 <!-- Font Imports -->
+@if(request()->routeIs('home', 'about', 'contact', 'career', 'home.software.single', 'home.product', 'home.product.landing'))
+<link rel="preload" href="{{ asset('company/fonts/inter/files/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<style>
+    @font-face {
+        font-family: Inter;
+        src: url("{{ asset('company/fonts/inter/files/inter-latin-wght-normal.woff2') }}") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+    }
+</style>
+@else
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+@endif
 
 <!-- Core Style -->
 <link rel="stylesheet" href="{{ asset('/') }}company/main-folder-files/style.css">
@@ -47,3 +59,90 @@
 
 <!-- product carousel -->
 <link href="{{ asset('/') }}company/customize/product-carousel/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+@if(request()->routeIs('home', 'about', 'contact', 'career', 'home.software.single', 'home.product', 'home.product.landing'))
+    @include('webns.include.site-styles')
+@endif
+
+@if(request()->routeIs('home.product.landing'))
+    <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
+@endif
+@if(request()->routeIs('home.product', 'home.product.landing'))
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.4">
+@endif
+
+@if(request()->routeIs('contact'))
+    @include('webns.pages.contact.include.styles')
+@endif
+
+@if(request()->routeIs('career'))
+    @include('webns.pages.career.styles')
+@endif
+
+<style>
+    /* Shared WEBNS action sizes. Keep icon controls, accordions and menu toggles independent. */
+    #wrapper {
+        --wn-button-padding: 8px 14px;
+        --wn-button-height: 40px;
+        --wn-filter-padding: 6px 10px;
+    }
+    @media (max-width: 620px) {
+        #wrapper {
+            --wn-button-padding: 7px 6px;
+            --wn-button-height: 38px;
+            --wn-filter-padding: 6px 4px;
+        }
+    }
+    #wrapper :is(.wn-btn, .wa-button, .ws-button, .pl-btn-primary, .pl-btn-outline,
+                 .cr-button, .cr-actions a, .wc-columns button[type="submit"]) {
+        padding: var(--wn-button-padding);
+        min-height: var(--wn-button-height);
+    }
+    #wrapper :is(.wa-filters button, .pl-filter-btn, .cr-head nav a) {
+        padding: var(--wn-filter-padding);
+        min-height: 36px;
+    }
+    #wrapper #nav .get-demo-btn { padding: 6px 12px !important; }
+    #wrapper footer .subscription button { padding: 6px 10px; height: 100%; }
+    #wrapper .wn-photo button { padding: 4px 12px 4px 4px; }
+
+    /* Bootstrap text buttons and the older templates with a bordered inner label. */
+    #wrapper :is(a, button, input).btn:not(.btn-sm, .rounded-circle, .accordion-button, .copyUrlButton, [data-bs-dismiss]) {
+        --bs-btn-padding-y: 5px;
+        --bs-btn-padding-x: 10px;
+    }
+    #wrapper .btn[data-filter] { padding: var(--wn-filter-padding) !important; }
+    #wrapper :is(.custom-btn-ticket, .custom-btn-2, .custom-btn-4, .custom-btn-8) { padding: 5px 10px; }
+    #wrapper .custom-btn-contact { padding: 2px 9px !important; }
+    #wrapper .custom-btn-9 { padding: 5px 14px !important; }
+
+    /* Keep the individual banner layouts' smaller type on phones and tablets. */
+    @media (min-width: 993px) {
+        #wrapper :is(.wn-hero h1, .wa h1, .ws-detail h1, .pl-hero-title, .wn-contact h1,
+                     .cr-hero h1, .blog-hero-title, .top-text > .heading-top-style,
+                     .industries-h1, .service-h1) {
+            font-size: 55px;
+            overflow-wrap: anywhere;
+        }
+        #wrapper .top-text:has(> .heading-top-style) {
+            height: auto !important;
+            min-height: 100px;
+        }
+        #wrapper .top-text > .heading-top-style { margin-top: 10px; line-height: 1.15; }
+        #wrapper .blog-hero-banner { height: auto; min-height: 250px; }
+    }
+    @media (min-width: 993px) and (max-width: 1199px) {
+        #wrapper .wn-hero .wn-split { grid-template-columns: 1.24fr 1fr; gap: 3%; }
+    }
+    #wrapper .carousel-caption .section-container:has(> :is(.industries-h1, .service-h1)) {
+        width: 100%;
+        margin: 0;
+        padding: 0 0 0 4%;
+    }
+    #wrapper :is(.industries-h1, .service-h1) { line-height: 1.15; }
+    #wrapper :is(.industries-h1, .service-h1) span { max-width: 100%; overflow-wrap: anywhere; vertical-align: top; }
+    @media (max-width: 992px) {
+        #wrapper :is(.industries-h1, .service-h1) { font-size: clamp(24px, 5vw, 38px); }
+    }
+</style>

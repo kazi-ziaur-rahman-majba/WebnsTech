@@ -1,163 +1,110 @@
 @extends('webns.master')
 
-@section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="WEBNS Technology Ltd.">
-@endsection
-
-@section('title')
-    Career
-@endsection
+@section('title', 'Careers | WEBNS Technology Ltd.')
 
 @section('content')
-
-    {{--    Left Side Social Icon--}}
-    <section class="left-social-icons">
-        @include('webns.include.left-side-social-icon')
-    </section>
-
-    <section class="py-5">
-
-        <div class="container-fluid pb-3 mb-2">
-            <div class="row">
-                <div class="col-md-12 p-0 text-center">
-                    <div class="top-text" style="height: 100px; position: relative; overflow: hidden;">
-                        <p class="fw-900 text-uppercase heading-down-style">Career</p>
-                        <p class="fw-900 top-contact text-capitalize heading-top-style">Build your career with us</p>
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb justify-content-center p-0 m-0">
-                                <li class="breadcrumb-item">
-                                    <a href="{{ route('home') }}" style="color: var(--ash)!important; font-size: 14px; position: relative; z-index: 3;">Home</a>
-                                </li>
-                                <li class="breadcrumb-item active">
-                                    <span style="font-size: 14px; position: relative; z-index: 3;">
-                                         Career
-                                    </span>
-                                </li>
-                            </ol>
-                        </nav>
+    <main class="wn-career">
+        <section class="cr-hero">
+            <div class="cr-wrap">
+                <div>
+                    <nav aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a> <x-webns-icon name="ChevronDown" size="14" /> <span aria-current="page">Careers</span></nav>
+                    <h1>Build your career<br>at WebNS</h1>
+                    <p>Help businesses manage their accounts, teams and daily operations with software you build and support.</p>
+                    <div class="cr-actions">
+                        @if($jobs->total())
+                            <a class="cr-button" href="#jobs">View openings <x-webns-icon name="ArrowDown" /></a>
+                        @endif
+                        <a href="{{ route('about') }}#team"><x-webns-icon name="Users" /> Meet the team</a>
                     </div>
                 </div>
+                <div class="cr-photo">
+                    <img src="{{ asset('company/images/section/section-images/webns-erp-team.webp') }}"
+                     alt="Colleagues reviewing business software together" width="1536" height="1024" fetchpriority="high">
+                </div>
             </div>
-        </div>
+        </section>
 
-            <div class="container">
-                <div class="row career-order">
-
-                    @if($career_jop_posts->isEmpty() || $career_jop_posts->every(function($job) { return $job->status != 'Publish';}) )
-                        <div class="col-md-10 mx-auto">
-                            <div class="card shadow p-3">
-                                <p class="text-center fs-2 black-text">No Jobs are Available Right Now</p>
-                                <p class="text-center text-color">Currently no jobs are available but, If you are still Interested to build your career with WEBNS Technology Ltd., Share your CV with WEBNS Technology Ltd. and we are always looking for Smart, Energetic & Enthusiastic individuals.</p>
-                                <p class="text-center text-color">Email: career@websntech.net</p>
-                            </div>
+        <section class="cr-wrap" id="jobs" aria-labelledby="cr-title">
+            <div class="cr-head">
+                <h2 id="cr-title">Open positions <span>{{ $jobs->total() }}</span></h2>
+                @if($departments->isNotEmpty())
+                    <nav aria-label="Filter by department">
+                        <a href="{{ route('career') }}#jobs" @unless($selected) aria-current="true" @endunless>All departments</a>
+                        @foreach($departments as $department)
+                            <a href="{{ route('career', ['department' => $department->slug]) }}#jobs"
+                               @if($department->is($selected)) aria-current="true" @endif>{{ $department->name }}</a>
+                        @endforeach
+                    </nav>
+                @endif
+            </div>
+            @forelse($jobs as $job)
+                <article class="cr-job">
+                    <div class="cr-role">
+                        <svg class="cr-symbol" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                            <circle cx="28" cy="28" r="28" fill="#fff3d3"/>
+                            @switch($job->career_department?->slug)
+                                @case('it')
+                                    <rect x="8" y="14" width="40" height="28" rx="4" fill="#172e4a"/>
+                                    <path d="M22 22l-6 6 6 6m12-12 6 6-6 6" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M30 20l-4 16M8 44h40" stroke="#ffbc24" stroke-width="3" stroke-linecap="round"/>
+                                    @break
+                                @case('hr-administration')
+                                    <g fill="#ffbc24">
+                                        <circle cx="15" cy="23" r="6"/><circle cx="41" cy="23" r="6"/>
+                                        <path d="M5 40a10 10 0 0 1 20 0zm26 0a10 10 0 0 1 20 0z"/>
+                                    </g>
+                                    <g fill="#172e4a" stroke="#fff3d3" stroke-width="2">
+                                        <circle cx="28" cy="19" r="9"/><path d="M12 45a16 16 0 0 1 32 0z"/>
+                                    </g>
+                                    @break
+                                @default
+                                    <path d="M21 18v-5h14v5" stroke="#172e4a" stroke-width="3"/>
+                                    <rect x="8" y="18" width="40" height="26" rx="4" fill="#172e4a"/>
+                                    <path d="M8 28l20 5 20-5" stroke="#ffbc24" stroke-width="3"/>
+                                    <rect x="25" y="29" width="6" height="8" rx="1" fill="white"/>
+                            @endswitch
+                        </svg>
+                        <div class="cr-name">
+                            @if($job->career_department)
+                                <span class="cr-tag">{{ $job->career_department->name }}</span>
+                            @endif
+                            <h3>{{ $job->job_title }}</h3>
                         </div>
+                        <ul>
+                            @if($job->location)
+                                <li><x-webns-icon name="MapPin" />{{ $job->location }}</li>
+                            @endif
+                            @if($job->job_type)
+                                <li><x-webns-icon name="Clock" />{{ $job->job_type }}</li>
+                            @endif
+                            @if($job->experience)
+                                <li><x-webns-icon name="ChartNoAxesCombined" />{{ $job->experience }}{{ is_numeric($job->experience) ? ' '.Str::plural('year', (int) $job->experience) : '' }} experience</li>
+                            @endif
+                            @if($job->salary)
+                                <li><x-webns-icon name="Wallet" /><span class="visually-hidden">Salary</span>{{ $job->salary }}</li>
+                            @endif
+                        </ul>
+                    </div>
+                    <div class="cr-end">
+                        <p>Apply by <time datetime="{{ $job->deadline }}">{{ \Carbon\Carbon::parse($job->deadline)->format('d M Y') }}</time></p>
+                        <a href="{{ route('career.detail', $job->slug_job_title) }}" class="cr-button" aria-label="View details for {{ $job->job_title }}">View details <x-webns-icon name="ArrowRight" /></a>
+                    </div>
+                </article>
+            @empty
+                <div class="cr-job">
+                    @if($jobs->total())
+                        <h3>No positions on this page</h3>
+                        <a class="cr-button" href="{{ $jobs->url(1) }}">First page <x-webns-icon name="ArrowRight" /></a>
                     @else
-                    <div class="col-md-8 order-md-1">
-                        <div class="jobs" id="jobs">
-                            @foreach($career_jop_posts->sortByDesc('created_at') as $job)
-                                @if(now()->greaterThan($job->deadline))
-                                @else
-                                    @if($job->status == 'Publish')
-                                        <div class="card job p-4 mb-3 {{ $job->career_department->slug }} custom-left-shadow-light">
-                                            <h4>
-                                                <div class="" style="line-height: 1px !important;">
-                                                    <p class="fw-500 text-color" style="font-size: 16px!important;">
-                                                        {{$job->career_department->name}}
-                                                    </p>
-                                                    <p class="fw-500" style="font-size: 28px!important;">
-                                                    <h4 class="black-text">
-                                                        {{$job->job_title}}
-                                                    </h4>
-                                                    </p>
-                                                </div>
-                                            </h4>
-                                            <div class="d-lg-flex justify-content-between">
-                                                <p class="text-start text-color" style="font-size: 14px !important;">Job Type: {{$job->job_type}}</p>
-                                                <p class="text-lg-center text-md-start text-sm-start text-color" style="font-size: 14px !important;">Experience: {{$job->experience}}</p>
-                                                <p class="text-lg-end text-md-start text-sm-start text-color" style="font-size: 14px !important;">Salary Range: {{$job->salary}}</p>
-                                            </div>
-                                            <div class="d-flex justify-content-between">
-                                                <a href="{{ route('career.detail', $job->slug_job_title) }}" class="btn px-3 text-white back-gradient-yellow py-2 fs-6">View Job Details</a>
-                                                <p class="my-auto career-last-date fw-bold fw-500 black-text">Last Date:
-                                                    {{ \Carbon\Carbon::parse($job->deadline)->setTimezone('Asia/Dhaka')->format('M d, Y') }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endif
-                            @endforeach
-
-
-                            <div class="pagination-simple col-md-12 pt-5">
-                                {{ $career_jop_posts->links('pagination::bootstrap-5') }}
-                            </div>
+                        <div>
+                            <h3>No open positions right now</h3>
+                            <p>Check back for new roles or contact our team about future opportunities.</p>
                         </div>
-                    </div>
-                    <div class="col-md-4 order-md-2">
-                        <div class="career-category">
-                            <div class="p-3">
-                                <h4 class="fw-700" style="color: var(--yellow);">
-                                    Department
-                                </h4>
-                                <ul class="navbar-nav jobFilter">
-                                    <li class="activeFilter">
-                                        <a href="#" class="nav-link fw-bold fw-700 py-2" data-filter="all" style="color: var(--ash); font-size: 16px !important;">All Departments</a>
-                                    </li>
-                                    <div class="department-line-name" style="color: var(--ash);"></div>
-                                    @foreach($career_departments->sortByDesc('created_at') as $department)
-                                        <li class="nav-item">
-                                            <a href="#" class="nav-link fw-bold fw-700 py-2" data-filter=".{{ $department->slug }}" style="color: var(--ash);font-size: 16px !important;">{{$department->name}} </a>
-                                        </li>
-                                        <div class="department-line-name" style="color: var(--ash);"></div>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                        <a class="cr-button" href="{{ route('contact') }}"><x-webns-icon name="Mail" /> Contact us</a>
                     @endif
                 </div>
-            </div>
-
-
-    </section>
-
-    <script>
-        jQuery(document).ready(function(){
-            var $jobItems = jQuery('#jobs .job');
-            if( window.location.hash != '' ) {
-                var getJobFilterHash = window.location.hash;
-                var hashJobFilter = getJobFilterHash.split('#');
-                if( $jobItems.hasClass( hashJobFilter[1] ) ) {
-                    jQuery('.jobFilter li').removeClass('activeFilter');
-                    jQuery( '[data-filter=".'+ hashJobFilter[1] +'"]' ).parent('li').addClass('activeFilter');
-                    var hashJobSelector = '.' + hashJobFilter[1];
-                    $jobItems.css('display', 'none');
-                    if( hashJobSelector != 'all' ) {
-                        jQuery( hashJobSelector ).fadeIn(500);
-                    } else {
-                        $jobItems.fadeIn(500);
-                    }
-                }
-            }
-
-            jQuery('.jobFilter a').on( 'click', function(){
-                jQuery('.jobFilter li').removeClass('activeFilter');
-                jQuery(this).parent('li').addClass('activeFilter');
-                var jobSelector = jQuery(this).attr('data-filter');
-                $jobItems.css('display', 'none');
-                if( jobSelector != 'all' ) {
-                    jQuery( jobSelector ).fadeIn(500);
-                } else {
-                    $jobItems.fadeIn(500);
-                }
-                return false;
-            });
-
-        });
-    </script>
-
+            @endforelse
+            {{ $jobs->links('pagination::bootstrap-5') }}
+        </section>
+    </main>
 @endsection
-

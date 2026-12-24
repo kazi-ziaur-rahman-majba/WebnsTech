@@ -143,7 +143,7 @@
 
                                     <div class="input-group mb-3">
                                         <span class="input-group-text">
-                                            <i class="fa-regular fa-envelope"></i>
+                                            <x-webns-icon name="Mail" size="17" />
                                         </span>
                                         <input type="email" id="email" name="email" class="form-control focus-ring focus-ring-warning" placeholder="Enter Email" value="{{ old('email') }}" required>
                                         <span class="input-group-text back-gradient-yellow btn p-0 m-0">
@@ -173,6 +173,9 @@
 
     </div>
 
+    @if(request()->routeIs('home', 'about', 'contact', 'career', 'home.software.single', 'home.product', 'home.product.landing'))
+        <a class="wn-back" href="#wrapper">Back to top <x-webns-icon name="ChevronUp" /></a>
+    @endif
     <!-- Copyrights -->
     <div id="" class="bg-light">
         <hr>
@@ -192,7 +195,7 @@
                                             <li>
                                                 <a href="{{ $cms->linkedin_url }}" target="_blank" class="h-bg-linkedin">
                                                     <span class="ts-icon">
-                                                        <i class="fa-brands fa-linkedin-in"></i>
+                                                        <x-webns-icon name="LinkedinIn" size="17" />
                                                     </span>
                                                     <span class="ts-text h-bg-linkedin">
                                                         Linkedin
@@ -214,7 +217,7 @@
                                             <li>
                                                 <a href="{{ $cms->facebook_url }}" target="_blank" class="h-bg-facebook">
                                                     <span class="ts-icon">
-                                                        <i class="fa-brands fa-facebook-f"></i>
+                                                        <x-webns-icon name="FacebookF" size="17" />
                                                     </span>
                                                     <span class="ts-text">
                                                         Facebook
@@ -227,7 +230,7 @@
                                         <li>
                                             <a href="{{ $cms->youtube_url }}" target="_blank" class="h-bg-youtube">
                                                 <span class="ts-icon">
-                                                    <i class="fa-brands fa-youtube" style="font-size: 18px;"></i>
+                                                    <x-webns-icon name="Youtube" size="17" />
                                                 </span>
                                                 <span class="ts-text">
                                                     Youtube
@@ -239,7 +242,7 @@
                                         <li>
                                             <a href="{{ $cms->pinterest_url }}" target="_blank" class="h-bg-pinterest">
                                                 <span class="ts-icon">
-                                                    <i class="fa-brands fa-pinterest-p" style="font-size: 18px;"></i>
+                                                    <x-webns-icon name="PinterestP" size="17" />
                                                 </span>
                                                 <span class="ts-text">
                                                     Pinterest
@@ -251,7 +254,7 @@
                                             <li>
                                                 <a href="{{ $cms->twitter_url }}" target="_blank" class="h-bg-x-twitter">
                                                     <span class="ts-icon">
-                                                        <i class="fa-brands fa-x-twitter"></i>
+                                                        <x-webns-icon name="XTwitter" size="17" />
                                                     </span>
                                                     <span class="ts-text">
                                                         Twitter
@@ -264,7 +267,7 @@
                                         <li>
                                             <a href="{{ $cms->quora_url }}" target="_blank" class="h-bg-quora">
                                                     <span class="ts-icon">
-                                                        <i class="fa-brands fa-quora"></i>
+                                                        <x-webns-icon name="Quora" size="17" />
                                                     </span>
                                                 <span class="ts-text">
                                                         Quora
@@ -302,10 +305,10 @@
                 <div class="col-md-4 order-md-3" style="font-size: 16px;">
                     <div class="footer-term bottom-footer-terms">
                         <div class="">
-                            <a href="{{ route('terms') }}" class="text-decoration-none text-color">Terms & Conditions</a> <span class="fw-700" style="color: #F8C243;"><i class="fa-solid fa-minus"></i></span> <a href="{{ route('privacy') }}" class="text-decoration-none text-color">Privacy Policy</a>
+                            <a href="{{ route('terms') }}" class="text-decoration-none text-color">Terms & Conditions</a> <span class="fw-700" style="color: #F8C243;">&middot;</span> <a href="{{ route('privacy') }}" class="text-decoration-none text-color">Privacy Policy</a>
                         </div>
                         <div class="">
-                            <span class="fw-700 ms-1" style="color: #F8C243;"><i class="fa-solid fa-minus"></i></span> <a href="{{ route('cookies') }}" class="text-decoration-none text-color">Cookie Policy</a>
+                            <span class="fw-700 ms-1" style="color: #F8C243;">&middot;</span> <a href="{{ route('cookies') }}" class="text-decoration-none text-color">Cookie Policy</a>
                         </div>
                     </div>
                 </div>

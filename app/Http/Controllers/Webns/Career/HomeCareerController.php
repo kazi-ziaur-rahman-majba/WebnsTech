@@ -11,13 +11,16 @@ class HomeCareerController extends Controller
 {
     public function career()
     {
-        $career_jop_posts = CareerJobPost::where('status', 'Publish')->with(['career_department', 'career_designation'])->latest()->paginate(10);
+        $openings = CareerJobPost::where('status', 'Publish')
+            ->where('deadline', '>=', now('Asia/Dhaka')->toDateString());
+        $departments = CareerDepartment::whereIn('id', (clone $openings)->select('career_department_id'))
+            ->orderBy('name')->get();
+        $selected = $departments->first(fn ($department) => $department->slug === request('department'));
+        $jobs = $openings->when($selected, fn ($query) => $query->where('career_department_id', $selected->id))
+            ->with('career_department')->latest()->paginate(10)
+            ->appends(['department' => $selected?->slug])->fragment('jobs');
 
-        return view('webns.pages.career.index', [
-            'career_departments' => CareerDepartment::all(),
-            'career_designations' => CareerDesignation::all(),
-            'career_jop_posts' => $career_jop_posts,
-        ]);
+        return view('webns.pages.career.index', compact('departments', 'selected', 'jobs'));
     }
 
     public function jobPostDetail($slug_job_title)
