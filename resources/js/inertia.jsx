@@ -3,7 +3,6 @@ import '../css/app.css';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import FrontendLayout from './Layouts/FrontendLayout';
 import CashBoiLayout from './Layouts/CashBoiLayout';
 import { APP_NAME } from './Components/PageSeoHead';
 
@@ -15,9 +14,8 @@ createInertiaApp({
             `./Pages/${name}.jsx`,
             import.meta.glob('./Pages/**/*.jsx')
         );
-        const DefaultLayout = name.startsWith('CashBoi/') ? CashBoiLayout : FrontendLayout;
         page.default.layout =
-            page.default.layout || ((p) => <DefaultLayout>{p}</DefaultLayout>);
+            page.default.layout || ((p) => <CashBoiLayout>{p}</CashBoiLayout>);
         return page;
     },
     setup({ el, App, props }) {

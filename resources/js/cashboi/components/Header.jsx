@@ -13,13 +13,9 @@ import {
   FaXTwitter,
   FaYoutube,
 } from 'react-icons/fa6';
+import { toBn } from '../content/useContent';
+import { toTelHref } from '../utils/phone';
 import Navbar from './Navbar';
-
-function toTelHref(raw) {
-  const bnToEn = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
-  const normalized = String(raw || '').replace(/[০-৯]/g, (d) => bnToEn[d] ?? d);
-  return `tel:${normalized.replace(/[^0-9+]/g, '')}`;
-}
 
 export default function Header({ siteSettings }) {
   const [scrolled, setScrolled] = useState(false);
@@ -63,7 +59,7 @@ export default function Header({ siteSettings }) {
                   <span className="ws-topbar-icon-badge" aria-hidden="true">
                     <FaPhone />
                   </span>
-                  <span>{topBarPhone}</span>
+                  <span className="ws-phone-number">{toBn(topBarPhone)}</span>
                 </a>
               )}
               {topBarEmail && (

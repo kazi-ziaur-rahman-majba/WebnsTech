@@ -1,7 +1,8 @@
 import { usePage } from '@inertiajs/react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaWhatsapp, FaXTwitter, FaYoutube } from 'react-icons/fa6';
-import { useContent } from '../content/useContent';
+import { toBn, useContent } from '../content/useContent';
+import { toTelHref } from '../utils/phone';
 import { SmartLink } from './site/ui';
 import { PLAY_STORE_URL } from './Seo';
 
@@ -45,7 +46,14 @@ export default function Footer({ siteSettings: s }) {
             <img src={layout.footerLogo || '/logo.jpeg'} alt={layout.footerLogoAlt || 'ক্যাশবই (CashBoi)'} width="132" height="44" loading="lazy" />
             {merged.footerAboutBn && <p>{merged.footerAboutBn}</p>}
             <ul className="ws-footer-contact">
-              {merged.phone && <li><Phone size={15} /> <a href={`tel:${merged.phone.replace(/[^+0-9]/g, '')}`}>{merged.phone}</a></li>}
+              {merged.phone && (
+                <li>
+                  <Phone size={15} />
+                  <a href={toTelHref(merged.phone)}>
+                    <span className="ws-phone-number">{toBn(merged.phone)}</span>
+                  </a>
+                </li>
+              )}
               {merged.email && <li><Mail size={15} /> <a href={`mailto:${merged.email}`}>{merged.email}</a></li>}
               {merged.address && <li><MapPin size={15} /> <span>{merged.address}</span></li>}
             </ul>
@@ -73,6 +81,7 @@ export default function Footer({ siteSettings: s }) {
 
         <div className="ws-footer-bottom">
           <span>© {year} {layout.copyright || t(footer.copyright)}</span>
+          <span>ওয়েবফন্ট — <a href="https://lipighor.com/">lipighor.com</a></span>
           <span>CashBoi — Accounting, Inventory, POS &amp; Money Manager App · <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play</a></span>
         </div>
       </div>
