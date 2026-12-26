@@ -112,7 +112,10 @@
         color: #293e58;
     }
     .wn-product-arrow svg { color: var(--ink); width: 22px; height: 22px; padding: 3px; background: var(--gold); border-radius: 50%; }
-    .wn-home .wn-product h3 { font-size: clamp(19px,1.55vw,22px); letter-spacing: -.035em; }
+    .wn-home img.wn-product-art { aspect-ratio: 144/132; object-fit: contain; }
+    .wn-home .wn-product h3 { min-width: 0; overflow-wrap: anywhere; font-size: clamp(19px,1.55vw,22px); letter-spacing: -.035em; }
+    .wn-home .wn-product-title { display: block; max-width: 100%; width: auto; height: 28px; object-fit: contain; object-position: left; }
+    @include('webns.pages.home.include.software-logo-styles')
     .wn-home .wn-product p { margin: 4px 0 0; line-height: 1.4; min-height: 0; font-size: clamp(11.5px, 0.88vw, 12.5px); color: #43556d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wn-home [data-results] { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 19px; overflow-wrap: anywhere; }
     .wn-home [hidden] { display: none !important; }

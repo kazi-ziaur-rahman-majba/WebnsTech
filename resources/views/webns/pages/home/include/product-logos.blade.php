@@ -20,12 +20,31 @@
                 @php
                     $fullName = trim(str_replace([$product->short_name.' - ', '('.$product->short_name.')'], '', $product->name ?? ''));
                     $description = $product->more_product_description ?: $product->featured_description;
+                    $card = $product->home_card ?? [];
+                    $title = ($card['title'] ?? '') ?: $product->short_name;
+                    $titleImage = match ($card['title_type'] ?? 'text') {
+                        'logo' => $product->logo,
+                        'upload' => $card['title_image'] ?? null,
+                        default => null,
+                    };
+                    $caption = ($card['description'] ?? '') ?: ($fullName && $fullName !== $product->short_name ? $fullName : $description);
                 @endphp
-                <a class="wn-product" href="{{ route('home.software.single', $product->software_slug) }}" data-description="{{ $description }}">
-                    @include('webns.pages.home.include.product-art')
-                    <h3>{{ $product->short_name }}</h3>
-                    <p>{{ $fullName && $fullName !== $product->short_name ? $fullName : $description }}</p>
-                    <span class="wn-product-arrow">View details <x-webns-icon name="ArrowRight" size="16" /></span>
+                <a class="wn-product" href="{{ route('home.software.single', $product->software_slug) }}"
+                   data-name="{{ $product->short_name }} {{ $title }}" data-description="{{ $description }}">
+                    @if(!empty($card['icon_image']))
+                        <img class="wn-product-art" src="{{ asset($card['icon_image']) }}" alt="" loading="lazy">
+                    @else
+                        @include('webns.pages.home.include.product-art', ['icon' => $card['icon'] ?? null])
+                    @endif
+                    <h3>
+                        @if($titleImage)
+                            <img class="wn-product-title" src="{{ asset($titleImage) }}" alt="{{ $title }}">
+                        @else
+                            {{ $title }}
+                        @endif
+                    </h3>
+                    <p>{{ $caption }}</p>
+                    <span class="wn-product-arrow">{{ ($card['button_text'] ?? '') ?: 'View details' }} <x-webns-icon name="ArrowRight" size="16" /></span>
                 </a>
             @endforeach
         </div>

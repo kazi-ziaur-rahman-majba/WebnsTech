@@ -1,0 +1,140 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Admin\Software\Software;
+use App\Models\User;
+use Database\Seeders\SoftwareCardSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Tests\TestCase;
+
+class SoftwareCardTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $user = User::factory()->create();
+        $user->permission = json_encode(['software_all' => ['softwares' => [
+            'software_create' => 'software_create', 'software_edit' => 'software_edit',
+        ]]]);
+        $this->actingAs($user);
+        $this->seed(SoftwareCardSeeder::class);
+    }
+
+    public function test_seeded_cards_keep_their_art_and_preserve_admin_edits_on_reseed(): void
+    {
+        $this->assertDatabaseCount('software', 14);
+        $product = Software::where('short_name', 'Steps HRMS')->firstOrFail();
+        $this->assertSame('Users', $product->home_card['icon']);
+        $this->get('/')->assertOk()->assertSee('Enterprise Resource Planning')->assertSee('data-products aria-controls="wn-products"', false);
+        $this->get(route('home.product'))->assertOk();
+        $this->get(route('software.create'))->assertOk()->assertSee('Homepage software card');
+        $this->get(route('software.edit', $product->software_slug))->assertOk()->assertSee('Live preview')
+            ->assertSee('Upload icon')->assertSee('Upload title image');
+
+        $card = ['title' => 'HR toolkit', 'icon' => 'Warehouse', 'title_type' => 'text',
+            'button_text' => 'Explore HR', 'description' => 'For growing teams', 'order' => 20];
+        $this->patch(route('software.update', $product), ['card' => $card] + $product->getAttributes())
+            ->assertSessionHasNoErrors();
+        $this->seed(SoftwareCardSeeder::class);
+        $this->assertDatabaseCount('software', 14);
+        $this->assertSame('Warehouse', $product->refresh()->home_card['icon']);
+        $this->get('/')->assertOk()->assertSeeInOrder(['id="wn-products"', 'VATBangla', 'HR toolkit', 'For growing teams', 'Explore HR'], false);
+        $product->status = 'inActive';
+        $product->save();
+        $this->get('/')->assertOk()->assertDontSee('HR toolkit');
+    }
+
+    public function test_seed_restores_missing_details_without_replacing_existing_content(): void
+    {
+        $this->assertDatabaseHas('home_sections', ['section_key' => 'software_header', 'title' => 'Software for every team']);
+        $this->assertSame(14, Software::whereNotNull('description')->count());
+        $erp = Software::where('short_name', 'Steps ERP')->firstOrFail();
+        $this->assertStringContainsString('data:image/png;base64,', $erp->description);
+        $original = hash('sha256', $erp->description);
+        $erp->description = null;
+        $erp->status = 'inActive';
+        $erp->save();
+        $hr = Software::where('short_name', 'Steps HRMS')->firstOrFail();
+        $hr->description = '<p>Custom content</p>';
+        $hr->home_card = null;
+        $hr->save();
+
+        $this->seed(SoftwareCardSeeder::class);
+        $this->assertSame($original, hash('sha256', $erp->refresh()->description));
+        $this->assertSame('inActive', $erp->status);
+        $this->assertSame('<p>Custom content</p>', $hr->refresh()->description);
+        $this->assertSame('Users', $hr->home_card['icon']);
+        $this->assertDatabaseCount('software', 14);
+    }
+
+    public function test_new_software_shows_its_card_and_links_to_its_own_detail_page(): void
+    {
+        $fields = Software::firstOrFail()->only(['logo_alt', 'alt', 'short_description', 'feature_one', 'feature_two', 'feature_three']);
+        $suffix = uniqid().'.png';
+        try {
+            $this->post(route('software.store'), [
+                'name' => 'Workshop Manager', 'short_name' => 'Workshop',
+                'logo' => UploadedFile::fake()->image('logo-'.$suffix),
+                'image' => UploadedFile::fake()->image('cover-'.$suffix),
+                'card' => ['icon' => 'Factory', 'title_type' => 'text', 'title' => 'Workshop tools'],
+            ] + $fields)->assertSessionHasNoErrors();
+            $product = Software::where('short_name', 'Workshop')->firstOrFail();
+            $this->assertSame('Factory', $product->home_card['icon']);
+            $this->get('/')->assertOk()->assertSee('Workshop tools')
+                ->assertSee(route('home.software.single', $product->software_slug));
+        } finally {
+            foreach (glob(base_path('admin/images/software/*-'.$suffix)) as $path) {
+                unlink($path);
+            }
+        }
+    }
+
+    public function test_icon_and_title_uploads_survive_editing_and_can_switch_back_to_logo_or_text(): void
+    {
+        $product = Software::firstOrFail();
+        $url = route('software.update', $product);
+        $fields = $product->getAttributes();
+        $card = [
+            'icon' => 'LayoutGrid', 'title_type' => 'logo', 'title' => 'ERP wordmark',
+            'icon_image' => UploadedFile::fake()->image('icon.png', 120, 120),
+            'title_image' => UploadedFile::fake()->image('wordmark.jpg', 200, 50),
+        ];
+        $this->patch($url, ['card' => $card] + $fields)->assertSessionHasNoErrors();
+        $saved = $product->refresh()->home_card;
+        try {
+            $this->assertSame('upload', $saved['icon']);
+            $this->assertSame('upload', $saved['title_type']);
+            $this->assertFileExists(public_path($saved['icon_image']));
+            $this->assertFileExists(public_path($saved['title_image']));
+            $card = ['icon' => 'upload', 'title_type' => 'upload', 'title' => 'ERP wordmark',
+                'icon_image' => null, 'title_image' => null];
+            $this->patch($url, ['card' => $card] + $fields)->assertSessionHasNoErrors();
+            $this->get('/')->assertOk()->assertSee(asset($saved['icon_image']))->assertSee(asset($saved['title_image']))
+                ->assertSee('alt="ERP wordmark"', false)->assertSee('data-name="Steps ERP ERP wordmark"', false);
+            $this->patch($url, ['card' => ['icon' => 'Truck', 'title_type' => 'logo']] + $fields)->assertSessionHasNoErrors();
+            $this->get('/')->assertOk()->assertSee('class="wn-product-title" src="'.asset($product->logo).'"', false);
+            $this->assertFileDoesNotExist(public_path($saved['title_image']));
+            $this->assertFileDoesNotExist(public_path($saved['icon_image']));
+        } finally {
+            foreach (['icon_image', 'title_image'] as $key) {
+                if (isset($saved[$key])) {
+                    \Illuminate\Support\Facades\File::delete([public_path($saved[$key]), base_path($saved[$key])]);
+                }
+            }
+        }
+    }
+
+    public function test_missing_or_invalid_images_cannot_replace_the_saved_card(): void
+    {
+        $product = Software::firstOrFail();
+        $saved = $product->home_card;
+        $this->patch(route('software.update', $product), ['card' => [
+            'icon' => 'upload', 'title_type' => 'upload', 'icon_image' => UploadedFile::fake()->create('bad.txt', 2),
+        ]])->assertSessionHasErrors(['card.icon_image', 'card.title_image']);
+        $this->assertSame($saved, $product->refresh()->home_card);
+    }
+}

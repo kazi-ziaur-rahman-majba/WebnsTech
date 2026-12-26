@@ -18,7 +18,10 @@ class HomeController extends Controller
             ->keyBy('section_key');
 
         return view('webns.pages.home.index', [
-            'software' => Software::all(),
+            'software' => Software::orderBy('id')->get([
+                'name', 'short_name', 'software_slug', 'logo', 'logo_alt', 'status',
+                'more_product_description', 'featured_description', 'home_card',
+            ]),
             'homeSections' => $homeSections,
             'clients' => \App\Models\Admin\Client\Client::where('status', 'active')->orderBy('id')->get(),
         ]);

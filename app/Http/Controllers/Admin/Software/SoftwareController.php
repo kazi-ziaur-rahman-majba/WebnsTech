@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Software;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\PageSeo;
 use App\Models\Admin\Software\Software;
+use App\Models\Admin\Software\SoftwareCard;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -53,9 +54,9 @@ class SoftwareController extends Controller
     public function store(Request $request)
     {
         try {
-            $request->validate(PageSeo::FIELD_RULES);
-            $this->software = Software::createSoftware($request);
-            PageSeo::saveFor(PageSeo::softwareKey($this->software->software_slug), $this->software->name, $request->meta_title, $request->meta_description);
+            $request->validate(PageSeo::FIELD_RULES + SoftwareCard::rules($request));
+            $software = Software::createSoftware($request);
+            PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
 
             return back()->with('message', 'Software saved successfully.');
         } catch (DecryptException $e) {
@@ -120,8 +121,9 @@ class SoftwareController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-            $request->validate(PageSeo::FIELD_RULES);
-            $oldSlug = Software::findOrFail($id)->software_slug;
+            $current = Software::findOrFail($id, ['id', 'software_slug', 'home_card']);
+            $request->validate(PageSeo::FIELD_RULES + SoftwareCard::rules($request, $current));
+            $oldSlug = $current->software_slug;
             $software = Software::updateSoftware($request, $id);
             // The slug follows the name, so keep the SEO entry on the page's current URL.
             PageSeo::rekey(PageSeo::softwareKey($oldSlug), PageSeo::softwareKey($software->software_slug));
