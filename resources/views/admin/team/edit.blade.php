@@ -43,10 +43,10 @@
                         <input type="text" name="designation" class="form-control" value="{{ old('designation', $member->designation) }}" required>
                     </div>
                     <div class="col-md-6">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <label class="form-label fw-semibold mb-0">Department *</label>
-                            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#quickAddDeptModal">
-                                + Quick Add Department
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+                            <label for="departmentSelect" class="form-label fw-semibold mb-0">Department *</label>
+                            <button type="button" id="quickDeptOpen" aria-haspopup="dialog" aria-controls="quickAddDeptModal">
+                                <i class="fe fe-plus" aria-hidden="true"></i> Quick Add Department
                             </button>
                         </div>
                         <select name="department" id="departmentSelect" class="form-select" required>
@@ -98,43 +98,9 @@
     </div>
 </div>
 
-{{-- Quick Add Department Modal --}}
-<div class="modal fade" id="quickAddDeptModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content">
-            <form id="quickAddDeptForm">
-                <div class="modal-header">
-                    <h6 class="modal-title fw-bold">Quick Add Department</h6>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div id="quickDeptError" class="alert alert-danger py-2 small d-none"></div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold">Department Name *</label>
-                        <input type="text" id="quickDeptName" class="form-control form-control-sm" placeholder="e.g. Support Team" required>
-                    </div>
-                    <div class="mb-0">
-                        <label class="form-label small fw-semibold">Section Subtitle</label>
-                        <input type="text" id="quickDeptSubtitle" class="form-control form-control-sm" value="OUR TEAM MEMBERS">
-                    </div>
-                </div>
-                <div class="modal-footer py-2">
-                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm" id="quickDeptSaveBtn">Add & Select</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+@include('admin.team.quick-add-department')
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var quickModal = document.getElementById('quickAddDeptModal');
-        if (quickModal) {
-            document.body.appendChild(quickModal);
-        }
-    });
-
     document.getElementById('memberImageInput').addEventListener('change', function (e) {
         var preview = document.getElementById('memberImagePreview');
         var file = e.target.files[0];
@@ -142,60 +108,6 @@
             preview.src = URL.createObjectURL(file);
             preview.classList.remove('d-none');
         }
-    });
-
-    document.getElementById('quickAddDeptForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var errorBox = document.getElementById('quickDeptError');
-        var saveBtn = document.getElementById('quickDeptSaveBtn');
-        errorBox.classList.add('d-none');
-        saveBtn.disabled = true;
-
-        fetch("{{ route('team-departments.store') }}", {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({
-                name: document.getElementById('quickDeptName').value,
-                subtitle: document.getElementById('quickDeptSubtitle').value,
-                status: 'active'
-            })
-        })
-        .then(function (res) {
-            return res.json().then(function (data) {
-                return { ok: res.ok, data: data };
-            });
-        })
-        .then(function (result) {
-            if (!result.ok) {
-                var msg = result.data.message || 'Could not create department.';
-                if (result.data.errors && result.data.errors.name) {
-                    msg = result.data.errors.name[0];
-                }
-                errorBox.textContent = msg;
-                errorBox.classList.remove('d-none');
-                return;
-            }
-            var select = document.getElementById('departmentSelect');
-            var option = document.createElement('option');
-            option.value = result.data.department.name;
-            option.textContent = result.data.department.name;
-            option.selected = true;
-            select.appendChild(option);
-
-            document.getElementById('quickDeptName').value = '';
-            bootstrap.Modal.getOrCreateInstance(document.getElementById('quickAddDeptModal')).hide();
-        })
-        .catch(function () {
-            errorBox.textContent = 'Something went wrong. Please try again.';
-            errorBox.classList.remove('d-none');
-        })
-        .finally(function () {
-            saveBtn.disabled = false;
-        });
     });
 </script>
 @endsection
