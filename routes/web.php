@@ -205,6 +205,8 @@ Route::middleware(['userBan'])->group(function () {
             //             Department
             Route::resource('/department', DepartmentController::class);
             Route::resource('/team-members', \App\Http\Controllers\Admin\Team\TeamMemberController::class)->except('show');
+            Route::post('/team-members/{team_member}/delete', [\App\Http\Controllers\Admin\Team\TeamMemberController::class, 'destroy'])
+                ->whereNumber('team_member')->name('team-members.delete');
             Route::patch('/team-members/{teamMember}/toggle-status', [\App\Http\Controllers\Admin\Team\TeamMemberController::class, 'toggleStatus'])->name('team-members.toggle-status');
             Route::resource('/team-departments', \App\Http\Controllers\Admin\Team\TeamDepartmentController::class)->except(['show', 'create', 'edit']);
             Route::patch('/team-departments/{teamDepartment}/toggle-status', [\App\Http\Controllers\Admin\Team\TeamDepartmentController::class, 'toggleStatus'])->name('team-departments.toggle-status');
