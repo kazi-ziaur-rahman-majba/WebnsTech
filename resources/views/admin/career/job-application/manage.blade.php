@@ -375,10 +375,6 @@
     @endphp
 
     <section class="py-4">
-        @if(session('message'))
-            <p class="text-center text-muted mb-3">{{ session('message') }}</p>
-        @endif
-
         <div class="applicant-card">
             <div class="applicant-toolbar">
                 <div class="applicant-title-group">

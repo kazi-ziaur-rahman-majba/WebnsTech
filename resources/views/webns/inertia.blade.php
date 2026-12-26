@@ -37,6 +37,7 @@
 
     <!-- JavaScripts -->
     @include('webns.include.js')
+    @include('include.toasts', ['interactive' => true])
 
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXV88M5H"

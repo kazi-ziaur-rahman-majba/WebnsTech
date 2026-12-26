@@ -6,6 +6,8 @@
 
 @section('content')
 
+    @include('admin.software.table-tools')
+
     <section class="py-5">
 
         <!--breadcrumb-->
@@ -35,14 +37,11 @@
         </div>
         <!--end breadcrumb-->
 
-        {{--        message--}}
-        <p class="text-center text-muted">{{session('message')}}</p>
-
-        <hr/>
+        <hr class="mt-1 mb-3"/>
         <div class="card">
             <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered text-nowrap border-bottom w-100" id="file-datatable" style="width:100%">
+                <div class="software-list">
+                    <table class="table table-bordered text-nowrap border-bottom w-100" id="software-table" style="width:100%">
                         <thead>
                         <tr>
                             <th> SL </th>

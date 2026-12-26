@@ -90,6 +90,7 @@
 <!-- JavaScripts
 ============================================= -->
 @include('webns.include.js')
+@include('include.toasts')
 
 
 <!-- Google Tag Manager (noscript) -->

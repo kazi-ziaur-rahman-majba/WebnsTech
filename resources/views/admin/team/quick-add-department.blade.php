@@ -127,6 +127,9 @@
                 select.dispatchEvent(new Event('change', { bubbles: true }));
                 dialog.close();
                 select.focus();
+                document.dispatchEvent(new CustomEvent('app:toast', {
+                    detail: { type: 'success', message: 'Department "' + name + '" added and selected.' }
+                }));
             } catch {
                 error.textContent = fallbackError;
                 error.hidden = false;

@@ -36,7 +36,7 @@ class HomeFaqController extends Controller
                     ->get();
 
                 if ($searchFaqs->isEmpty()) {
-                    return redirect()->back()->with('message', 'No matching result found.');
+                    return redirect()->back()->with('error', 'No matching result found.');
                 } else {
                     return view('webns.pages.faq.search.search', [
                         'faqs' => Faq::all(),
@@ -45,7 +45,7 @@ class HomeFaqController extends Controller
                     ], compact('searchFaqs'));
                 }
             } else {
-                return redirect()->back()->with('message', 'Please enter a search query.');
+                return redirect()->back()->with('error', 'Please enter a search query.');
             }
         } catch (DecryptException $e) {
             return abort(404);

@@ -31,7 +31,6 @@
                         <div class="row">
                             <div class="py-3">
                                 <!-- Search -->
-                                <p class="text-success text-muted text-center">{{session('message')}}</p>
                                 <form action="{{ route('faq.search.result') }}" method="GET">
                                     @csrf
                                     <div class="Hotbg float-end " style="">

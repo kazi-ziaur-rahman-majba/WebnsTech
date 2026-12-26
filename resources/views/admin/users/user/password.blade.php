@@ -32,8 +32,6 @@
         </div>
         <!--end breadcrumb-->
 
-        {{--        message--}}
-        <p class="text-center text-muted">{{session('message')}}</p>
         <hr/>
 
         <!-- CONTAINER -->
@@ -57,18 +55,6 @@
                                         <form class="" action="{{route('users.password.update', $user->id)}}" method="post">
                                             @csrf
                                             @method('patch')
-
-                                            @if(session('status') === 'password-updated')
-                                                <p
-                                                    x-data="{ show: true}"
-                                                    x-show ="show"
-                                                    x-transition
-                                                    x-init="setTimeout(() => show = false, 2000)"
-                                                    class="text-sm text-gray-600 text-center"
-                                                >
-                                                    {{__('Password Update Successfully')}}
-                                                </p>
-                                            @endif
 
                                             <div class="form-group">
                                                 <div class="row row-sm">

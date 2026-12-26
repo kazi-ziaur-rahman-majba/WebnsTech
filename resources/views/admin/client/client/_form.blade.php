@@ -2,9 +2,6 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h2 class="h4 mb-4">{{ $heading }}</h2>
-            @if(session('message'))
-                <div role="status" class="alert alert-success">{{ session('message') }}</div>
-            @endif
             @if($errors->any())
                 <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
             @endif

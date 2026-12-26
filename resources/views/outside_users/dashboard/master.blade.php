@@ -68,6 +68,7 @@
 <a href="#top" id="back-to-top"><i class="fa fa-long-arrow-up"></i></a>
 
 @include('outside_users.dashboard.include.js')
+@include('include.toasts')
 
 </body>
 </html>

@@ -7,9 +7,6 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h2 class="h4 mb-4">Clients</h2>
-            @if(session('message'))
-                <div role="status" class="alert alert-success">{{ session('message') }}</div>
-            @endif
             <a class="btn btn-primary mb-3" href="{{ route('client.create') }}">Add client</a>
             <div class="table-responsive">
                 <table class="table align-middle">

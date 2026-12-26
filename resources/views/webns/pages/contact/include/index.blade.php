@@ -32,9 +32,6 @@
             @csrf
             <input type="hidden" name="note" value="">
             <h2>Send a message</h2>
-            @if(session('message'))
-                <p class="wc-success" role="status">{{ session('message') }}</p>
-            @endif
             <div class="wc-fields">
                 <label>Full name
                     <input name="name" autocomplete="name" placeholder="Your name" required>

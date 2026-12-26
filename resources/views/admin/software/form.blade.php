@@ -5,9 +5,6 @@
 @include('admin.software.form-styles')
 
 <section class="sw-editor">
-    @if(session('message'))
-        <div class="alert alert-success" role="status">{{ session('message') }}</div>
-    @endif
     <form method="post" action="{{ $editing ? route('software.update', $software->id) : route('software.store') }}" enctype="multipart/form-data">
         @csrf
         @if($editing)

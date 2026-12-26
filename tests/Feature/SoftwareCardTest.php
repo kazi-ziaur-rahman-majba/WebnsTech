@@ -18,6 +18,7 @@ class SoftwareCardTest extends TestCase
         parent::setUp();
         $user = User::factory()->create();
         $user->permission = json_encode(['software_all' => ['softwares' => [
+            'software_manage' => 'software_manage',
             'software_create' => 'software_create', 'software_edit' => 'software_edit',
         ]]]);
         $this->actingAs($user);
@@ -38,7 +39,12 @@ class SoftwareCardTest extends TestCase
         $card = ['title' => 'HR toolkit', 'icon' => 'Warehouse', 'title_type' => 'text',
             'button_text' => 'Explore HR', 'description' => 'For growing teams', 'order' => 20];
         $this->patch(route('software.update', $product), ['card' => $card] + $product->getAttributes())
-            ->assertSessionHasNoErrors();
+            ->assertSessionHasNoErrors()->assertRedirect(route('software.index'));
+        $this->get(route('software.index'))->assertOk()
+            ->assertSee('class="app-toast app-toast-success"', false)
+            ->assertSee('Software updated successfully.')
+            ->assertSee('aria-label="Dismiss notification"', false);
+        $this->get(route('software.index'))->assertDontSee('id="app-toasts"', false);
         $this->seed(SoftwareCardSeeder::class);
         $this->assertDatabaseCount('software', 14);
         $this->assertSame('Warehouse', $product->refresh()->home_card['icon']);

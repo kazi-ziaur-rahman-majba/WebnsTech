@@ -23,13 +23,6 @@
         @endif
     </div>
 
-    @if(session('message'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('message') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
     <div class="card shadow-sm border-0">
         <div class="card-body table-responsive">
             <table class="table table-bordered table-hover align-middle mb-0">

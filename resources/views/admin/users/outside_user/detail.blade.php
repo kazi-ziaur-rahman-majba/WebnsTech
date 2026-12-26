@@ -35,7 +35,6 @@
 {{--                    @endif--}}
                 </div>
                 <!--end breadcrumb-->
-                <p class="text-success text-center">{{session('message')}}</p>
                 <hr>
             </div>
             <div class="row">

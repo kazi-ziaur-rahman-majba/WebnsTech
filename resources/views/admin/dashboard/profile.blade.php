@@ -34,9 +34,6 @@
                                         </span>
                                         @endif
                                     </div>
-                                    <div class="row">
-                                        <p class="text-success text-center">{{session('message')}}</p>
-                                    </div>
                                     <div class="row mb-4">
 
                                         <div class="col-md-12">

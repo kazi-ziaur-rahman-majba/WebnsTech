@@ -129,7 +129,7 @@ class SoftwareController extends Controller
             PageSeo::rekey(PageSeo::softwareKey($oldSlug), PageSeo::softwareKey($software->software_slug));
             PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
 
-            return redirect('/admin/software')->with('message', 'Software update successfully.');
+            return redirect('/admin/software')->with('message', 'Software updated successfully.');
 
         } catch (DecryptException $e) {
             return view('admin.error.error');
@@ -187,7 +187,7 @@ class SoftwareController extends Controller
             PageSeo::where('route_name', PageSeo::softwareKey($software->software_slug))->delete();
             Software::deleteSoftware($id);
 
-            return redirect('/admin/software')->with('message', 'Software delete successfully.');
+            return redirect('/admin/software')->with('message', 'Software deleted successfully.');
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }

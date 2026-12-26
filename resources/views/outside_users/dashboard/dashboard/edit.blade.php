@@ -23,9 +23,6 @@
                                     <div class="row">
                                         <p class="mb-4 text-center text-17">Manager Info</p>
                                     </div>
-                                    <div class="row">
-                                        <p class="text-success text-center">{{session('message')}}</p>
-                                    </div>
                                     <div class="row mb-4">
 
                                             <div class="col-md-12 d-flex justify-content-center text-center">

@@ -26,5 +26,6 @@
                 {{ $slot }}
             </div>
         </div>
+        @include('include.toasts')
     </body>
 </html>
