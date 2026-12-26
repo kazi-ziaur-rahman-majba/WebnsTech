@@ -5,6 +5,7 @@
         color: #914608; font-size: 13px; font-weight: 600;
     }
     #quickDeptOpen:hover { background: #ffedce; }
+    #quickAddDeptModal:not([open]) { display: none; }
     #quickAddDeptModal {
         width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px);
         margin: auto; padding: 0; border: 0; border-radius: 16px;
