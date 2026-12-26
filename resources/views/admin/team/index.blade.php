@@ -672,7 +672,8 @@
                                                 <button type="button"
                                                         class="tm-action-btn tm-action-delete"
                                                         title="Delete"
-                                                        data-delete-url="{{ route('team-members.destroy', $member->id) }}"
+                                                        data-delete-url="{{ route('team-members.delete', $member, false) }}"
+                                                        data-delete-method="POST"
                                                         data-delete-title="Delete Team Member?"
                                                         data-delete-name="{{ $member->name }}"
                                                         onclick="openTmDeleteModal(this)">
@@ -919,7 +920,10 @@
             document.body.appendChild(modalEl);
         }
 
-        document.getElementById('tmDeleteForm').setAttribute('action', button.getAttribute('data-delete-url'));
+        var form = document.getElementById('tmDeleteForm');
+        form.action = button.dataset.deleteUrl;
+        form.elements['_method'].disabled = button.dataset.deleteMethod === 'POST';
+        form.querySelector('button[type="submit"]').disabled = false;
         document.getElementById('tmDeleteModalTitle').textContent = button.getAttribute('data-delete-title') || 'Confirm Delete?';
         document.getElementById('tmDeleteTargetName').textContent = button.getAttribute('data-delete-name') || 'this item';
 
@@ -931,6 +935,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('tmDeleteForm').addEventListener('submit', function () {
+            this.querySelector('button[type="submit"]').disabled = true;
+        });
+
         ['editDepartmentModal', 'tmDeleteModal'].forEach(function (id) {
             var el = document.getElementById(id);
             if (!el) return;

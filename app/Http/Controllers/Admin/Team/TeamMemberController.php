@@ -141,9 +141,13 @@ class TeamMemberController extends Controller
         return redirect()->back()->with('message', 'Team member "'.$teamMember->name.'" marked as '.ucfirst($newStatus).'.');
     }
 
-    public function destroy(TeamMember $teamMember)
+    public function destroy(string $teamMember)
     {
-        $teamMember->delete();
+        // Implicit binding would return a 404 for an already deleted member.
+        if (! ctype_digit($teamMember) || ! TeamMember::destroy($teamMember)) {
+            return redirect()->route('team-members.index')
+                ->with('error', 'Team member not found. They may have already been deleted.');
+        }
 
         return redirect()->route('team-members.index')->with('message', 'Team member deleted successfully.');
     }

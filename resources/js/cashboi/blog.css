@@ -32,7 +32,7 @@
   padding: 6px 16px;
   color: var(--ws-navy);
   background: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
 }
 .cb-blog-cat-btn:hover { background: var(--ws-blue-soft); }
@@ -53,9 +53,9 @@
 .cb-blog-card-img { aspect-ratio: 16 / 9; background: var(--ws-blue-soft); }
 .cb-blog-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cb-blog-card-body { padding: var(--card-padding); gap: 8px; flex: 1; }
-.cb-blog-meta, .cb-recent-date, .cb-detail-meta-items { color: var(--ws-muted); font-size: 15px; }
+.cb-blog-meta, .cb-recent-date, .cb-detail-meta-items { color: var(--ws-muted); font-size: 14px; }
 .cb-blog-date, .cb-blog-card .cb-blog-readmore { color: #006cbb; font-weight: 600; }
-.cb-blog-card .cb-blog-title { font-size: 23px; text-wrap: pretty; }
+.cb-blog-card .cb-blog-title { font-size: 22px; text-wrap: pretty; }
 .cb-blog-title a, .cb-recent-item { color: var(--ws-ink); }
 .cb-blog-card a:hover, .cb-recent-item:hover { color: #0074c6; }
 .cb-blog-excerpt { flex: 1; }
@@ -68,10 +68,10 @@
 .cb-detail-featured-img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 16px; }
 .cb-detail-meta-items { gap: 8px 16px; border-bottom: 1px solid var(--ws-line); padding-bottom: 14px; }
 .cb-detail-meta-item { display: inline-flex; align-items: center; gap: 6px; }
-.cb-detail-body { font-size: 18px; margin-block: 18px; overflow-x: auto; }
+.cb-detail-body { font-size: 17px; margin-block: 18px; overflow-x: auto; }
 .cb-detail-body :is(p,li) { line-height: 1.8; }
 .cb-detail-body > * + * { margin-top: 14px; }
-.cb-detail-body h2 { font-size: clamp(23px, 2vw, 28px); }
+.cb-detail-body h2 { font-size: calc(clamp(23px, 2vw, 28px) - var(--ws-heading-reduction)); }
 .cb-detail-body :is(ul,ol) { padding-inline-start: 1.5em; list-style: revert; }
 .cb-detail-body :is(img,video,iframe) { max-width: 100%; }
 .cb-detail-body img { height: auto; }
@@ -86,7 +86,7 @@
 .cb-recent-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: center; }
 .cb-recent-item + .cb-recent-item { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--ws-line); }
 .cb-recent-thumb { width: 100%; height: 64px; object-fit: cover; border-radius: 8px; }
-.cb-recent-title { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.cb-recent-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
 @media (max-width: 960px) {
   .cb-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-detail-grid { grid-template-columns: minmax(0, 1fr); }
