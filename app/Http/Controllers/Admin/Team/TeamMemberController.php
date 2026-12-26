@@ -30,11 +30,13 @@ class TeamMemberController extends Controller
             $query->where('status', $request->status);
         }
 
-        $teamMembers = $query->orderBy('sort_order')->latest()->get();
         $departments = TeamDepartment::withCount('members')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
+        $departmentOrder = $departments->pluck('name')->flip();
+        $teamMembers = $query->orderBy('sort_order')->latest()->get()
+            ->sortBy(fn (TeamMember $member) => $departmentOrder[$member->department] ?? PHP_INT_MAX);
 
         $allMembers = TeamMember::query();
         $stats = [

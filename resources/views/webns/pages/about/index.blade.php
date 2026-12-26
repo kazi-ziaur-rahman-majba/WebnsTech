@@ -6,13 +6,8 @@
     @php
         $published = $about_details->where('status', 'Publish')->values();
         $groupedMembers = $team_members->groupBy('department');
-        $departmentOrder = array_flip([
-            'board-of-directors', 'operations', 'operation', 'management',
-            'business-development', 'software-development', 'digital-marketing',
-        ]);
         $activeDepartments = $team_departments
-            ->filter(fn($department) => $groupedMembers->has($department->name))
-            ->sortBy(fn($department) => $departmentOrder[$department->slug] ?? PHP_INT_MAX);
+            ->filter(fn($department) => $groupedMembers->has($department->name));
     @endphp
     @include('webns.pages.about.include.styles')
     <main class="wa">
