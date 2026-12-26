@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         if (! Schema::hasTable('page_slugs')) {
-    Schema::create('page_slugs', function (Blueprint $table) {
+            Schema::create('page_slugs', function (Blueprint $table) {
                 $table->id();
                 $table->string('route_name')->unique();
                 $table->string('page_label');

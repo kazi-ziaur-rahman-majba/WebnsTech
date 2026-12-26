@@ -22,13 +22,6 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
     <form id="cashboi-layout-form" action="{{ route('admin.cashboi.layout.update') }}" method="POST" enctype="multipart/form-data" style="margin-bottom: 90px;">
         @csrf
         @method('PUT')

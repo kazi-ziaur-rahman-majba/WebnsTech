@@ -51,25 +51,6 @@
             </div>
         </div>
 
-        @if(session()->has('message'))
-            <div class="row">
-                <div class="col-6 mx-auto">
-                    <div class="container alert alert-success border-0 sticky-float-bottom back-gradient-yellow" data-animate="fadeInUp faster">
-                        <div class="row justify-content-between align-items-center">
-                            <div class="col-lg-auto" style="color: white; font-size: 18px;">
-                                {{ session('message') }}
-                            </div>
-                            <div class="col-lg-auto mt-3 mt-lg-0">
-                                <button type="button" class="btn float-lg-none ms-md-3" data-bs-dismiss="alert" aria-hidden="true">
-                                    <i class="fa-solid fa-xmark" style="color: white !important; font-size: 20px !important;"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif
-
         <div class="row px-2">
             <div class="col-md-6 mx-auto">
                 <form action="{{ route('career.job.application.store') }}" class="" method="POST" enctype="multipart/form-data" >

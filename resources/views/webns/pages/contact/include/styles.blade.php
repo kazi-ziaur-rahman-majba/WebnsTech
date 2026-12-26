@@ -35,7 +35,6 @@
     .wc-columns button, .wc-heading a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 640; }
     .wc-columns button { background: #ffc343; border: 0; padding: 12px 22px; border-radius: 9px; justify-content: center; }
     .wc-columns button:hover { background: #ffb51a; }
-    .wc-success { background: #e5faf1; color: #126442; margin: 12px 0 0; padding: 12px; border-radius: 8px; }
     .wc-news { padding-block: 30px; }
     .wc-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .wc-heading a { white-space: nowrap; border-bottom: 2px solid #ffc343; }

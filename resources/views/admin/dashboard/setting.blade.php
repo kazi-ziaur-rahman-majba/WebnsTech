@@ -27,24 +27,9 @@
                                             <p class="mb-4 text-17">Password Info</p>
                                         </div>
                                         <br>
-                                        <div class="row">
-                                            <p class="text-success text-center">{{session('message')}}</p>
-                                        </div>
                                         <form class="" action="{{route('password.update')}}" method="post">
                                             @csrf
                                             @method('put')
-
-                                            @if(session('status') === 'password-updated')
-                                                <p
-                                                    x-data="{ show: true}"
-                                                    x-show ="show"
-                                                    x-transition
-                                                    x-init="setTimeout(() => show = false, 2000)"
-                                                    class="text-sm text-gray-600 text-center"
-                                                >
-                                                    {{__('Password Update Successfully')}}
-                                                </p>
-                                            @endif
 
                                             <div class="form-group">
                                                 <div class="row row-sm">

@@ -11,8 +11,6 @@
             <div class="row justify-content-center">
                 <div class="col-md-6">
                     <div class="card p-5">
-                        <!-- Session Status -->
-                        <x-auth-session-status class="mb-4" style="color: #ff0000 !important" :status="session('message')" />
 
                         <form method="POST" action="{{ route('outsider.login.submit') }}">
                             @csrf

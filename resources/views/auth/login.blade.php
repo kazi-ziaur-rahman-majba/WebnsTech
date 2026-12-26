@@ -7,8 +7,6 @@
 @section('content')
 
     <div class="container py-5">
-        <!-- Session Status -->
-        <x-auth-session-status class="mb-4" :status="session('status')" />
         <form method="POST" action="{{ route('login') }}">
             @csrf
             <div class="row g-2 justify-content-center">

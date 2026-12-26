@@ -26,15 +26,15 @@ class OutsideUserAuthMiddleware
                 if ($user && $user->approve_status == 'Approved') {
                     return $next($request);
                 } else {
-                    return redirect()->route('outsider.login')->with('message', 'Please contact organizer.');
+                    return redirect()->route('outsider.login')->with('error', 'Please contact organizer.');
                 }
             } else {
-                return redirect()->route('outsider.login')->with('message', 'Account Restricted.');
+                return redirect()->route('outsider.login')->with('error', 'Account Restricted.');
             }
         }
 
         // Redirect to the login page if the user is not authenticated
-        return redirect()->route('outsider.login')->with('message', 'Please log in to access the dashboard.');
+        return redirect()->route('outsider.login')->with('error', 'Please log in to access the dashboard.');
 
     }
 }

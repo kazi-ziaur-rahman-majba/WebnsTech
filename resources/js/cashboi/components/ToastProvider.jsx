@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { subscribeApiLoading } from '../api';
 
 const ToastContext = createContext(null);
@@ -8,8 +8,16 @@ const LoadingContext = createContext(false);
 // requests still produce a perceptible pulse instead of a flash faster than the eye can see
 const MIN_VISIBLE_MS = 400;
 
+function notify(type, message) {
+  document.dispatchEvent(new CustomEvent('app:toast', { detail: { type, message } }));
+}
+
+const notifications = {
+  success: (message) => notify('success', message),
+  error: (message) => notify('error', message),
+};
+
 export function ToastProvider({ children }) {
-  const [toasts, setToasts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const shownAtRef = useRef(null);
   const hideTimeoutRef = useRef(null);
@@ -38,43 +46,12 @@ export function ToastProvider({ children }) {
     };
   }, []);
 
-  const removeToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  }, []);
-
-  const addToast = useCallback((type, message) => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
-    window.setTimeout(() => removeToast(id), 3200);
-  }, [removeToast]);
-
-  const value = useMemo(() => ({
-    success: (message) => addToast('success', message),
-    error: (message) => addToast('error', message),
-  }), [addToast]);
-
   return (
     <LoadingContext.Provider value={isLoading}>
-      <ToastContext.Provider value={value}>
+      <ToastContext.Provider value={notifications}>
         {children}
         <div className={`global-progress-bar${isLoading ? ' active' : ''}`} aria-hidden="true">
           <div className="global-progress-bar-fill" />
-        </div>
-        <div className="toast-container" aria-live="polite" aria-atomic="true">
-          {toasts.map((toast) => (
-            <div key={toast.id} className={`toast toast-${toast.type}`}>
-              <div className="toast-icon" aria-hidden="true">
-                {toast.type === 'success' ? '✓' : '!'}
-              </div>
-              <div className="toast-body">
-                <div className="toast-title">{toast.type === 'success' ? 'সফল' : 'ত্রুটি'}</div>
-                <div className="toast-message">{toast.message}</div>
-              </div>
-              <button type="button" className="toast-close" onClick={() => removeToast(toast.id)} aria-label="Close notification">
-                ×
-              </button>
-            </div>
-          ))}
         </div>
       </ToastContext.Provider>
     </LoadingContext.Provider>

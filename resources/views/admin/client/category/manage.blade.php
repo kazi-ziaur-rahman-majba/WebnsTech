@@ -37,9 +37,6 @@
         <!--end breadcrumb-->
 
         {{-- message --}}
-        @if(session('message'))
-            <p class="text-center text-muted">{{ session('message') }}</p>
-        @endif
         <hr/>
         <div class="card">
             <div class="card-body">

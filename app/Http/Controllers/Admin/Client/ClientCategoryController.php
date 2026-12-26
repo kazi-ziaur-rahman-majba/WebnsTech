@@ -154,7 +154,7 @@ class ClientCategoryController extends Controller
         try {
             $category = ClientCategory::findOrFail($id);
             if ($category->clients()->exists()) {
-                return back()->with('message', 'Move the clients to another category before deleting this category.');
+                return back()->with('error', 'Move the clients to another category before deleting this category.');
             }
             $category->delete();
 

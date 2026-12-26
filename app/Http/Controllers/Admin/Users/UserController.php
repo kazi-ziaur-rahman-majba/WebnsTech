@@ -201,13 +201,13 @@ class UserController extends Controller
 
             if (! $user) {
                 // Handle the case where the user is not found
-                return back()->with('message', 'User not found.');
+                return back()->with('error', 'User not found.');
             }
 
             // Check if the password and password confirmation match
             if ($request->input('password') !== $request->input('password_confirmation')) {
                 // Handle the case where the passwords do not match
-                return back()->with('message', 'Password and confirmation do not match.');
+                return back()->with('error', 'Password and confirmation do not match.');
             }
 
             // Update the user's password
@@ -268,7 +268,7 @@ class UserController extends Controller
             $user = User::find($id);
 
             if (! $user) {
-                return redirect('/users')->with('message', 'User not found.');
+                return redirect('/users')->with('error', 'User not found.');
             }
 
             $user->delete();

@@ -127,6 +127,7 @@
 <a href="#top" id="back-to-top"><i class="fa fa-long-arrow-up"></i></a>
 
 @include('admin.include.js')
+@include('include.toasts', ['interactive' => request()->routeIs('team-members.create', 'team-members.edit')])
 
 </body>
 </html>

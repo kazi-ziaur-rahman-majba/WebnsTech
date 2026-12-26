@@ -31,11 +31,9 @@
     .ws-detail .ws-button { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 45px; padding: 10px 18px; background: var(--gold); color: var(--ink); border: 1px solid transparent; border-radius: 9px; font-weight: 640; font-size: 15px; }
     .ws-detail .ws-outline { background: white; border-color: #d3dce7; }
     .ws-hero .ws-button:hover { background: var(--ink); color: white; }
-    .ws-preview { background: white; border: 1px solid #eae1cf; border-radius: 20px; padding: 8px; }
-    .ws-preview img { display: block; border-radius: 13px; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: center; }
-    .ws-preview ul { list-style: none; padding: 13px 10px 7px; display: flex; gap: 12px; }
-    .ws-preview li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.45; font-weight: 570; color: #31445e; flex: 1; overflow-wrap: anywhere; }
-    .ws-preview svg { color: #774b00; background: #fff1c7; padding: 3px; border-radius: 50%; flex-shrink: 0; }
+    .ws-preview { container-type: inline-size; background: white; border: 1px solid #eae1cf; border-radius: 20px; padding: 8px; }
+    /* Give the cover the former feature row's space while keeping the frame height. */
+    .ws-preview img { display: block; border-radius: 13px; width: 100%; height: calc(100cqi / 3 + 58px); object-fit: cover; object-position: center; }
     .ws-layout { display: grid; grid-template-columns: minmax(210px,24%) minmax(0,1fr); gap: 4%; padding-block: var(--space); align-items: start; }
     .ws-contents { position: sticky; top: 118px; border-radius: 16px; background: #f6f8fb; border: 1px solid var(--line); padding: 10px; max-height: calc(100dvh - 136px); overflow: auto; }
     .ws-contents strong { display: block; padding: 5px 12px 10px; color: #51627a; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
@@ -70,7 +68,7 @@
     .ws-contact .ws-outline { color: white; background: transparent; border-color: #768497; }
     .ws-contact .ws-button:hover { background: white; color: var(--ink); }
     @media (max-width: 1040px) {
-        .ws-preview ul { flex-direction: column; gap: 8px; }
+        .ws-preview img { height: calc(100cqi / 3 + 93px); }
     }
     @media (max-width: 820px) {
         .ws-intro, .ws-layout { grid-template-columns: minmax(0,1fr); gap: 17px; }
@@ -93,7 +91,7 @@
         .ws-intro .ws-actions { margin-top: 13px; }
         .ws-actions { width: 100%; gap: 7px; }
         .ws-detail .ws-button { font-size: 13px; padding: 9px 6px; gap: 5px; flex: auto; }
-        .ws-preview ul { padding: 11px 7px 5px; }
+        .ws-preview img { height: calc(100cqi / 3 + 89px); }
         .ws-copy img[style] { float: none !important; display: block; width: 100% !important; max-width: 100% !important; margin: 16px auto !important; }
     }
 </style>

@@ -42,10 +42,10 @@ class OutsideUsersController extends Controller
                 ]);
 
             } else {
-                return back()->with('message', 'Your account has been Restricted. Please contact administrator.');
+                return back()->with('error', 'Your account has been Restricted. Please contact administrator.');
             }
         } else {
-            return back()->with('message', 'Invalid email address or password.');
+            return back()->with('error', 'Invalid email address or password.');
         }
     }
 

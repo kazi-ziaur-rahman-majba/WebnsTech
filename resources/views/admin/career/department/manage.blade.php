@@ -39,9 +39,6 @@
         </div>
         <!--end breadcrumb-->
 
-        {{--        message--}}
-        <p class="text-center text-muted">{{session('message')}}</p>
-
         <hr/>
         <div class="card">
             <div class="card-body">

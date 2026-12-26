@@ -11,6 +11,8 @@ class Software extends Model
 {
     use HasFactory;
 
+    protected $casts = ['home_card' => 'array'];
+
     private static $software;
 
     private static $softwares;
@@ -70,7 +72,7 @@ class Software extends Model
             self::$logoUrl = self::uploadLogo($request);
             self::$software = new Software();
             self::saveBasicInfo(self::$software, $request, self::$imageUrl, self::$logoUrl);
-            self::$software->save();
+            SoftwareCard::save(self::$software, $request);
 
             return self::$software;
         } catch (ModelNotFoundException $e) {
@@ -102,7 +104,7 @@ class Software extends Model
             }
 
             self::saveBasicInfo(self::$software, $request, self::$imageUrl, self::$logoUrl);
-            self::$software->save();
+            SoftwareCard::save(self::$software, $request);
 
             return self::$software;
         } catch (ModelNotFoundException $e) {
@@ -129,6 +131,7 @@ class Software extends Model
                 unlink(self::$software->logo);
             }
             self::$software->delete();
+            SoftwareCard::removeImages(SoftwareCard::images(self::$software->home_card ?? []));
         } catch (ModelNotFoundException $e) {
             return view('admin.error.error');
         }

@@ -2,7 +2,8 @@
 
 @section('content')
     @php
-        $products = $software->where('status', 'active')->values();
+        $products = $software->where('status', 'active')
+            ->sortBy(fn ($product) => (int) ($product->home_card['order'] ?? PHP_INT_MAX))->values();
         $features = $homeSections->where('group_name', 'features')->where('section_key', '!=', 'features_header');
         $services = $homeSections->where('group_name', 'services')->where('section_key', '!=', 'services_header');
     @endphp
@@ -77,7 +78,7 @@
             function filterProducts(query) {
                 let count = 0;
                 cards.forEach(card => {
-                    card.hidden = ![card.textContent, card.dataset.description].some(text => text.toLowerCase().includes(query.toLowerCase()));
+                    card.hidden = ![card.textContent, card.dataset.name, card.dataset.description].some(text => text.toLowerCase().includes(query.toLowerCase()));
                     if (!card.hidden) count++;
                 });
                 results.hidden = !query;

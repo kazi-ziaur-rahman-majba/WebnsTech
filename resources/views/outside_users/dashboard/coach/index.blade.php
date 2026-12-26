@@ -24,8 +24,6 @@
         </div>
         <!--end breadcrumb-->
 
-        {{--        message--}}
-        <p class="text-center text-primary">{{session('message')}}</p>
         <hr>
 
         @php

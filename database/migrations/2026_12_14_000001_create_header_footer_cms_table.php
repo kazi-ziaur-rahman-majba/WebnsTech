@@ -9,16 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         if (! Schema::hasTable('header_footer_cms')) {
-    Schema::create('header_footer_cms', function (Blueprint $table) {
+            Schema::create('header_footer_cms', function (Blueprint $table) {
                 $table->id();
-    
+
                 // Header Settings
                 $table->string('header_phone')->nullable();
                 $table->string('header_email')->nullable();
                 $table->string('header_logo')->nullable();
                 $table->string('header_button_text')->default('Book a Demo');
                 $table->string('header_button_url')->nullable();
-    
+
                 // Social Media Links
                 $table->string('linkedin_url')->nullable();
                 $table->string('facebook_url')->nullable();
@@ -26,7 +26,7 @@ return new class extends Migration
                 $table->string('pinterest_url')->nullable();
                 $table->string('twitter_url')->nullable();
                 $table->string('quora_url')->nullable();
-    
+
                 // Footer Settings
                 $table->string('footer_logo')->nullable();
                 $table->string('footer_contact_title')->default('Contact Us');
@@ -39,7 +39,7 @@ return new class extends Migration
                 $table->string('footer_basis_logo')->nullable();
                 $table->string('footer_basis_url')->nullable();
                 $table->text('footer_copyright')->nullable();
-    
+
                 $table->timestamps();
             });
         }

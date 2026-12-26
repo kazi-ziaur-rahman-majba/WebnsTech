@@ -22,11 +22,11 @@ class OutsideUserDashboardController extends Controller
                 ], compact('outside_user'));
             } else {
                 // Handle case where user is not found
-                return redirect()->route('outsider.login')->with('message', 'User not found.');
+                return redirect()->route('outsider.login')->with('error', 'User not found.');
             }
         } else {
             // Redirect to the login page if the user is not accessing their own dashboard
-            return redirect()->route('outsider.login')->with('message', 'Unauthorized access.');
+            return redirect()->route('outsider.login')->with('error', 'Unauthorized access.');
         }
 
     }

@@ -24,8 +24,6 @@
         </div>
         <!--end breadcrumb-->
 
-        {{--        message--}}
-        <p class="text-center text-primary">{{session('message')}}</p>
         <hr>
         <!-- Create Blog Form-->
         <p class="mb-0 py-2 text-center fw-bold" style="color: #F8C243; font-size: 24px;">Edit Player </p>

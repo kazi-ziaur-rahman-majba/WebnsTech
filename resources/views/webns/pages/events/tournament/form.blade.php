@@ -57,24 +57,6 @@
                 </div>
 
                 <div class="col-md-12">
-                    @if(session()->has('message'))
-                        <div class="row">
-                            <div class="col-12 mx-auto">
-                                <div class="container alert p-1 alert-success border-0 sticky-float-bottom back-gradient-yellow" data-animate="fadeInUp faster">
-                                    <div class="row justify-content-between align-items-center p-0 m-0">
-                                        <div class="col-lg-auto" style="color: white; font-size: 18px;">
-                                            {{ session('message') }}
-                                        </div>
-                                        <div class="col-lg-auto mt-3 mt-lg-0">
-                                            <button type="button" class="btn float-lg-none ms-md-3" data-bs-dismiss="alert" aria-hidden="true">
-                                                <i class="fa-solid fa-xmark" style="color: white !important; font-size: 20px !important;"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
                     <div class="container back-gradient-yellow rounded-4 my-3">
                         {{--    <div class="row d-flex mx-auto">--}}
                         <form action="{{ route('outsider.user.store') }}" id="demoForm" method="POST" enctype="multipart/form-data">
