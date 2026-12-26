@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         if (! Schema::hasTable('cashboi_blog_categories')) {
-    Schema::create('cashboi_blog_categories', function (Blueprint $table) {
+            Schema::create('cashboi_blog_categories', function (Blueprint $table) {
                 $table->id();
                 $table->string('name');
                 $table->string('slug')->unique();
@@ -19,7 +19,7 @@ return new class extends Migration
         }
 
         if (! Schema::hasTable('cashboi_blogs')) {
-    Schema::create('cashboi_blogs', function (Blueprint $table) {
+            Schema::create('cashboi_blogs', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('category_id')->nullable()->constrained('cashboi_blog_categories')->nullOnDelete();
                 $table->string('title');
