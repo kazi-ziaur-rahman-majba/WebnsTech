@@ -4,7 +4,6 @@
     @php
         $name = $software->short_name ?: $software->name;
         $fullName = trim(str_replace([$name.' - ', '('.$name.')'], '', $software->name ?? ''));
-        $features = array_filter([$software->feature_one, $software->feature_two, $software->feature_three]);
         $summary = $software->short_description ?: $software->featured_description;
     @endphp
     @include('webns.pages.all_product.include.detail-styles')
@@ -32,18 +31,9 @@
                             <a class="ws-button ws-outline" href="{{ route('contact') }}">Contact us <x-webns-icon name="Mail" /></a>
                         </div>
                     </div>
-                    @if($software->image || $features)
+                    @if($software->image)
                         <div class="ws-preview">
-                            @if($software->image)
-                                <img src="{{ asset($software->image) }}" alt="{{ str_replace('_', ' ', $software->alt ?: $name) }}" width="1100" height="300" fetchpriority="high">
-                            @endif
-                            @if($features)
-                                <ul aria-label="Key features">
-                                    @foreach($features as $feature)
-                                        <li><x-webns-icon name="Check" size="19" />{{ $feature }}</li>
-                                    @endforeach
-                                </ul>
-                            @endif
+                            <img src="{{ asset($software->image) }}" alt="{{ str_replace('_', ' ', $software->alt ?: $name) }}" width="1100" height="300" fetchpriority="high">
                         </div>
                     @endif
                 </div>
