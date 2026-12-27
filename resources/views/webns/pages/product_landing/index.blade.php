@@ -9,13 +9,18 @@
         $challenges = $sections['challenges'];
         $modulesSec = $sections['modules'];
         $workflow = $sections['workflow'];
-        $sectorsSec = $sections['sectors'];
+        $sectorsSec = $sections['sectors'] ?? [];
         $benefits = $sections['benefits'];
-        $implementation = $sections['implementation'];
+        $implementation = $sections['implementation'] ?? [];
         $faqSec = $sections['faq'];
+        $demoUrl = route('demo.request', ['product' => $productName]);
+        $screens = $sections['screens'] ?? [];
+        $dashboard = $sections['dashboard'] ?? [];
+        $preview = !empty($hero['banner_image']) || !$isShowcase
+            || !empty($dashboard['is_active']) || (!empty($screens['is_active']) && !empty($screens['items']));
     @endphp
 
-    <main class="pl-page">
+    <main @class(['pl-page', 'pl-specialty' => $isShowcase])>
         @if($parentPage)
             <nav class="container py-2" aria-label="Breadcrumb">
                 <a href="{{ url($parentPage->custom_slug ?: $parentPage->default_slug) }}">{{ $parentPage->page_label }}</a>
@@ -27,9 +32,16 @@
         <section class="pl-hero pl-product-hero">
             <div class="container">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-6">
+                    <div class="{{ $preview ? 'col-lg-6' : 'col-lg-9' }}">
                         <div class="pl-product-label">
-                            <strong><x-webns-icon name="LayoutGrid" size="15" />{{ $productName }}</strong>
+                            <strong>
+                                @if(!empty($hero['icon']))
+                                    <i class="{{ $hero['icon'] }}" aria-hidden="true"></i>
+                                @else
+                                    <x-webns-icon name="LayoutGrid" size="15" />
+                                @endif
+                                {{ $productName }}
+                            </strong>
                             @if(!empty($hero['badge']))
                                 <span>{{ $hero['badge'] }}</span>
                             @endif
@@ -37,7 +49,7 @@
                         <h1 class="pl-product-title">{{ $hero['title'] ?? '' }}</h1>
                         <p class="pl-hero-desc">{{ $hero['subtitle'] ?? '' }}</p>
                         <div class="pl-actions">
-                            <a href="{{ route('demo.request') }}" class="pl-btn-primary">
+                            <a href="{{ $demoUrl }}" class="pl-btn-primary">
                                 <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
                             </a>
                             <a href="tel:{{ $hero['secondary_btn_phone'] ?? '+8801988000800' }}" class="pl-btn-outline">
@@ -45,9 +57,21 @@
                             </a>
                         </div>
                     </div>
+                    @if($preview)
                     <div class="col-lg-6">
                         @if(!empty($hero['banner_image']))
                             <img class="pl-hero-banner" src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" fetchpriority="high">
+                        @elseif(!empty($dashboard['is_active']))
+                            @include('webns.pages.product_landing.dashboard')
+                        @elseif(!empty($screens['is_active']) && !empty($screens['items']))
+                            @php $first = $screens['items'][0]; @endphp
+                            <a href="#screens" class="pl-portal">
+                                <div class="pl-portal-head">
+                                    <span><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ $productName }}</span>
+                                    <span>{{ $first['title'] }} <i class="fa-solid fa-arrow-down"></i></span>
+                                </div>
+                                <img src="{{ asset($first['image']) }}" alt="{{ $first['desc'] ?? $first['title'] }}" fetchpriority="high">
+                            </a>
                         @else
                             <div class="pl-dashboard-card">
                                 <div class="pl-dash-header">
@@ -106,6 +130,7 @@
                             </div>
                         @endif
                     </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -125,6 +150,10 @@
             </div>
         </section>
         @endif
+        @endif
+
+        @if($isShowcase && !empty($benefits['is_active']))
+            @include('webns.pages.product_landing.highlights', ['group' => $benefits])
         @endif
 
         {{-- 2. Challenges / Comparison Section --}}
@@ -161,7 +190,7 @@
 
         {{-- 3. Modules Filterable Grid --}}
         @if(!empty($modulesSec['is_active']))
-        <section class="pl-section pl-section-alt">
+        <section class="pl-section pl-section-alt" id="modules">
             <div class="container">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                     <h2 class="pl-title mb-0">{{ $modulesSec['title'] ?? 'Modular by design' }}</h2>
@@ -183,7 +212,7 @@
 
                 <div class="row g-3 mb-4" id="plModuleGrid">
                     @foreach($modulesSec['items'] ?? [] as $mod)
-                        <div class="col-sm-6 col-lg-3 pl-module-item" data-category="{{ $mod['cat'] ?? 'all' }}">
+                        <div class="col-sm-6 {{ isset($sections['screens']) ? 'col-lg' : 'col-lg-3' }} pl-module-item" data-category="{{ $mod['cat'] ?? 'all' }}">
                             <div class="pl-module-card">
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="pl-module-icon"><i class="{{ $mod['icon'] ?? 'fa-solid fa-cube' }}"></i></span>
@@ -196,8 +225,8 @@
                     @endforeach
                 </div>
 
-                <div>
-                    <a href="{{ route('demo.request') }}" class="pl-btn-primary">
+                <div class="pl-actions">
+                    <a href="{{ $demoUrl }}" class="pl-btn-primary">
                         <i class="fa-solid fa-display"></i> {{ $modulesSec['cta_text'] ?? 'See these modules in a demo' }}
                     </a>
                 </div>
@@ -231,6 +260,16 @@
         </section>
         @endif
 
+        @if(isset($sections['screens']))
+            @include('webns.pages.product_landing.tender')
+        @endif
+
+        @foreach(['integration', 'deployment'] as $key)
+            @if(!empty($sections[$key]['is_active']))
+                @include('webns.pages.product_landing.highlights', ['group' => $sections[$key]])
+            @endif
+        @endforeach
+
         {{-- 5. Sectors Section --}}
         @if(!empty($sectorsSec['is_active']))
         <section class="pl-section pl-section-alt">
@@ -254,7 +293,7 @@
         @endif
 
         {{-- 6. Benefits / Why Teams Choose Section --}}
-        @if(!empty($benefits['is_active']))
+        @if(!$isShowcase && !empty($benefits['is_active']))
         <section class="pl-section">
             <div class="container">
                 <h2 class="pl-title">{{ $benefits['title'] ?? '' }}</h2>

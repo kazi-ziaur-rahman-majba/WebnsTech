@@ -2,6 +2,7 @@
 
 namespace App\Models\Admin\Software;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -12,6 +13,23 @@ class Software extends Model
     use HasFactory;
 
     protected $casts = ['home_card' => 'array'];
+
+    public function showcase()
+    {
+        return $this->hasOne(ProductLandingPage::class, 'software_id')
+            ->where(fn (Builder $query) => $query->whereNotNull('sections->screens')->orWhereNotNull('sections->dashboard'));
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', 'active')
+            ->whereDoesntHave('showcase', fn (Builder $page) => $page->where('is_active', false));
+    }
+
+    public function productUrl(): string
+    {
+        return route($this->showcase_exists ? 'home.product.landing' : 'home.software.single', $this->software_slug);
+    }
 
     private static $software;
 

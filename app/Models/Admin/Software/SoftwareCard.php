@@ -14,7 +14,7 @@ final class SoftwareCard
         'Steps SCM' => 'Truck', 'Steps IMS' => 'Boxes', 'Steps PPMS' => 'Factory',
         'Steps SDM' => 'ChartNoAxesCombined', 'Steps DIS' => 'Warehouse', 'Steps CRM' => 'Handshake',
         'Steps FAMS' => 'Building2', 'Steps FMS' => 'Landmark', 'Steps VMS' => 'Car',
-        'Steps POS' => 'ShoppingCart', 'VATBangla' => 'ReceiptText',
+        'Steps POS' => 'ShoppingCart', 'VATBangla' => 'ReceiptText', 'Steps eTender' => 'FileCheck',
     ];
 
     private const DIRECTORY = 'company/images/software-cards/';

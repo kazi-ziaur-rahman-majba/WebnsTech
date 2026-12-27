@@ -58,7 +58,7 @@
                                         <span class="text-muted">Default ({{ $soft->software_slug }})</span>
                                     @endif
                                 </td>
-                                <td><span class="badge bg-light text-dark border">{{ $activeCount }} / 8</span></td>
+                                <td><span class="badge bg-light text-dark border">{{ $activeCount }} / {{ $landing ? count($sections) : 8 }}</span></td>
                                 <td>
                                     @if(!$landing)
                                         <span class="badge bg-secondary">Default Template</span>

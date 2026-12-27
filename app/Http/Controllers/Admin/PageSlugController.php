@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\PageSeo;
 use App\Models\Admin\PageSlug;
 use App\Models\Admin\Software\Software;
+use App\Support\Slug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ class PageSlugController extends Controller
                     $raw = $changes[$id] ?? null;
                     $changed = array_key_exists($id, $changes) && $raw !== $record->$field;
                     if ($changed && ($isPage || filled($raw))) {
-                        $record->$field = filled($raw) ? Str::slug($raw) : null;
+                        $record->$field = filled($raw) ? Slug::fromInput($raw) : null;
                     }
                     $slug = $record->$field ?? ($isPage ? $record->default_slug : null);
                     if (blank($slug) || isset($used[strtolower($slug)])) {

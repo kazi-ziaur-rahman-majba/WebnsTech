@@ -153,7 +153,7 @@
     }
 </style>
 
-<link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=2.3">
+<link rel="stylesheet" href="{{ asset('company/css/header-custom.css') }}?v=2.4">
 <nav id="nav" class="nav scrolled">
     <button type="button" class="navOpenBtn border-0 bg-transparent p-0" aria-label="Open menu"><x-webns-icon name="Menu" size="24" /></button>
     {{--    Logo--}}

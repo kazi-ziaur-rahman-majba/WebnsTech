@@ -182,10 +182,20 @@ class ProductLandingPage extends Model
         ];
     }
 
+    public function isShowcase(): bool
+    {
+        return isset($this->sections['screens']) || isset($this->sections['dashboard']);
+    }
+
     public function resolvedSections(string $productName): array
     {
-        $defaults = static::defaultSections($productName);
         $saved = $this->sections ?? [];
+        // Product-specific pages contain their complete section set, without ERP defaults.
+        if ($this->isShowcase()) {
+            return $saved;
+        }
+
+        $defaults = static::defaultSections($productName);
 
         $merged = [];
         foreach ($defaults as $key => $def) {

@@ -51,7 +51,7 @@
     overflow-y: auto;
 }
 #product-panel .product-link {
-    gap: 12px;
+    gap: 6px;
     min-height: 46px;
     height: 100%;
     padding: 10px 12px;
@@ -115,7 +115,7 @@
         padding: 10px 8px;
         max-height: none;
     }
-    #product-panel .product-link { font-size: 13px; gap: 8px; padding: 8px; min-height: 44px; }
+    #product-panel .product-link { font-size: 13px; padding: 8px; min-height: 44px; }
     .product-symbol svg { width: 17px; height: 17px; }
 }
 

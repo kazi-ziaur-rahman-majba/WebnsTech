@@ -46,7 +46,7 @@ class PageSeo extends Model
         $productKey = $request->routeIs('home.software.single', 'home.product.landing')
             ? self::softwareKey($request->route('software_slug'))
             : null;
-        $keys = array_values(array_filter([$path, $productKey, $routeName]));
+        $keys = array_values(array_unique(array_filter([rawurldecode($path), $path, $productKey, $routeName])));
 
         return static::query()
             ->where('status', 1)

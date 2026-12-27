@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Actions\SaveBlog;
 use App\Models\Admin\Blog\Blog;
+use App\Models\Admin\Blog\Category;
 use App\Models\Admin\PageSeo;
 use App\Models\Admin\PageSlug;
 use App\Models\Admin\Software\ProductLandingPage;
 use App\Models\Admin\Software\Software;
+use App\Models\CashboiBlog;
 use App\Models\CashboiHomeSection;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,6 +19,7 @@ use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PublishingTest extends TestCase
@@ -79,16 +82,85 @@ class PublishingTest extends TestCase
         $this->get('/custom-product')->assertOk()->assertSee('company-info');
     }
 
+    public function test_bangla_page_and_product_slugs_round_trip_through_the_admin_form(): void
+    {
+        $this->actingAs(User::factory()->create());
+        PageSlug::syncDefaults();
+        $about = PageSlug::where('route_name', 'about')->firstOrFail();
+        $product = $this->product();
+        PageSeo::saveFor(PageSeo::softwareKey('my-product'), 'Product', 'Product title', 'Sample meta');
+        $data = [
+            'custom_slugs' => [$about->id => 'আমাদের সম্পর্কে'],
+            'software_slugs' => [$product->id => 'আমাদের-সম্পর্কে'],
+        ];
+        $this->post(route('admin.page.slugs.update'), $data)->assertSessionHasErrors('software_slugs.'.$product->id);
+        $data['software_slugs'][$product->id] = 'হিসাব / ERP  ২০২৬!';
+        $this->post(route('admin.page.slugs.update'), $data)->assertSessionHasNoErrors();
+        $this->assertSame('আমাদের-সম্পর্কে', $about->refresh()->custom_slug);
+        $this->assertSame('হিসাব-erp-২০২৬', $product->refresh()->software_slug);
+
+        $this->reloadWebRoutes();
+        $this->assertSame('/আমাদের-সম্পর্কে', rawurldecode(route('about', [], false)));
+        PageSeo::saveFor('/আমাদের-সম্পর্কে', 'About', 'About title', 'Sample meta');
+        $this->get(route('about'))->assertOk()->assertSee('About title');
+        $this->get('/'.rawurlencode('হিসাব-erp-২০২৬'))->assertOk()->assertSee('Product title');
+        $this->get(route('home.software.single', $product->software_slug))->assertOk()->assertSee('Product title');
+    }
+
+    public function test_bangla_blog_slug_is_opt_in_and_does_not_change_the_title(): void
+    {
+        $this->actingAs(User::factory()->create());
+        Storage::fake('public');
+        $category = Category::forceCreate(['name' => 'Guides']);
+        $data = [
+            'title' => 'ব্যবসার হিসাব ERP', 'language' => 'Bangla', 'category_id' => $category->id,
+            'alt' => 'Picture', 'meta_title' => 'Article', 'meta_description' => 'Description',
+            'short_description' => 'Summary', 'description' => 'Body', 'status' => 'Publish',
+        ];
+        foreach (['' => Str::slug($data['title']), 'নতুন-সফটওয়্যার' => 'নতুন-সফটওয়্যার'] as $input => $expected) {
+            $this->post(route('admin-blog.store'), $data + [
+                'slug' => $input, 'image' => UploadedFile::fake()->image('cover.png'),
+            ])->assertSessionHasNoErrors();
+            $this->get('/blog/'.rawurlencode($expected))->assertOk()
+                ->assertViewHas('blog', fn ($blog) => $blog->slug === $expected && $blog->title === $data['title']);
+        }
+    }
+
+    public function test_cashboi_blog_works_under_a_bangla_prefix(): void
+    {
+        $this->withoutVite();
+        $this->actingAs(User::factory()->create());
+        PageSlug::syncDefaults();
+        $cashboi = PageSlug::where('route_name', 'cashboi.home')->firstOrFail();
+        $this->post(route('admin.page.slugs.update'), ['custom_slugs' => [$cashboi->id => 'ক্যাশ বই']])
+            ->assertSessionHasNoErrors();
+        $this->reloadWebRoutes();
+        $data = ['title' => 'CashBoi হিসাব', 'author' => 'Team', 'alt' => 'Picture', 'status' => 'Publish'];
+        $this->post(route('admin.cashboi.blog.store'), $data)->assertSessionHasNoErrors();
+        $post = CashboiBlog::sole();
+        $this->assertSame(Str::slug($data['title']), $post->slug);
+        $this->put(route('admin.cashboi.blog.update', $post->id), $data + ['slug' => 'টাকার হিসাব'])
+            ->assertSessionHasNoErrors();
+        $this->get('/'.rawurlencode('ক্যাশ-বই').'/blog/'.rawurlencode('টাকার-হিসাব'), [
+            'X-Inertia' => 'true', 'X-Inertia-Version' => (string) \Inertia\Inertia::getVersion(),
+        ])->assertOk()->assertJsonPath('props.blog.slug', 'টাকার-হিসাব');
+    }
+
+    private function reloadWebRoutes(): void
+    {
+        Route::setRoutes(new RouteCollection);
+        Route::middleware('web')->group(base_path('routes/web.php'));
+        Route::getRoutes()->refreshNameLookups();
+        app('url')->setRoutes(Route::getRoutes());
+    }
+
     public function test_custom_cashboi_links_and_read_only_home(): void
     {
         $this->withoutVite();
         PageSlug::syncDefaults();
         PageSlug::where('route_name', 'cashboi.home')->update(['custom_slug' => 'cash-book']);
         PageSlug::clearCache();
-        Route::setRoutes(new RouteCollection);
-        Route::middleware('web')->group(base_path('routes/web.php'));
-        Route::getRoutes()->refreshNameLookups();
-        app('url')->setRoutes(Route::getRoutes());
+        $this->reloadWebRoutes();
         $this->get('/cash-book')->assertRedirect('/cash-book/home');
         $this->get('/cash-book/home', ['X-Inertia' => 'true', 'X-Inertia-Version' => (string) \Inertia\Inertia::getVersion()])
             ->assertOk()->assertJsonPath('props.cashboiBase', '/cash-book')->assertJsonPath('props.cashboiLayout', []);

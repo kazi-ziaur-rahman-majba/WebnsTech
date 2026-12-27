@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Software;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\PageSlug;
 use App\Models\Admin\Software\ProductLandingPage;
+use App\Models\Admin\Software\ProductShowcase;
 use App\Models\Admin\Software\Software;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,7 @@ class ProductLandingPageController extends Controller
 {
     public function index()
     {
-        $softwares = Software::where('status', 'active')->orderBy('id')->get();
+        $softwares = Software::where('status', 'active')->orderBy('id')->get(['id', 'short_name', 'software_slug']);
         $landings = ProductLandingPage::with('pageSlug')->get()->keyBy('software_id');
 
         return view('admin.product_landing.index', compact('softwares', 'landings'));
@@ -21,13 +22,15 @@ class ProductLandingPageController extends Controller
 
     public function edit($softwareId)
     {
-        $software = Software::findOrFail($softwareId);
+        $software = Software::findOrFail($softwareId, ['id', 'short_name', 'software_slug']);
         $landing = ProductLandingPage::where('software_id', $software->id)->first();
         $pageSlugs = PageSlug::orderBy('id')->get();
         $sections = $landing
             ? $landing->resolvedSections($software->short_name)
             : ProductLandingPage::defaultSections($software->short_name);
-        $sectionLabels = ProductLandingPage::sectionLabels();
+        $sectionLabels = $landing?->isShowcase()
+            ? array_intersect_key(ProductShowcase::LABELS, $sections)
+            : ProductLandingPage::sectionLabels();
 
         return view('admin.product_landing.edit', compact(
             'software',
@@ -40,7 +43,7 @@ class ProductLandingPageController extends Controller
 
     public function update(Request $request, $softwareId)
     {
-        $software = Software::findOrFail($softwareId);
+        $software = Software::findOrFail($softwareId, ['id', 'short_name', 'software_slug']);
 
         $request->validate([
             'page_slug_id' => 'nullable|exists:page_slugs,id',
@@ -48,6 +51,14 @@ class ProductLandingPageController extends Controller
             'sections' => 'required|array',
             'sections.*' => 'array',
         ]);
+
+        $existingLanding = ProductLandingPage::where('software_id', $software->id)->first();
+        if ($existingLanding?->isShowcase()) {
+            ProductShowcase::update($existingLanding, $request);
+
+            return redirect()->route('admin.product-landing.edit', $software->id)
+                ->with('success', "{$software->short_name} landing page updated successfully.");
+        }
 
         $defaults = ProductLandingPage::defaultSections($software->short_name);
         $inputSections = $request->input('sections', []);
@@ -85,7 +96,6 @@ class ProductLandingPageController extends Controller
             $processed[$key] = $secData;
         }
 
-        $existingLanding = ProductLandingPage::where('software_id', $software->id)->first();
         $oldBanner = $existingLanding?->sections['hero']['banner_image'] ?? null;
         $banner = $request->boolean('remove_hero_banner_image') ? null : $oldBanner;
         $file = $request->file('hero_banner_image');

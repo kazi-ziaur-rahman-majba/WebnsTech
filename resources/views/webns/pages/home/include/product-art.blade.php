@@ -150,6 +150,13 @@
                     <path d="M96 85h21m-21 10h21" stroke="currentColor" stroke-width="5" stroke-dasharray="1 9"/>
                 </g>
                 @break
+            @case('FileCheck')
+                <rect x="32" y="18" width="74" height="93" rx="9" fill="white" stroke="currentColor" stroke-width="5"/>
+                <rect x="48" y="12" width="42" height="14" rx="4"/>
+                <path d="M48 43h42M48 56h29M48 69h19M48 82h13" stroke="currentColor" stroke-width="5"/>
+                <circle cx="99" cy="85" r="28" fill="#ffc343" stroke="#fff" stroke-width="3"/>
+                <path d="m86 85 9 9 18-20" fill="none" stroke="currentColor" stroke-width="6"/>
+                @break
             @case('ReceiptText')
                 <path d="M31 19l9 6 10-6 10 6 10-6 10 6 10-6 10 6 9-6v90l-9-6-10 6-10-6-10 6-10-6-10 6-10-6-9 6z" fill="white" stroke="currentColor" stroke-width="4"/>
                 <path d="M45 42h43M45 56h31M45 70h19M45 86h13" stroke="currentColor" stroke-width="6"/>

@@ -25,7 +25,9 @@
         <div class="card shadow-sm border-0">
             <div class="card-body">
                 <p class="text-muted mb-3">
-                    Set custom URL slugs for menu pages below. Leave a field blank to use its default route slug.
+                    Page and product slugs can use Bangla, English or both. Spaces become hyphens
+                    (e.g. <span lang="bn">আমাদের সেবা</span> → <code>/আমাদের-সেবা</code>).
+                    Leave a menu page blank to use its default slug.
                 </p>
 
                 <form action="{{ route('admin.page.slugs.update') }}" method="POST">

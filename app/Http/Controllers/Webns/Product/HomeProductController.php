@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Webns\Product;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Software\ProductLandingPage;
 use App\Models\Admin\Software\Software;
 
 class HomeProductController extends Controller
@@ -10,10 +11,10 @@ class HomeProductController extends Controller
     public function index()
     {
         return view('webns.pages.all_product.index', [
-            'software' => Software::where('status', 'active')->get([
+            'software' => Software::published()->select([
                 'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
                 'feature_one', 'feature_two', 'feature_three',
-            ]),
+            ])->withExists('showcase')->get(),
         ]);
     }
 
@@ -22,6 +23,10 @@ class HomeProductController extends Controller
         $software = Software::where('software_slug', $software_slug)->first();
         if (! $software) {
             abort(404);
+        }
+
+        if ($software->showcase()->exists()) {
+            return redirect()->route('home.product.landing', $software_slug);
         }
 
         // Older editor content links to the retired /software/detail/ paths.
@@ -43,17 +48,18 @@ class HomeProductController extends Controller
     {
         $software = Software::where('software_slug', $software_slug)
             ->where('status', 'active')
-            ->firstOrFail();
+            ->firstOrFail(['id', 'short_name', 'short_description', 'software_slug']);
 
-        $landing = \App\Models\Admin\Software\ProductLandingPage::with('pageSlug')->where('software_id', $software->id)->first();
+        $landing = ProductLandingPage::with('pageSlug')->where('software_id', $software->id)->first();
         abort_if($landing && ! $landing->is_active, 404);
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $landing
             ? $landing->resolvedSections($productName)
-            : \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
+            : ProductLandingPage::defaultSections($productName);
 
         return view('webns.pages.product_landing.index', [
             'software' => $software,
+            'isShowcase' => $landing?->isShowcase() ?? false,
             'parentPage' => $landing?->pageSlug,
             'sections' => $sections,
         ]);

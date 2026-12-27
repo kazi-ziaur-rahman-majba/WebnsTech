@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(SoftwareCardSeeder::class);
+        $this->call(ProductShowcaseSeeder::class);
         PageSlug::syncDefaults();
         CashboiHomeSection::ensureDefaults();
         PageSlug::clearCache();

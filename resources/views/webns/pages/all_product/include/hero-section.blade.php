@@ -16,7 +16,7 @@
                         <div class="carousel-inner">
                             @foreach($software as $product)
                                 <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-                                    <a href="{{ route('home.software.single', $product->software_slug) }}">
+                                    <a href="{{ $product->productUrl() }}">
                                         @if($product->image || $product->logo)
                                             <img class="{{ $product->image ? '' : 'pl-logo' }}" src="{{ asset($product->image ?: $product->logo) }}" alt="">
                                         @endif
