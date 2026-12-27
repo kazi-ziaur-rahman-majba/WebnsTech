@@ -80,6 +80,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         $('#software-table').DataTable({
             responsive: true,
+            pageLength: 25,
             dom: "<'sw-tools'lBf><'table-responsive'tr><'row'<'col-md-5'i><'col-md-7'p>>",
             language: {
                 lengthMenu: 'Rows _MENU_',

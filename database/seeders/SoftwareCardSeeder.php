@@ -19,30 +19,37 @@ class SoftwareCardSeeder extends Seeder
             HomeSection::firstOrCreate(['section_key' => 'software_header'], $heading);
 
             foreach ($products as $fields) {
-                // Avoid loading multi-megabyte editor images for rows already populated.
-                $product = Software::select('id', 'home_card')
-                    ->selectRaw('description IS NULL AS missing_description')
-                    ->where('short_name', $fields['short_name'])
-                    ->orWhere('software_slug', $fields['software_slug'])
-                    ->orWhere('name', $fields['name'])
-                    ->first();
-
-                if (! $product) {
-                    $product = (new Software)->forceFill($fields);
-                }
-                $product->home_card ??= $fields['home_card'];
-                if (! $product->exists || $product->missing_description) {
-                    $path = __DIR__.'/software-descriptions/'.$fields['software_slug'].'.html.gz';
-                    $description = gzdecode(file_get_contents($path));
-                    if ($description === false) {
-                        throw new RuntimeException("Invalid software description in {$path}");
-                    }
-                    $product->description = $description;
-                }
-                if ($product->isDirty()) {
-                    $product->save();
-                }
+                self::seedCard($fields);
             }
         });
+    }
+
+    public static function seedCard(array $fields): Software
+    {
+        // Avoid loading multi-megabyte editor images for rows already populated.
+        $product = Software::select('id', 'home_card')
+            ->selectRaw('COALESCE(LENGTH(TRIM(description)), 0) = 0 AS missing_description')
+            ->where('short_name', $fields['short_name'])
+            ->orWhere('software_slug', $fields['software_slug'])
+            ->orWhere('name', $fields['name'])
+            ->orderBy('id')->first();
+
+        if (! $product) {
+            $product = (new Software)->forceFill($fields);
+        }
+        $product->home_card ??= $fields['home_card'];
+        if (! $product->exists || $product->missing_description) {
+            $path = __DIR__.'/software-descriptions/'.$fields['software_slug'].'.html.gz';
+            $description = gzdecode(file_get_contents($path));
+            if ($description === false) {
+                throw new RuntimeException("Invalid software description in {$path}");
+            }
+            $product->description = $description;
+        }
+        if ($product->isDirty()) {
+            $product->save();
+        }
+
+        return $product;
     }
 }
