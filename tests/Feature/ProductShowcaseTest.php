@@ -152,6 +152,39 @@ class ProductShowcaseTest extends TestCase
             ->assertSee('href="'.route('home.product.landing', 'steps-etender').'" aria-label="Read more about Steps eTender"', false);
     }
 
+    public function test_software_menu_links_directly_to_the_full_catalog(): void
+    {
+        $catalog = route('home.product');
+        $this->get('/')->assertOk()->assertSeeInOrder([
+            'class="software-menu1"', 'href="'.$catalog.'#catalog"',
+            'id="software-menu"', 'view-more-btn" href="'.$catalog.'#catalog"', 'View More',
+        ], false);
+
+        $this->get($catalog)->assertOk()->assertSeeInOrder([
+            'id="catalog"', 'class="pl-catalog-grid"',
+        ], false)->assertSee('id="vat-management-system-vatbangla"', false)
+            ->assertSee('id="steps-etender"', false);
+    }
+
+    public function test_software_details_stay_available_alongside_a_product_landing_page(): void
+    {
+        $vat = Software::where('short_name', 'VATBangla')->sole();
+        $vat->description = '<p>VAT reporting and filing details</p>';
+        $vat->save();
+        $details = route('home.software.single', $vat->software_slug);
+        $landing = route('home.product.landing', $vat->software_slug);
+
+        $this->get('/')->assertOk()->assertSee('href="'.$details.'"', false);
+        $this->get(route('home.product'))->assertOk()
+            ->assertSee('href="'.$details.'" aria-label="Read more about VATBangla"', false)
+            ->assertSee('href="'.$landing.'"', false);
+        $this->get($details)->assertOk()->assertSee('<p>VAT reporting and filing details</p>', false);
+        $this->get($landing)->assertOk()->assertSee('vatbangla/hero.png');
+
+        $vat->showcase()->update(['is_active' => false]);
+        $this->get($details)->assertNotFound();
+    }
+
     public function test_products_menu_formats_etender_like_the_other_steps_products(): void
     {
         $this->get('/steps-etender')->assertOk()->assertSeeInOrder([

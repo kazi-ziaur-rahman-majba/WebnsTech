@@ -26,6 +26,25 @@ class SoftwareCardTest extends TestCase
         $this->seed(SoftwareCardSeeder::class);
     }
 
+    public function test_top_software_names_and_previews_link_to_the_current_details_slug(): void
+    {
+        $hrms = Software::where('short_name', 'Steps HRMS')->sole();
+        $hrms->software_slug = 'custom-hrms';
+        $hrms->description = '<p>HRMS payroll details</p>';
+        $hrms->save();
+        $url = route('home.software.single', 'custom-hrms');
+
+        $this->get(route('home.product'))->assertOk()->assertSeeInOrder([
+            'class="menuFilter"', 'href="'.$url.'"', 'STEPS HRMS',
+            'id="software-previews"', 'read-more-btn" href="'.$url.'"',
+        ], false);
+        $this->get($url)->assertOk()->assertSee('HRMS payroll details');
+        $hrms->status = 'inActive';
+        $hrms->save();
+        $this->get(route('home.product'))->assertOk()->assertDontSee($url);
+        $this->get($url)->assertNotFound();
+    }
+
     public function test_seeded_cards_keep_their_art_and_preserve_admin_edits_on_reseed(): void
     {
         $this->assertDatabaseCount('software', 14);

@@ -41,6 +41,13 @@
         field.value = new URLSearchParams(location.search).get('q') ?? '';
         filter();
         field.addEventListener('input', filter);
+        document.querySelectorAll('#nav a[href$="#catalog"]').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('#nav').classList.remove('openNav');
+                field.value = '';
+                filter();
+            });
+        });
         document.querySelectorAll('#nav .search-box form, #nav .search-container form').forEach(form => {
             form.addEventListener('submit', event => {
                 event.preventDefault();

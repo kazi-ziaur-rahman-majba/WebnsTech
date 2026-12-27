@@ -183,7 +183,9 @@
 .pl-search:focus-within { border-color: #916000; }
 .pl-search input { background: transparent; border: none; outline: none !important; width: 100%; min-width: 0; font-size: 15px; font-weight: 450; }
 .pl-catalog-grid { display: grid; gap: 16px; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.pl-catalog-card { display: flex; flex-direction: column; scroll-margin-top: 110px; }
+.pl-catalog-card { position: relative; display: flex; flex-direction: column; scroll-margin-top: 110px; }
+.pl-catalog-card > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pl-catalog-card:focus-within { outline: 2px solid var(--ink); }
 .pl-card-heading { display: flex; align-items: center; gap: 12px; }
 .pl-card-heading svg { width: 70px; color: #203856; }
 .pl-page .pl-card-heading h3 { font-size: 22px; }

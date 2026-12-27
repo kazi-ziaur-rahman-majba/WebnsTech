@@ -14,18 +14,15 @@ class HomeProductController extends Controller
             'software' => Software::published()->select([
                 'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
                 'feature_one', 'feature_two', 'feature_three',
-            ])->withExists('showcase')->get(),
+            ])->withDetailLinks()->get(),
         ]);
     }
 
     public function softwareSingle($software_slug)
     {
-        $software = Software::where('software_slug', $software_slug)->first();
-        if (! $software) {
-            abort(404);
-        }
+        $software = Software::published()->where('software_slug', $software_slug)->firstOrFail();
 
-        if ($software->showcase()->exists()) {
+        if (blank($software->description) && $software->showcase()->exists()) {
             return redirect()->route('home.product.landing', $software_slug);
         }
 

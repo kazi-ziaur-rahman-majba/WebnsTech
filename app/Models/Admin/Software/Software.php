@@ -26,9 +26,18 @@ class Software extends Model
             ->whereDoesntHave('showcase', fn (Builder $page) => $page->where('is_active', false));
     }
 
+    public function scopeWithDetailLinks(Builder $query): Builder
+    {
+        // Keep large editor HTML and embedded images out of card queries.
+        return $query->selectRaw('length(trim(description)) > 0 as has_description')
+            ->withExists('showcase');
+    }
+
     public function productUrl(): string
     {
-        return route($this->showcase_exists ? 'home.product.landing' : 'home.software.single', $this->software_slug);
+        $useLanding = ! $this->has_description && $this->showcase_exists;
+
+        return route($useLanding ? 'home.product.landing' : 'home.software.single', $this->software_slug);
     }
 
     private static $software;
