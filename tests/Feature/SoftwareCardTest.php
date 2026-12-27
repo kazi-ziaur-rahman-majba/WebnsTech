@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin\PageSeo;
+use App\Models\Admin\Software\ProductLandingPage;
 use App\Models\Admin\Software\Software;
 use App\Models\Admin\Software\SoftwareCard;
 use App\Models\User;
@@ -24,6 +26,94 @@ class SoftwareCardTest extends TestCase
         ]]]);
         $this->actingAs($user);
         $this->seed(SoftwareCardSeeder::class);
+    }
+
+    public function test_duplicate_software_does_not_replace_the_original_or_bypass_its_status(): void
+    {
+        $vat = Software::where('short_name', 'VATBangla')->sole();
+        $vat->description = '<p>Original VAT details</p>';
+        $vat->image = 'test-original-cover.png';
+        $vat->logo = 'test-original-logo.png';
+        $vat->save();
+        $copy = $vat->replicate();
+        $copy->name = 'Copy of VAT Management System';
+        $copy->description = '<p>Duplicate VAT details</p>';
+        $copy->save();
+
+        $slug = $vat->software_slug;
+        $catalog = $this->get(route('home.product'))->assertOk()->assertDontSee($copy->name);
+        $this->assertSame(1, substr_count($catalog->getContent(), 'id="'.$slug.'"'));
+        $this->assertSame(1, substr_count($catalog->getContent(), 'class="product-name">VATBangla<'));
+        $this->assertSame(1, substr_count($this->get('/')->assertOk()->getContent(), 'data-name="VATBangla '));
+        $this->get('/software/'.$slug)->assertOk()->assertSee('Original VAT details')->assertDontSee('Duplicate VAT details');
+
+        $edit = route('software.edit', [$slug, 'record' => $copy->id]);
+        $this->get(route('software.index'))->assertOk()->assertSee('Hidden duplicate of #'.$vat->id)->assertSee($edit);
+        $this->get($edit)->assertOk()->assertSee('ID '.$copy->id)->assertSee($copy->name);
+        $this->get(route('change.status.software', $vat->id))->assertRedirect();
+        $this->get('/')->assertDontSee('data-name="VATBangla ', false);
+        $this->get(route('home.product'))->assertDontSee($slug);
+        $this->get('/software/'.$slug)->assertNotFound();
+        $this->get('/'.$slug)->assertNotFound();
+
+        $this->get(route('change.status.software', $vat->id))->assertRedirect();
+        $landing = ProductLandingPage::create(['software_id' => $vat->id, 'is_active' => false]);
+        $this->get(route('home.product'))->assertDontSee($slug);
+        $this->get('/'.$slug)->assertNotFound();
+        $landing->update(['is_active' => true]);
+        $this->get('/'.$slug)->assertOk();
+
+        $this->delete(route('software.destroy', $vat))->assertRedirect();
+        $this->assertDatabaseMissing('product_landing_pages', ['id' => $landing->id]);
+        $this->assertSame('inActive', $copy->refresh()->status);
+        $this->get(route('home.product'))->assertDontSee($slug);
+    }
+
+    public function test_disabling_or_removing_a_duplicate_preserves_original_details_and_seo(): void
+    {
+        $vat = Software::where('short_name', 'VATBangla')->sole();
+        $copy = $vat->replicate();
+        $copy->name = 'Duplicate VAT record';
+        $copy->description = null;
+        $copy->save();
+        $key = PageSeo::softwareKey($vat->software_slug);
+        PageSeo::saveFor($key, $vat->name, 'Original VAT title', 'Original description');
+        $this->get(route('change.status.software', $copy->id))->assertRedirect();
+        $this->assertSame('inActive', $copy->refresh()->status);
+        $this->get('/software/'.$vat->software_slug)->assertOk()->assertSee('Original VAT title');
+        $this->delete(route('software.destroy', $copy))->assertRedirect();
+        $this->assertDatabaseMissing('software', ['id' => $copy->id]);
+        $this->get('/software/'.$vat->software_slug)->assertOk()->assertSee('Original VAT title');
+        $this->assertSame('active', $vat->refresh()->status);
+    }
+
+    public function test_create_rejects_reusing_a_software_name_or_url_before_uploading_files(): void
+    {
+        $vat = Software::where('short_name', 'VATBangla')->sole();
+        $this->post(route('software.store'), ['short_name' => 'VATBangla', 'name' => $vat->name])
+            ->assertSessionHasErrors(['short_name', 'name']);
+        $this->post(route('software.store'), ['short_name' => 'VAT duplicate', 'name' => 'VAT Management System VATBangla'])
+            ->assertSessionHasErrors('name');
+        $this->assertDatabaseCount('software', 14);
+    }
+
+    public function test_top_software_names_and_previews_link_to_the_current_details_slug(): void
+    {
+        $hrms = Software::where('short_name', 'Steps HRMS')->sole();
+        $hrms->software_slug = 'custom-hrms';
+        $hrms->description = '<p>HRMS payroll details</p>';
+        $hrms->save();
+        $url = route('home.software.single', 'custom-hrms');
+
+        $this->get(route('home.product'))->assertOk()->assertSeeInOrder([
+            'class="menuFilter"', 'href="'.$url.'"', 'STEPS HRMS',
+            'id="software-previews"', 'read-more-btn" href="'.$url.'"',
+        ], false);
+        $this->get($url)->assertOk()->assertSee('HRMS payroll details');
+        $hrms->status = 'inActive';
+        $hrms->save();
+        $this->get(route('home.product'))->assertOk()->assertDontSee($url);
+        $this->get($url)->assertNotFound();
     }
 
     public function test_seeded_cards_keep_their_art_and_preserve_admin_edits_on_reseed(): void
@@ -171,6 +261,8 @@ class SoftwareCardTest extends TestCase
             $this->get('/')->assertOk()->assertSee('ERP suite')->assertSee(asset($saved['icon_image']))
                 ->assertDontSee(asset($saved['title_image']));
         } finally {
+            $product->home_card = null;
+            $product->save();
             SoftwareCard::removeImages(SoftwareCard::images($saved));
         }
     }

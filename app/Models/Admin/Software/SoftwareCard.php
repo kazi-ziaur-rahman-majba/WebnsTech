@@ -117,7 +117,8 @@ final class SoftwareCard
     public static function removeImages(array $images): void
     {
         foreach ($images as $path) {
-            if ($path === self::DIRECTORY.basename($path)) {
+            if ($path === self::DIRECTORY.basename($path)
+                && ! Software::where('home_card->icon_image', $path)->orWhere('home_card->title_image', $path)->exists()) {
                 File::delete(self::paths($path));
             }
         }

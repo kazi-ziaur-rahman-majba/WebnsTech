@@ -80,6 +80,9 @@
     document.addEventListener('DOMContentLoaded', () => {
         $('#software-table').DataTable({
             responsive: true,
+            pageLength: 25,
+            search: { search: new URLSearchParams(window.location.search).get('q') || '' },
+            columnDefs: [{ targets: 2, responsivePriority: 1 }],
             dom: "<'sw-tools'lBf><'table-responsive'tr><'row'<'col-md-5'i><'col-md-7'p>>",
             language: {
                 lengthMenu: 'Rows _MENU_',

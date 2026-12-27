@@ -11,21 +11,18 @@ class HomeProductController extends Controller
     public function index()
     {
         return view('webns.pages.all_product.index', [
-            'software' => Software::published()->select([
+            'software' => Software::published()->orderBy('id')->select([
                 'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
                 'feature_one', 'feature_two', 'feature_three',
-            ])->withExists('showcase')->get(),
+            ])->withDetailLinks()->get(),
         ]);
     }
 
     public function softwareSingle($software_slug)
     {
-        $software = Software::where('software_slug', $software_slug)->first();
-        if (! $software) {
-            abort(404);
-        }
+        $software = Software::published()->where('software_slug', $software_slug)->firstOrFail();
 
-        if ($software->showcase()->exists()) {
+        if (blank($software->description) && $software->showcase()->exists()) {
             return redirect()->route('home.product.landing', $software_slug);
         }
 
@@ -46,12 +43,10 @@ class HomeProductController extends Controller
 
     public function productLanding($software_slug)
     {
-        $software = Software::where('software_slug', $software_slug)
-            ->where('status', 'active')
+        $software = Software::published()->where('software_slug', $software_slug)
             ->firstOrFail(['id', 'short_name', 'short_description', 'software_slug']);
 
         $landing = ProductLandingPage::with('pageSlug')->where('software_id', $software->id)->first();
-        abort_if($landing && ! $landing->is_active, 404);
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $landing
             ? $landing->resolvedSections($productName)

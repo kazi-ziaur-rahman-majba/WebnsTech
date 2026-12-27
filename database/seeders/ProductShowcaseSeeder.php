@@ -13,9 +13,7 @@ class ProductShowcaseSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function () {
-            $vat = collect(json_decode(file_get_contents(__DIR__.'/software-cards.json'), true, flags: JSON_THROW_ON_ERROR))
-                ->firstWhere('short_name', 'VATBangla');
-            $this->install('vatbangla', $vat);
+            $this->install('vatbangla', VatBanglaSeeder::fields());
             $this->install('steps-etender', [
                 'short_name' => 'Steps eTender',
                 'software_slug' => 'steps-etender',
@@ -38,22 +36,26 @@ class ProductShowcaseSeeder extends Seeder
     private function install(string $file, array $fields): void
     {
         $software = Software::select('id')->where('short_name', $fields['short_name'])
-            ->orWhere('software_slug', $fields['software_slug'])->first();
+            ->orWhere('software_slug', $fields['software_slug'])->orderBy('id')->first();
         if (! $software) {
             $software = (new Software)->forceFill($fields);
             $software->save();
         }
 
-        // Keep edits, uploads, publication status and any parent page on subsequent runs.
-        $page = ProductLandingPage::firstOrCreate(['software_id' => $software->id], [
-            'is_active' => true,
-            'sections' => json_decode(file_get_contents(__DIR__.'/'.$file.'.json'), true, flags: JSON_THROW_ON_ERROR),
-        ]);
-
+        $page = self::ensureLandingPage($software, $file);
         if ($page->isShowcase() && isset($page->sections['demo'])) {
             $sections = $page->sections;
             unset($sections['demo']);
             $page->update(['sections' => $sections]);
         }
+    }
+
+    public static function ensureLandingPage(Software $software, string $file): ProductLandingPage
+    {
+        // Keep edits, uploads, publication status and any parent page on subsequent runs.
+        return ProductLandingPage::firstOrCreate(['software_id' => $software->id], [
+            'is_active' => true,
+            'sections' => json_decode(file_get_contents(__DIR__.'/'.$file.'.json'), true, flags: JSON_THROW_ON_ERROR),
+        ]);
     }
 }

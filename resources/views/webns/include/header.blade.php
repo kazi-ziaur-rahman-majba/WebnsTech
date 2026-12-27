@@ -178,13 +178,13 @@
         </li>
 
         <li class="software-menu1">
-            <a class="fw-500 black-text" href="{{ route('home.product') }}">
+            <a class="fw-500 black-text" href="{{ route('home.product') }}#catalog" @if(request()->routeIs('home.product', 'home.software.single')) aria-current="page" @endif>
                 Software
             </a>
         </li>
 
         <li class="my-mega-menu">
-            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu" @if(request()->routeIs('home.software.single')) aria-current="page" @endif>
+            <button class="menu-bottom-hover border-0 bg-transparent fw-500 black-text software-menu2" type="button" aria-expanded="false" aria-controls="software-menu" @if(request()->routeIs('home.product', 'home.software.single')) aria-current="page" @endif>
                 Software
                 <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
             </button>
@@ -199,7 +199,7 @@
                 .my-mega-menu:hover .software-menu2 svg {
                     transform: rotate(180deg);
                 }
-                .my-mega-menu:hover #software-menu {
+                .my-mega-menu:hover #software-menu:not([hidden]) {
                     display: block !important;
                     opacity: 1 !important;
                     visibility: visible !important;

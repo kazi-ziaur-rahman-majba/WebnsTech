@@ -466,7 +466,7 @@ $(document).ready(function () {
 
     // Function to check if the input fields are not empty
     function isNotEmpty(value) {
-        return value.trim() !== '';
+        return typeof value === 'string' && value.trim() !== '';
     }
 
     // Event handler for password confirmation input

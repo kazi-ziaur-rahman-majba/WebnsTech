@@ -14,7 +14,7 @@ class ProductLandingPageController extends Controller
 {
     public function index()
     {
-        $softwares = Software::where('status', 'active')->orderBy('id')->get(['id', 'short_name', 'software_slug']);
+        $softwares = Software::originals()->where('status', 'active')->orderBy('id')->get(['id', 'short_name', 'software_slug']);
         $landings = ProductLandingPage::with('pageSlug')->get()->keyBy('software_id');
 
         return view('admin.product_landing.index', compact('softwares', 'landings'));

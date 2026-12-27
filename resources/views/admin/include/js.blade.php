@@ -14,14 +14,14 @@
 
 <!-- Perfect SCROLLBAR JS-->
 <script src="{{asset('/')}}admin/plugins/p-scroll/perfect-scrollbar.js"></script>
-<script src="{{asset('/')}}admin/plugins/p-scroll/pscroll.js"></script>
+<script src="{{asset('/')}}admin/plugins/p-scroll/pscroll.js?v=2"></script>
 
 <!-- STICKY JS -->
 <script src="{{asset('/')}}admin/js/sticky.js"></script>
 
 <!-- Sweet-alert js -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
-<script src="{{asset('/')}}admin/js/custom-js.js"></script>
+<script src="{{asset('/')}}admin/js/custom-js.js?v=2"></script>
 {{--<script src="{{asset('/')}}admin/plugins/sweet-alert/jquery.sweet-alert.js"></script>--}}
 
 <!-- APEXCHART JS -->
@@ -70,7 +70,8 @@
 <script src="{{asset('/')}}admin/plugins/datatable/js/buttons.colVis.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/dataTables.responsive.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/responsive.bootstrap5.min.js"></script>
-<script src="{{asset('/')}}admin/js/table-data.js"></script>
+@unless(request()->routeIs('software.index'))
+    <script src="{{asset('/')}}admin/js/table-data.js"></script>
 
 <!-- FORM WIZARD JS-->
 <script src="{{asset('/')}}admin/plugins/formwizard/jquery.smartWizard.js"></script>
@@ -83,6 +84,7 @@
 <!-- INTERNAL ACCORDION-WIZARD-FORM JS-->
 <script src="{{asset('/')}}admin/plugins/accordion-Wizard-Form/jquery.accordion-wizard.min.js"></script>
 <script src="{{asset('/')}}admin/js/form-wizard.js"></script>
+@endunless
 
 <!-- INTERNAL Summernote Editor js -->
 <script src="{{asset('/')}}admin/plugins/summernote-editor/summernote1.js"></script>
@@ -108,5 +110,7 @@
 <script src="{{asset('/')}}admin/plugins/bootstrap-datepicker/js/datepicker.js"></script>
 
 <!-- FORM ELEMENTS JS -->
-<script src="{{asset('/')}}admin/js/formelementadvnced.js"></script>
+@unless(request()->routeIs('software.index'))
+    <script src="{{asset('/')}}admin/js/formelementadvnced.js"></script>
+@endunless
 

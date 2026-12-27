@@ -114,9 +114,9 @@
                                             $permissionData = json_decode(Auth::user()->permission, true);
                                         @endphp
                                         @if($permissionData && isset($permissionData['software_all']['softwares']['software_status']) && $permissionData['software_all']['softwares']['software_status'] == 'software_status')
-                                            @if($software->status == 'Publish')
+                                            @if($software->status == 'active')
                                                 <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn btn-success">Change</a>
-                                            @else($software->status == 'Draft')
+                                            @else
                                                 <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">Change</a>
                                             @endif
                                         @endif
@@ -132,7 +132,7 @@
                                         @if($permissionData && isset($permissionData['software_all']['softwares']['software_popular_status']) && $permissionData['software_all']['softwares']['software_popular_status'] == 'software_popular_status')
                                             @if($software->popular_status == 'active')
                                                 <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn btn-success">Change</a>
-                                            @else($software->popular_status == 'inActive')
+                                            @else
                                                 <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">Change</a>
                                             @endif
                                         @endif
@@ -147,7 +147,7 @@
                                             @endphp
                                             @if($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit')
                                                 <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Edit">
-                                                    <a href="{{route('software.edit', Crypt::encryptString($software->id) )}}" class="text-warning mx-2"><i class="fa fa-edit"></i></a>
+                                                    <a href="{{ route('software.edit', [$software->software_slug, 'record' => $software->id]) }}" class="text-warning mx-2"><i class="fa fa-edit"></i></a>
                                                 </span>
                                             @endif
                                             @if($permissionData && isset($permissionData['software_all']['softwares']['software_delete']) && $permissionData['software_all']['softwares']['software_delete'] == 'software_delete')
@@ -155,7 +155,7 @@
                                                     <form action="{{ route('software.destroy', $software->id )}}" method="post" enctype="multipart/form-data" id="deleteForm{{ $software->id }}">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button class="text-danger border-0 mx-2" type="submit" onclick="return deleteAction('{{ $software->id }}', 'Are you sure to delete this blog?', 'btn-danger')">
+                                                        <button class="text-danger border-0 mx-2" type="submit" onclick="return deleteAction('{{ $software->id }}', 'Delete software #{{ $software->id }}?', 'btn-danger')">
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>

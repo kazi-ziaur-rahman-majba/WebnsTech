@@ -2,10 +2,12 @@
 
 namespace App\Models\Admin\Software;
 
+use App\Models\Admin\PageSeo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Software extends Model
@@ -14,21 +16,41 @@ class Software extends Model
 
     protected $casts = ['home_card' => 'array'];
 
+    public function landingPage()
+    {
+        return $this->hasOne(ProductLandingPage::class, 'software_id');
+    }
+
     public function showcase()
     {
-        return $this->hasOne(ProductLandingPage::class, 'software_id')
+        return $this->landingPage()
             ->where(fn (Builder $query) => $query->whereNotNull('sections->screens')->orWhereNotNull('sections->integration'));
+    }
+
+    public function scopeOriginals(Builder $query): Builder
+    {
+        // Choose the original before checking visibility so a copy cannot override an unpublished page.
+        return $query->whereIn('id', self::selectRaw('MIN(id)')->groupBy('software_slug'));
     }
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'active')
-            ->whereDoesntHave('showcase', fn (Builder $page) => $page->where('is_active', false));
+        return $query->originals()->where('status', 'active')
+            ->whereDoesntHave('landingPage', fn (Builder $page) => $page->where('is_active', false));
+    }
+
+    public function scopeWithDetailLinks(Builder $query): Builder
+    {
+        // Keep large editor HTML and embedded images out of card queries.
+        return $query->selectRaw('length(trim(description)) > 0 as has_description')
+            ->withExists('showcase');
     }
 
     public function productUrl(): string
     {
-        return route($this->showcase_exists ? 'home.product.landing' : 'home.software.single', $this->software_slug);
+        $useLanding = ! $this->has_description && $this->showcase_exists;
+
+        return route($useLanding ? 'home.product.landing' : 'home.software.single', $this->software_slug);
     }
 
     private static $software;
@@ -101,21 +123,16 @@ class Software extends Model
     public static function updateSoftware($request, $id)
     {
         try {
-            self::$software = Software::find($id);
+            self::$software = Software::findOrFail($id);
+            $previousImages = [self::$software->logo, self::$software->image];
 
             if ($request->file('logo')) {
-                if (file_exists(self::$software->logo)) {
-                    unlink(self::$software->logo);
-                }
                 self::$logoUrl = self::uploadLogo($request);
             } else {
                 self::$logoUrl = self::$software->logo;
             }
 
             if ($request->file('image')) {
-                if (file_exists(self::$software->image)) {
-                    unlink(self::$software->image);
-                }
                 self::$imageUrl = self::uploadImage($request);
             } else {
                 self::$imageUrl = self::$software->image;
@@ -123,6 +140,7 @@ class Software extends Model
 
             self::saveBasicInfo(self::$software, $request, self::$imageUrl, self::$logoUrl);
             SoftwareCard::save(self::$software, $request);
+            self::removeUnusedImages(array_diff($previousImages, [self::$logoUrl, self::$imageUrl]));
 
             return self::$software;
         } catch (ModelNotFoundException $e) {
@@ -138,20 +156,32 @@ class Software extends Model
         });
     }
 
-    public static function deleteSoftware($id)
+    public static function deleteSoftware($id): void
     {
-        try {
-            self::$software = Software::find($id);
-            if (file_exists(self::$software->image)) {
-                unlink(self::$software->image);
+        $software = DB::transaction(function () use ($id) {
+            $software = self::lockForUpdate()->findOrFail($id);
+            $copies = self::where('software_slug', $software->software_slug);
+            if ($copies->min('id') == $software->id) {
+                // Deleting the original must not publish a previously hidden copy.
+                $copies->whereKeyNot($id)->update(['status' => 'inActive']);
+                PageSeo::where('route_name', PageSeo::softwareKey($software->software_slug))->delete();
             }
-            if (file_exists(self::$software->logo)) {
-                unlink(self::$software->logo);
+            $software->landingPage()->delete();
+            $software->delete();
+
+            return $software;
+        });
+
+        self::removeUnusedImages([$software->image, $software->logo]);
+        SoftwareCard::removeImages(SoftwareCard::images($software->home_card ?? []));
+    }
+
+    private static function removeUnusedImages(array $paths): void
+    {
+        foreach ($paths as $path) {
+            if (is_file($path) && ! self::where('image', $path)->orWhere('logo', $path)->exists()) {
+                unlink($path);
             }
-            self::$software->delete();
-            SoftwareCard::removeImages(SoftwareCard::images(self::$software->home_card ?? []));
-        } catch (ModelNotFoundException $e) {
-            return view('admin.error.error');
         }
     }
 

@@ -1,3 +1,19 @@
+@php
+    $previews = [
+        'ERP' => ['STEPS Enterprise Resource Planning', 'Steps ERP is the best ERP solution for business automation and seamless process flow.'],
+        'HRMS' => ['STEPS Human Resources Management System', 'Transform your workforce with Steps HRMS software, streamline operations, and boost productivity.'],
+        'AFS' => ['STEPS Accounting & Financial System', 'Empower your accounting & financial future with precision and efficiency through Steps AFS software.'],
+        'SDM' => ['STEPS Sales & Distribution Management', 'Automation sales, drive sales success, and maximize distribution efficiency with Steps SDM software.'],
+        'VMS' => ['STEPS Vehicle Management System', 'Revamp your fleet with advanced Steps VMS software, optimizing operations for maximum productivity.'],
+    ];
+    $slugs = $navProducts->pluck('software_slug', 'short_name');
+    $menuLinks = [];
+    foreach ($previews as $code => $preview) {
+        if ($slug = $slugs->get('Steps '.$code)) {
+            $menuLinks[$code] = route('home.software.single', $slug);
+        }
+    }
+@endphp
 <div class="my-megamenu collapse shadow" id="software-menu">
     <div class="container-fluid">
         <div class="row d-flex">
@@ -9,91 +25,29 @@
                             <div class="mb-1" style="border: 2px solid #f8c243; width: 30%"></div>
                         </div>
                         <ul class="menuFilter">
-                            <li class="nav-link m-0 pb-1 pt-0 px-0">
-                                <a href="" class="fw-semibold m-0 p-0" data-filter=".stepsERP">
-                                    <div class="card shadow border-0 custom-btn-menu li-card lh-1">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="">
-                                                <p class="fw-700 short-name">STEPS ERP</p>
-                                                <p class="fw-500 text-color full-name">STEPS Enterprise Resource Planning</p>
-                                            </div>
-                                            <div class="">
-                                                <img class="img-fluid arrow-icon-img" src="{{ asset('/') }}company/images/section/icons-img/right-arrow-icon.png" alt="right side icon">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-link m-0 pb-1 pt-0 px-0">
-                                <a href="" class="fw-semibold m-0 p-0" data-filter=".stepsHRMS">
-                                    <div class="card shadow border-0 custom-btn-menu li-card lh-1">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="">
-                                                <p class="fw-700 short-name">STEPS HRMS</p>
-                                                <p class="fw-500 text-color full-name">STEPS Human Resources Management System</p>
-                                            </div>
-                                            <div class="">
-                                                <img class="img-fluid arrow-icon-img" src="{{ asset('/') }}company/images/section/icons-img/right-arrow-icon.png" alt="right side icon">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-link m-0 pb-1 pt-0 px-0">
-                                <a href="" class="fw-semibold m-0 p-0" data-filter=".stepsAFS">
-                                    <div class="card shadow border-0 custom-btn-menu li-card lh-1">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="">
-                                                <p class="fw-700 short-name">STEPS AFS</p>
-                                                <p class="fw-500 text-color full-name">STEPS Accounting & Financial System</p>
-                                            </div>
-                                            <div class="">
-                                                <img class="img-fluid arrow-icon-img" src="{{ asset('/') }}company/images/section/icons-img/right-arrow-icon.png" alt="right side icon">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-link m-0 pb-1 pt-0 px-0">
-                                <a href="" class="fw-semibold  m-0 p-0" data-filter=".stepsSDM">
-                                    <div class="col-md-12">
+                            @foreach($menuLinks as $code => $url)
+                                <li class="nav-link m-0 pb-1 pt-0 px-0">
+                                    <a href="{{ $url }}" class="fw-semibold m-0 p-0" data-preview="{{ $loop->index }}">
                                         <div class="card shadow border-0 custom-btn-menu li-card lh-1">
                                             <div class="d-flex justify-content-between">
-                                                <div class="">
-                                                    <p class="fw-700 short-name">STEPS SDM</p>
-                                                    <p class="fw-500 text-color full-name">STEPS Sales & Distribution Management</p>
+                                                <div>
+                                                    <p class="fw-700 short-name">STEPS {{ $code }}</p>
+                                                    <p class="fw-500 text-color full-name">{{ $previews[$code][0] }}</p>
                                                 </div>
-                                                <div class="">
-                                                    <img class="img-fluid arrow-icon-img" src="{{ asset('/') }}company/images/section/icons-img/right-arrow-icon.png" alt="right side icon">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-link m-0 pb-1 pt-0 px-0">
-                                <a href="" class="fw-semibold p-0 m-0" data-filter=".stepsIMS">
-                                    <div class="col-md-12">
-                                        <div class="card shadow border-0 custom-btn-menu li-card lh-1">
-                                            <div class="d-flex justify-content-between">
-                                                <div class="">
-                                                    <p class="fw-700 short-name">STEPS VMS</p>
-                                                    <p class="fw-500 text-color full-name">STEPS Vehicle Management System</p>
-                                                </div>
-                                                <div class="">
-                                                    <img class="img-fluid arrow-icon-img" src="{{ asset('/') }}company/images/section/icons-img/right-arrow-icon.png" alt="right side icon">
+                                                <div>
+                                                    <img class="img-fluid arrow-icon-img" src="{{ asset('company/images/section/icons-img/right-arrow-icon.png') }}" alt="">
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </a>
-                            </li>
+                                    </a>
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                     <div class="row">
                         <div class="col-md-12 pb-2">
                             <div class="text-center">
-                                <a class="btn border-0 shadow fw-bolder custom-btn-5 view-more-btn" href="{{ route('home.product') }}">
+                                <a class="btn border-0 shadow fw-bolder custom-btn-5 view-more-btn" href="{{ route('home.product') }}#catalog">
                                     View More
                                 </a>
                             </div>
@@ -101,203 +55,64 @@
                     </div>
                     <div class="border-menu"></div>
                 </div>
-
             </div>
-            <div class="second-part">
-                <div class="row">
-                    <div class="col-lg-12 col-md-12 my-auto menus" id="menus">
-                        <div id="carouselExampleSlidesOnly" class="carousel slide mt-4" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-
-                                <div class="carousel-item clock stepsERP active" id="stepsERP" data-bs-interval="5000">
-                                    <div class="">
-                                        <p class="fw-700 slide-top-name">STEPS ERP</p>
-                                        <div class="slide-bottom-border"></div>
-                                    </div>
-                                    <div class="d-flex justify-content-center">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_erp_hrms.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_erp_afs.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_erp_sdm.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_erp_vms.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-9 col-md-9">
-                                            <div class="bottom-card">
-                                                <p class="fw-700 card border-0 shadow bottom-card-text">
-                                                    Steps ERP is the best ERP solution for business automation and seamless process flow.
-                                                </p>
+            @if($menuLinks)
+                <div class="second-part">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 my-auto menus" id="menus">
+                            <div id="software-previews" class="carousel mt-4" data-bs-ride="carousel" data-bs-pause="false">
+                                <div class="carousel-inner">
+                                    @foreach($menuLinks as $code => $url)
+                                        <div class="carousel-item @if($loop->first) active @endif">
+                                            <p class="fw-700 slide-top-name">STEPS {{ $code }}</p>
+                                            <div class="slide-bottom-border"></div>
+                                            <a href="{{ $url }}" class="d-flex justify-content-center" aria-label="STEPS {{ $code }} details">
+                                                @foreach($code === 'ERP' ? ['hrms', 'afs', 'sdm', 'vms'] : ['01', '02', '03', '04'] as $image)
+                                                    <img src="{{ asset('company/images/section/megamenu/steps_'.strtolower($code).'_'.$image.'.jpg') }}" class="d-block shadow single-software-feature-img" alt="">
+                                                @endforeach
+                                            </a>
+                                            <div class="row">
+                                                <div class="col-lg-9 col-md-9">
+                                                    <div class="bottom-card">
+                                                        <p class="fw-700 card border-0 shadow bottom-card-text">{{ $previews[$code][1] }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3">
+                                                    <div class="float-end">
+                                                        <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ $url }}">
+                                                            Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-3 col-md-3">
-                                            <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'steps-erp-enterprise-resource-planning', false) }}">
-                                                    Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
-
-                                <div class="carousel-item clock stepsHRMS" id="stepsHRMS" data-bs-interval="5000">
-                                    <div class="">
-                                        <p class="fw-700 slide-top-name">STEPS HRMS</p>
-                                        <div class="slide-bottom-border"></div>
-                                    </div>
-                                    <div class="d-flex justify-content-center">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_hrms_01.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_hrms_02.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_hrms_03.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_hrms_04.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-9 col-md-9">
-                                            <div class="bottom-card">
-                                                <p class="fw-700 card border-0 shadow bottom-card-text">
-                                                    Transform your workforce with Steps HRMS software, streamline operations, and boost productivity.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3">
-                                            <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'human-resources-management-system-steps-hrms', false) }}">
-                                                    Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="carousel-item clock stepsAFS" id="stepsAFS" data-bs-interval="5000">
-                                    <div class="">
-                                        <p class="fw-700 slide-top-name">STEPS AFS</p>
-                                        <div class="slide-bottom-border"></div>
-                                    </div>
-                                    <div class="d-flex justify-content-center">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_afs_01.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_afs_02.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_afs_03.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_afs_04.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-9 col-md-9">
-                                            <div class="bottom-card">
-                                                <p class="fw-700 card border-0 shadow bottom-card-text">
-                                                    Empower your accounting & financial future with precision and efficiency through Steps AFS software.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3">
-                                            <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'accounting-and-financial-system-steps-afs', false) }}">
-                                                    Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="carousel-item clock stepsSDM" id="stepsSDM" data-bs-interval="5000">
-                                    <div class="">
-                                        <p class="fw-700 slide-top-name">STEPS SDM</p>
-                                        <div class="slide-bottom-border"></div>
-                                    </div>
-                                    <div class="d-flex justify-content-center">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_sdm_01.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_sdm_02.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_sdm_03.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_sdm_04.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-9 col-md-9">
-                                            <div class="bottom-card">
-                                                <p class="fw-700 card border-0 shadow bottom-card-text">
-                                                    Automation sales, drive sales success, and maximize distribution efficiency with Steps SDM software.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3">
-                                            <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'sales-and-distribution-management-system-steps-sdm', false) }}">
-                                                    Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="carousel-item clock stepsIMS" id="stepsIMS" data-bs-interval="5000">
-                                    <div class="">
-                                        <p class="fw-700 slide-top-name">STEPS VMS</p>
-                                        <div class="slide-bottom-border"></div>
-                                    </div>
-                                    <div class="d-flex justify-content-center">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_vms_01.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_vms_02.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_vms_03.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                        <img src="{{ asset('/') }}company/images/section/megamenu/steps_vms_04.jpg" class="d-block shadow single-software-feature-img" alt="...">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-9 col-md-9">
-                                            <div class="bottom-card">
-                                                <p class="fw-700 card border-0 shadow bottom-card-text">
-                                                    Revamp your fleet with advanced Steps VMS software, optimizing operations for maximum productivity.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3">
-                                            <div class="float-end">
-                                                <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ route('home.software.single', 'vehicle-management-system-steps-vms', false) }}">
-                                                    Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
 </div>
 
-{{--filter effect--}}
 <script>
-    // Function to pause the carousel
-    function pauseCarousel(carousel) {
-        $(carousel).carousel('pause');
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const menu = document.getElementById('software-menu');
+        const previews = menu.querySelector('#software-previews');
+        if (!previews) return;
 
-    // Function to change the interval for a specific carousel item
-    function changeInterval(carouselItem, interval) {
-        $(carouselItem).carousel('dispose'); // Dispose the carousel to update its interval
-        carouselItem.setAttribute('data-bs-interval', interval); // Set the new interval
-        $(carouselItem).carousel(); // Initialize the carousel again with the new interval
-    }
-
-    document.querySelectorAll('.menuFilter a').forEach(anchor => {
-        anchor.addEventListener('click', function(event) {
-            event.preventDefault();
-            let filterClass = this.getAttribute('data-filter');
-
-            document.querySelectorAll('.carousel-item').forEach(item => {
-                item.classList.remove('active');
-                if (item.classList.contains(filterClass.substring(1))) {
-                    item.classList.add('active');
-                    let carouselItem = item.closest('.carousel-item'); // Find the closest carousel item
-                    pauseCarousel('#carouselExampleSlidesOnly'); // Pause the entire carousel
-                    changeInterval(carouselItem, 10000); // Set interval to 20 seconds for the selected carousel item
-                    setTimeout(() => {
-                        changeInterval(carouselItem, 7000); // Revert interval back to 5 seconds after 20 seconds
-                        $(carouselItem).carousel('cycle'); // Resume sliding for the selected carousel item
-                    }, 10000);
-
-                }
-            });
-
+        const carousel = bootstrap.Carousel.getOrCreateInstance(previews);
+        menu.querySelectorAll('[data-preview]').forEach(link => {
+            const preview = () => {
+                carousel.pause();
+                carousel.to(Number(link.dataset.preview));
+            };
+            link.addEventListener('mouseenter', preview);
+            link.addEventListener('focus', preview);
         });
+        menu.addEventListener('mouseleave', () => carousel.cycle());
     });
 </script>
 
@@ -348,8 +163,19 @@
         var megaMenu = document.querySelector('.my-megamenu');
         var icon = softwareButton.querySelector('svg');
 
+        softwareButton.addEventListener('pointerenter', function() {
+            megaMenu.hidden = false;
+        });
+
+        megaMenu.querySelector('.view-more-btn').addEventListener('click', function() {
+            megaMenu.classList.remove('show');
+            megaMenu.hidden = true;
+            icon.style.color = 'var(--yellow)';
+        });
+
         softwareButton.addEventListener('click', function(event) {
             event.stopPropagation();
+            megaMenu.hidden = false;
             if (megaMenu.classList.contains('show')) {
                 megaMenu.classList.remove('show');
                 icon.style.color = 'var(--yellow)';
