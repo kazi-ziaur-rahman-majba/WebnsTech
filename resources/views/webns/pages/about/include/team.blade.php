@@ -25,7 +25,7 @@
                             <button type="button" class="wa-person"
                                     data-department="{{ $dept->name }}" data-bio="{{ $member->bio }}" aria-haspopup="dialog">
                                 @if($member->image)
-                                    <img loading="lazy" src="{{ asset($member->image) }}" alt="">
+                                    <x-team-photo loading="lazy" :src="asset($member->image)" alt="" />
                                 @else
                                     <span class="wa-initial">{{ mb_strtoupper(mb_substr($member->name, 0, 1)) }}</span>
                                 @endif

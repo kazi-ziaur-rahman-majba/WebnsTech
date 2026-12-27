@@ -345,7 +345,6 @@
         width: 42px;
         height: 42px;
         border-radius: 8px;
-        object-fit: cover;
         border: 1px solid #e5e7eb;
         flex-shrink: 0;
     }
@@ -621,7 +620,7 @@
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
                                                 @if($member->image)
-                                                    <img src="{{ asset($member->image) }}" alt="{{ $member->name }}" class="tm-avatar">
+                                                    <x-team-photo :src="asset($member->image)" :alt="$member->name" class="tm-avatar" />
                                                 @else
                                                     <span class="tm-avatar-fallback">{{ strtoupper(substr($member->name, 0, 1)) }}</span>
                                                 @endif

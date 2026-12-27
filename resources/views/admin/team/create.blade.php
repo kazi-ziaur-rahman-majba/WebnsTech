@@ -61,8 +61,8 @@
                         <label class="form-label fw-semibold">Photo</label>
                         <input type="file" name="image" id="memberImageInput" class="form-control" accept="image/*">
                         <div class="mt-2 d-flex align-items-center gap-2">
-                            <img id="memberImagePreview" src="#" alt="Preview" class="d-none rounded-3 border" style="height: 64px; width: 64px; object-fit: cover;">
-                            <small class="text-muted">JPG, PNG, or WebP. Max 2MB.</small>
+                            <x-team-photo id="memberImagePreview" src="#" alt="Preview" class="d-none rounded-3 border" style="height: 64px; width: 64px;" />
+                            <small class="text-muted">Use a transparent PNG or WebP to show the WEBNS background. JPG also accepted. Max 2 MB.</small>
                         </div>
                     </div>
                     <div class="col-md-6">
