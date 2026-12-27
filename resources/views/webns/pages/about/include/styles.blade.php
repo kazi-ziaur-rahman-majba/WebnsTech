@@ -22,12 +22,12 @@
     .wa-label::before { content: ''; width: 6px; height: 13px; background: #ffbb26; transform: skew(-24deg); box-shadow: 8px 0 #ffdb82; margin-left: 3px; }
     .wa-hero { position: relative; isolation: isolate; background: linear-gradient(110deg,#fff 20%,#fff8e8 65%,#ffe4a4); }
     .wa-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(circle at 76% 55%,transparent 0 32px,#b17b192b 33px,transparent 34px); mask-image: linear-gradient(90deg,transparent 35%,black); }
-    .wa-hero .wa-wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-block: 30px; }
+    .wa-hero .wa-wrap { display: flex; justify-content: space-between; align-items: center; gap: 26px; padding-block: 28px; }
     .wa-lead { max-width: 610px; }
-    .wa-lead nav { display: flex; align-items: center; gap: 9px; color: #66758a; font-size: 13px; margin-bottom: 24px; }
+    .wa-lead nav { display: flex; align-items: center; gap: 9px; color: #66758a; font-size: 13px; margin-bottom: 22px; }
     .wa-lead nav a:hover { text-decoration: underline; }
-    .wa h1 { font-size: clamp(40px,4.6vw,66px); line-height: 1.04; letter-spacing: -.055em; }
-    .wa-lead p { max-width: 540px; font-size: clamp(16px,1.3vw,18px); margin-block: 16px 20px; }
+    .wa h1 { font-size: clamp(37px,4.2vw,60px); line-height: 1.04; letter-spacing: -.055em; }
+    .wa-lead p { max-width: 540px; font-size: clamp(15px,1.2vw,17px); margin-block: 15px 18px; }
     .wa-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .wa .wa-button { background: var(--gold); color: var(--ink); display: inline-flex; gap: 10px; align-items: center; justify-content: center; padding: 11px 18px; min-height: 44px; border-radius: 9px; font-size: 15px; font-weight: 640; }
     .wa .wa-outline { background: white; border: 1px solid #cdd3da; }
@@ -116,13 +116,13 @@
     }
     @media (max-width: 760px) {
         .wa-wrap { width: calc(100% - 36px); }
-        .wa-hero .wa-wrap { flex-direction: column; align-items: start; gap: 22px; padding-block: 22px; }
+        .wa-hero .wa-wrap { flex-direction: column; align-items: start; gap: 20px; padding-block: 20px; }
         .wa-hero figure { align-self: center; width: min(86%,310px); }
         .wa-hero figure img { aspect-ratio: 1.16; object-position: 50% 23%; }
         .wa-hero figcaption { left: -14px; bottom: 10px; font-size: 15px; padding: 8px 13px; }
         .wa-hero figcaption span { font-size: 12px; }
-        .wa-lead nav { margin-bottom: 18px; }
-        .wa h1 { font-size: clamp(35px,9.7vw,50px); }
+        .wa-lead nav { margin-bottom: 17px; }
+        .wa h1 { font-size: clamp(32px,9vw,46px); }
         .wa-actions { gap: 7px; }
         .wa .wa-button { padding-inline: 10px; gap: 5px; font-size: 13px; }
         .wa-company, .wa-profile { grid-template-columns: 1fr; gap: 12px; }
