@@ -66,7 +66,9 @@
     .wn-client-label strong { display: block; font-size: 17px; letter-spacing: -.03em; line-height: 1.3; margin-bottom: 7px; }
     .wn-client-label button { border: 1px solid #cdd3da; border-radius: 50%; background: white; color: var(--ink); width: 32px; height: 32px; padding: 0; font-size: 18px; }
     .wn-client-label button:hover { background: var(--gold); border-color: var(--gold); }
-    .wn-logos { --visible: 6; display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .wn-logo-viewport { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .wn-logo-viewport.is-animated { overflow: clip; touch-action: pan-y pinch-zoom; }
+    .wn-logos { --visible: 6; display: flex; }
     .wn-logos > * { flex: 0 0 calc(100% / var(--visible)); min-width: 0; display: grid; grid-template-columns: 100%; place-items: center; }
     .wn-logos img { max-width: 90%; height: 82px; object-fit: contain; }
 
