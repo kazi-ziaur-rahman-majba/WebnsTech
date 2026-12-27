@@ -59,19 +59,6 @@
     .wn-home dialog button { background: none; border: none; color: white; font-size: 28px; width: 48px; }
     .wn-home dialog video { width: 100%; max-height: 75vh; display: block; }
 
-    /* Client logos */
-    .wn-clients { border-block: 1px solid var(--line); }
-    .wn-clients .wn-wrap { display: flex; align-items: center; gap: 18px; padding-block: 13px; }
-    .wn-client-label { border-right: 1px solid var(--line); padding-right: 22px; }
-    .wn-client-label strong { display: block; font-size: 17px; letter-spacing: -.03em; line-height: 1.3; margin-bottom: 7px; }
-    .wn-client-label button { border: 1px solid #cdd3da; border-radius: 50%; background: white; color: var(--ink); width: 32px; height: 32px; padding: 0; font-size: 18px; }
-    .wn-client-label button:hover { background: var(--gold); border-color: var(--gold); }
-    .wn-logo-viewport { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-    .wn-logo-viewport.is-animated { overflow: clip; touch-action: pan-y pinch-zoom; }
-    .wn-logos { --visible: 6; display: flex; }
-    .wn-logos > * { flex: 0 0 calc(100% / var(--visible)); min-width: 0; display: grid; grid-template-columns: 100%; place-items: center; }
-    .wn-logos img { max-width: 90%; height: 82px; object-fit: contain; }
-
     /* Products, services and company */
     #software { background: #f5f7fa; }
     .wn-heading, .wn-contact .wn-wrap { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -214,7 +201,6 @@
 
     @media (max-width: 1000px) {
         .wn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        .wn-logos { --visible: 4; }
         .wn-actions .wn-btn { padding-inline: 14px; }
     }
     @media (min-width: 621px) and (max-width: 1000px) {
@@ -234,7 +220,6 @@
         .wn-hero { padding-block: 26px 32px; }
         .wn-photo { margin-right: 14px; }
         .wn-reverse video { order: initial; }
-        .wn-logos { --visible: 3; }
     }
     @media (max-width: 620px) {
         .wn-hero h1 { font-size: clamp(27px, 8.55vw, 48px); }
@@ -246,10 +231,6 @@
         .wn-photo button { bottom: 12px; left: 18px; font-size: 13px; }
         .wn-photo { --corner: 16px 42px; }
         .wn-copy .wn-since { font-size: 9px; }
-        .wn-clients .wn-wrap { display: block; padding-block: 10px 4px; }
-        .wn-client-label { border: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; }
-        .wn-client-label strong { margin: 0; }
-        .wn-logos img { height: 70px; }
         .wn-grid { grid-template-columns: 1fr; gap: 10px; }
         .wn-benefits { grid-template-columns: 1fr; }
         .wn-benefits article:nth-child(n) { padding: 15px 0; border-left: 0; display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; }

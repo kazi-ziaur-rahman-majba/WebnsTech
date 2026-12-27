@@ -273,9 +273,6 @@
 .pl-lightbox::backdrop { background: #081424db; }
 .pl-lightbox img { display: block; max-height: 75vh; max-width: 100%; object-fit: contain; }
 .pl-lightbox button { width: 36px; height: 36px; padding: 0; }
-.pl-clients ul { padding: 0; display: flex; flex-wrap: wrap; justify-content: center; list-style: none; gap: 12px; }
-.pl-clients li { flex: 0 0 calc((100% - 60px) / 6); border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; padding: 12px; }
-.pl-clients img { width: 100%; height: 78px; object-fit: contain; }
 .pl-specs { box-shadow: none; }
 .pl-specs div { display: grid; grid-template-columns: 34% 1fr; gap: 12px; padding: 12px 18px; font-size: 14px; }
 .pl-specs div + div { border-top: 1px solid var(--line); }
@@ -289,7 +286,6 @@
     .pl-tour { grid-template-columns: minmax(0,1fr); gap: 14px; }
     .pl-tour-buttons { flex-direction: row; flex-wrap: wrap; }
     .pl-tour-buttons button { border-color: var(--line); font-size: 13px; gap: 6px; padding: 9px; }
-    .pl-clients li { flex-basis: calc((100% - 36px) / 4); }
     .pl-screen img { height: auto; max-height: 45vw; }
 }
 @media(max-width:575px) {
@@ -297,7 +293,6 @@
     .pl-specialty .pl-actions a { flex: 1 1 auto; padding-inline: 9px; }
     .pl-tour-buttons { display: grid; grid-template-columns: 1fr 1fr; }
     .pl-tour-buttons button span { display: none; }
-    .pl-clients li { flex-basis: calc((100% - 12px) / 2); }
     .pl-specs div { font-size: 13px; padding: 11px; }
     .pl-portal-head { font-size: 12px; }
 }

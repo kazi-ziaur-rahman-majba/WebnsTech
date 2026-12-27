@@ -152,6 +152,18 @@ class ProductShowcaseTest extends TestCase
             ->assertSee('href="'.route('home.product.landing', 'steps-etender').'" aria-label="Read more about Steps eTender"', false);
     }
 
+    public function test_etender_marquee_uses_the_products_client_logos_in_admin_order(): void
+    {
+        $software = Software::where('short_name', 'Steps eTender')->sole();
+        $clients = ProductLandingPage::where('software_id', $software->id)->sole()->sections['clients'];
+        $this->assertCount(17, $clients['items']);
+        $this->get('/steps-etender')->assertOk()->assertSeeInOrder([
+            e($clients['title']), e($clients['subtitle']), 'class="wn-clients"',
+            'aria-label="Previous clients"', 'aria-label="Next clients"', 'class="wn-logos"',
+            ...array_column($clients['items'], 'image'),
+        ], false);
+    }
+
     public function test_media_rows_can_be_reordered_replaced_and_removed_without_deleting_supplied_assets(): void
     {
         $this->actingAs(User::factory()->create());
@@ -183,7 +195,7 @@ class ProductShowcaseTest extends TestCase
             $this->assertFileDoesNotExist(base_path($path));
         }
         $this->assertFileExists(public_path($clients[0]['image']));
-        $this->get('/steps-etender')->assertOk()->assertDontSee('orion-group.png');
+        $this->get('/steps-etender')->assertOk()->assertDontSee('orion-group.png')->assertDontSee('class="wn-clients"', false);
     }
 
     public function test_demo_buttons_open_the_shared_form_with_the_product_selected(): void

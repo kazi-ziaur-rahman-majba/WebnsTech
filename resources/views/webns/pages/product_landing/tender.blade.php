@@ -56,15 +56,18 @@
 @endif
 
 @if(!empty($sections['clients']['is_active']) && !empty($sections['clients']['items']))
-    <section class="pl-section pl-clients">
+    <section class="pl-section">
         <div class="container">
             <h2 class="pl-title">{{ $sections['clients']['title'] }}</h2>
             <p class="pl-subtitle">{{ $sections['clients']['subtitle'] }}</p>
-            <ul>
+            <x-client-marquee>
                 @foreach($sections['clients']['items'] as $client)
-                    <li><img src="{{ asset($client['image']) }}" alt="{{ $client['name'] }}" title="{{ $client['name'] }}" loading="lazy"></li>
+                    <span>
+                        <img src="{{ asset($client['image']) }}" width="150" height="100"
+                             alt="{{ $client['name'] }}" title="{{ $client['name'] }}">
+                    </span>
                 @endforeach
-            </ul>
+            </x-client-marquee>
         </div>
     </section>
 @endif
