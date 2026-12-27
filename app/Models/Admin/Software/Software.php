@@ -17,7 +17,7 @@ class Software extends Model
     public function showcase()
     {
         return $this->hasOne(ProductLandingPage::class, 'software_id')
-            ->where(fn (Builder $query) => $query->whereNotNull('sections->screens')->orWhereNotNull('sections->dashboard'));
+            ->where(fn (Builder $query) => $query->whereNotNull('sections->screens')->orWhereNotNull('sections->integration'));
     }
 
     public function scopePublished(Builder $query): Builder

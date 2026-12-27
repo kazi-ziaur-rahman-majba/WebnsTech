@@ -15,9 +15,8 @@
         $faqSec = $sections['faq'];
         $demoUrl = route('demo.request', ['product' => $productName]);
         $screens = $sections['screens'] ?? [];
-        $dashboard = $sections['dashboard'] ?? [];
         $preview = !empty($hero['banner_image']) || !$isShowcase
-            || !empty($dashboard['is_active']) || (!empty($screens['is_active']) && !empty($screens['items']));
+            || (!empty($screens['is_active']) && !empty($screens['items']));
     @endphp
 
     <main @class(['pl-page', 'pl-specialty' => $isShowcase])>
@@ -61,8 +60,6 @@
                     <div class="col-lg-6">
                         @if(!empty($hero['banner_image']))
                             <img class="pl-hero-banner" src="{{ asset($hero['banner_image']) }}" alt="{{ $productName }}" fetchpriority="high">
-                        @elseif(!empty($dashboard['is_active']))
-                            @include('webns.pages.product_landing.dashboard')
                         @elseif(!empty($screens['is_active']) && !empty($screens['items']))
                             @php $first = $screens['items'][0]; @endphp
                             <a href="#screens" class="pl-portal">

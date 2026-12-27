@@ -23,16 +23,17 @@ class ProductShowcaseTest extends TestCase
     public function test_products_have_independent_content_and_admin_controls(): void
     {
         $this->actingAs(User::factory()->create());
-        $this->get(route('admin.product-landing.index'))->assertOk()->assertSee('11 / 11')->assertSee('9 / 9');
+        $this->get(route('admin.product-landing.index'))->assertOk()->assertSee('10 / 10')->assertSee('9 / 9');
         foreach (Software::all() as $software) {
             $vat = $software->short_name === 'VATBangla';
             $url = route('home.product.landing', $software->software_slug);
             $this->get(route('home.software.single', $software->software_slug))->assertRedirect($url);
-            $this->get($url)->assertOk()->assertSee($vat ? 'Output VAT' : 'orion-group.png')
-                ->assertDontSee($vat ? 'orion-group.png' : 'Output VAT')->assertDontSee('Management Dashboard');
+            $this->get($url)->assertOk()->assertSee($vat ? 'vatbangla/hero.png' : 'orion-group.png')
+                ->assertDontSee($vat ? 'orion-group.png' : 'vatbangla/hero.png')->assertDontSee('Management Dashboard');
             $this->get(route('admin.product-landing.edit', $software))->assertOk()
                 ->assertDontSee('sections[demo]', false)->assertDontSee('Demo form')
-                ->assertSee($vat ? 'sections[dashboard][chart][0][value]' : 'uploads[clients][0]', false);
+                ->assertDontSee('sections[dashboard]', false)
+                ->assertSee($vat ? 'hero_banner_image' : 'uploads[clients][0]', false);
         }
     }
 
@@ -54,24 +55,57 @@ class ProductShowcaseTest extends TestCase
             $form['sections']['hero']['title'] = 'New heading for '.$product->short_name;
             $this->post(route('admin.product-landing.update', $product), $form)->assertSessionHasNoErrors();
             $this->get('/'.$product->software_slug)->assertOk()->assertSee('New heading for '.$product->short_name)
-                ->assertSee($product->short_name === 'VATBangla' ? '18.4 L' : 'orion-group.png');
+                ->assertSee($product->short_name === 'VATBangla' ? 'vatbangla/hero.png' : 'orion-group.png');
         }
     }
 
-    public function test_dashboard_edits_and_visibility_survive_reseeding(): void
+    public function test_existing_vat_page_uses_one_replaceable_hero_image(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $software = Software::where('short_name', 'VATBangla')->sole();
+        $landing = ProductLandingPage::where('software_id', $software->id)->sole();
+        $legacy = $landing->sections;
+        $legacy['hero']['banner_image'] = null;
+        $legacy['dashboard'] = ['is_active' => true, 'title' => 'VAT dashboard'];
+        $landing->update(['sections' => $legacy]);
+
+        $public = route('home.product.landing', $software->software_slug);
+        $save = route('admin.product-landing.update', $software);
+        $this->get($public)->assertOk()->assertSee('vatbangla/hero.png')->assertDontSee('VAT dashboard');
+        $this->get(route('admin.product-landing.edit', $software))->assertOk()
+            ->assertSee('vatbangla/hero.png')->assertDontSee('sections[dashboard]', false);
+        $sections = $this->formData($landing);
+        unset($sections['dashboard'], $sections['hero']['banner_image']);
+        $sections['hero']['title'] = 'Custom VAT title';
+        $form = ['is_active' => 1, 'sections' => $sections];
+        $this->post($save, $form + ['hero_banner_image' => UploadedFile::fake()->image('hero.png')])
+            ->assertSessionHasNoErrors();
+        $saved = $landing->refresh()->sections;
+        $this->assertArrayNotHasKey('dashboard', $saved);
+        $image = $saved['hero']['banner_image'];
+        $this->assertFileExists(public_path($image));
+        $this->get($public)->assertOk()->assertSee('Custom VAT title')->assertSee($image)->assertDontSee('vatbangla/hero.png');
+        $this->post($save, $form + ['remove_hero_banner_image' => 1])->assertSessionHasNoErrors();
+        $this->assertFileDoesNotExist(public_path($image));
+        $this->assertFileExists(public_path('company/images/vatbangla/hero.png'));
+        $this->get($public)->assertOk()->assertSee('Custom VAT title')->assertDontSee('pl-hero-banner')
+            ->assertDontSee('Management Dashboard');
+    }
+
+    public function test_hero_edits_and_visibility_survive_reseeding(): void
     {
         $this->actingAs(User::factory()->create());
         $software = Software::where('short_name', 'VATBangla')->firstOrFail();
         $landing = ProductLandingPage::where('software_id', $software->id)->firstOrFail();
         $sections = $this->formData($landing);
-        $sections['dashboard']['items'][0]['value'] = 'Updated amount';
+        $sections['hero']['title'] = 'Updated heading';
         $sections['deployment']['is_active'] = '0';
         $sections['modules']['items'][0]['cat'] = 'Rates';
         $url = route('admin.product-landing.update', $software);
         $this->post($url, ['is_active' => 1, 'sections' => $sections])->assertSessionHasNoErrors();
         $this->seed(ProductShowcaseSeeder::class);
         $this->assertDatabaseCount('product_landing_pages', 2);
-        $this->get('/'.$software->software_slug)->assertOk()->assertSee('Updated amount')->assertSee('data-filter="Rates"', false)
+        $this->get('/'.$software->software_slug)->assertOk()->assertSee('Updated heading')->assertSee('data-filter="Rates"', false)
             ->assertDontSee('Choose where to host VATBangla');
         $this->post($url, ['sections' => $sections])->assertSessionHasNoErrors();
         $this->get('/'.$software->software_slug)->assertNotFound();

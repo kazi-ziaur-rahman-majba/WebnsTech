@@ -86,7 +86,7 @@
 
 <!-- INTERNAL Summernote Editor js -->
 <script src="{{asset('/')}}admin/plugins/summernote-editor/summernote1.js"></script>
-<script src="{{asset('/')}}admin/js/summernote.js"></script>
+<script src="{{ asset('admin/js/summernote.js') }}?v=2"></script>
 <script>
     $(function () {
         if ($('.summernote').length) {

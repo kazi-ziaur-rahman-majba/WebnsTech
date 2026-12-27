@@ -119,7 +119,6 @@
     </div>
 
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (typeof jQuery !== 'undefined' && jQuery.fn.summernote) {

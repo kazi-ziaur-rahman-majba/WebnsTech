@@ -42,7 +42,9 @@
                         @forelse($softwares as $index => $soft)
                             @php
                                 $landing = $landings->get($soft->id);
-                                $sections = $landing ? ($landing->sections ?? []) : [];
+                                $sections = $landing?->isShowcase()
+                                    ? $landing->resolvedSections($soft->short_name)
+                                    : ($landing->sections ?? []);
                                 $activeCount = $landing
                                     ? collect($sections)->filter(fn($s) => !empty($s['is_active']))->count()
                                     : 8;

@@ -12,7 +12,7 @@ use Throwable;
 final class ProductShowcase
 {
     public const LABELS = [
-        'hero' => 'Hero & stats', 'dashboard' => 'VAT dashboard', 'benefits' => 'Highlights',
+        'hero' => 'Hero & stats', 'benefits' => 'Highlights',
         'challenges' => 'Comparison', 'modules' => 'Modules & features', 'workflow' => 'Workflow',
         'integration' => 'Data entry', 'deployment' => 'Hosting', 'sectors' => 'User roles',
         'implementation' => 'Support', 'screens' => 'Screen gallery', 'clients' => 'Client logos',
@@ -36,7 +36,6 @@ final class ProductShowcase
     // Keep the row definitions even when an editor removes the last item.
     public const ROWS = [
         'hero' => ['stats' => ['value', 'label']],
-        'dashboard' => ['items' => ['label', 'value'], 'chart' => ['label', 'value']],
         'challenges' => ['without_items' => [], 'with_items' => []],
         'benefits' => ['items' => ['icon', 'title', 'desc']],
         'modules' => ['items' => ['badge', 'cat', 'icon', 'title', 'desc']],
@@ -53,10 +52,19 @@ final class ProductShowcase
 
     private const DIRECTORY = 'company/images/product_landing/';
 
+    public static function editableSections(array $sections): array
+    {
+        // Older VAT pages used an editable dashboard instead of a hero image.
+        if (! empty($sections['dashboard']['is_active'])) {
+            $sections['hero']['banner_image'] ??= 'company/images/vatbangla/hero.png';
+        }
+
+        return array_intersect_key($sections, self::LABELS);
+    }
+
     private static function rules(array $previous): array
     {
         $rules = [
-            'sections.dashboard.chart.*.value' => 'required|integer|min:0|max:100',
             'uploads' => 'sometimes|array',
             'uploads.*' => 'array',
             'uploads.*.*' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
@@ -84,7 +92,7 @@ final class ProductShowcase
 
     public static function update(ProductLandingPage $page, Request $request): void
     {
-        $previous = array_intersect_key($page->sections, self::LABELS);
+        $previous = self::editableSections($page->sections);
         $request->validate(self::rules($previous));
 
         $sections = $previous;

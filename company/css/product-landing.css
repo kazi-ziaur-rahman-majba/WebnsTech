@@ -233,7 +233,7 @@
 
 /* Product previews and guided tours */
 .pl-specialty :is(.pl-btn-primary,.pl-btn-outline) { padding: 12px 18px; min-height: 46px; }
-.pl-specialty .pl-hero-banner { object-fit: contain; }
+.pl-specialty .pl-hero-banner { height: auto; max-height: 480px; object-fit: contain; }
 .pl-specialty .pl-hero-desc { max-width: 52ch; }
 .pl-specialty .pl-module-item.col-lg { flex: 0 0 20%; }
 .pl-specialty .pl-section + .pl-highlights { border-top: 1px solid var(--line); }
@@ -254,16 +254,6 @@
 .pl-portal-head { display: flex; gap: 6px; justify-content: space-between; flex-wrap: wrap; padding: 16px 6px; font-size: 14px; font-weight: 650; }
 .pl-portal-head i { color: #966000; margin-inline: 4px; }
 .pl-portal img, .pl-screen img { width: 100%; height: auto; border-radius: 8px; }
-.pl-vat { color: var(--ink); }
-.pl-vat-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
-.pl-vat .pl-dash-kpi:nth-child(-n+3) { background: var(--ink); border-color: var(--ink); color: white; }
-.pl-vat .pl-dash-kpi:nth-child(-n+3) span { color: #d5dfeb; }
-.pl-vat .pl-dash-kpi:nth-child(3) strong { color: var(--gold); }
-.pl-vat-chart { margin: 22px 0 26px; display: flex; height: 105px; background: repeating-linear-gradient(#e5ebf1 0 1px, transparent 1px 25%); }
-.pl-vat-chart div { position: relative; flex: 1; display: flex; justify-content: center; align-items: flex-end; }
-.pl-vat-chart span { background: #334e70; width: 49%; border-radius: 5px 5px 0 0; }
-.pl-vat-chart div:last-child span { background: var(--gold); }
-.pl-vat-chart small { position: absolute; top: 100%; font-size: 12px; color: var(--text); margin-top: 4px; }
 .pl-tour { display: grid; grid-template-columns: 24% 1fr; gap: 24px; }
 .pl-tour-buttons { display: flex; flex-direction: column; gap: 7px; }
 .pl-tour-buttons button {
@@ -309,6 +299,5 @@
     .pl-tour-buttons button span { display: none; }
     .pl-clients li { flex-basis: calc((100% - 12px) / 2); }
     .pl-specs div { font-size: 13px; padding: 11px; }
-    .pl-vat-chart { height: 78px; }
     .pl-portal-head { font-size: 12px; }
 }

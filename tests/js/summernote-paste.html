@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<form><textarea name="description"></textarea></form>
+<pre id="result">Running</pre>
+<script src="../../admin/plugins/jquery/jquery.min.js"></script>
+<script src="../../admin/plugins/bootstrap/js/popper.min.js"></script>
+<script src="../../admin/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="../../admin/plugins/summernote-editor/summernote1.js"></script>
+<script src="../../admin/js/summernote.js"></script>
+<script>
+    const result = document.querySelector('#result');
+    function check(value, message) {
+        if (!value) throw new Error(message);
+    }
+    function paste(html, text = '') {
+        const clipboardData = new DataTransfer();
+        if (text) clipboardData.setData('text/plain', text);
+        if (html) clipboardData.setData('text/html', html);
+        const event = new ClipboardEvent('paste', {clipboardData, bubbles: true, cancelable: true});
+        document.querySelector('.note-editable').dispatchEvent(event);
+        return event.defaultPrevented;
+    }
+    try {
+        const editor = $('textarea').summernote({height: 250});
+        editor.summernote('focus');
+        const docs = [
+            '<meta charset="utf-8"><b id="docs-internal-guid-sample" style="font-weight:normal">',
+            '<h2 style="text-align:center"><span style="color:#123456;font-size:18pt;font-family:Arial;font-weight:700">বাংলা</span></h2>',
+            '<p dir="ltr" style="line-height:1.5"><a href="https://example.org/" onclick="bad()">',
+            '<span style="background-color:yellow;text-decoration:underline">Link</span></a></p>',
+            '<ol start="3"><li>Item</li></ol>',
+            '<table style="border-collapse:collapse"><tbody><tr><td colspan="2" style="padding:5px;border:1px solid black">Cell</td></tr></tbody></table>',
+            '<a href="javascript:bad()">Unsafe</a></b>'
+        ].join('');
+        check(paste(docs), 'Docs paste was ignored');
+        const saved = new FormData(document.querySelector('form')).get('description');
+        const body = document.createElement('div');
+        body.innerHTML = saved;
+        check(body.textContent === 'বাংলাLinkItemCellUnsafe', 'Content or order changed');
+        const title = body.querySelector('h2 span');
+        check(title.style.color === 'rgb(18, 52, 86)' && title.style.fontSize === '18pt' &&
+            title.style.fontFamily === 'Arial' && title.style.fontWeight === '700', 'Heading style lost');
+        check(title.parentNode.style.textAlign === 'center' && body.querySelector('p a span').style.backgroundColor === 'yellow', 'Alignment or highlight lost');
+        check(body.querySelector('ol').start === 3 && body.querySelector('td').colSpan === 2 &&
+            body.querySelector('td').style.padding === '5px', 'List or table formatting lost');
+        check(body.querySelector('a').href === 'https://example.org/' && !/bad\(|docs-internal-guid/.test(saved), 'Link or markup cleanup failed');
+        editor.summernote('undo');
+        check(editor.summernote('isEmpty'), 'Paste should undo in one step');
+        editor.summernote('code', '<p>before selected after</p>');
+        const text = document.querySelector('.note-editable p').firstChild;
+        window.getSelection().setBaseAndExtent(text, 7, text, 15);
+        paste('<b id="docs-internal-guid-inline"><i>new</i></b>');
+        check(editor.summernote('code') === '<p>before <i>new</i> after</p>', 'Selection replacement failed');
+        window.getSelection().selectAllChildren(document.querySelector('.note-editable'));
+        paste('<b id="docs-internal-guid-blocks"><p>First</p><p>Second</p><p>Third</p></b>');
+        check(editor.summernote('code') === '<p>First</p><p>Second</p><p>Third</p>', 'Paragraphs changed');
+        window.getSelection().selectAllChildren(document.querySelector('.note-editable'));
+        paste('<b id="docs-internal-guid-list"><ul><li style="list-style-type:disc"><p><span style="white-space:pre-wrap">One</span></p></li></ul>\n<p>Two</p></b>');
+        const editable = document.querySelector('.note-editable');
+        check(editable.querySelector('ul li p span').style.whiteSpace === 'pre-wrap' &&
+            editable.children.length === 2 && editable.lastElementChild.textContent === 'Two', 'List or spacing changed');
+        check(!paste('', 'plain') && !paste('<strong>ordinary</strong>'), 'Non-Docs paste intercepted');
+        result.textContent = 'PASS';
+    } catch (error) {
+        result.textContent = error.stack;
+    }
+</script>

@@ -38,11 +38,12 @@
             @endforeach
             @if($key === 'hero')
                 <div class="col-md-6">
-                    <label class="form-label" for="showcaseBanner">Optional banner to replace the product preview</label>
+                    <label class="form-label" for="showcaseBanner">Hero image (right side)</label>
                     <input class="form-control" id="showcaseBanner" type="file" accept=".png,.jpg,.jpeg,.webp" name="hero_banner_image">
-                    @if($section['banner_image'])
-                        <img src="{{ asset($section['banner_image']) }}" height="64" class="mt-2 me-2" alt="Current banner">
-                        <label><input type="checkbox" value="1" name="remove_hero_banner_image"> Remove banner</label>
+                    <div class="form-text">Upload a single PNG, JPEG or WebP up to 5 MB. Include any text or charts in the image.</div>
+                    @if(!empty($section['banner_image']))
+                        <img src="{{ asset($section['banner_image']) }}" width="180" class="img-fluid mt-2 me-2" alt="Current hero image">
+                        <label><input type="checkbox" value="1" name="remove_hero_banner_image"> Remove image</label>
                     @endif
                 </div>
             @endif
@@ -51,11 +52,7 @@
             @php
                 $id = $key.'-'.$list;
                 $rows = $submitted ? old("sections.$key.$list", []) : $section[$list];
-                $heading = match (true) {
-                    $list === 'chart' => 'Chart bars (values from 0 to 100)',
-                    $key === 'dashboard' => 'Dashboard figures',
-                    default => \Illuminate\Support\Str::headline($list),
-                };
+                $heading = \Illuminate\Support\Str::headline($list);
             @endphp
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <h6 class="mb-0">{{ $heading }}</h6>

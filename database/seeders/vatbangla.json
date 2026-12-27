@@ -8,7 +8,7 @@
         "primary_btn_text": "Request a Free Demo",
         "secondary_btn_text": "Call 01988-000800",
         "secondary_btn_phone": "+8801988000800",
-        "banner_image": null,
+        "banner_image": "company/images/vatbangla/hero.png",
         "stats": [
             {
                 "label": "VAT modules",
@@ -25,67 +25,6 @@
             {
                 "label": "Data entry methods",
                 "value": "3"
-            }
-        ]
-    },
-    "dashboard": {
-        "is_active": true,
-        "title": "VAT dashboard",
-        "subtitle": "Illustrative figures",
-        "items": [
-            {
-                "label": "Output VAT",
-                "value": "৳ 18.4 L"
-            },
-            {
-                "label": "Input VAT credit",
-                "value": "৳ 12.1 L"
-            },
-            {
-                "label": "Net payable",
-                "value": "৳ 6.3 L"
-            },
-            {
-                "label": "Return 9.1",
-                "value": "Ready"
-            },
-            {
-                "label": "Debit notes",
-                "value": "4"
-            },
-            {
-                "label": "Credit notes",
-                "value": "9"
-            }
-        ],
-        "chart": [
-            {
-                "label": "Jan",
-                "value": 42
-            },
-            {
-                "label": "Feb",
-                "value": 60
-            },
-            {
-                "label": "Mar",
-                "value": 52
-            },
-            {
-                "label": "Apr",
-                "value": 74
-            },
-            {
-                "label": "May",
-                "value": 66
-            },
-            {
-                "label": "Jun",
-                "value": 89
-            },
-            {
-                "label": "Jul",
-                "value": 78
             }
         ]
     },

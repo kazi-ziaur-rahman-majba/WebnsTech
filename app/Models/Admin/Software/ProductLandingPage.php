@@ -184,7 +184,7 @@ class ProductLandingPage extends Model
 
     public function isShowcase(): bool
     {
-        return isset($this->sections['screens']) || isset($this->sections['dashboard']);
+        return isset($this->sections['screens']) || isset($this->sections['integration']);
     }
 
     public function resolvedSections(string $productName): array
@@ -192,7 +192,7 @@ class ProductLandingPage extends Model
         $saved = $this->sections ?? [];
         // Product-specific pages contain their complete section set, without ERP defaults.
         if ($this->isShowcase()) {
-            return $saved;
+            return ProductShowcase::editableSections($saved);
         }
 
         $defaults = static::defaultSections($productName);

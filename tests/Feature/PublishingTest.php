@@ -16,6 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\RouteCollection;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -126,6 +127,28 @@ class PublishingTest extends TestCase
         }
     }
 
+    public function test_formatted_blog_content_survives_saving_editing_and_publishing(): void
+    {
+        $this->actingAs(User::factory()->create([
+            'permission' => json_encode(['blogs_all' => ['blogs' => ['blog_edit' => 'blog_edit']]]),
+        ]));
+        Storage::fake('public');
+        $html = '<h2 style="text-align: center;"><span style="font-size: 18pt; color: rgb(18, 52, 86);">বাংলা</span></h2>'
+            .'<ol start="3"><li>Item</li></ol><table><tbody><tr><td colspan="2">Cell</td></tr></tbody></table>';
+        $this->post(route('admin-blog.store'), [
+            'title' => 'Formatted article', 'language' => 'Bangla', 'category_id' => Category::forceCreate(['name' => 'Guides'])->id,
+            'image' => UploadedFile::fake()->image('cover.png'), 'alt' => 'Picture',
+            'meta_title' => 'Article', 'meta_description' => 'Description',
+            'short_description' => 'Summary', 'description' => $html, 'status' => 'Publish',
+        ])->assertSessionHasNoErrors();
+
+        $blog = Blog::sole();
+        $this->assertSame($html, $blog->description);
+        $this->get(route('admin-blog.edit', Crypt::encryptString($blog->id)))
+            ->assertOk()->assertSee($html)->assertSee('admin/js/summernote.js');
+        $this->get('/blog/'.$blog->slug)->assertOk()->assertSee($html, false);
+    }
+
     public function test_cashboi_blog_works_under_a_bangla_prefix(): void
     {
         $this->withoutVite();
@@ -135,15 +158,22 @@ class PublishingTest extends TestCase
         $this->post(route('admin.page.slugs.update'), ['custom_slugs' => [$cashboi->id => 'ক্যাশ বই']])
             ->assertSessionHasNoErrors();
         $this->reloadWebRoutes();
-        $data = ['title' => 'CashBoi হিসাব', 'author' => 'Team', 'alt' => 'Picture', 'status' => 'Publish'];
+        $data = [
+            'title' => 'CashBoi হিসাব', 'author' => 'Team', 'alt' => 'Picture', 'status' => 'Publish',
+            'description' => '<p style="text-align: center;"><strong>হিসাব</strong></p>',
+        ];
+        $this->get(route('admin.cashboi.blog.create'))->assertOk()->assertSee('admin/js/summernote.js');
         $this->post(route('admin.cashboi.blog.store'), $data)->assertSessionHasNoErrors();
         $post = CashboiBlog::sole();
+        $this->get(route('admin.cashboi.blog.edit', $post->id))->assertOk()
+            ->assertSee('admin/js/summernote.js')->assertSee($data['description']);
         $this->assertSame(Str::slug($data['title']), $post->slug);
         $this->put(route('admin.cashboi.blog.update', $post->id), $data + ['slug' => 'টাকার হিসাব'])
             ->assertSessionHasNoErrors();
         $this->get('/'.rawurlencode('ক্যাশ-বই').'/blog/'.rawurlencode('টাকার-হিসাব'), [
             'X-Inertia' => 'true', 'X-Inertia-Version' => (string) \Inertia\Inertia::getVersion(),
-        ])->assertOk()->assertJsonPath('props.blog.slug', 'টাকার-হিসাব');
+        ])->assertOk()->assertJsonPath('props.blog.slug', 'টাকার-হিসাব')
+            ->assertJsonPath('props.blog.description', $data['description']);
     }
 
     private function reloadWebRoutes(): void
