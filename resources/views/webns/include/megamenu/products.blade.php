@@ -14,6 +14,7 @@
         'fms' => 'M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7m18 6h-5v3h5',
         'vms' => 'M3 17v-5l3-7h12l3 7v5H3zm0-6h18M6 14h1m10 0h1M5 17v3m14-3v3',
         'pos' => 'M2 3h3l3 13h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+        'etender' => 'M4 7h16v14H4zM2 7l3-4h14l3 4M9 11h6m-6 5 2 2 4-4',
         'vatbangla' => 'M5 3h14v18l-3-2-4 2-4-2-3 2zM9 15l6-7M9 8h.1m5.9 7h.1',
         'cashboi' => 'M5 3h14v15H7a2 2 0 0 0 0 4h12M5 3v17M9 8h6m-6 4h4',
     ];
@@ -23,7 +24,7 @@
         $slug = $product->software_slug;
 
         return [
-            'name' => preg_match('/^vat\s*bangla$/i', $name) ? 'VATbangla' : $label,
+            'name' => preg_match('/^vat\s*bangla$/i', $name) ? 'VATBangla' : ($name === 'Steps eTender' ? $name : $label),
             'url' => $slug ? route('home.product.landing', $slug) : route('home.product'),
             'active' => $slug && request()->route('software_slug') === $slug,
         ];
@@ -39,7 +40,7 @@
         <ul class="product-grid">
             @foreach($products as $item)
                 @php
-                    $key = strtolower(preg_replace('/^steps/i', '', $item['name']));
+                    $key = strtolower(preg_replace('/^steps\s*/i', '', $item['name']));
                     $path = $icons[$key] ?? $icons['erp'];
                 @endphp
                 <li>

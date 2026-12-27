@@ -47,17 +47,10 @@
     .ws-contents[hidden] + .ws-article { grid-column: 1/-1; max-width: 870px; margin-inline: auto; }
     .ws-article :is(h2,h3) { clear: both; scroll-margin-top: 125px; margin-bottom: 12px; }
     .ws-article h2::before { content: ''; display: inline-block; width: 7px; height: .72em; margin: 0 17px 0 5px; transform: skew(-22deg); background: #ffbf34; box-shadow: 9px 0 #ffe093; }
-    .ws-copy { display: flow-root; font-size: 16px; color: #405269; line-height: 1.75; }
-    .ws-copy :is(div,p,ol,ul,li,h2,h3,h4,span) { text-align: left !important; line-height: inherit !important; color: inherit !important; font-size: inherit !important; margin-inline: 0 !important; }
-    .ws-copy :is(p,li) { margin-bottom: 10px !important; }
-    .ws-copy li > p:last-child { margin-bottom: 0 !important; }
-    .ws-copy li > :is(ol,ul) { margin-top: 8px; }
-    .ws-copy :is(ol,ul) { padding-inline-start: 24px !important; margin-bottom: 13px; }
+    .ws-copy { display: flow-root; color: #405269; }
     .ws-copy li::marker { color: #946000; font-weight: 650; }
     .ws-copy strong { color: #1b314d; font-weight: 650; }
     .ws-copy a { color: #775000; text-decoration: underline; text-decoration-color: #ebaf32; text-underline-offset: 3px; }
-    .ws-copy :is(h2,h3) { margin-top: 22px !important; padding-top: 18px; border-top: 1px solid var(--line); font-size: clamp(21px,1.9vw,28px) !important; line-height: 1.3 !important; letter-spacing: -.03em; }
-    .ws-copy :is(h2,h3) :is(u,strong,span) { text-decoration: none !important; letter-spacing: inherit; font-weight: 680; }
     .ws-copy img { max-width: 100% !important; height: auto !important; border-radius: 12px; }
     .ws-copy img:not([style*="float"]) { display: block; margin: 16px auto !important; }
     .ws-copy img[style*="float"] { max-width: 45% !important; margin: 6px 0 15px 20px !important; }

@@ -84,12 +84,12 @@
 
                     <div class="col-12">
                         <label class="form-label fw-semibold">Short Description</label>
-                        <textarea name="short_description" id="cb_short_description" class="form-control" rows="3" placeholder="Brief summary shown on blog cards...">{{ old('short_description') }}</textarea>
+                        <textarea name="short_description" id="cb_short_description" class="form-control summernote" data-height="140" rows="3" placeholder="Brief summary shown on blog cards...">{{ old('short_description') }}</textarea>
                     </div>
 
                     <div class="col-12">
                         <label class="form-label fw-semibold">Content / Description</label>
-                        <textarea name="description" id="cb_description" class="form-control" rows="10" placeholder="Full blog content (supports HTML or plain text)...">{{ old('description') }}</textarea>
+                        <textarea name="description" id="cb_description" class="form-control summernote" data-height="320" rows="10" placeholder="Write full blog content...">{{ old('description') }}</textarea>
                     </div>
 
                     <div class="col-md-6">
@@ -112,35 +112,4 @@
         </div>
     </div>
 
-    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (typeof jQuery !== 'undefined' && jQuery.fn.summernote) {
-                const toolbarConfig = [
-                    ['style', ['style']],
-                    ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
-                    ['fontname', ['fontname']],
-                    ['fontsize', ['fontsize']],
-                    ['color', ['color']],
-                    ['para', ['ul', 'ol', 'paragraph']],
-                    ['height', ['height']],
-                    ['table', ['table']],
-                    ['insert', ['link', 'picture', 'video', 'hr']],
-                    ['view', ['fullscreen', 'codeview', 'help']],
-                    ['misc', ['undo', 'redo']]
-                ];
-                jQuery('#cb_short_description').summernote({
-                    height: 140,
-                    placeholder: 'Brief summary shown on blog cards...',
-                    toolbar: toolbarConfig
-                });
-                jQuery('#cb_description').summernote({
-                    height: 320,
-                    placeholder: 'Write full blog content...',
-                    toolbar: toolbarConfig
-                });
-            }
-        });
-    </script>
 @endsection

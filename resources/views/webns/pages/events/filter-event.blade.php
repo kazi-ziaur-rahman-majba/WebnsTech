@@ -81,7 +81,7 @@
                                                 </h3>
                                             </div>
                                             <div class="my-3">
-                                                <p class="mb-0 text-color text-justify">{!! $event->short_description !!}</p>
+                                                <div class="mb-0 text-color text-justify event-description">{!! $event->short_description !!}</div>
                                             </div>
 
                                             <div class="entry-meta no-separator">

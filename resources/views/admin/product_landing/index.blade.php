@@ -42,7 +42,9 @@
                         @forelse($softwares as $index => $soft)
                             @php
                                 $landing = $landings->get($soft->id);
-                                $sections = $landing ? ($landing->sections ?? []) : [];
+                                $sections = $landing?->isShowcase()
+                                    ? $landing->resolvedSections($soft->short_name)
+                                    : ($landing->sections ?? []);
                                 $activeCount = $landing
                                     ? collect($sections)->filter(fn($s) => !empty($s['is_active']))->count()
                                     : 8;
@@ -58,7 +60,7 @@
                                         <span class="text-muted">Default ({{ $soft->software_slug }})</span>
                                     @endif
                                 </td>
-                                <td><span class="badge bg-light text-dark border">{{ $activeCount }} / 8</span></td>
+                                <td><span class="badge bg-light text-dark border">{{ $activeCount }} / {{ $landing ? count($sections) : 8 }}</span></td>
                                 <td>
                                     @if(!$landing)
                                         <span class="badge bg-secondary">Default Template</span>

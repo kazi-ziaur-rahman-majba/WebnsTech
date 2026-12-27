@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Slug;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
@@ -9,9 +10,11 @@ class SaveBlogRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
-        $source = $this->filled('slug') ? $this->input('slug') : $this->input('title');
+        $custom = $this->filled('slug');
+        $source = $custom ? $this->input('slug') : $this->input('title');
         if (is_string($source)) {
-            $this->merge(['slug' => Str::slug($source) ?: Str::slug($source, '-', null)]);
+            $slug = $custom ? Slug::fromInput($source) : Str::slug($source);
+            $this->merge(['slug' => $slug ?: Str::slug($source, '-', null)]);
         }
     }
 

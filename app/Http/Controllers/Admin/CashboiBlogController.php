@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CashboiBlog;
 use App\Models\CashboiBlogCategory;
+use App\Support\Slug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -42,8 +43,7 @@ class CashboiBlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
         ]);
 
-        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['title'];
-        $slug = $this->generateUniqueSlug($slugSource);
+        $slug = $this->generateUniqueSlug($validated['title'], $validated['slug'] ?? null);
 
         $imagePath = null;
         if ($request->hasFile('image')) {
@@ -96,8 +96,7 @@ class CashboiBlogController extends Controller
             'meta_description' => 'nullable|string|max:500',
         ]);
 
-        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['title'];
-        $slug = $this->generateUniqueSlug($slugSource, $blog->id);
+        $slug = $this->generateUniqueSlug($validated['title'], $validated['slug'] ?? null, $blog->id);
 
         $imagePath = $blog->image;
         if ($request->hasFile('image')) {
@@ -196,9 +195,9 @@ class CashboiBlogController extends Controller
         return redirect()->route('admin.cashboi.blog.index')->with('success', 'Category deleted successfully.');
     }
 
-    private function generateUniqueSlug(string $title, ?int $ignoreId = null): string
+    private function generateUniqueSlug(string $title, ?string $customSlug, ?int $ignoreId = null): string
     {
-        $slug = Str::slug($title);
+        $slug = ! empty($customSlug) ? Slug::fromInput($customSlug) : Str::slug($title);
         if (empty($slug)) {
             $slug = 'post-'.time();
         }

@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
 @endif
 @if(request()->routeIs('home.product', 'home.product.landing'))
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.4">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.7">
 @endif
 
 @if(request()->routeIs('contact'))
@@ -82,6 +82,7 @@
 @if(request()->routeIs('career.detail'))
     @include('webns.pages.career.detail-styles')
 @endif
+<link rel="stylesheet" href="{{ asset('company/css/description.css') }}">
 
 <style>
     /* Shared WEBNS action sizes. Keep icon controls, accordions and menu toggles independent. */

@@ -1,0 +1,385 @@
+{
+    "hero": {
+        "is_active": true,
+        "icon": "fa-solid fa-file-signature",
+        "badge": "Online procurement and vendor portal",
+        "title": "Run online tenders with sealed bids",
+        "subtitle": "Request quotations, collect vendor bids and let your committee open them after the deadline. Steps eTender keeps every decision on record.",
+        "primary_btn_text": "Request a Free Demo",
+        "secondary_btn_text": "Call 01988-000800",
+        "secondary_btn_phone": "+8801988000800",
+        "banner_image": null,
+        "stats": [
+            {
+                "label": "years of ICT experience",
+                "value": "20+"
+            },
+            {
+                "label": "pharmaceutical companies served",
+                "value": "25+"
+            },
+            {
+                "label": "manufacturing and marketing industries",
+                "value": "20+"
+            },
+            {
+                "label": "company groups",
+                "value": "6+"
+            }
+        ]
+    },
+    "benefits": {
+        "is_active": true,
+        "title": "A clear record of every bid",
+        "subtitle": "Give buyers and suppliers a shared process, from the first request to the final evaluation.",
+        "items": [
+            {
+                "title": "Less manual work",
+                "desc": "Manual procurement processes are slow and error-prone. Move requests, bids and communication online.",
+                "icon": "fa-solid fa-clock"
+            },
+            {
+                "title": "Bids stay sealed",
+                "desc": "Committee members see item details before opening, and prices and bidder names only after.",
+                "icon": "fa-solid fa-lock"
+            },
+            {
+                "title": "Know your vendors",
+                "desc": "See how different vendors price raw and packing materials, and evaluate them on their bids.",
+                "icon": "fa-solid fa-chart-column"
+            }
+        ]
+    },
+    "challenges": {
+        "is_active": true,
+        "title": "What changes with Steps eTender",
+        "subtitle": "Compare how your team collects, opens and reviews quotations.",
+        "without_title": "Without Steps eTender",
+        "with_title": "With Steps eTender",
+        "without_items": [
+            "Quotations collected by email, phone and paper",
+            "Cutoff times are loosely enforced",
+            "Comparing vendor prices means rebuilding spreadsheets",
+            "No clear record of who opened which bid"
+        ],
+        "with_items": [
+            "Requests tied to an approved requisition, with a hard cutoff",
+            "Vendors bid through a portal and upload documents",
+            "Bids opened by the committee, with prices and names shown after opening",
+            "Vendor evaluation and MIS reports from the same data"
+        ]
+    },
+    "modules": {
+        "is_active": true,
+        "title": "Steps eTender features",
+        "cta_text": "See a tender in action",
+        "items": [
+            {
+                "badge": "01",
+                "title": "Request for quotation",
+                "desc": "Create a request from an approved requisition. Vendors can bid only until the cutoff date and time.",
+                "cat": "Procurement",
+                "icon": "fa-solid fa-file-lines"
+            },
+            {
+                "badge": "02",
+                "title": "Opening committee setup",
+                "desc": "Set up the committee that will open each tender, with named members and roles.",
+                "cat": "Opening",
+                "icon": "fa-solid fa-users"
+            },
+            {
+                "badge": "03",
+                "title": "Committee-controlled opening",
+                "desc": "A tender opens only with the IDs of committee members, and only after the closing time.",
+                "cat": "Opening",
+                "icon": "fa-solid fa-key"
+            },
+            {
+                "badge": "04",
+                "title": "Hidden until opening",
+                "desc": "Before opening, members see item details. After opening, they see bid prices and bidder names.",
+                "cat": "Opening",
+                "icon": "fa-solid fa-eye-slash"
+            },
+            {
+                "badge": "05",
+                "title": "Vendor web portal",
+                "desc": "Vendors log in, see available tenders, view details, bid and upload documents.",
+                "cat": "Vendors",
+                "icon": "fa-solid fa-laptop"
+            },
+            {
+                "badge": "06",
+                "title": "Slab-wise quantity bidding",
+                "desc": "Vendors can quote by quantity slab, not just a single price.",
+                "cat": "Vendors",
+                "icon": "fa-solid fa-layer-group"
+            },
+            {
+                "badge": "07",
+                "title": "Notifications",
+                "desc": "Both vendor and company can view notifications about the tender and bidding.",
+                "cat": "Procurement",
+                "icon": "fa-solid fa-bell"
+            },
+            {
+                "badge": "08",
+                "title": "Vendor evaluation",
+                "desc": "Evaluate vendors on how they bid, to inform the next tender.",
+                "cat": "Vendors",
+                "icon": "fa-solid fa-user-check"
+            },
+            {
+                "badge": "09",
+                "title": "ERP integration",
+                "desc": "Connect with a third-party ERP for procurement (conditions apply).",
+                "cat": "Procurement",
+                "icon": "fa-solid fa-link"
+            },
+            {
+                "badge": "10",
+                "title": "MIS and operational reports",
+                "desc": "Reports as per user and management requirements.",
+                "cat": "Procurement",
+                "icon": "fa-solid fa-chart-column"
+            }
+        ]
+    },
+    "workflow": {
+        "is_active": true,
+        "title": "How a tender runs",
+        "subtitle": "Six steps from an approved requisition to supplier evaluation.",
+        "items": [
+            {
+                "num": 1,
+                "title": "Requisition",
+                "desc": "An approved requisition starts the request.",
+                "icon": "fa-solid fa-clipboard-check"
+            },
+            {
+                "num": 2,
+                "title": "Request",
+                "desc": "Create the quotation request with a cutoff date and time.",
+                "icon": "fa-solid fa-file-lines"
+            },
+            {
+                "num": 3,
+                "title": "Bid",
+                "desc": "Vendors price items and upload documents in the portal.",
+                "icon": "fa-solid fa-pen-to-square"
+            },
+            {
+                "num": 4,
+                "title": "Close",
+                "desc": "Bidding stops at the cutoff time.",
+                "icon": "fa-solid fa-lock"
+            },
+            {
+                "num": 5,
+                "title": "Open",
+                "desc": "The committee opens the tender with member IDs.",
+                "icon": "fa-solid fa-key"
+            },
+            {
+                "num": 6,
+                "title": "Evaluate",
+                "desc": "Review bids and evaluate vendors.",
+                "icon": "fa-solid fa-chart-column"
+            }
+        ]
+    },
+    "screens": {
+        "is_active": true,
+        "title": "Explore the vendor and buyer screens",
+        "subtitle": "Choose a screen to preview it. Select the image to see more detail.",
+        "items": [
+            {
+                "title": "Available tenders",
+                "desc": "What a vendor sees after login.",
+                "image": "company/images/steps-etender/shots/available-tenders.jpg"
+            },
+            {
+                "title": "Tender details",
+                "desc": "Item details with bidding and document options.",
+                "image": "company/images/steps-etender/shots/bid-details.jpg"
+            },
+            {
+                "title": "Price bidding",
+                "desc": "Unit price, delivery schedule, VAT and AIT in one form.",
+                "image": "company/images/steps-etender/shots/price-quotation.jpg"
+            },
+            {
+                "title": "Document upload",
+                "desc": "Vendors attach supporting documents to the tender.",
+                "image": "company/images/steps-etender/shots/document-upload.jpg"
+            },
+            {
+                "title": "Tender opening box",
+                "desc": "Opening requires committee credentials.",
+                "image": "company/images/steps-etender/shots/tender-opening.jpg"
+            },
+            {
+                "title": "Request for quotation",
+                "desc": "Tender basics, closing time and item list.",
+                "image": "company/images/steps-etender/shots/rfq-form.jpg"
+            }
+        ]
+    },
+    "clients": {
+        "is_active": true,
+        "title": "Companies using Steps eTender",
+        "subtitle": "Built for raw and packing material purchases in the pharmaceutical industry, Steps eTender also supports teams across healthcare and manufacturing.",
+        "items": [
+            {
+                "name": "Orion Group",
+                "image": "company/images/steps-etender/clients/orion-group.png"
+            },
+            {
+                "name": "Essential Drugs Company Limited",
+                "image": "company/images/steps-etender/clients/essential-drugs.png"
+            },
+            {
+                "name": "UniMed UniHealth Pharmaceuticals",
+                "image": "company/images/steps-etender/clients/unimed-unihealth.png"
+            },
+            {
+                "name": "Everest",
+                "image": "company/images/steps-etender/clients/everest.png"
+            },
+            {
+                "name": "Biomed",
+                "image": "company/images/steps-etender/clients/biomed.png"
+            },
+            {
+                "name": "Pharma & Firm",
+                "image": "company/images/steps-etender/clients/pharma-and-firm.png"
+            },
+            {
+                "name": "Popular Pharmaceuticals",
+                "image": "company/images/steps-etender/clients/popular-pharma.png"
+            },
+            {
+                "name": "Ibn Sina",
+                "image": "company/images/steps-etender/clients/ibn-sina.png"
+            },
+            {
+                "name": "Talukder Group of Industries",
+                "image": "company/images/steps-etender/clients/talukder-group.png"
+            },
+            {
+                "name": "Islami Bank Foundation",
+                "image": "company/images/steps-etender/clients/islami-bank-foundation.png"
+            },
+            {
+                "name": "Popular Diagnostic Centre",
+                "image": "company/images/steps-etender/clients/popular-diagnostic.png"
+            },
+            {
+                "name": "National Drug Co. Ltd",
+                "image": "company/images/steps-etender/clients/national-drug.png"
+            },
+            {
+                "name": "Astra Biopharmaceuticals",
+                "image": "company/images/steps-etender/clients/astra-biopharma.png"
+            },
+            {
+                "name": "Tradesworth Household",
+                "image": "company/images/steps-etender/clients/tradesworth.png"
+            },
+            {
+                "name": "Ambee",
+                "image": "company/images/steps-etender/clients/ambee.png"
+            },
+            {
+                "name": "Ad-din Pharmaceuticals",
+                "image": "company/images/steps-etender/clients/ad-din.png"
+            },
+            {
+                "name": "Al-Manar Hospital",
+                "image": "company/images/steps-etender/clients/al-manar-hospital.png"
+            }
+        ]
+    },
+    "technical": {
+        "is_active": true,
+        "title": "Technical requirements",
+        "subtitle": "Use this sample configuration for planning. Our team can confirm supported versions and size the servers for your tender volumes.",
+        "items": [
+            {
+                "label": "Operating system",
+                "value": "Windows Server or Oracle Linux"
+            },
+            {
+                "label": "Database",
+                "value": "Oracle 19c Enterprise Edition"
+            },
+            {
+                "label": "Front end",
+                "value": "Oracle APEX 24.4"
+            },
+            {
+                "label": "Web reporting",
+                "value": "Apache server"
+            },
+            {
+                "label": "Database server",
+                "value": "16 cores, 1 TB SSD, 128 GB RAM"
+            },
+            {
+                "label": "Web server",
+                "value": "8 cores, 512 GB SATA/SSD, 64 GB RAM"
+            },
+            {
+                "label": "Proxy server (optional)",
+                "value": "8 cores, 512 GB SATA, 32 GB RAM"
+            },
+            {
+                "label": "Client PC",
+                "value": "Standard PC, Core i5 with 8 GB RAM recommended"
+            },
+            {
+                "label": "Printers",
+                "value": "Dot matrix, laser or LAN printers"
+            },
+            {
+                "label": "Power",
+                "value": "Online UPS with 4 hours backup"
+            }
+        ]
+    },
+    "faq": {
+        "is_active": true,
+        "title": "Questions buyers ask",
+        "subtitle": "Bid opening, vendor access and ERP integration.",
+        "items": [
+            {
+                "q": "Who can open a tender?",
+                "a": "Only members of the opening committee, using their own IDs, and only after the tender's closing time. Before opening, members can see item details only."
+            },
+            {
+                "q": "What do vendors see and do?",
+                "a": "Through the vendor portal they log in, see tenders available to them, open the details, submit a price bid and upload supporting documents."
+            },
+            {
+                "q": "Can vendors quote by quantity slab?",
+                "a": "Yes. Slab-wise quantity bidding is supported."
+            },
+            {
+                "q": "Does it connect to our ERP?",
+                "a": "Steps eTender can be integrated with a third-party ERP for procurement, subject to conditions. Tell us your ERP in the demo."
+            },
+            {
+                "q": "Is it only for pharmaceutical companies?",
+                "a": "It was built around raw and packing material purchasing for pharmaceutical companies, and suits any organisation that buys through competitive quotations."
+            },
+            {
+                "q": "What infrastructure do we need?",
+                "a": "The specification covers a database server, a web server and standard client PCs. See the technical requirements on this page, and we will size it for your volumes."
+            }
+        ],
+        "cta_title": "Have another question?",
+        "cta_desc": "Talk to our Dhaka team about Steps eTender.",
+        "cta_btn": "Contact Us"
+    }
+}

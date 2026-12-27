@@ -92,23 +92,10 @@
                     <div class="col-md-5">
                         <div class="form-floating">
                             <select class="form-control pt-2 shadow-none contact-input"  name="choose_product" id="" aria-label="Choose software" required style="color: rgba(105,105,105,0.8)!important;">
-                                <option selected>Choose Software <span class="text-danger start-size">*</span></option>
-                                <option value="Steps ERP">Steps ERP</option>
-                                <option value="Steps HRMS">Steps HRMS</option>
-                                <option value="Steps AFS">Steps AFS</option>
-                                <option value="Steps SCM">Steps SCM</option>
-                                <option value="Steps IMS">Steps IMS</option>
-                                <option value="Steps PPMS">Steps PPMS</option>
-                                <option value="Steps SDM">Steps SDM</option>
-                                <option value="Steps DIS">Steps DIS</option>
-                                <option value="Steps CRM">Steps CRM</option>
-                                <option value="Steps FAMS">Steps FAMS</option>
-                                <option value="Steps FMS">Steps FMS</option>
-                                <option value="Steps VMS">Steps VMS</option>
-                                <option value="Steps POS">Steps POS</option>
-                                <option value="VATBangla">VATBangla</option>
-                                <option value="Steps Diary">Steps Diary</option>
-                                <option value="Steps iTouch">Steps iTouch</option>
+                                <option value="">Choose Software *</option>
+                                @foreach($products as $product)
+                                    <option value="{{ $product }}" @selected(old('choose_product', request('product')) === $product)>{{ $product }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>

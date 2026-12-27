@@ -18,10 +18,10 @@ class HomeController extends Controller
             ->keyBy('section_key');
 
         return view('webns.pages.home.index', [
-            'software' => Software::orderBy('id')->get([
+            'software' => Software::published()->orderBy('id')->select([
                 'name', 'short_name', 'software_slug', 'logo', 'logo_alt', 'status',
                 'more_product_description', 'featured_description', 'home_card',
-            ]),
+            ])->withExists('showcase')->get(),
             'homeSections' => $homeSections,
             'clients' => \App\Models\Admin\Client\Client::where('status', 'active')->orderBy('id')->get(),
         ]);
@@ -69,7 +69,10 @@ class HomeController extends Controller
 
     public function demoRequest()
     {
-        return view('webns.pages.demo-request.demo_request');
+        return view('webns.pages.demo-request.demo_request', [
+            'products' => Software::published()->orderBy('id')->pluck('short_name')
+                ->concat(['Steps Diary', 'Steps iTouch'])->unique(),
+        ]);
     }
 
     public function support()

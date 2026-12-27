@@ -68,9 +68,9 @@
                                     </div>
                                 </div>
                                 <img class="img-fluid w-100" src="{{ asset($event->image) }}" alt="{{ $event->alt }}" style="height: 300px; width: 800px;" />
-                                <span class="py-3 text-color">
-                                        {!! $event->description !!}
-                                    </span>
+                                <div class="py-3 text-color event-description">
+                                    {!! $event->description !!}
+                                </div>
                                 {{--                                    <a href="{{ route('events.cricket.form') }}" class="btn btn-warning">form</a>--}}
                             </div>
                         </div>

@@ -1,0 +1,362 @@
+{
+    "hero": {
+        "is_active": true,
+        "icon": "fa-solid fa-file-invoice-dollar",
+        "badge": "VAT management for Bangladesh",
+        "title": "Turn daily transactions into Mushak returns",
+        "subtitle": "Track purchases, production, stock and adjustments in VATBangla. Generate Mushak 9.1 and 9.2 returns from the same records.",
+        "primary_btn_text": "Request a Free Demo",
+        "secondary_btn_text": "Call 01988-000800",
+        "secondary_btn_phone": "+8801988000800",
+        "banner_image": "company/images/vatbangla/hero.png",
+        "stats": [
+            {
+                "label": "VAT modules",
+                "value": "12"
+            },
+            {
+                "label": "Mushak returns",
+                "value": "9.1 / 9.2"
+            },
+            {
+                "label": "Deployment options",
+                "value": "3"
+            },
+            {
+                "label": "Data entry methods",
+                "value": "3"
+            }
+        ]
+    },
+    "benefits": {
+        "is_active": true,
+        "title": "Keep your VAT records ready for review",
+        "subtitle": "Connect your product rates, transaction history and supporting documents.",
+        "items": [
+            {
+                "title": "Product-level rates",
+                "desc": "Assign VAT rates and exemptions to each product and apply them across transactions.",
+                "icon": "fa-solid fa-calculator"
+            },
+            {
+                "title": "Traceable adjustments",
+                "desc": "Follow the audit trail from a return back to the original invoice, credit or debit note.",
+                "icon": "fa-solid fa-clipboard-check"
+            },
+            {
+                "title": "Consultant support",
+                "desc": "Get practical guidance on setup, reporting and audit preparation from VAT consultants.",
+                "icon": "fa-solid fa-headset"
+            }
+        ]
+    },
+    "challenges": {
+        "is_active": true,
+        "title": "What changes with VATBangla",
+        "subtitle": "See how one entry carries through to your return.",
+        "without_title": "Without VATBangla",
+        "with_title": "With VATBangla",
+        "without_items": [
+            "Product VAT rates are tracked in separate sheets",
+            "Mushak forms are prepared by hand from several sources",
+            "Debit and credit notes are reconciled late",
+            "Return preparation is rushed close to the deadline"
+        ],
+        "with_items": [
+            "Rates assigned once per product, with exemptions supported",
+            "All forms and sub-forms generated from a single entry",
+            "Debit and credit notes recorded in the same system",
+            "9.1 / 9.2 generated automatically, reports in NBR format"
+        ]
+    },
+    "modules": {
+        "is_active": true,
+        "title": "VAT management modules",
+        "cta_text": "See the modules in a demo",
+        "items": [
+            {
+                "badge": "01",
+                "title": "Profile management",
+                "desc": "Product and material profiles with standard categories, VAT rate assignment (multiple rates and exemptions), and pricing and discount rules that keep VAT calculations accurate.",
+                "cat": "Profiles",
+                "icon": "fa-solid fa-tags"
+            },
+            {
+                "badge": "02",
+                "title": "Vendor and customer profiles",
+                "desc": "Detailed vendor and customer records, categorised, with compliance documents stored alongside.",
+                "cat": "Profiles",
+                "icon": "fa-solid fa-address-book"
+            },
+            {
+                "badge": "03",
+                "title": "Purchase management",
+                "desc": "Run procurement with VAT compliance built in, plus tools for financial management and reporting.",
+                "cat": "Operations",
+                "icon": "fa-solid fa-cart-shopping"
+            },
+            {
+                "badge": "04",
+                "title": "Production management",
+                "desc": "Streamline manufacturing, track costs and support regulatory compliance.",
+                "cat": "Operations",
+                "icon": "fa-solid fa-industry"
+            },
+            {
+                "badge": "05",
+                "title": "RM / PM inventory",
+                "desc": "Raw and packing material stock, so production runs smoothly and tax follows actual production.",
+                "cat": "Operations",
+                "icon": "fa-solid fa-boxes-stacked"
+            },
+            {
+                "badge": "06",
+                "title": "Finished goods inventory",
+                "desc": "Keep products available, order fulfilment smooth and costs controlled.",
+                "cat": "Operations",
+                "icon": "fa-solid fa-warehouse"
+            },
+            {
+                "badge": "07",
+                "title": "Debit note management",
+                "desc": "Record additional charges accurately and keep disputes and adjustments transparent.",
+                "cat": "Adjustments",
+                "icon": "fa-solid fa-file-circle-plus"
+            },
+            {
+                "badge": "08",
+                "title": "Credit note management",
+                "desc": "Process refunds and adjustments accurately, with records that stay compliant.",
+                "cat": "Adjustments",
+                "icon": "fa-solid fa-file-circle-minus"
+            },
+            {
+                "badge": "09",
+                "title": "Auto sub-form generation",
+                "desc": "Generate all forms and sub-forms from a single entry, ready to submit with the main VAT forms.",
+                "cat": "Reporting",
+                "icon": "fa-solid fa-copy"
+            },
+            {
+                "badge": "10",
+                "title": "Auto return 9.1 / 9.2",
+                "desc": "Generate Mushak 9.1 / 9.2 automatically to lighten the work of your company's VAT officers.",
+                "cat": "Reporting",
+                "icon": "fa-solid fa-file-invoice-dollar"
+            },
+            {
+                "badge": "11",
+                "title": "NBR-prescribed reports",
+                "desc": "Every report follows NBR's prescribed format, with extra MIS reports for management decisions.",
+                "cat": "Reporting",
+                "icon": "fa-solid fa-chart-column"
+            },
+            {
+                "badge": "12",
+                "title": "System administration",
+                "desc": "User roles and permissions for access control, with an audit trail for transparency.",
+                "cat": "Profiles",
+                "icon": "fa-solid fa-user-shield"
+            }
+        ]
+    },
+    "workflow": {
+        "is_active": true,
+        "title": "From daily transactions to a ready return",
+        "subtitle": "Follow a transaction through production, sales and reporting.",
+        "items": [
+            {
+                "num": 1,
+                "title": "Profiles",
+                "desc": "Products, VAT rates, vendors and customers.",
+                "icon": "fa-solid fa-address-book"
+            },
+            {
+                "num": 2,
+                "title": "Purchase",
+                "desc": "Record purchases with input VAT.",
+                "icon": "fa-solid fa-cart-shopping"
+            },
+            {
+                "num": 3,
+                "title": "Produce",
+                "desc": "Track production and RM / PM use.",
+                "icon": "fa-solid fa-industry"
+            },
+            {
+                "num": 4,
+                "title": "Sell",
+                "desc": "Issue sales with debit and credit notes.",
+                "icon": "fa-solid fa-tags"
+            },
+            {
+                "num": 5,
+                "title": "Generate",
+                "desc": "Forms and sub-forms from one entry.",
+                "icon": "fa-solid fa-copy"
+            },
+            {
+                "num": 6,
+                "title": "Return",
+                "desc": "9.1 / 9.2 ready to submit.",
+                "icon": "fa-solid fa-file-circle-check"
+            }
+        ]
+    },
+    "integration": {
+        "is_active": true,
+        "title": "Three ways to enter your data",
+        "subtitle": "Start with the tools you already use and automate imports when you need them.",
+        "items": [
+            {
+                "title": "Direct entry",
+                "desc": "Easy manual entry, ideal for small and medium businesses.",
+                "icon": "fa-solid fa-keyboard"
+            },
+            {
+                "title": "File import",
+                "desc": "Bring data from spreadsheets or other software in various file formats.",
+                "icon": "fa-solid fa-file-import"
+            },
+            {
+                "title": "API integration",
+                "desc": "Sync automatically with your ERP or other systems, suited to larger businesses.",
+                "icon": "fa-solid fa-plug"
+            }
+        ]
+    },
+    "deployment": {
+        "is_active": true,
+        "title": "Choose where to host VATBangla",
+        "subtitle": "Run the same web application on your own infrastructure or in the cloud.",
+        "items": [
+            {
+                "title": "On-premises",
+                "desc": "Full control, enhanced security and customization, with infrastructure managed internally.",
+                "icon": "fa-solid fa-server"
+            },
+            {
+                "title": "Private cloud",
+                "desc": "Dedicated resources and significant control over the environment, for high-security needs.",
+                "icon": "fa-solid fa-shield-halved"
+            },
+            {
+                "title": "Public cloud",
+                "desc": "Cost-effective, scalable and accessible, with less maintenance on your side.",
+                "icon": "fa-solid fa-cloud"
+            }
+        ]
+    },
+    "sectors": {
+        "is_active": true,
+        "title": "Who uses VATBangla",
+        "subtitle": "Set role-based permissions for each team and keep an audit trail of changes.",
+        "items": [
+            {
+                "name": "Business owners and managers",
+                "icon": "fa-solid fa-briefcase"
+            },
+            {
+                "name": "Accountants and finance teams",
+                "icon": "fa-solid fa-calculator"
+            },
+            {
+                "name": "Tax consultants and advisors",
+                "icon": "fa-solid fa-scale-balanced"
+            },
+            {
+                "name": "Procurement teams",
+                "icon": "fa-solid fa-cart-shopping"
+            },
+            {
+                "name": "Sales and marketing teams",
+                "icon": "fa-solid fa-chart-line"
+            },
+            {
+                "name": "IT administrators",
+                "icon": "fa-solid fa-user-gear"
+            }
+        ]
+    },
+    "implementation": {
+        "is_active": true,
+        "title": "Implementation and ongoing support",
+        "subtitle": "Get help during rollout and as your reporting needs change.",
+        "items": [
+            {
+                "title": "Quick implementation",
+                "desc": "Pre-configured settings, phased rollout and parallel running for minimal downtime.",
+                "step": "Setup",
+                "icon": "fa-solid fa-rocket"
+            },
+            {
+                "title": "Training and onboarding",
+                "desc": "Hands-on workshops and detailed training materials.",
+                "step": "Training",
+                "icon": "fa-solid fa-chalkboard-user"
+            },
+            {
+                "title": "Expert consultancy",
+                "desc": "Personalised help and audit support from certified VAT professionals.",
+                "step": "Advice",
+                "icon": "fa-solid fa-headset"
+            },
+            {
+                "title": "Updates and maintenance",
+                "desc": "Regular updates and proactive maintenance to stay compliant.",
+                "step": "Updates",
+                "icon": "fa-solid fa-arrows-rotate"
+            },
+            {
+                "title": "Knowledge base",
+                "desc": "Manuals, tutorials, FAQs and troubleshooting guides.",
+                "step": "Resources",
+                "icon": "fa-solid fa-book"
+            },
+            {
+                "title": "Account managers",
+                "desc": "Dedicated assistance for larger enterprises or premium plans.",
+                "step": "Support",
+                "icon": "fa-solid fa-user-tie"
+            }
+        ]
+    },
+    "faq": {
+        "is_active": true,
+        "title": "Questions buyers ask",
+        "subtitle": "Data entry, reporting, hosting and training.",
+        "items": [
+            {
+                "q": "Which forms can my team prepare?",
+                "a": "VATBangla prepares Mushak returns, related sub-forms and reports in NBR formats using your transaction records."
+            },
+            {
+                "q": "Does it generate Mushak 9.1 / 9.2 returns?",
+                "a": "Yes. It generates 9.1 / 9.2 automatically, and produces all sub-forms from a single entry so they can be submitted with the main VAT forms."
+            },
+            {
+                "q": "Can it handle different VAT rates and exemptions?",
+                "a": "Yes. You assign rates at product and service level, with support for multiple rates and exemptions."
+            },
+            {
+                "q": "How do we get our data in?",
+                "a": "Use direct entry, file import for spreadsheets and other software, and API integration for real-time exchange with your ERP or other systems."
+            },
+            {
+                "q": "Where can it be hosted?",
+                "a": "On-premises, on a private cloud, or on a public cloud. It is web based and works on any operating system and browser."
+            },
+            {
+                "q": "Do you provide VAT consultancy and training?",
+                "a": "Yes. Certified professionals provide guidance, compliance and planning help, training, implementation support and liaison services, alongside technical support."
+            },
+            {
+                "q": "Is implementation slow?",
+                "a": "Deployment uses pre-configured settings, phased implementation and parallel running to keep downtime minimal. Timelines depend on your scope and data."
+            }
+        ],
+        "cta_title": "Have another question?",
+        "cta_desc": "Talk to our Dhaka team about VATBangla.",
+        "cta_btn": "Contact Us"
+    }
+}

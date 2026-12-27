@@ -44,7 +44,7 @@
                 <div class="row g-3 align-items-end">
                     <div class="col-md-5">
                         <label class="form-label fw-semibold">Product</label>
-                        <input type="text" class="form-control" value="{{ $software->short_name }} (/product/{{ $software->software_slug }})" disabled>
+                        <input type="text" class="form-control" value="{{ $software->short_name }} (/{{ $software->software_slug }})" disabled>
                     </div>
                     <div class="col-md-4">
                         <label for="page_slug_id" class="form-label fw-semibold">Parent page for breadcrumb (optional)</label>
@@ -59,6 +59,7 @@
                     </div>
                     <div class="col-md-3">
                         <div class="form-check form-switch mb-2">
+                            <input type="hidden" name="is_active" value="0">
                             <input class="form-check-input" type="checkbox" role="switch" id="landingIsActive" name="is_active" value="1"
                                 {{ old('is_active', $landing ? $landing->is_active : true) ? 'checked' : '' }}>
                             <label class="form-check-label fw-semibold" for="landingIsActive">Landing Page Active</label>
@@ -112,6 +113,9 @@
             </div>
             <div class="card-body">
                 <div class="tab-content">
+                    @if($landing?->isShowcase())
+                        @include('admin.product_landing.showcase')
+                    @else
 
                     {{-- 1. HERO SECTION --}}
                     @php $hero = $sections['hero']; @endphp
@@ -552,6 +556,7 @@
                         </div>
                     </div>
 
+                    @endif
                 </div>
             </div>
             <div class="card-footer text-end">
@@ -660,6 +665,12 @@
         });
 
         document.addEventListener('click', function (e) {
+            const move = e.target.closest('[data-move]');
+            if (move) {
+                const row = move.closest('.pl-repeater-row');
+                if (move.dataset.move === 'up') row.previousElementSibling?.before(row);
+                else row.nextElementSibling?.after(row);
+            }
             var removeBtn = e.target.closest('.pl-remove-row');
             if (removeBtn) {
                 var row = removeBtn.closest('.pl-repeater-row');

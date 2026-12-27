@@ -61,12 +61,12 @@
                         <label class="form-label fw-semibold">Photo</label>
                         <input type="file" name="image" id="memberImageInput" class="form-control" accept="image/*">
                         <div class="mt-2 d-flex align-items-center gap-2">
-                            <img id="memberImagePreview"
-                                 src="{{ $member->image ? asset($member->image) : '#' }}"
-                                 alt="{{ $member->name }}"
-                                 class="rounded-3 border {{ $member->image ? '' : 'd-none' }}"
-                                 style="height: 64px; width: 64px; object-fit: cover;">
-                            <small class="text-muted">Upload a new photo to replace the current one (JPG, PNG, WebP, max 2MB).</small>
+                            <x-team-photo id="memberImagePreview"
+                                          :src="$member->image ? asset($member->image) : '#'"
+                                          :alt="$member->name"
+                                          class="rounded-3 border {{ $member->image ? '' : 'd-none' }}"
+                                          style="height: 64px; width: 64px;" />
+                            <small class="text-muted">Use a transparent PNG or WebP to show the WEBNS background. JPG also accepted. Max 2 MB.</small>
                         </div>
                     </div>
                     <div class="col-md-6">

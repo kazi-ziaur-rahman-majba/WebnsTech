@@ -94,7 +94,7 @@
     .wa-members { --columns: 5; --gap: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: 14px; }
     .wa-person { width: calc((100% + var(--gap)) / var(--columns) - var(--gap)); display: flex; flex-direction: column; background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--line); }
     .wa-person:hover { border-color: #d69d22; }
-    .wa-person img, .wa-initial { width: 100%; aspect-ratio: 7/8; object-fit: cover; object-position: center top; }
+    .wa-person img, .wa-avatar img, .wa-initial { width: 100%; aspect-ratio: 7/8; }
     .wa-initial { display: grid; place-items: center; background: #fff2d1; color: var(--ink); font-size: 55px; }
     .wa-name { display: grid; width: 100%; gap: 4px; padding: 9px 8px; text-align: center; border-top: 3px solid var(--gold); }
     .wa-name strong { overflow-wrap: anywhere; font-size: 16px; line-height: 1.3; color: var(--ink); }
@@ -105,7 +105,7 @@
     .wa-profile { display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: 22px; padding: 32px; }
     .wa-profile h3 { font-size: 25px; margin-bottom: 8px; }
     .wa-profile p:not(:empty) { margin-top: 12px; white-space: pre-line; }
-    .wa-avatar img { width: 100%; border-radius: 14px; }
+    .wa-avatar img { border-radius: 14px; }
     .wa-contact { background: var(--gold); padding-block: 28px; }
     .wa-contact .wa-wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
     .wa-contact .wa-button { background: var(--ink); color: white; }

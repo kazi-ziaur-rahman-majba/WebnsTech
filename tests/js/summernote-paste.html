@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../admin/plugins/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../admin/css/style.css">
+<link rel="stylesheet" href="../../company/css/description.css">
+<form><textarea name="description"></textarea></form>
+<pre id="result">Running</pre>
+<script src="../../admin/plugins/jquery/jquery.min.js"></script>
+<script src="../../admin/plugins/bootstrap/js/popper.min.js"></script>
+<script src="../../admin/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="../../admin/plugins/summernote-editor/summernote1.js"></script>
+<script src="../../admin/js/summernote.js"></script>
+<script>
+    const result = document.querySelector('#result');
+    function check(value, message) {
+        if (!value) throw new Error(message);
+    }
+    function paste(html, text = '') {
+        const clipboardData = new DataTransfer();
+        if (text) clipboardData.setData('text/plain', text);
+        if (html) clipboardData.setData('text/html', html);
+        const event = new ClipboardEvent('paste', {clipboardData, bubbles: true, cancelable: true});
+        document.querySelector('.note-editable').dispatchEvent(event);
+        return event.defaultPrevented;
+    }
+    try {
+        const editor = $('textarea').summernote({height: 250});
+        editor.summernote('focus');
+        const docs = [
+            '<meta charset="utf-8"><b id="docs-internal-guid-sample" style="font-weight:normal">',
+            '<h2 style="text-align:center"><span style="color:#123456;font-size:18pt;font-family:Arial;font-weight:700">বাংলা</span></h2>',
+            '<p dir="ltr" style="line-height:1.5"><a href="https://example.org/" onclick="bad()">',
+            '<span style="background-color:yellow;text-decoration:underline">Link</span></a></p>',
+            '<ol start="3"><li>Item</li></ol>',
+            '<table style="border-collapse:collapse"><tbody><tr><td colspan="2" style="padding:5px;border:1px solid black">Cell</td></tr></tbody></table>',
+            '<a href="javascript:bad()">Unsafe</a></b>'
+        ].join('');
+        check(paste(docs), 'Docs paste was ignored');
+        const saved = new FormData(document.querySelector('form')).get('description');
+        const body = document.createElement('div');
+        body.innerHTML = saved;
+        check(body.textContent === 'বাংলাLinkItemCellUnsafe', 'Content or order changed');
+        const title = body.querySelector('h2 span');
+        check(title.style.color === 'rgb(18, 52, 86)' && title.style.fontSize === '24px' &&
+            title.style.fontFamily === 'Arial' && title.style.fontWeight === '700', 'Heading style lost');
+        check(title.parentNode.style.textAlign === 'center' && body.querySelector('p a span').style.backgroundColor === 'yellow', 'Alignment or highlight lost');
+        check(body.querySelector('ol').start === 3 && body.querySelector('td').colSpan === 2 &&
+            body.querySelector('td').style.padding === '5px', 'List or table formatting lost');
+        check(body.querySelector('a').href === 'https://example.org/' && !/bad\(|docs-internal-guid/.test(saved), 'Link or markup cleanup failed');
+        editor.summernote('undo');
+        check(editor.summernote('isEmpty'), 'Paste should undo in one step');
+        editor.summernote('code', '<p>before selected after</p>');
+        const text = document.querySelector('.note-editable p').firstChild;
+        window.getSelection().setBaseAndExtent(text, 7, text, 15);
+        paste('<b id="docs-internal-guid-inline"><i>new</i></b>');
+        check(editor.summernote('code') === '<p>before <i>new</i> after</p>', 'Selection replacement failed');
+        window.getSelection().selectAllChildren(document.querySelector('.note-editable'));
+        paste('<b id="docs-internal-guid-blocks"><p>First</p><p>Second</p><p>Third</p></b>');
+        check(editor.summernote('code') === '<p>First</p><p>Second</p><p>Third</p>', 'Paragraphs changed');
+        window.getSelection().selectAllChildren(document.querySelector('.note-editable'));
+        paste('<b id="docs-internal-guid-list"><ul><li style="list-style-type:disc"><p><span style="white-space:pre-wrap">One</span></p></li></ul>\n<p>Two</p></b>');
+        const editable = document.querySelector('.note-editable');
+        check(editable.querySelector('ul li p span').style.whiteSpace === 'pre-wrap' &&
+            editable.children.length === 2 && editable.lastElementChild.textContent === 'Two', 'List or spacing changed');
+        check(!paste('', 'plain') && !paste('<strong>ordinary</strong>'), 'Non-Docs paste intercepted');
+
+        window.getSelection().selectAllChildren(editable);
+        paste('<b id="docs-internal-guid-spacing"><p style="line-height:2;margin:30pt 0;padding:20px 0"><span style="font-size:11pt">First</span></p>' +
+            '<p><br></p><p>&nbsp;</p><p>Second</p><h2>Heading</h2><ul><li>One</li><li>Two</li></ul></b>');
+        const first = editable.querySelector('p');
+        check(editable.children.length === 4 && getComputedStyle(first.firstChild).fontSize === '16px', 'Body size or blank lines');
+        check(getComputedStyle(first).marginBottom === '8px' && getComputedStyle(first).lineHeight === '25.6px' &&
+            getComputedStyle(first).paddingTop === '0px', 'Paragraph defaults');
+        check(getComputedStyle(editable.querySelector('h2')).fontSize === '22px' &&
+            getComputedStyle(editable.querySelector('li')).marginBottom === '4px', 'Heading or list sizing');
+        check(document.querySelector('.dropdown-fontsize [data-value="16"]'), 'Missing 16px option');
+        function chooseGap(option) {
+            const menu = document.querySelector('.note-paragraph-gap');
+            menu.previousElementSibling.click();
+            check(menu.classList.contains('show'), 'Gap dropdown failed to open');
+            menu.querySelector('[data-value="' + option + '"]').click();
+        }
+        window.getSelection().collapse(first, 0);
+        editor.summernote('editor.setLastRange');
+        chooseGap('12px');
+        body.innerHTML = $('textarea').val();
+        check(first.style.marginBottom === '12px' && !first.nextElementSibling.style.marginBottom &&
+            body.firstElementChild.style.marginBottom === '12px', 'Gap should only affect and save the selected paragraph');
+        first.firstChild.style.fontSize = '11pt';
+        first.style.lineHeight = '3';
+        chooseGap('Reset size & spacing');
+        check(!first.firstChild.style.fontSize && !first.style.lineHeight && !first.style.marginBottom, 'Reset failed');
+        window.getSelection().setBaseAndExtent(first.firstChild.firstChild, 0, first.nextElementSibling.firstChild, 4);
+        editor.summernote('editor.setLastRange');
+        chooseGap('0px');
+        check([...editable.querySelectorAll('p')].every(p => p.style.marginBottom === '0px'), 'Multi-paragraph gap');
+        editor.summernote('undo');
+        check(getComputedStyle(editable.querySelector('p')).marginBottom === '8px', 'Undo changed spacing incorrectly');
+        editor.summernote('code', '<p style="margin:36pt 0;line-height:2.5"><strong><a href="https://example.org/">' +
+            '<span style="font-size:11pt;color:red">Old</span></a></strong></p><p style="font-size:24px">Text</p>');
+        window.getSelection().selectAllChildren(editable);
+        editor.summernote('editor.setLastRange');
+        chooseGap('Reset size & spacing');
+        const oldLink = editable.querySelector('p strong a');
+        check(oldLink.href === 'https://example.org/' && oldLink.firstChild.style.color === 'red', 'Reset stripped formatting');
+        check(getComputedStyle(oldLink.firstChild).fontSize === '16px' && getComputedStyle(editable.lastChild).fontSize === '16px'
+            && getComputedStyle(editable.firstChild).marginBottom === '8px', 'Reset all paragraphs failed');
+        result.textContent = 'PASS';
+    } catch (error) {
+        result.textContent = error.stack;
+    }
+</script>

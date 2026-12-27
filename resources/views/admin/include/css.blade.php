@@ -17,6 +17,7 @@
 
 <!-- Custom css -->
 <link href="{{asset('/')}}admin/css/custom-css.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('company/css/description.css') }}">
 
 {{--font--}}
 <link rel="stylesheet" href="{{asset('/')}}admin/Roboto/Roboto-Black.ttf">
