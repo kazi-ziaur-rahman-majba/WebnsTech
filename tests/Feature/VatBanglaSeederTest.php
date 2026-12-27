@@ -12,6 +12,51 @@ class VatBanglaSeederTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_manager_can_add_missing_vatbangla_to_the_thirteen_existing_rows_once(): void
+    {
+        $user = User::factory()->create();
+        $user->permission = json_encode(['software_all' => ['softwares' => [
+            'software_manage' => 'software_manage', 'software_create' => 'software_create',
+            'software_edit' => 'software_edit', 'software_status' => 'software_status',
+        ]]]);
+        $cards = json_decode(file_get_contents(database_path('seeders/software-cards.json')), true, flags: JSON_THROW_ON_ERROR);
+        foreach ($cards as $card) {
+            if ($card['short_name'] !== 'VATBangla') {
+                Software::forceCreate($card);
+            }
+        }
+        $this->actingAs($user)->get(route('software.index'))->assertOk()
+            ->assertSee('Manage Software (13)')->assertSee('Add VATBangla');
+        $this->assertDatabaseCount('software', 13);
+
+        $url = route('software.index', ['q' => 'VATBangla']);
+        $this->post(route('software.store'), ['restore_default' => 'vatbangla'])->assertRedirect($url);
+        $vat = Software::where('short_name', 'VATBangla')->sole();
+        $this->assertStringContainsString('VATBangla', $vat->description);
+        $this->get($url)->assertOk()->assertSee('Manage Software (14)')->assertDontSee('Add VATBangla')
+            ->assertSee('id="software-'.$vat->id.'"', false)
+            ->assertSee(route('software.edit', [$vat->software_slug, 'record' => $vat->id]))
+            ->assertSee(route('change.status.software', $vat->id));
+
+        $vat->status = 'inActive';
+        $vat->description = 'Edited details';
+        $vat->save();
+        $this->post(route('software.store'), ['restore_default' => 'vatbangla'])->assertRedirect($url);
+        $this->assertDatabaseCount('software', 14);
+        $this->assertSame('inActive', $vat->refresh()->status);
+        $this->assertSame('Edited details', $vat->description);
+        $this->get(route('software.index'))->assertOk()->assertSee('VATBangla')->assertSee('InActive')->assertDontSee('Add VATBangla');
+    }
+
+    public function test_manage_only_users_cannot_restore_a_product(): void
+    {
+        $user = User::factory()->create();
+        $user->permission = json_encode(['software_all' => ['softwares' => ['software_manage' => 'software_manage']]]);
+        $this->actingAs($user)->get(route('software.index'))->assertOk()->assertDontSee('Add VATBangla');
+        $this->post(route('software.store'), ['restore_default' => 'vatbangla'])->assertForbidden();
+        $this->assertDatabaseCount('software', 0);
+    }
+
     public function test_vatbangla_alone_is_seeded_and_editable_in_manage_software(): void
     {
         $this->seed(VatBanglaSeeder::class);

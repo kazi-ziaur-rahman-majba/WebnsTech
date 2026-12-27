@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\PageSeo;
 use App\Models\Admin\Software\Software;
 use App\Models\Admin\Software\SoftwareCard;
+use Database\Seeders\VatBanglaSeeder;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -22,12 +24,16 @@ class SoftwareController extends Controller
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['software_all']['softwares']['software_manage']) && $permissionData['software_all']['softwares']['software_manage'] == 'software_manage') {
-                return view('admin.software.manage', [
-                    'software' => Software::select(['id', 'name', 'software_slug', 'logo', 'logo_alt', 'status', 'popular_status'])
-                        ->selectSub(Software::from('software as original')->selectRaw('MIN(original.id)')
-                            ->whereColumn('original.software_slug', 'software.software_slug'), 'original_id')
-                        ->orderBy('id')->get(),
-                ]);
+                // Keep inactive and duplicate rows available to administrators.
+                $records = Software::query()->useWritePdo()
+                    ->select(['id', 'name', 'short_name', 'software_slug', 'logo', 'logo_alt', 'status', 'popular_status'])
+                    ->selectSub(Software::from('software as original')->selectRaw('MIN(original.id)')
+                        ->whereColumn('original.software_slug', 'software.software_slug'), 'original_id')
+                    ->orderBy('id')->get();
+                $hasVatBangla = $records->contains(VatBanglaSeeder::matches(...));
+
+                return response()->view('admin.software.manage', compact('records', 'hasVatBangla'))
+                    ->header('Cache-Control', 'private, no-store');
             } else {
                 return view('admin.error.error');
             }
@@ -59,6 +65,10 @@ class SoftwareController extends Controller
     public function store(Request $request)
     {
         try {
+            if ($request->input('restore_default') === 'vatbangla') {
+                return $this->restoreVatBangla($request);
+            }
+
             $request->validate([
                 'name' => ['required', 'string', 'max:255', 'unique:software,name'],
                 'short_name' => ['required', 'string', 'max:60', 'unique:software,short_name'],
@@ -74,6 +84,27 @@ class SoftwareController extends Controller
         } catch (DecryptException $e) {
             return view('admin.error.error');
         }
+    }
+
+    private function restoreVatBangla(Request $request)
+    {
+        $permissions = json_decode($request->user()->permission, true)['software_all']['softwares'] ?? [];
+        abort_unless(($permissions['software_manage'] ?? null) === 'software_manage'
+            && ($permissions['software_create'] ?? null) === 'software_create', 403);
+
+        $created = DB::transaction(function () {
+            $records = Software::lockForUpdate()->get(['id', 'name', 'short_name', 'software_slug']);
+            if ($records->contains(VatBanglaSeeder::matches(...))) {
+                return false;
+            }
+
+            (new VatBanglaSeeder)->run();
+
+            return true;
+        });
+
+        return redirect()->route('software.index', ['q' => 'VATBangla'])
+            ->with('message', $created ? 'VATBangla added to Manage Software.' : 'VATBangla is already listed.');
     }
 
     /**

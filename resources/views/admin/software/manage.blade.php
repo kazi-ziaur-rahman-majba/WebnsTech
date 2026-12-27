@@ -11,7 +11,7 @@
     <section class="py-5">
 
         <!--breadcrumb-->
-        <div class="d-flex justify-content-between">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
                 <div class="breadcrumb-title pe-3">
                     <a href="{{ route('dashboard') }}">Dashboard</a>
@@ -21,7 +21,7 @@
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">Manage Software</li>
+                            <li class="breadcrumb-item active" aria-current="page">Manage Software ({{ $records->count() }})</li>
                         </ol>
                     </nav>
                 </div>
@@ -30,7 +30,15 @@
                 $permissionData = json_decode(Auth::user()->permission, true);
             @endphp
             @if($permissionData && isset($permissionData['software_all']['softwares']['software_create']) && $permissionData['software_all']['softwares']['software_create'] == 'software_create')
-                <div class="">
+                <div class="d-flex align-items-center gap-2">
+                    @unless($hasVatBangla)
+                        <form method="post" action="{{ route('software.store') }}">
+                            @csrf
+                            <button type="submit" name="restore_default" value="vatbangla" class="btn btn-outline-primary rounded-3">
+                                Add VATBangla
+                            </button>
+                        </form>
+                    @endunless
                     <a class="btn all-btn-same rounded-3" href="{{ route('software.create') }}">Add Software</a>
                 </div>
             @endif
@@ -58,16 +66,23 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($software as $software)
-                            <tr>
+                        @foreach($records as $software)
+                            <tr id="software-{{ $software->id }}">
                                 <td>
                                     {{$loop->iteration}}
                                 </td>
                                 <td>
                                     {{$software->id}}
                                 </td>
-                                <td>
-                                    {{$software->name}}
+                                <td data-search="{{ $software->short_name }} {{ $software->name }} {{ $software->software_slug }}">
+                                    @if(($permissionData['software_all']['softwares']['software_edit'] ?? null) === 'software_edit')
+                                        <a class="fw-semibold text-primary" href="{{ route('software.edit', [$software->software_slug, 'record' => $software->id]) }}">{{ $software->short_name }}</a>
+                                    @else
+                                        <strong>{{ $software->short_name }}</strong>
+                                    @endif
+                                    @if($software->name !== $software->short_name)
+                                        <div class="small text-muted">{{ $software->name }}</div>
+                                    @endif
                                     @if($software->original_id != $software->id)
                                         <span class="badge bg-secondary">Hidden duplicate of #{{ $software->original_id }}</span>
                                     @endif
