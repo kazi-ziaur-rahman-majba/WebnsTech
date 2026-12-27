@@ -25,6 +25,7 @@
                 <div>
                     <label for="short_name" class="form-label">Software short name</label>
                     <input class="form-control" type="text" name="short_name" id="short_name" maxlength="60" value="{{ old('short_name', $software?->short_name) }}" placeholder="e.g. Steps ERP" required>
+                    <x-input-error :messages="$errors->get('short_name')" class="mt-2" />
                 </div>
                 <div>
                     <label for="name" class="form-label">Full software name</label>

@@ -11,7 +11,7 @@ class HomeProductController extends Controller
     public function index()
     {
         return view('webns.pages.all_product.index', [
-            'software' => Software::published()->select([
+            'software' => Software::published()->orderBy('id')->select([
                 'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
                 'feature_one', 'feature_two', 'feature_three',
             ])->withDetailLinks()->get(),
@@ -43,12 +43,10 @@ class HomeProductController extends Controller
 
     public function productLanding($software_slug)
     {
-        $software = Software::where('software_slug', $software_slug)
-            ->where('status', 'active')
+        $software = Software::published()->where('software_slug', $software_slug)
             ->firstOrFail(['id', 'short_name', 'short_description', 'software_slug']);
 
         $landing = ProductLandingPage::with('pageSlug')->where('software_id', $software->id)->first();
-        abort_if($landing && ! $landing->is_active, 404);
         $productName = $software->short_name ?? 'Steps ERP';
         $sections = $landing
             ? $landing->resolvedSections($productName)

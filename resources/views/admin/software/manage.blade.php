@@ -68,6 +68,9 @@
                                 </td>
                                 <td>
                                     {{$software->name}}
+                                    @if($software->original_id != $software->id)
+                                        <span class="badge bg-secondary">Hidden duplicate of #{{ $software->original_id }}</span>
+                                    @endif
                                 </td>
                                 <td>
                                     <img class="img-fluid" src="{{ asset( $software->logo) }}" alt="{{ $software->logo_alt }}" style="height: 50px; width: auto;" />
@@ -76,7 +79,7 @@
                                     <td>
                                         @if($software->status == 'active')
                                             <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn all-btn-same">Active</a>
-                                            @else($software->status == 'inActive')
+                                            @else
                                             <a href="{{ route('change.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">InActive</a>
                                             @endif
                                     </td>
@@ -85,7 +88,7 @@
                                     <td>
                                         @if($software->popular_status == 'active')
                                             <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-success')" class="btn all-btn-same">Active</a>
-                                        @else($software->popular_status == 'inActive')
+                                        @else
                                             <a href="{{ route('change.popular.status.software', $software->id) }}" onclick="return StatusAction(event, 'Are you sure to change the status?', 'btn-danger')" class="btn btn-danger">InActive</a>
                                         @endif
                                     </td>
@@ -97,12 +100,12 @@
                                         @endphp
                                         @if($permissionData && isset($permissionData['software_all']['softwares']['software_detail']) && $permissionData['software_all']['softwares']['software_detail'] == 'software_detail')
                                             <span class="d-inline-block ms-2" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="View">
-                                                <a href="{{route('software.show', $software->software_slug)}}" class="text-primary mx-1"><i class="fa fa-eye"></i></a>
+                                                <a href="{{ route('software.show', [$software->software_slug, 'record' => $software->id]) }}" class="text-primary mx-1"><i class="fa fa-eye"></i></a>
                                             </span>
                                         @endif
                                         @if($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit')
                                             <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-bs-content="Edit">
-                                                <a href="{{route('software.edit', $software->software_slug)}}" class="text-warning mx-1"><i class="fa fa-edit"></i></a>
+                                                <a href="{{ route('software.edit', [$software->software_slug, 'record' => $software->id]) }}" class="text-warning mx-1"><i class="fa fa-edit"></i></a>
                                             </span>
                                         @endif
                                         @if($permissionData && isset($permissionData['software_all']['softwares']['software_delete']) && $permissionData['software_all']['softwares']['software_delete'] == 'software_delete')
@@ -110,7 +113,7 @@
                                                 <form action="{{ route('software.destroy', $software->id )}}" method="post" enctype="multipart/form-data" id="deleteForm{{ $software->id }}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button class="text-danger border-0" type="submit" onclick="return deleteAction('{{ $software->id }}', 'Are you sure to delete this blog?', 'btn-danger')">
+                                                    <button class="text-danger border-0" type="submit" onclick="return deleteAction('{{ $software->id }}', 'Delete software #{{ $software->id }}?', 'btn-danger')">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>

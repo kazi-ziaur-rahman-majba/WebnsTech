@@ -9,6 +9,8 @@ use App\Models\Admin\Software\SoftwareCard;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class SoftwareController extends Controller
 {
@@ -21,7 +23,10 @@ class SoftwareController extends Controller
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['software_all']['softwares']['software_manage']) && $permissionData['software_all']['softwares']['software_manage'] == 'software_manage') {
                 return view('admin.software.manage', [
-                    'software' => Software::all(),
+                    'software' => Software::select(['id', 'name', 'software_slug', 'logo', 'logo_alt', 'status', 'popular_status'])
+                        ->selectSub(Software::from('software as original')->selectRaw('MIN(original.id)')
+                            ->whereColumn('original.software_slug', 'software.software_slug'), 'original_id')
+                        ->orderBy('id')->get(),
                 ]);
             } else {
                 return view('admin.error.error');
@@ -54,7 +59,14 @@ class SoftwareController extends Controller
     public function store(Request $request)
     {
         try {
-            $request->validate(PageSeo::FIELD_RULES + SoftwareCard::rules($request));
+            $request->validate([
+                'name' => ['required', 'string', 'max:255', 'unique:software,name'],
+                'short_name' => ['required', 'string', 'max:60', 'unique:software,short_name'],
+            ] + PageSeo::FIELD_RULES + SoftwareCard::rules($request));
+            $slug = Str::slug($request->name);
+            if ($slug === '' || Software::where('software_slug', $slug)->exists()) {
+                throw ValidationException::withMessages(['name' => 'Choose a name with a new software URL.']);
+            }
             $software = Software::createSoftware($request);
             PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
 
@@ -72,7 +84,7 @@ class SoftwareController extends Controller
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['software_all']['softwares']['software_detail']) && $permissionData['software_all']['softwares']['software_detail'] == 'software_detail') {
-                $software = Software::where('software_slug', $software_slug)->first();
+                $software = $this->findSoftware($software_slug);
 
                 if ($software) {
                     return view('admin.software.detail', [
@@ -97,7 +109,7 @@ class SoftwareController extends Controller
         try {
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['software_all']['softwares']['software_edit']) && $permissionData['software_all']['softwares']['software_edit'] == 'software_edit') {
-                $software = Software::where('software_slug', $software_slug)->first();
+                $software = $this->findSoftware($software_slug);
 
                 if ($software) {
                     return view('admin.software.edit', [
@@ -115,6 +127,13 @@ class SoftwareController extends Controller
         }
     }
 
+    private function findSoftware(string $slug): ?Software
+    {
+        return Software::where('software_slug', $slug)
+            ->when(request()->has('record'), fn ($query) => $query->whereKey(request()->integer('record')))
+            ->oldest('id')->first();
+    }
+
     /**
      * Update the specified resource in storage.
      */
@@ -123,11 +142,11 @@ class SoftwareController extends Controller
         try {
             $current = Software::findOrFail($id, ['id', 'software_slug', 'home_card']);
             $request->validate(PageSeo::FIELD_RULES + SoftwareCard::rules($request, $current));
-            $oldSlug = $current->software_slug;
             $software = Software::updateSoftware($request, $id);
-            // The slug follows the name, so keep the SEO entry on the page's current URL.
-            PageSeo::rekey(PageSeo::softwareKey($oldSlug), PageSeo::softwareKey($software->software_slug));
-            PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
+            if (Software::originals()->whereKey($id)->exists()) {
+                PageSeo::rekey(PageSeo::softwareKey($current->software_slug), PageSeo::softwareKey($software->software_slug));
+                PageSeo::saveFor(PageSeo::softwareKey($software->software_slug), $software->name, $request->meta_title, $request->meta_description);
+            }
 
             return redirect('/admin/software')->with('message', 'Software updated successfully.');
 
@@ -183,8 +202,6 @@ class SoftwareController extends Controller
     public function destroy(string $id)
     {
         try {
-            $software = Software::findOrFail($id);
-            PageSeo::where('route_name', PageSeo::softwareKey($software->software_slug))->delete();
             Software::deleteSoftware($id);
 
             return redirect('/admin/software')->with('message', 'Software deleted successfully.');
