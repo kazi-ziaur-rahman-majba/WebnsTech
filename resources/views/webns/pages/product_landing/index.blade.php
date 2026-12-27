@@ -345,7 +345,7 @@
                 <div class="row g-5 align-items-start">
                     <div class="col-lg-4">
                         <h2 class="pl-title">{{ $faqSec['title'] ?? '' }}</h2>
-                        <p class="pl-subtitle mb-4">{{ $faqSec['subtitle'] ?? '' }}</p>
+                        <p class="pl-subtitle">{{ $faqSec['subtitle'] ?? '' }}</p>
                         <div class="pl-feature-card p-3" style="background: #f8fafc;">
                             <h4>{{ $faqSec['cta_title'] ?? 'Need more details?' }}</h4>
                             <p class="mb-3">{{ $faqSec['cta_desc'] ?? '' }}</p>

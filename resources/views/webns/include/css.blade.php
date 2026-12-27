@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
 @endif
 @if(request()->routeIs('home.product', 'home.product.landing'))
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.8">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.12">
 @endif
 
 @if(request()->routeIs('contact'))
@@ -125,20 +125,20 @@
     #wrapper .custom-btn-contact { padding: 2px 9px !important; }
     #wrapper .custom-btn-9 { padding: 5px 14px !important; }
 
+    #wrapper .top-text:has(> .heading-top-style) {
+        height: auto !important;
+        min-height: 96px;
+    }
+    #wrapper .blog-hero-banner { height: auto; min-height: 246px; }
+
     /* Keep the individual banner layouts' smaller type on phones and tablets. */
     @media (min-width: 993px) {
         #wrapper :is(.wn-hero h1, .wa h1, .ws-detail h1, .pl-hero-title, .wn-contact h1,
-                     .cr-hero h1, .blog-hero-title, .top-text > .heading-top-style,
-                     .industries-h1, .service-h1) {
-            font-size: 55px;
+                     .cr-hero h1, .blog-hero-title, .top-text > .heading-top-style) {
+            font-size: 50px;
             overflow-wrap: anywhere;
         }
-        #wrapper .top-text:has(> .heading-top-style) {
-            height: auto !important;
-            min-height: 100px;
-        }
-        #wrapper .top-text > .heading-top-style { margin-top: 10px; line-height: 1.15; }
-        #wrapper .blog-hero-banner { height: auto; min-height: 250px; }
+        #wrapper .top-text > .heading-top-style { margin-top: 9px; line-height: 1.15; }
     }
     @media (min-width: 993px) and (max-width: 1199px) {
         #wrapper .wn-hero .wn-split { grid-template-columns: 1.24fr 1fr; gap: 3%; }
@@ -148,9 +148,20 @@
         margin: 0;
         padding: 0 0 0 4%;
     }
-    #wrapper :is(.industries-h1, .service-h1) { line-height: 1.15; }
+    #wrapper :is(.industries-h1, .service-h1) {
+        font-size: clamp(22px, 3.8vw, 50px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+    #wrapper #bs-carousel .carousel-caption .left-text { font-size: clamp(16px, 1.5vw, 18px); }
     #wrapper :is(.industries-h1, .service-h1) span { max-width: 100%; overflow-wrap: anywhere; vertical-align: top; }
     @media (max-width: 992px) {
-        #wrapper :is(.industries-h1, .service-h1) { font-size: clamp(24px, 5vw, 38px); }
+        #wrapper .blog-hero-title { font-size: 26px; }
+    }
+    @media (min-width: 400px) and (max-width: 992px) {
+        #wrapper .top-text > .heading-top-style { font-size: max(16px, 3.7vw); }
+    }
+    @media (max-width: 767.98px) {
+        #wrapper .blog-hero-title { font-size: 19px; }
     }
 </style>

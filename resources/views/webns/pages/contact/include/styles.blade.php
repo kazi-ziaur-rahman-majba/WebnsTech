@@ -1,18 +1,18 @@
 <style>
     .wn-contact { --line: #dfe6ef; --ink: #111f33; padding-top: 28px; color: var(--ink); overflow-wrap: anywhere; }
     .wn-contact, .wn-contact :is(a,span,h1,h2,p,strong,label,input,textarea,button) { font-family: Inter, "Segoe UI", sans-serif !important; }
-    .wc-main { background: linear-gradient(115deg, #fffbf1, #fff6de 45%, #f6f8fb 90%); padding-block: clamp(28px,3vw,44px); border-bottom: 1px solid var(--line); }
+    .wc-main { background: linear-gradient(115deg, #fffbf1, #fff6de 45%, #f6f8fb 90%); padding-block: clamp(26px,2.85vw,42px); border-bottom: 1px solid var(--line); }
     .wc-wrap { width: min(90%,1180px); margin-inline: auto; }
     .wc-columns { display: grid; grid-template-columns: 4fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(28px,5vw,76px); }
     .wn-contact :is(h1,h2) { margin: 0; color: var(--ink); font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
-    .wn-contact h1 { font-size: clamp(36px,3.6vw,50px); margin: 12px 0 6px; }
+    .wn-contact h1 { font-size: clamp(33px,3.3vw,46px); margin: 11px 0 5px; }
     .wn-contact h2 { font-size: clamp(22px,2vw,28px); }
     .wn-contact a { color: inherit !important; text-decoration: none !important; }
     .wc-info { display: flex; flex-direction: column; }
     .wc-info nav { display: flex; gap: 10px; font-size: 13px; color: #53627a; }
     .wc-info nav span { font-weight: 620; color: var(--ink); }
-    .wc-info p { font-size: 16px; color: #42536a; margin: 0; line-height: 1.55; }
-    .wc-info address { display: grid; gap: 16px; margin: 22px 0; }
+    .wc-info p { font-size: 15px; color: #42536a; margin: 0; line-height: 1.55; }
+    .wc-info address { display: grid; gap: 16px; margin: 20px 0; }
     .wc-info address a { display: flex; gap: 13px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #394c64 !important; }
     .wc-info address span { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; background: #ffe6a4; color: var(--ink); }
     .wc-info address strong { display: block; color: var(--ink); font-weight: 660; }
@@ -52,7 +52,7 @@
     }
     @media(max-width: 620px) {
         .wc-wrap { width: calc(100% - 32px); }
-        .wc-main { padding-block: 22px; }
+        .wc-main { padding-block: 20px; }
         .wc-fields, .wc-info address { grid-template-columns: 1fr; gap: 14px; margin-block: 16px; }
         .wc-fields :is(input,textarea) { font-size: 16px; }
         .wc-columns form { padding: 18px 16px; }
