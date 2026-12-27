@@ -24,7 +24,7 @@
         $slug = $product->software_slug;
 
         return [
-            'name' => preg_match('/^vat\s*bangla$/i', $name) ? 'VATBangla' : ($name === 'Steps eTender' ? $name : $label),
+            'name' => preg_match('/^vat\s*bangla$/i', $name) ? 'VATBangla' : $label,
             'url' => $slug ? route('home.product.landing', $slug) : route('home.product'),
             'active' => $slug && request()->route('software_slug') === $slug,
         ];

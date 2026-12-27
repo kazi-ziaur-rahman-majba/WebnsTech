@@ -152,6 +152,16 @@ class ProductShowcaseTest extends TestCase
             ->assertSee('href="'.route('home.product.landing', 'steps-etender').'" aria-label="Read more about Steps eTender"', false);
     }
 
+    public function test_products_menu_formats_etender_like_the_other_steps_products(): void
+    {
+        $this->get('/steps-etender')->assertOk()->assertSeeInOrder([
+            'id="product-panel"',
+            'href="'.route('home.product.landing', 'steps-etender').'"',
+            'aria-current="page"',
+            '<span class="product-name">stepseTender</span>',
+        ], false);
+    }
+
     public function test_etender_marquee_uses_the_products_client_logos_in_admin_order(): void
     {
         $software = Software::where('short_name', 'Steps eTender')->sole();
