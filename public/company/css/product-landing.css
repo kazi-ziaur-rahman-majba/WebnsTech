@@ -79,10 +79,10 @@
     background: #fff5d9; color: var(--ink); font-weight: 700;
 }
 .pl-page .pl-product-title {
-    margin-block: 18px; font-size: clamp(34px, 3.9vw, 54px);
+    margin-block: 18px; font-size: clamp(32px, 3.5vw, 48px);
     letter-spacing: -.042em; line-height: 1.1; font-weight: 720;
 }
-.pl-product-hero .pl-hero-desc { max-width: 55ch; line-height: 1.65; }
+.pl-product-hero .pl-hero-desc { max-width: 55ch; font-size: clamp(15px, 1.1vw, 16px); line-height: 1.65; }
 .pl-product-hero .pl-actions { margin-top: 26px; gap: 12px; }
 .pl-product-hero .pl-actions a {
     border-radius: 10px;
@@ -213,7 +213,7 @@
     .pl-actions a { flex: 1 1 130px; }
     .pl-product-hero { padding-block: 28px 36px; }
     .pl-product-label { font-size: 12px; gap: 6px 9px; }
-    .pl-page .pl-product-title { font-size: clamp(28px, 8.4vw, 36px); margin-block: 14px; }
+    .pl-page .pl-product-title { font-size: clamp(26px, 7.8vw, 32px); margin-block: 14px; }
     .pl-product-hero .pl-actions { gap: 9px; margin-top: 20px; }
     .pl-product-hero .pl-actions a { flex: 0 1 auto; }
     .pl-dashboard-card { padding: clamp(10px, 3vw, 18px); }

@@ -65,6 +65,8 @@ final class ProductShowcase
     private static function rules(array $previous): array
     {
         $rules = [
+            'hero_icon_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'remove_hero_icon_image' => 'sometimes|boolean',
             'uploads' => 'sometimes|array',
             'uploads.*' => 'array',
             'uploads.*.*' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
@@ -130,11 +132,12 @@ final class ProductShowcase
                     $sections[$key][$list] = $rows;
                 }
             }
-            if ($request->boolean('remove_hero_banner_image')) {
-                $sections['hero']['banner_image'] = null;
-            }
-            if ($request->hasFile('hero_banner_image')) {
-                $sections['hero']['banner_image'] = self::store($request->file('hero_banner_image'), $uploaded);
+            foreach (['banner_image', 'icon_image'] as $field) {
+                if ($request->hasFile('hero_'.$field)) {
+                    $sections['hero'][$field] = self::store($request->file('hero_'.$field), $uploaded);
+                } elseif ($request->boolean('remove_hero_'.$field)) {
+                    $sections['hero'][$field] = null;
+                }
             }
             $page->update([
                 'page_slug_id' => $request->input('page_slug_id') ?: null,
@@ -157,6 +160,7 @@ final class ProductShowcase
     {
         return array_filter([
             $sections['hero']['banner_image'] ?? null,
+            $sections['hero']['icon_image'] ?? null,
             ...array_column($sections['screens']['items'] ?? [], 'image'),
             ...array_column($sections['clients']['items'] ?? [], 'image'),
         ]);

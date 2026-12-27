@@ -34,7 +34,9 @@
                     <div class="{{ $preview ? 'col-lg-6' : 'col-lg-9' }}">
                         <div class="pl-product-label">
                             <strong>
-                                @if(!empty($hero['icon']))
+                                @if(!empty($hero['icon_image']))
+                                    <img src="{{ asset($hero['icon_image']) }}" alt="" width="20" height="20" style="object-fit: contain">
+                                @elseif(!empty($hero['icon']))
                                     <i class="{{ $hero['icon'] }}" aria-hidden="true"></i>
                                 @else
                                     <x-webns-icon name="LayoutGrid" size="15" />

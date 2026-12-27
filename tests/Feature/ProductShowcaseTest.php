@@ -31,6 +31,7 @@ class ProductShowcaseTest extends TestCase
             $this->get($url)->assertOk()->assertSee($vat ? 'vatbangla/hero.png' : 'orion-group.png')
                 ->assertDontSee($vat ? 'orion-group.png' : 'vatbangla/hero.png')->assertDontSee('Management Dashboard');
             $this->get(route('admin.product-landing.edit', $software))->assertOk()
+                ->assertSee('name="hero_icon_image"', false)
                 ->assertDontSee('sections[demo]', false)->assertDontSee('Demo form')
                 ->assertDontSee('sections[dashboard]', false)
                 ->assertSee($vat ? 'hero_banner_image' : 'uploads[clients][0]', false);
@@ -90,6 +91,43 @@ class ProductShowcaseTest extends TestCase
         $this->assertFileExists(public_path('company/images/vatbangla/hero.png'));
         $this->get($public)->assertOk()->assertSee('Custom VAT title')->assertDontSee('pl-hero-banner')
             ->assertDontSee('Management Dashboard');
+    }
+
+    public function test_uploaded_hero_icon_can_be_replaced_and_removed_without_changing_the_banner(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $software = Software::where('short_name', 'VATBangla')->sole();
+        $landing = ProductLandingPage::where('software_id', $software->id)->sole();
+        $save = route('admin.product-landing.update', $software);
+        $public = route('home.product.landing', $software->software_slug);
+        $form = ['is_active' => 1, 'sections' => $this->formData($landing)];
+        $form['sections']['hero']['icon'] = 'fa-solid fa-star';
+
+        $this->post($save, $form + ['hero_icon_image' => UploadedFile::fake()->image('icon.png', 64, 64)])
+            ->assertSessionHasNoErrors();
+        $icon = $landing->refresh()->sections['hero']['icon_image'];
+        $this->assertFileExists(public_path($icon));
+        $this->get(route('admin.product-landing.edit', $software))->assertOk()
+            ->assertSee($icon)->assertSee('remove_hero_icon_image')->assertSee('fa-solid fa-star');
+        $this->get($public)->assertOk()->assertSee($icon)->assertDontSee('fa-solid fa-star')
+            ->assertSee('vatbangla/hero.png');
+
+        $this->post($save, $form)->assertSessionHasNoErrors();
+        $this->assertSame($icon, $landing->refresh()->sections['hero']['icon_image']);
+        foreach ([UploadedFile::fake()->create('invalid.txt'), UploadedFile::fake()->image('large.png')->size(2049)] as $invalid) {
+            $this->post($save, $form + ['hero_icon_image' => $invalid])->assertSessionHasErrors('hero_icon_image');
+        }
+        $this->assertFileExists(public_path($icon));
+
+        $this->post($save, $form + ['hero_icon_image' => UploadedFile::fake()->image('new.jpg')])
+            ->assertSessionHasNoErrors();
+        $replacement = $landing->refresh()->sections['hero']['icon_image'];
+        $this->assertFileDoesNotExist(public_path($icon));
+        $this->assertFileExists(public_path($replacement));
+        $this->post($save, $form + ['remove_hero_icon_image' => 1])->assertSessionHasNoErrors();
+        $this->assertFileDoesNotExist(public_path($replacement));
+        $this->get($public)->assertOk()->assertDontSee($replacement)->assertSee('fa-solid fa-star')
+            ->assertSee('vatbangla/hero.png');
     }
 
     public function test_hero_edits_and_visibility_survive_reseeding(): void
