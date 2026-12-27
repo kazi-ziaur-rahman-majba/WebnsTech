@@ -299,45 +299,19 @@
         }
 
         /* Article Body Typography */
-        .blog-article-body {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #374151;
-        }
-        .blog-article-body p {
-            margin-bottom: 1.15rem;
-        }
-        .blog-article-body h2,
-        .blog-article-body h3,
-        .blog-article-body h4 {
-            color: #111827;
-            font-weight: 700;
-            margin-top: 1.8rem;
-            margin-bottom: 0.85rem;
-            line-height: 1.35;
-        }
-        .blog-article-body h2 { font-size: 22px; }
-        .blog-article-body h3 { font-size: 19px; }
-        .blog-article-body h4 { font-size: 17px; }
-        .blog-article-body ul,
-        .blog-article-body ol {
-            padding-left: 1.4rem;
-            margin-bottom: 1.25rem;
-        }
-        .blog-article-body li {
-            margin-bottom: 0.45rem;
-        }
+        .blog-article-body { color: #374151; }
+        .blog-article-body :is(h2, h3, h4) { color: #111827; }
         .blog-article-body img {
             max-width: 100%;
             height: auto !important;
             border-radius: 8px;
-            margin: 1rem 0;
+            margin: 8px 0;
         }
         .blog-article-body table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1.5rem 0;
-            font-size: 14px;
+            margin: 12px 0;
+            font-size: inherit;
             border: 1px solid #e5e7eb;
         }
         .blog-article-body table th {

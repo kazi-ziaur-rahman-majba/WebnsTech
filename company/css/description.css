@@ -1,0 +1,44 @@
+/* Use the same defaults in Summernote and on published pages. Inline toolbar
+   changes take precedence over these defaults. */
+.note-editor .note-editable, .blog-article-body, .cb-blog .cb-detail-body, .ws-copy, .cr-copy, .event-description {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    & :is(p, ul, ol, li, blockquote), & > div {
+        font-size: inherit;
+        line-height: inherit;
+        margin-block: 0 8px;
+    }
+
+    & :is(ul, ol) { padding-inline-start: 1.5em; }
+    & li { margin-bottom: 4px; }
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+        margin-block: 16px 6px;
+        line-height: 1.35;
+        font-weight: 700;
+        letter-spacing: normal;
+    }
+
+    & h1 { font-size: 26px; }
+    & h2 { font-size: 22px; }
+    & h3 { font-size: 20px; }
+    & h4 { font-size: 18px; }
+    & :is(h5, h6) { font-size: 16px; }
+
+    & > :first-child { margin-top: 0; }
+    & :is(p, li, ul, ol, blockquote):last-child, & > div:last-child { margin-bottom: 0; }
+}
+
+.note-editor .note-toolbar :is(.dropdown-fontsize, .note-paragraph-gap) {
+    max-height: min(280px, 50vh);
+    overflow-y: auto;
+}
+
+.note-paragraph-gap a {
+    display: block;
+    padding: 5px 14px;
+    white-space: nowrap;
+}

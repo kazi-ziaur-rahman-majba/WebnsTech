@@ -82,6 +82,7 @@
 @if(request()->routeIs('career.detail'))
     @include('webns.pages.career.detail-styles')
 @endif
+<link rel="stylesheet" href="{{ asset('company/css/description.css') }}">
 
 <style>
     /* Shared WEBNS action sizes. Keep icon controls, accordions and menu toggles independent. */

@@ -66,10 +66,9 @@
     .wn-client-label strong { display: block; font-size: 17px; letter-spacing: -.03em; line-height: 1.3; margin-bottom: 7px; }
     .wn-client-label button { border: 1px solid #cdd3da; border-radius: 50%; background: white; color: var(--ink); width: 32px; height: 32px; padding: 0; font-size: 18px; }
     .wn-client-label button:hover { background: var(--gold); border-color: var(--gold); }
-    .wn-logos { display: flex; flex: 1; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .wn-logos a { flex: 0 0 calc(100% / 6); min-width: 0; display: grid; grid-template-columns: 100%; place-items: center; scroll-snap-align: start; }
+    .wn-logos { --visible: 6; display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .wn-logos > * { flex: 0 0 calc(100% / var(--visible)); min-width: 0; display: grid; grid-template-columns: 100%; place-items: center; }
     .wn-logos img { max-width: 90%; height: 82px; object-fit: contain; }
-    @media (prefers-reduced-motion: no-preference) { .wn-logos { scroll-behavior: smooth; } }
 
     /* Products, services and company */
     #software { background: #f5f7fa; }
@@ -213,7 +212,7 @@
 
     @media (max-width: 1000px) {
         .wn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        .wn-logos a { flex-basis: 25%; }
+        .wn-logos { --visible: 4; }
         .wn-actions .wn-btn { padding-inline: 14px; }
     }
     @media (min-width: 621px) and (max-width: 1000px) {
@@ -233,7 +232,7 @@
         .wn-hero { padding-block: 26px 32px; }
         .wn-photo { margin-right: 14px; }
         .wn-reverse video { order: initial; }
-        .wn-logos a { flex-basis: 33.333%; }
+        .wn-logos { --visible: 3; }
     }
     @media (max-width: 620px) {
         .wn-hero h1 { font-size: clamp(27px, 8.55vw, 48px); }

@@ -86,30 +86,7 @@
 
 <!-- INTERNAL Summernote Editor js -->
 <script src="{{asset('/')}}admin/plugins/summernote-editor/summernote1.js"></script>
-<script src="{{ asset('admin/js/summernote.js') }}?v=2"></script>
-<script>
-    $(function () {
-        if ($('.summernote').length) {
-            $('.summernote').summernote({
-                height: 250,
-                placeholder: 'Enter description...',
-                toolbar: [
-                    ['style', ['style']],
-                    ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
-                    ['fontname', ['fontname']],
-                    ['fontsize', ['fontsize']],
-                    ['color', ['color']],
-                    ['para', ['ul', 'ol', 'paragraph']],
-                    ['height', ['height']],
-                    ['table', ['table']],
-                    ['insert', ['link', 'picture', 'video', 'hr']],
-                    ['view', ['fullscreen', 'codeview', 'help']],
-                    ['misc', ['undo', 'redo']]
-                ]
-            });
-        }
-    });
-</script>
+<script src="{{ asset('admin/js/summernote.js') }}?v=3"></script>
 
 <!-- WYSIWYG Editor JS -->
 {{--<script src="{{asset('/')}}admin/plugins/wysiwyag/jquery.richtext.js"></script>--}}

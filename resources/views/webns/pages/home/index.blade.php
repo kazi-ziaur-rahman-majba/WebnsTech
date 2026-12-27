@@ -42,17 +42,6 @@
                 });
             });
 
-            const clients = home.querySelector('.wn-logos');
-            home.querySelectorAll('[data-scroll]').forEach(button => {
-                button.addEventListener('click', () => {
-                    const direction = Number(button.dataset.scroll);
-                    const end = clients.scrollWidth - clients.clientWidth;
-                    const next = clients.scrollLeft + direction * clients.clientWidth;
-                    const loop = direction > 0 ? clients.scrollLeft >= end - 2 : clients.scrollLeft <= 2;
-                    clients.scrollTo({left: loop ? (direction > 0 ? 0 : end) : next});
-                });
-            });
-
             const catalog = home.querySelector('#software');
             if (!catalog) return;
             const more = catalog.querySelector('[data-products]');
