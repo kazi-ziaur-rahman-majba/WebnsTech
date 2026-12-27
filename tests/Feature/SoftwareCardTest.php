@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Admin\Software\Software;
+use App\Models\Admin\Software\SoftwareCard;
 use App\Models\User;
 use Database\Seeders\SoftwareCardSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -102,6 +103,8 @@ class SoftwareCardTest extends TestCase
     public function test_icon_and_title_uploads_survive_editing_and_can_switch_back_to_logo_or_text(): void
     {
         $product = Software::firstOrFail();
+        $product->home_card = ['icon' => 'Truck', 'title_type' => 'logo'];
+        $product->save();
         $url = route('software.update', $product);
         $fields = $product->getAttributes();
         $card = [
@@ -113,7 +116,9 @@ class SoftwareCardTest extends TestCase
         $saved = $product->refresh()->home_card;
         try {
             $this->assertSame('upload', $saved['icon']);
+            $this->assertSame('Truck', $saved['preset_icon']);
             $this->assertSame('upload', $saved['title_type']);
+            $this->assertSame('logo', $saved['preset_title_type']);
             $this->assertFileExists(public_path($saved['icon_image']));
             $this->assertFileExists(public_path($saved['title_image']));
             $card = ['icon' => 'upload', 'title_type' => 'upload', 'title' => 'ERP wordmark',
@@ -121,17 +126,63 @@ class SoftwareCardTest extends TestCase
             $this->patch($url, ['card' => $card] + $fields)->assertSessionHasNoErrors();
             $this->get('/')->assertOk()->assertSee(asset($saved['icon_image']))->assertSee(asset($saved['title_image']))
                 ->assertSee('alt="ERP wordmark"', false)->assertSee('data-name="Steps ERP ERP wordmark"', false);
+            $this->get(route('software.edit', $product->software_slug))->assertOk()
+                ->assertSee('id="sc-remove-icon"', false)->assertSee('data-preset="Truck"', false)
+                ->assertSee('id="sc-remove-title"', false)->assertSee('data-preset="logo"', false);
+            $card['icon'] = 'Truck';
+            $this->patch($url, ['card' => $card] + $fields)->assertSessionHasNoErrors();
+            $restored = $product->refresh()->home_card;
+            $this->assertSame('Truck', $restored['icon']);
+            $this->assertArrayNotHasKey('icon_image', $restored);
+            $this->assertFileDoesNotExist(public_path($saved['icon_image']));
+            $this->assertSame($saved['title_image'], $restored['title_image']);
+            $this->assertSame('logo', $restored['preset_title_type']);
+            $this->assertFileExists(public_path($saved['title_image']));
+            $this->get('/')->assertOk()->assertDontSee(asset($saved['icon_image']))->assertSee(asset($saved['title_image']));
             $this->patch($url, ['card' => ['icon' => 'Truck', 'title_type' => 'logo']] + $fields)->assertSessionHasNoErrors();
             $this->get('/')->assertOk()->assertSee('class="wn-product-title" src="'.asset($product->logo).'"', false);
             $this->assertFileDoesNotExist(public_path($saved['title_image']));
-            $this->assertFileDoesNotExist(public_path($saved['icon_image']));
         } finally {
-            foreach (['icon_image', 'title_image'] as $key) {
-                if (isset($saved[$key])) {
-                    \Illuminate\Support\Facades\File::delete([public_path($saved[$key]), base_path($saved[$key])]);
-                }
-            }
+            SoftwareCard::removeImages(SoftwareCard::images($saved));
         }
+    }
+
+    public function test_removing_a_title_image_restores_text_without_removing_the_card_icon_or_software_logo(): void
+    {
+        $product = Software::where('short_name', 'Steps ERP')->firstOrFail();
+        $url = route('software.update', $product);
+        $fields = $product->getAttributes();
+        $card = ['icon' => 'upload', 'title_type' => 'upload', 'title' => 'ERP suite'];
+        $this->patch($url, ['card' => $card + [
+            'icon_image' => UploadedFile::fake()->image('icon.png'),
+            'title_image' => UploadedFile::fake()->image('title.png'),
+        ]] + $fields)->assertSessionHasNoErrors();
+        $saved = $product->refresh()->home_card;
+        try {
+            $this->assertSame('text', $saved['preset_title_type']);
+            $card['title_type'] = 'text';
+            $this->patch($url, ['card' => $card] + $fields)->assertSessionHasNoErrors();
+            $restored = $product->refresh()->home_card;
+            $this->assertArrayNotHasKey('title_image', $restored);
+            $this->assertFileDoesNotExist(public_path($saved['title_image']));
+            $this->assertSame($saved['icon_image'], $restored['icon_image']);
+            $this->assertFileExists(public_path($saved['icon_image']));
+            $this->assertSame($fields['logo'], $product->logo);
+            $this->get('/')->assertOk()->assertSee('ERP suite')->assertSee(asset($saved['icon_image']))
+                ->assertDontSee(asset($saved['title_image']));
+        } finally {
+            SoftwareCard::removeImages(SoftwareCard::images($saved));
+        }
+    }
+
+    public function test_existing_upload_without_a_saved_preset_restores_the_product_icon(): void
+    {
+        $product = Software::where('short_name', 'Steps HRMS')->firstOrFail();
+        $product->home_card = ['icon' => 'upload', 'icon_image' => 'legacy.png', 'title_type' => 'logo'];
+        $product->save();
+
+        $this->get(route('software.edit', $product->software_slug))->assertOk()
+            ->assertSee('data-preset="Users"', false);
     }
 
     public function test_missing_or_invalid_images_cannot_replace_the_saved_card(): void

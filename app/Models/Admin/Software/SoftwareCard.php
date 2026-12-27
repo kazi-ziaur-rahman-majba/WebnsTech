@@ -19,10 +19,22 @@ final class SoftwareCard
 
     private const DIRECTORY = 'company/images/software-cards/';
 
+    public static function presetIcon(array $card, string $shortName): string
+    {
+        $preset = $card['preset_icon'] ?? $card['icon'] ?? null;
+
+        return in_array($preset, self::ICONS, true) ? $preset : (self::ICONS[$shortName] ?? 'LayoutGrid');
+    }
+
+    public static function presetTitleType(array $card): string
+    {
+        return ($card['preset_title_type'] ?? $card['title_type'] ?? null) === 'logo' ? 'logo' : 'text';
+    }
+
     public static function defaults(string $shortName, ?int $order = null): array
     {
         return [
-            'icon' => self::ICONS[$shortName] ?? 'LayoutGrid',
+            'icon' => self::presetIcon([], $shortName),
             'title_type' => 'text',
             'button_text' => 'View details',
             'order' => $order,
@@ -80,6 +92,12 @@ final class SoftwareCard
                     }
                 }
                 $card[$field] = $path;
+            }
+            if ($card['icon'] === 'upload') {
+                $card['preset_icon'] = self::presetIcon($previous, $software->short_name ?? '');
+            }
+            if ($card['title_type'] === 'upload') {
+                $card['preset_title_type'] = self::presetTitleType($previous);
             }
             $software->home_card = $card;
             $software->save();
