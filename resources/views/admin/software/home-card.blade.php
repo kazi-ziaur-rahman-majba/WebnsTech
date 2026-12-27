@@ -2,6 +2,7 @@
     $settings = $product?->home_card ?? \App\Models\Admin\Software\SoftwareCard::defaults($product?->short_name ?? '');
     $icons = \App\Models\Admin\Software\SoftwareCard::ICONS;
     $presetIcon = \App\Models\Admin\Software\SoftwareCard::presetIcon($settings, $product?->short_name ?? '');
+    $presetTitleType = \App\Models\Admin\Software\SoftwareCard::presetTitleType($settings);
 @endphp
 <div id="software-card">
     <style>
@@ -19,11 +20,13 @@
         #software-card .sc-upload small { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #637690; font-size: 12px; font-weight: 400; }
         #software-card .sc-live { display: flex; flex-direction: column; }
         #software-card .sc-preview { flex: 1; display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: center; gap: 10px; border: 1px solid #dce4ef; border-radius: 10px; background: white; padding: 12px; color: #10233f; }
-        #software-card .sc-art-wrap { position: relative; }
+        #software-card .sc-art-wrap, #software-card .sc-title-wrap { position: relative; }
+        #software-card .sc-title-wrap { width: fit-content; max-width: 100%; }
+        #software-card .sc-title-wrap:has(.sc-remove:not([hidden])) { padding-right: 23px; }
         #software-card #sc-art > :is(svg, img) { display: block; width: 100%; height: 66px; object-fit: contain; color: #203856; }
-        #sc-remove-icon { position: absolute; top: -6px; right: -5px; width: 26px; height: 26px; padding: 0; background: white; color: #c62828; border: 1px solid #f6bcbc; border-radius: 50%; box-shadow: 0 2px 5px #10233f1a; cursor: pointer; }
-        #sc-remove-icon:not([hidden]) { display: grid; place-items: center; }
-        #sc-remove-icon:hover, #sc-remove-icon:focus-visible { background: #c62828; border-color: #c62828; color: white; }
+        #software-card .sc-remove { position: absolute; top: -6px; right: -5px; width: 26px; height: 26px; padding: 0; background: white; color: #c62828; border: 1px solid #f6bcbc; border-radius: 50%; box-shadow: 0 2px 5px #10233f1a; cursor: pointer; }
+        #software-card .sc-remove:not([hidden]) { display: grid; place-items: center; }
+        #software-card .sc-remove:hover, #software-card .sc-remove:focus-visible { background: #c62828; border-color: #c62828; color: white; }
         #software-card .sc-preview strong { display: block; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
         #software-card .sc-preview strong img { max-width: 100%; width: auto; height: 28px; object-fit: contain; object-position: left; }
         @include('webns.pages.home.include.software-logo-styles')
@@ -87,15 +90,17 @@
                 <div class="sc-preview">
                     <div class="sc-art-wrap">
                         <div id="sc-art"></div>
-                        <button type="button" id="sc-remove-icon" hidden data-preset="{{ $presetIcon }}"
-                                title="Remove custom icon and restore preset" aria-label="Remove custom icon and restore preset">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>
-                            </svg>
-                        </button>
+                        @include('admin.software.remove-card-image', [
+                            'target' => 'icon', 'preset' => $presetIcon, 'label' => 'Remove custom icon and restore preset',
+                        ])
                     </div>
                     <div>
-                        <strong></strong>
+                        <div class="sc-title-wrap">
+                            <strong></strong>
+                            @include('admin.software.remove-card-image', [
+                                'target' => 'title', 'preset' => $presetTitleType, 'label' => 'Remove image from card title',
+                            ])
+                        </div>
                         <small class="text-truncate"></small>
                         <b></b>
                     </div>
@@ -135,9 +140,8 @@
         const form = panel.closest('form');
         const preview = panel.querySelector('.sc-preview');
         const field = id => document.getElementById(id);
-        const removeIcon = field('sc-remove-icon');
         const iconSelect = field('sc-icon');
-        const iconFile = field('sc-icon-file');
+        const titleSelect = field('sc-type');
         const image = (input, alt) => {
             const img = new Image();
             img.alt = alt;
@@ -151,8 +155,9 @@
             }
             return img;
         };
-        for (const [key, select] of [['icon', iconSelect], ['title', field('sc-type')]]) {
+        for (const [key, select] of [['icon', iconSelect], ['title', titleSelect]]) {
             const file = field('sc-' + key + '-file');
+            const remove = field('sc-remove-' + key);
             const caption = file.parentElement.querySelector('small');
             const hint = caption.textContent;
             function syncUpload() {
@@ -165,25 +170,26 @@
                 syncUpload();
             });
             select.addEventListener('input', syncUpload);
+            remove.addEventListener('click', () => {
+                select.value = select.value === 'logo' ? 'text' : remove.dataset.preset;
+                select.dispatchEvent(new Event('input', { bubbles: true }));
+                select.focus({ preventScroll: true });
+            });
             syncUpload();
         }
-        removeIcon.addEventListener('click', () => {
-            iconSelect.value = removeIcon.dataset.preset;
-            iconSelect.dispatchEvent(new Event('input', { bubbles: true }));
-            iconSelect.focus({ preventScroll: true });
-        });
         function render() {
             const icon = iconSelect.value;
-            const type = field('sc-type').value;
+            const type = titleSelect.value;
             const short = field('short_name').value.trim();
             const title = field('sc-title').value.trim() || short || 'Software title';
             const full = field('name').value.replace(short + ' - ', '').replace('(' + short + ')', '').trim();
-            removeIcon.hidden = icon !== 'upload' || !(iconFile.files.length || iconFile.dataset.saved);
-            field('sc-art').replaceChildren(icon === 'upload'
-                ? image(iconFile, 'Icon')
-                : field('sc-preset-' + icon).content.cloneNode(true));
-            preview.querySelector('strong').replaceChildren(type === 'text'
-                ? title : image(field(type === 'logo' ? 'logo' : 'sc-title-file'), title));
+            const art = icon === 'upload' ? image(field('sc-icon-file'), 'Icon')
+                : field('sc-preset-' + icon).content.cloneNode(true);
+            const heading = type === 'text' ? title : image(field(type === 'logo' ? 'logo' : 'sc-title-file'), title);
+            field('sc-art').replaceChildren(art);
+            preview.querySelector('strong').replaceChildren(heading);
+            field('sc-remove-icon').hidden = !(art instanceof HTMLImageElement);
+            field('sc-remove-title').hidden = !(heading instanceof HTMLImageElement);
             preview.querySelector('small').textContent = field('sc-description').value.trim()
                 || (full !== short && full) || field('more_product_description').value || field('featured_description').value || 'Software description';
             preview.querySelector('b').textContent = field('sc-button').value.trim() || 'View details';

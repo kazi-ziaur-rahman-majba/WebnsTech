@@ -26,6 +26,11 @@ final class SoftwareCard
         return in_array($preset, self::ICONS, true) ? $preset : (self::ICONS[$shortName] ?? 'LayoutGrid');
     }
 
+    public static function presetTitleType(array $card): string
+    {
+        return ($card['preset_title_type'] ?? $card['title_type'] ?? null) === 'logo' ? 'logo' : 'text';
+    }
+
     public static function defaults(string $shortName, ?int $order = null): array
     {
         return [
@@ -90,6 +95,9 @@ final class SoftwareCard
             }
             if ($card['icon'] === 'upload') {
                 $card['preset_icon'] = self::presetIcon($previous, $software->short_name ?? '');
+            }
+            if ($card['title_type'] === 'upload') {
+                $card['preset_title_type'] = self::presetTitleType($previous);
             }
             $software->home_card = $card;
             $software->save();
