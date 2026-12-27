@@ -29,7 +29,7 @@
 .pl-section:has(.pl-subtitle) { --space: clamp(24px, 2.5vw, 38px); }
 .pl-section-alt:has(.pl-subtitle) + .pl-section-alt:has(.pl-subtitle) { padding-top: calc(var(--space) / 2); }
 .pl-page .pl-title { font-size: clamp(26px,2.4vw,36px); }
-.pl-page .pl-subtitle { margin: 6px 0 14px; max-width: 78ch; font-size: 16px; }
+.pl-page .pl-subtitle { margin: 0 0 14px; max-width: 78ch; font-size: 16px; line-height: 1.5; }
 
 /* Product introduction */
 .pl-hero { background: linear-gradient(110deg,#fff 5%,#fffaf0 60%,#ffefc7); padding-block: calc(var(--space) - 2px); }
