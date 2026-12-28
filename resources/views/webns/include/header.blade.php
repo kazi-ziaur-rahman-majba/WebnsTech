@@ -18,7 +18,7 @@
     <div class="w-100 d-flex flex-wrap justify-content-between align-items-center h-100">
         <div class="top-bar-contact d-flex align-items-center gap-2">
             @if(!empty($cms->header_phone))
-                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cms->header_phone) }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cms->header_phone) }}" class="d-inline-flex align-items-center gap-1 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
                         <x-webns-icon name="Phone" size="10" />
                     </span>
@@ -26,7 +26,7 @@
                 </a>
             @endif
             @if(!empty($cms->header_email))
-                <a href="mailto:{{ $cms->header_email }}" class="d-inline-flex align-items-center gap-2 text-black text-decoration-none">
+                <a href="mailto:{{ $cms->header_email }}" class="d-inline-flex align-items-center gap-1 text-black text-decoration-none">
                     <span class="top-bar-contact-icon">
                         <x-webns-icon name="Mail" size="10" />
                     </span>
