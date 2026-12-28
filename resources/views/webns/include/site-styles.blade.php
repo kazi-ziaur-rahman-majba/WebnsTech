@@ -4,7 +4,7 @@
     #wrapper .top-navbar-bar { background: #111f33; padding-inline: max(4%, (100% - 1440px)/2); }
     #wrapper .top-bar-contact { gap: 20px !important; }
     #wrapper .top-bar-contact a { color: #f4f7fb !important; font-weight: 500; }
-    #wrapper .top-bar-contact-icon { color: #ffc343; background: transparent; }
+    #wrapper .top-bar-contact-icon { color: #ffc343; background: transparent; width: auto; height: auto; }
     #wrapper .top-social-circle { color: #edf2fc !important; background: transparent; width: 24px; height: 24px; }
     #wrapper .top-social-circle:hover { background: #ffffff1a; color: #ffc343 !important; }
     #wrapper #nav .nav-links > li > :is(a,button) { font-size: clamp(13px,1.05vw,15px); font-weight: 530; color: #1b2a3d !important; }
