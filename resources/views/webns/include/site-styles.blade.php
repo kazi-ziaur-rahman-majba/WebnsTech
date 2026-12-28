@@ -1,7 +1,7 @@
 <style>
     #wrapper, #wrapper :is(#nav, .top-navbar-bar, footer) :is(a, button, p, input, span) { font-family: Inter, "Segoe UI", sans-serif !important; }
     /* The header is sticky and already occupies its own row. */
-    #wrapper .top-navbar-bar { background: #111f33; padding-inline: max(5%, (100% - 1180px)/2); }
+    #wrapper .top-navbar-bar { background: #111f33; padding-inline: max(4%, (100% - 1440px)/2); }
     #wrapper .top-bar-contact { gap: 20px !important; }
     #wrapper .top-bar-contact a { color: #f4f7fb !important; font-weight: 500; }
     #wrapper .top-bar-contact-icon { color: #ffc343; background: transparent; }
@@ -14,7 +14,7 @@
     #wrapper #nav .nav-links > li > [aria-current="page"] { box-shadow: inset 0 -2px #ffc343; }
     #wrapper #nav { background: #fff !important; box-shadow: 0 1px 0 #161e2c12; backdrop-filter: none !important; }
     @media (min-width: 1200px) {
-        #wrapper #nav { padding-inline: max(5%, (100% - 1180px)/2) !important; }
+        #wrapper #nav { padding-inline: max(4%, (100% - 1440px)/2) !important; }
         #wrapper #nav .nav-links { gap: clamp(14px, 1.45vw, 22px); }
     }
     @media (max-width: 992px) {
@@ -44,7 +44,7 @@
     #wrapper footer .footer-subscribe > div:last-child img { height: auto !important; max-height: 54px; }
     #wrapper footer .footer-subscribe > div:last-child a { min-width: 0; }
     #gotoTop { background: #161e2c !important; color: white !important; }
-    #wrapper footer .container { width: min(1180px,90%); max-width: none; padding-inline: 0; }
+    #wrapper footer .container { width: min(1440px,92%); max-width: none; padding-inline: 0; }
     #wrapper footer .footer-widgets-wrap { padding-block: 31px !important; }
     #wrapper footer .footer-contact { font-size: 14px; line-height: 1.75 !important; }
     #wrapper footer .footer-contact .black-text { font-size: 17px !important; margin: 14px 0 4px; }

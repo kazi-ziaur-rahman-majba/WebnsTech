@@ -16,7 +16,7 @@
     .ws-detail a { text-decoration: none; color: inherit; }
     .ws-detail :focus-visible { outline: 3px solid #297abd; outline-offset: 3px; }
     .ws-detail [hidden] { display: none !important; }
-    .ws-wrap { width: min(1180px,90%); margin-inline: auto; }
+    .ws-wrap { width: min(1440px,92%); margin-inline: auto; }
     .ws-hero { background: linear-gradient(110deg,#fff 10%,#fffaf0 60%,#fff0ca); border-bottom: 1px solid #efe7d5; padding-block: 16px calc(var(--space) - 2px); }
     .ws-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
     .ws-crumb a:hover { text-decoration: underline; }

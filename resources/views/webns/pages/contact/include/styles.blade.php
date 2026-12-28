@@ -2,7 +2,7 @@
     .wn-contact { --line: #dfe6ef; --ink: #111f33; padding-top: 28px; color: var(--ink); overflow-wrap: anywhere; }
     .wn-contact, .wn-contact :is(a,span,h1,h2,p,strong,label,input,textarea,button) { font-family: Inter, "Segoe UI", sans-serif !important; }
     .wc-main { background: linear-gradient(115deg, #fffbf1, #fff6de 45%, #f6f8fb 90%); padding-block: clamp(26px,2.85vw,42px); border-bottom: 1px solid var(--line); }
-    .wc-wrap { width: min(90%,1180px); margin-inline: auto; }
+    .wc-wrap { width: min(92%,1440px); margin-inline: auto; }
     .wc-columns { display: grid; grid-template-columns: 4fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(28px,5vw,76px); }
     .wn-contact :is(h1,h2) { margin: 0; color: var(--ink); font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
     .wn-contact h1 { font-size: clamp(33px,3.3vw,46px); margin: 11px 0 5px; }
