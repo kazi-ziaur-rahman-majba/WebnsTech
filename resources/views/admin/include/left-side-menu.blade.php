@@ -491,6 +491,14 @@
                         <span class="side-menu__label">Product Landing Pages</span>
                     </a>
                 </li>
+                <li class="slide" style="margin-top: 0 !important;">
+                    <a class="side-menu__item" href="{{ route('admin.industry.index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 21V7l7-4v5l7-4v5h4v12H3zm2-2h14v-8h-4V7.46L8 11.46V6.46L5 8.18V19zm2-6h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
+                        </svg>
+                        <span class="side-menu__label">Industry Page CMS</span>
+                    </a>
+                </li>
             </ul>
             <div class="slide-right" id="slide-right"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191"
                                                            width="24" height="24" viewBox="0 0 24 24">
