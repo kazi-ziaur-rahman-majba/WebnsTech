@@ -25,6 +25,11 @@
             font-size: 28px;
             font-weight: 700;
         }
+        .blog-layout-container {
+            width: min(1440px, 92%);
+            max-width: none;
+            padding-inline: 0;
+        }
         @media (max-width: 767.98px) {
             .blog-hero-title {
                 font-size: 20px;
@@ -60,7 +65,7 @@
 
     {{-- Main Content --}}
     <section class="py-5" style="background-color: #f5f6f8; min-height: 60vh;">
-        <div class="container">
+        <div class="container blog-layout-container">
             <form action="{{ route('home.blog') }}" method="get" role="search" class="d-flex flex-wrap gap-2 align-items-center mb-4">
                 <div class="d-flex gap-2 flex-wrap me-auto">
                     <a href="{{ route('home.blog', ['q' => $search]) }}"
@@ -81,7 +86,7 @@
             @if($publishedBlogs->isEmpty())
                 <p class="card p-4 text-center">No matching blogs found.</p>
             @else
-                {{-- 3-Column Blog Card Grid --}}
+                {{-- 4-Column Blog Card Grid --}}
                 <div class="row g-4" id="blogs">
                     @foreach($publishedBlogs as $blog)
                         @php
@@ -93,7 +98,7 @@
                                 : asset(ltrim($blog->image ?? '', '/'));
                         @endphp
                         <div
-                            class="col-lg-4 col-md-6 d-flex blog-card-item"
+                            class="col-lg-3 col-md-6 d-flex blog-card-item"
                             data-category="{{ $blog->category->category_slug }}"
                             data-title="{{ mb_strtolower($blog->title ?? '') }}"
                             data-desc="{{ mb_strtolower($plainDesc) }}"
