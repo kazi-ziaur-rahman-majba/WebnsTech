@@ -161,7 +161,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class="text-center fw-500" style="margin: 10px 0 10px 0;">
-                                                                <a class="btn back-gradient-yellow text-white btn-md border-0" href="{{ route('home.about.team.single') }}">Read More</a>
+                                                                <a target="_blank" rel="noopener noreferrer" class="btn back-gradient-yellow text-white btn-md border-0" href="{{ route('home.about.team.single') }}">Read More</a>
                                                             </div>
                                                         </div>
                                                     </div>

@@ -5,7 +5,7 @@
             <div class="text-center contact-text position-relative pt-4 pb-2">
                 <p class="fw-700 text-white" style="font-size: 36px; margin: 0; padding: 0;">"Let's Talk"</p>
                 <p class="text-white" style="font-size: 18px;">To know more about the software and get demo</p>
-                <a href="{{ route('contact') }}" class="btn border-0 custom-btn-5" style="font-size: 24px;">
+                <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="btn border-0 custom-btn-5" style="font-size: 24px;">
                     <svg xmlns="http://www.w3.org/2000/svg" style="height: 16px; width: 16px;  margin: -5px 0 0 0;" viewBox="0 0 512 512"><path fill="#ffffff" d="M470.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 256 265.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L210.7 256 73.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg>
                     <span class="fw-700 custom-btn-contact" style="padding: 3px 15px 3px 18px; line-height: 28px !important;">
                         Click Here

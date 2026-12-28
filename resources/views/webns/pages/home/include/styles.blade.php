@@ -18,7 +18,7 @@
     .wn-home a { color: inherit; text-decoration: none; }
     .wn-home button { cursor: pointer; }
     .wn-home :is(a, button, video):focus-visible { outline: 3px solid #1980c7; outline-offset: 3px; }
-    .wn-wrap { width: min(1180px, 90%); margin-inline: auto; }
+    .wn-wrap { width: min(1440px, 92%); margin-inline: auto; }
     .wn-block { padding-block: var(--space); scroll-margin-top: 90px; }
     .wn-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
     .wn-home .wn-kicker { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #546176; margin-bottom: 9px; }

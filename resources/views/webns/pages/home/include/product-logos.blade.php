@@ -29,7 +29,7 @@
                     };
                     $caption = ($card['description'] ?? '') ?: ($fullName && $fullName !== $product->short_name ? $fullName : $description);
                 @endphp
-                <a class="wn-product" href="{{ $product->productUrl() }}"
+                <a target="_blank" rel="noopener noreferrer" class="wn-product" href="{{ $product->productUrl() }}"
                    data-name="{{ $product->short_name }} {{ $title }}" data-description="{{ $description }}">
                     @if(!empty($card['icon_image']))
                         <img class="wn-product-art" src="{{ asset($card['icon_image']) }}" alt="" loading="lazy">

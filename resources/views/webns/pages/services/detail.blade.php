@@ -117,7 +117,7 @@
                     <div class="text-center contact-text position-relative pt-4">
                         <p class="fw-900 text-white" style="font-size: 36px; margin: 0; padding: 0;">"Let's Talk"</p>
                         <p class="text-white fw-700" style="font-size: 20px;">To know more about the software and get demo</p>
-                        <a href="{{ route('contact') }}" class="btn border-0 custom-btn-5" style="font-size: 24px;">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="btn border-0 custom-btn-5" style="font-size: 24px;">
                             <i class="fa-solid fa-angles-right text-white" style="font-size: 16px;"></i>
                             <span class="fw-700 custom-btn-contact" style="padding-left: 15px;">
                                 Click Here

@@ -29,8 +29,8 @@
             </h1>
             <p>{{ $heroDesc }}</p>
             <div class="wn-actions">
-                <a class="wn-btn" href="{{ $heroBtnLink }}">{{ $heroBtnText }} <span aria-hidden="true"><x-webns-icon name="ArrowDown" /></span></a>
-                <a class="wn-btn wn-outline" href="{{ route('demo.request') }}">Book a demo <span aria-hidden="true"><x-webns-icon name="ArrowRight" /></span></a>
+                <a target="_blank" rel="noopener noreferrer" class="wn-btn" href="{{ $heroBtnLink }}">{{ $heroBtnText }} <span aria-hidden="true"><x-webns-icon name="ArrowDown" /></span></a>
+                <a target="_blank" rel="noopener noreferrer" class="wn-btn wn-outline" href="{{ route('demo.request') }}">Book a demo <span aria-hidden="true"><x-webns-icon name="ArrowRight" /></span></a>
             </div>
         </div>
         <div class="wn-photo">

@@ -45,8 +45,8 @@
                 @endphp
                 <li>
                     <a class="product-link" href="{{ $item['url'] }}"
-                       @if($item['active']) aria-current="page" @endif
-                       @if(!empty($item['external'])) target="_blank" rel="noopener noreferrer" @endif>
+                       target="_blank" rel="noopener noreferrer"
+                       @if($item['active']) aria-current="page" @endif>
                         <span class="product-symbol">
                             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $path }}"/></svg>
                         </span>

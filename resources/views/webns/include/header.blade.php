@@ -261,7 +261,7 @@
             </a>
         </li>
         <li>
-            <a href="{{ $cms->header_button_url ?: route('demo.request') }}" class="btn get-demo-btn fw-bold">{{ $cms->header_button_text ?: 'Book a Demo' }}</a>
+            <a target="_blank" rel="noopener noreferrer" href="{{ $cms->header_button_url ?: route('demo.request') }}" class="btn get-demo-btn fw-bold">{{ $cms->header_button_text ?: 'Book a Demo' }}</a>
         </li>
         <li class="header-social-icon" style="margin-left: -20px;">
             <ul class="navbar d-flex">

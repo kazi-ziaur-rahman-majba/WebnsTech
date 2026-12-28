@@ -36,7 +36,7 @@
                     @endforeach
 
                     <div class="col-lg-12 col-md-12 col-sm-12 col-12 pt-5 text-center">
-                        <a href="{{ route('home.product') }}" class="btn border-0 custom-btn-5">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ route('home.product') }}" class="btn border-0 custom-btn-5">
                             <span class="custom-btn-1 back-gradient-yellow fw-bold ">
                                 Learn More
                             </span>

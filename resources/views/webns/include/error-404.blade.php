@@ -19,7 +19,7 @@
                             Oops! Some error has occured, Requested page not found!
                         </h5>
                         <div class="text-center">
-                            <a class="btn all-btn-same mt-5 mb-5" href="{{route('home')}}"> <i class="fa fa-long-arrow-left"></i> Back to Home </a>
+                            <a target="_blank" rel="noopener noreferrer" class="btn all-btn-same mt-5 mb-5" href="{{route('home')}}"> <i class="fa fa-long-arrow-left"></i> Back to Home </a>
                         </div>
                     </div>
                 </div>

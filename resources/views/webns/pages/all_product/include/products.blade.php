@@ -11,7 +11,7 @@
                     <li><x-webns-icon name="Check" size="18" />{{ $feature }}</li>
                 @endforeach
             </ul>
-            <a href="{{ $product->productUrl() }}" aria-label="Read more about {{ $product->short_name }}">
+            <a target="_blank" rel="noopener noreferrer" href="{{ $product->productUrl() }}" aria-label="Read more about {{ $product->short_name }}">
                 Read more <x-webns-icon name="ArrowRight" size="17" />
             </a>
         </article>

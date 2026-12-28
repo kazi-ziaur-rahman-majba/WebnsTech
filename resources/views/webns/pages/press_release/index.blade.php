@@ -121,7 +121,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-12 team-desc press-btn mt-3">
-                                    <a href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
                                         <span class="custom-btn-4">
                                              Read More
                                         </span>
@@ -207,7 +207,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-12 team-desc press-btn mt-3">
-                                    <a href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
                                         <span class="custom-btn-4">
                                              Read More
                                         </span>
@@ -293,7 +293,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-12 team-desc press-btn mt-3">
-                                    <a href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('press.release.single') }}" class="btn border-0 custom-btn-5">
                                         <span class="custom-btn-4">
                                              Read More
                                         </span>

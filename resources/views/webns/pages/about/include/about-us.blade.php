@@ -17,7 +17,7 @@
             <p>Based in Dhaka, Bangladesh, we build ERP software for finance, inventory and HR teams.</p>
             <div class="wa-actions">
                 <a class="wa-button" href="#team">Meet our team <x-webns-icon name="ArrowDown" /></a>
-                <a class="wa-button wa-outline" href="{{ route('home.product') }}">Our software <x-webns-icon name="ArrowRight" /></a>
+                <a target="_blank" rel="noopener noreferrer" class="wa-button wa-outline" href="{{ route('home.product') }}">Our software <x-webns-icon name="ArrowRight" /></a>
             </div>
         </div>
         @if($portrait)

@@ -17,7 +17,7 @@
     .wa :is(button,summary) { cursor: pointer; }
     .wa :focus-visible { outline: 3px solid #2571b4; outline-offset: 3px; }
     .wa [hidden] { display: none !important; }
-    .wa-wrap { width: min(1180px,90%); margin-inline: auto; }
+    .wa-wrap { width: min(1440px,92%); margin-inline: auto; }
     .wa .wa-label { display: flex; align-items: center; gap: 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #546176; font-weight: 700; margin-bottom: 10px; }
     .wa-label::before { content: ''; width: 6px; height: 13px; background: #ffbb26; transform: skew(-24deg); box-shadow: 8px 0 #ffdb82; margin-left: 3px; }
     .wa-hero { position: relative; isolation: isolate; background: linear-gradient(110deg,#fff 20%,#fff8e8 65%,#ffe4a4); }

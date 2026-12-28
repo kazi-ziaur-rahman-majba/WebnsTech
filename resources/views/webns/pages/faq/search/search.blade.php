@@ -134,7 +134,7 @@
                         <p class="text-white col-md-7 mx-auto" style="font-size: 18px;">
                             If you can not find the answers of your questions in our FAQ, you can always Contact Us . We will get back to you shortly!
                         </p>
-                        <a href="{{ route('contact') }}" class="btn border-0 custom-btn-4 fs-6">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="btn border-0 custom-btn-4 fs-6">
                     <span class="custom-btn-2">
                         <span class="fw-bolder">
                             Click Here

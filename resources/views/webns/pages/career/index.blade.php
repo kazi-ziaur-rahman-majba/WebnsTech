@@ -87,20 +87,20 @@
                     </div>
                     <div class="cr-end">
                         <p>Apply by <time datetime="{{ $job->deadline }}">{{ \Carbon\Carbon::parse($job->deadline)->format('d M Y') }}</time></p>
-                        <a href="{{ route('career.detail', $job->slug_job_title) }}" class="cr-button" aria-label="View details for {{ $job->job_title }}">View details <x-webns-icon name="ArrowRight" /></a>
+                        <a target="_blank" rel="noopener noreferrer" href="{{ route('career.detail', $job->slug_job_title) }}" class="cr-button" aria-label="View details for {{ $job->job_title }}">View details <x-webns-icon name="ArrowRight" /></a>
                     </div>
                 </article>
             @empty
                 <div class="cr-job">
                     @if($jobs->total())
                         <h3>No positions on this page</h3>
-                        <a class="cr-button" href="{{ $jobs->url(1) }}">First page <x-webns-icon name="ArrowRight" /></a>
+                        <a target="_blank" rel="noopener noreferrer" class="cr-button" href="{{ $jobs->url(1) }}">First page <x-webns-icon name="ArrowRight" /></a>
                     @else
                         <div>
                             <h3>No open positions right now</h3>
                             <p>Check back for new roles or contact our team about future opportunities.</p>
                         </div>
-                        <a class="cr-button" href="{{ route('contact') }}"><x-webns-icon name="Mail" /> Contact us</a>
+                        <a target="_blank" rel="noopener noreferrer" class="cr-button" href="{{ route('contact') }}"><x-webns-icon name="Mail" /> Contact us</a>
                     @endif
                 </div>
             @endforelse

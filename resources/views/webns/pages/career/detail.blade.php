@@ -57,7 +57,7 @@
                         @endif
                     </ul>
                     <div class="cr-actions">
-                        <a class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
+                        <a target="_blank" rel="noopener noreferrer" class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
                         @if($deadline)
                             <p>Apply by <time datetime="{{ $deadline->toDateString() }}">{{ $deadline->format('d M Y') }}</time></p>
                         @endif
@@ -74,7 +74,7 @@
                     <div class="cr-copy">{!! $jobDescription !!}</div>
                     <div class="cr-actions">
                         <a href="{{ route('career') }}#jobs"><x-webns-icon name="ArrowLeft" /> All openings</a>
-                        <a class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
+                        <a target="_blank" rel="noopener noreferrer" class="cr-button" href="{{ $applyUrl }}">Apply now <x-webns-icon name="ArrowUpRight" /></a>
                     </div>
                 </article>
             </div>

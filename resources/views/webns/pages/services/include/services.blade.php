@@ -22,7 +22,7 @@
                             </div>
                             <div class="card-footer border-0 bg-white m-0 p-0">
                                 <div class="text-center">
-                                    <a href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
                                         Read More
                                     </a>
                                 </div>
@@ -68,7 +68,7 @@
                             </div>
                             <div class="card-footer border-0 bg-white m-0 p-0">
                                 <div class="text-center">
-                                    <a href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
                                         Read More
                                     </a>
                                 </div>
@@ -113,7 +113,7 @@
                             </div>
                             <div class="card-footer border-0 bg-white m-0 p-0">
                                 <div class="text-center">
-                                    <a href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('home.service.single') }}" class="btn btn-sm text-white btn-warning" >
                                         Read More
                                     </a>
                                 </div>

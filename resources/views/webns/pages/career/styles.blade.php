@@ -1,7 +1,7 @@
 <style>
     .wn-career { --ink: #111f33; --gold: #ffc343; --line: #dfe6ef; background: #f5f7fa; color: var(--ink); padding-top: 28px; overflow-wrap: anywhere; }
     .wn-career, .wn-career :is(h1,h2,h3,p,span,li,a) { font-family: Inter, "Segoe UI", sans-serif !important; }
-    .cr-wrap { width: min(90%,1180px); margin: auto; }
+    .cr-wrap { width: min(92%,1440px); margin: auto; }
     .wn-career :is(h1,h2,h3) { font-weight: 690; color: var(--ink); line-height: 1.17; letter-spacing: -.035em; margin: 0; }
     .wn-career p { color: #495c73; line-height: 1.6; margin: 0; }
     .wn-career a:not(.page-link) { color: var(--ink) !important; text-decoration: none !important; font-weight: 590; }

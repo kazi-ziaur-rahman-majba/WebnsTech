@@ -47,7 +47,7 @@
                     <div class="row">
                         <div class="col-md-12 pb-2">
                             <div class="text-center">
-                                <a class="btn border-0 shadow fw-bolder custom-btn-5 view-more-btn" href="{{ route('home.product') }}#catalog">
+                                <a target="_blank" rel="noopener noreferrer" class="btn border-0 shadow fw-bolder custom-btn-5 view-more-btn" href="{{ route('home.product') }}#catalog">
                                     View More
                                 </a>
                             </div>
@@ -79,7 +79,7 @@
                                                 </div>
                                                 <div class="col-lg-3 col-md-3">
                                                     <div class="float-end">
-                                                        <a class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ $url }}">
+                                                        <a target="_blank" rel="noopener noreferrer" class="btn border-0 fw-bold text-white custom-btn-5 read-more-btn" href="{{ $url }}">
                                                             Read More <i class="fa-solid fa-arrow-right-long" style="color: #ffffff;"></i>
                                                         </a>
                                                     </div>

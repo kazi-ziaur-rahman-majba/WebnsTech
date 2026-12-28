@@ -1,7 +1,7 @@
 import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
-import { CalendarDays, Clock, FolderOpen, Link2, User } from 'lucide-react';
+import { CalendarDays, FolderOpen, Link2, User } from 'lucide-react';
 import { FaArrowLeft, FaFacebook, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
 import Seo, { JsonLd, SITE_URL, PLAY_STORE_URL, DEFAULT_OG_IMAGE } from '../../cashboi/components/Seo';
 import '../../cashboi/blog.css';
@@ -102,12 +102,6 @@ export default function BlogPost({ blog, relatedBlogs = [] }) {
                   <User size={15} color="#009eff" />
                   {blog.author || 'ক্যাশবই টিম'}
                 </span>
-                {blog.reading_minutes ? (
-                  <span className="cb-detail-meta-item">
-                    <Clock size={15} color="#009eff" />
-                    {blog.reading_minutes} মিনিটের লেখা
-                  </span>
-                ) : null}
               </div>
 
               <div
