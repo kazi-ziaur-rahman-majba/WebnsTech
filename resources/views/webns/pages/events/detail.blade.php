@@ -193,7 +193,7 @@
                                                         <p class="text-start text-white fw-bold full-box-text">
                                                             {{ $event->title }}
                                                         </p>
-                                                        <a href="{{ route('events.detail', $event->event_slug) }}" class="btn btn-sm border-white bg-transparent border-2 fw-bold text-white custom-btn-5 full-box-btn">
+                                                        <a target="_blank" rel="noopener noreferrer" href="{{ route('events.detail', $event->event_slug) }}" class="btn btn-sm border-white bg-transparent border-2 fw-bold text-white custom-btn-5 full-box-btn">
                                                             Read More
                                                         </a>
                                                     </div>

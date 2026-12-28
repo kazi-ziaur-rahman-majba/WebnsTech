@@ -148,7 +148,7 @@
                                     </p>
 
                                     <div class="mt-auto">
-                                        <a
+                                        <a target="_blank" rel="noopener noreferrer"
                                             href="{{ route('blog.single', $blog->slug) }}"
                                             class="text-decoration-none fw-bold text-uppercase d-inline-flex align-items-center gap-1"
                                             style="font-size: 12px; letter-spacing: 0.04em; color: #ea580c;"

@@ -81,7 +81,7 @@ export default function Footer({ siteSettings: s }) {
 
         <div className="ws-footer-bottom">
           <span>© {year} {layout.copyright || t(footer.copyright)}</span>
-          <span>ওয়েবফন্ট — <a href="https://lipighor.com/">lipighor.com</a></span>
+          <span>ওয়েবফন্ট — <a href="https://lipighor.com/" target="_blank" rel="noopener noreferrer">lipighor.com</a></span>
           <span>CashBoi — Accounting, Inventory, POS &amp; Money Manager App · <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play</a></span>
         </div>
       </div>

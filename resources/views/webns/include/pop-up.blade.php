@@ -173,7 +173,7 @@
                     </div>
                     @if($pop->btn_name)
                         <div class="text-center">
-                            <a class="btn back-gradient-yellow pop-btn btn-sm" href="{{ $pop->slug }}">
+                            <a target="_blank" rel="noopener noreferrer" class="btn back-gradient-yellow pop-btn btn-sm" href="{{ $pop->slug }}">
                                 {{ $pop->btn_name }}
                             </a>
                         </div>
@@ -195,7 +195,7 @@
                                 @if($multiple->btn_name)
                                     <div class="carousel-caption">
                                         <div class="text-center">
-                                            <a class="btn back-gradient-yellow pop-btn-multiple btn-sm" href="{{ $multiple->slug }}">
+                                            <a target="_blank" rel="noopener noreferrer" class="btn back-gradient-yellow pop-btn-multiple btn-sm" href="{{ $multiple->slug }}">
                                                 {{ $multiple->btn_name }}
                                             </a>
                                         </div>

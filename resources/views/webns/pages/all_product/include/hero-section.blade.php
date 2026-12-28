@@ -7,7 +7,7 @@
                 <p class="pl-hero-desc">Explore tools for finance, HR, inventory, sales and production. Compare features and find the right fit for your business.</p>
                 <div class="pl-actions">
                     <a href="#catalog" class="pl-btn-primary">Browse software <x-webns-icon name="ArrowDown" /></a>
-                    <a href="{{ route('demo.request') }}" class="pl-btn-outline">Book a demo <x-webns-icon name="ArrowRight" /></a>
+                    <a target="_blank" rel="noopener noreferrer" href="{{ route('demo.request') }}" class="pl-btn-outline">Book a demo <x-webns-icon name="ArrowRight" /></a>
                 </div>
             </div>
             @if($software->isNotEmpty())

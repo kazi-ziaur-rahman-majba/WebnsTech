@@ -27,8 +27,8 @@
                             <p class="ws-summary">{{ html_entity_decode(strip_tags($summary), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
                         @endif
                         <div class="ws-actions">
-                            <a class="ws-button" href="{{ route('demo.request') }}">Book a demo <x-webns-icon name="ArrowRight" /></a>
-                            <a class="ws-button ws-outline" href="{{ route('contact') }}">Contact us <x-webns-icon name="Mail" /></a>
+                            <a target="_blank" rel="noopener noreferrer" class="ws-button" href="{{ route('demo.request') }}">Book a demo <x-webns-icon name="ArrowRight" /></a>
+                            <a target="_blank" rel="noopener noreferrer" class="ws-button ws-outline" href="{{ route('contact') }}">Contact us <x-webns-icon name="Mail" /></a>
                         </div>
                     </div>
                     @if($software->image)
@@ -64,8 +64,8 @@
                     <p>Talk to our team about your workflow and get a live demo.</p>
                 </div>
                 <div class="ws-actions">
-                    <a class="ws-button" href="{{ route('demo.request') }}">Request a demo <x-webns-icon name="ArrowRight" /></a>
-                    <a class="ws-button ws-outline" href="{{ route('home.product') }}">All software <x-webns-icon name="LayoutGrid" /></a>
+                    <a target="_blank" rel="noopener noreferrer" class="ws-button" href="{{ route('demo.request') }}">Request a demo <x-webns-icon name="ArrowRight" /></a>
+                    <a target="_blank" rel="noopener noreferrer" class="ws-button ws-outline" href="{{ route('home.product') }}">All software <x-webns-icon name="LayoutGrid" /></a>
                 </div>
             </div>
         </section>

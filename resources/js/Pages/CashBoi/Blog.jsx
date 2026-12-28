@@ -1,4 +1,4 @@
-﻿import { useCashboiPath } from '../../cashboi/useCashboiPath';
+import { useCashboiPath } from '../../cashboi/useCashboiPath';
 import { useMemo, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { ArrowRight, BookOpen, Search } from 'lucide-react';
@@ -144,9 +144,9 @@ export default function Blog({ blogs = [], categories = [] }) {
                         </p>
 
                         <div>
-                          <Link href={cashboiPath(`/blog/${blog.slug}`)} className="cb-blog-readmore">
+                          <a href={cashboiPath(`/blog/${blog.slug}`)} target="_blank" rel="noopener noreferrer" className="cb-blog-readmore">
                             আরও পড়ুন <ArrowRight size={17} aria-hidden="true" />
-                          </Link>
+                          </a>
                         </div>
                       </div>
                     </article>

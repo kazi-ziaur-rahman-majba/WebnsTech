@@ -50,7 +50,7 @@
                         <h1 class="pl-product-title">{{ $hero['title'] ?? '' }}</h1>
                         <p class="pl-hero-desc">{{ $hero['subtitle'] ?? '' }}</p>
                         <div class="pl-actions">
-                            <a href="{{ $demoUrl }}" class="pl-btn-primary">
+                            <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-btn-primary">
                                 <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ $hero['primary_btn_text'] ?? 'Request a Free Demo' }}
                             </a>
                             <a href="tel:{{ $hero['secondary_btn_phone'] ?? '+8801988000800' }}" class="pl-btn-outline">
@@ -225,7 +225,7 @@
                 </div>
 
                 <div class="pl-actions">
-                    <a href="{{ $demoUrl }}" class="pl-btn-primary">
+                    <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-btn-primary">
                         <i class="fa-solid fa-display"></i> {{ $modulesSec['cta_text'] ?? 'See these modules in a demo' }}
                     </a>
                 </div>
@@ -349,7 +349,7 @@
                         <div class="pl-feature-card p-3" style="background: #f8fafc;">
                             <h4>{{ $faqSec['cta_title'] ?? 'Need more details?' }}</h4>
                             <p class="mb-3">{{ $faqSec['cta_desc'] ?? '' }}</p>
-                            <a href="{{ route('contact') }}" class="pl-btn-primary">
+                            <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="pl-btn-primary">
                                 <i class="fa-solid fa-comments"></i> {{ $faqSec['cta_btn'] ?? 'Contact Us' }}
                             </a>
                         </div>

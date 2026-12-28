@@ -66,7 +66,7 @@
     <section class="wc-wrap wc-news">
         <div class="wc-heading">
             <h2>Latest from our blog</h2>
-            <a href="{{ route('home.blog') }}">View all <x-webns-icon name="ArrowRight" size="16" /></a>
+            <a target="_blank" rel="noopener noreferrer" href="{{ route('home.blog') }}">View all <x-webns-icon name="ArrowRight" size="16" /></a>
         </div>
         <div class="wc-posts">
             @foreach($blogs as $blog)
