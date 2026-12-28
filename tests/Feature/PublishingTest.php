@@ -234,7 +234,7 @@ class PublishingTest extends TestCase
         $this->get('/blog')->assertOk()->assertViewHas('publishedBlogs', fn ($items) => $items->count() === 12 && $items->total() === 14);
         $this->get('/blog?category=guides&q=Old')->assertOk()->assertSee('Old article');
         $this->get('/blog/old-article')->assertOk()->assertViewHas('sidebarBlogs', fn ($items) => $items->count() === 6 && ! $items->contains($blog));
-        foreach (['/blog/missing', '/career/detail/missing', '/career/job/application/missing', '/404'] as $path) {
+        foreach (['/blog/missing', '/career/missing', '/career/job/application/missing', '/404'] as $path) {
             $this->get($path)->assertNotFound();
         }
     }

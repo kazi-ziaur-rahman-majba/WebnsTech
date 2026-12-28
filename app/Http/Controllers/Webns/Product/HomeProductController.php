@@ -10,11 +10,17 @@ class HomeProductController extends Controller
 {
     public function index()
     {
-        return view('webns.pages.all_product.index', [
-            'software' => Software::published()->orderBy('id')->select([
+        $software = \Illuminate\Support\Facades\Cache::remember(
+            \App\Providers\AppServiceProvider::CATALOG_SOFTWARE_CACHE_KEY,
+            600,
+            fn () => Software::published()->orderBy('id')->select([
                 'short_name', 'name', 'software_slug', 'image', 'logo', 'short_description',
                 'feature_one', 'feature_two', 'feature_three',
-            ])->withDetailLinks()->get(),
+            ])->withDetailLinks()->get()
+        );
+
+        return view('webns.pages.all_product.index', [
+            'software' => $software,
         ]);
     }
 

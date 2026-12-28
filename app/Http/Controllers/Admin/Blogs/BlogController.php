@@ -23,7 +23,7 @@ class BlogController extends Controller
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['blogs_all']['blogs']['manage_blog']) && $permissionData['blogs_all']['blogs']['manage_blog'] == 'manage_blog') {
                 return view('admin.blogs.blog.manage', [
-                    'blogs' => Blog::all(),
+                    'blogs' => Blog::select(['id', 'image', 'alt', 'title', 'status', 'popular_status'])->orderByDesc('id')->get(),
                 ]);
             } else {
                 return view('admin.error.error');

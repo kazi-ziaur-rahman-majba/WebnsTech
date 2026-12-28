@@ -39,8 +39,8 @@ class CareerAndClientTest extends TestCase
             ]));
         }
         $this->get('/career')->assertOk()->assertViewHas('jobs', fn ($jobs) => $jobs->total() === 1);
-        $this->get('/career/detail/draft')->assertNotFound();
-        $this->get('/career/detail/developer')->assertOk()
+        $this->get('/career/draft')->assertNotFound();
+        $this->get('/career/developer')->assertOk()
             ->assertSee('Product Team')
             ->assertSee('2 years')
             ->assertSee('<h2>About the Role</h2>', false)

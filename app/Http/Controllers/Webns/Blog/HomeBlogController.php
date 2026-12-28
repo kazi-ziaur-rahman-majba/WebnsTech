@@ -17,7 +17,9 @@ class HomeBlogController extends Controller
         ]);
         $category = $filters['category'] ?? null;
         $search = trim($filters['q'] ?? '');
-        $publishedBlogs = Blog::with('category')->where('status', 'Publish')
+        $publishedBlogs = Blog::with('category:id,name,category_slug,status')
+            ->select(['id', 'category_id', 'title', 'slug', 'short_description', 'image', 'alt', 'created_at'])
+            ->where('status', 'Publish')
             ->whereHas('category', fn ($query) => $query->where('status', 'active')
                 ->when($category !== null, fn ($query) => $query->where('category_slug', $category)))
             ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query

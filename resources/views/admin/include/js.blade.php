@@ -2,7 +2,6 @@
 <script src="{{asset('/')}}admin/plugins/jquery/jquery.min.js"></script>
 
 {{--Checkem Jequery Plugin--}}
-<script src="{{asset('/')}}admin/jquery/plugin/checkem/jquery-checkem.js"></script>
 <script src="{{asset('/')}}admin/jquery/plugin/checkem/jquery-checkem.min.js"></script>
 
 <!-- BOOTSTRAP JS -->
@@ -54,12 +53,7 @@
 <!-- SWITCHER JS -->
 <script src="{{asset('/')}}admin/switcher/js/switcher.js"></script>
 
-<!-- INTERNAL SELECT2 JS -->
-<script src="{{asset('/')}}admin/plugins/select2/select2.full.min.js"></script>
-
 <!-- DATA TABLE JS-->
-<script src="{{asset('/')}}admin/plugins/datatable/js/jquery.dataTables.min.js"></script>
-<script src="{{asset('/')}}admin/plugins/datatable/js/dataTables.bootstrap5.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/js/dataTables.buttons.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/js/buttons.bootstrap5.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/js/jszip.min.js"></script>
@@ -68,7 +62,6 @@
 <script src="{{asset('/')}}admin/plugins/datatable/js/buttons.html5.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/js/buttons.print.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/js/buttons.colVis.min.js"></script>
-<script src="{{asset('/')}}admin/plugins/datatable/dataTables.responsive.min.js"></script>
 <script src="{{asset('/')}}admin/plugins/datatable/responsive.bootstrap5.min.js"></script>
 @unless(request()->routeIs('software.index'))
     <script src="{{asset('/')}}admin/js/table-data.js"></script>

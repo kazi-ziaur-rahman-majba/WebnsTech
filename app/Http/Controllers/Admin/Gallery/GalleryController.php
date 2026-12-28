@@ -21,7 +21,7 @@ class GalleryController extends Controller
             $permissionData = json_decode(Auth::user()->permission, true);
             if ($permissionData && isset($permissionData['gallery_all']['gallery']['gallery_manage']) && $permissionData['gallery_all']['gallery']['gallery_manage'] == 'gallery_manage') {
                 return view('admin.gallery.gallery.manage', [
-                    'galleries' => Gallery::all(),
+                    'galleries' => Gallery::with('gallery_category:id,name')->get(),
                 ]);
             } else {
                 return view('admin.error.error');

@@ -75,13 +75,15 @@ Route::get('/support-ticket', [HomeController::class, 'support'])->name('home.su
 
 //Home Event Page
 Route::get('/events', [HomeEventController::class, 'events'])->name('events');
-Route::get('/events/detail/{event_slug}', [HomeEventController::class, 'eventsDetail'])->name('events.detail');
-Route::get('/events/filter/{event_cat}', [HomeEventController::class, 'eventsCategory'])->name('home.events.category');
 Route::get('/events/cricket-form', [HomeEventController::class, 'eventsCricketForm'])->name('events.cricket.form');
+Route::get('/events/filter/{event_cat}', [HomeEventController::class, 'eventsCategory'])->name('home.events.category');
+Route::get('/events/detail/{event_slug}', fn ($event_slug) => redirect()->route('events.detail', $event_slug, 301));
+Route::get('/events/{event_slug}', [HomeEventController::class, 'eventsDetail'])->name('events.detail');
 
 //Home Career Page
 Route::get('/'.\App\Models\Admin\PageSlug::getSlug('career', 'career'), [HomeCareerController::class, 'career'])->name('career');
-Route::get('/career/detail/{slug_job_title}', [HomeCareerController::class, 'jobPostDetail'])->name('career.detail');
+Route::get('/career/detail/{slug_job_title}', fn ($slug_job_title) => redirect()->route('career.detail', $slug_job_title, 301));
+Route::get('/career/{slug_job_title}', [HomeCareerController::class, 'jobPostDetail'])->name('career.detail');
 Route::get('/career/job/application/{slug_job_title}', [CareerJobApplicationController::class, 'create'])->name('career.job.application');
 Route::post('/career/job/application', [CareerJobApplicationController::class, 'store'])->name('career.job.application.store');
 
