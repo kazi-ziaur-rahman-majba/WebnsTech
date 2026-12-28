@@ -21,11 +21,11 @@
 
 {{--fontawesome--}}
 @unless(request()->routeIs('home.product.landing'))
-    <script src="https://kit.fontawesome.com/0f8f8fe80a.js" crossorigin="anonymous"></script>
+    <script defer src="https://kit.fontawesome.com/0f8f8fe80a.js" crossorigin="anonymous"></script>
 @endunless
 
 {{--Jquery--}}
-<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
 {{--carousel slider for products--}}
 @unless(request()->routeIs('home', 'about', 'contact', 'career', 'career.detail', 'home.software.single', 'home.product', 'home.product.landing'))

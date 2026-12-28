@@ -174,6 +174,9 @@ class Software extends Model
 
         self::removeUnusedImages([$software->image, $software->logo]);
         SoftwareCard::removeImages(SoftwareCard::images($software->home_card ?? []));
+        \Illuminate\Support\Facades\Cache::forget(\App\Providers\AppServiceProvider::NAV_PRODUCTS_CACHE_KEY);
+        \Illuminate\Support\Facades\Cache::forget(\App\Providers\AppServiceProvider::HOME_SOFTWARE_CACHE_KEY);
+        \Illuminate\Support\Facades\Cache::forget(\App\Providers\AppServiceProvider::CATALOG_SOFTWARE_CACHE_KEY);
     }
 
     private static function removeUnusedImages(array $paths): void

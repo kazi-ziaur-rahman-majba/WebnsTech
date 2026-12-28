@@ -17,11 +17,17 @@ class HomeController extends Controller
             ->get()
             ->keyBy('section_key');
 
-        return view('webns.pages.home.index', [
-            'software' => Software::published()->orderBy('id')->select([
+        $software = \Illuminate\Support\Facades\Cache::remember(
+            \App\Providers\AppServiceProvider::HOME_SOFTWARE_CACHE_KEY,
+            600,
+            fn () => Software::published()->orderBy('id')->select([
                 'name', 'short_name', 'software_slug', 'logo', 'logo_alt', 'status',
                 'more_product_description', 'featured_description', 'home_card',
-            ])->withDetailLinks()->get(),
+            ])->withDetailLinks()->get()
+        );
+
+        return view('webns.pages.home.index', [
+            'software' => $software,
             'homeSections' => $homeSections,
             'clients' => \App\Models\Admin\Client\Client::where('status', 'active')->orderBy('id')->get(),
         ]);
