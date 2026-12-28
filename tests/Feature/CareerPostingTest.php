@@ -64,10 +64,10 @@ class CareerPostingTest extends TestCase
             ->assertSessionHasNoErrors()->assertRedirect(route('career-job.index'));
         $this->assertSame('software-engineer-2', $second->refresh()->slug_job_title);
         $this->assertSame('60000', $second->salary);
-        $this->get('/career')->assertOk()->assertSee('/career/detail/software-engineer-2');
-        $this->get('/career/detail/software-engineer')->assertOk()->assertSee('Dhaka')->assertDontSee('Sylhet')
+        $this->get('/career')->assertOk()->assertSee('/career/software-engineer-2');
+        $this->get('/career/software-engineer')->assertOk()->assertSee('Dhaka')->assertDontSee('Sylhet')
             ->assertDontSee('class="cr-media"', false);
-        $this->get('/career/detail/software-engineer-2')->assertOk()->assertSee('Sylhet')->assertSee('60000');
+        $this->get('/career/software-engineer-2')->assertOk()->assertSee('Sylhet')->assertSee('60000');
         $this->get('/career/job/application/software-engineer-2')->assertOk()
             ->assertViewHas('career_job_post', fn ($job) => $job->is($second));
 
@@ -94,12 +94,12 @@ class CareerPostingTest extends TestCase
         $this->travelTo(Carbon::parse('2026-12-24 17:59:59', 'UTC'));
         $job = $this->postJob(['deadline' => '2026-12-24']);
         $this->get('/career')->assertOk()->assertSee($job->job_title);
-        $this->get('/career/detail/software-engineer')->assertOk();
+        $this->get('/career/software-engineer')->assertOk();
         $this->get('/career/job/application/software-engineer')->assertOk();
 
         $this->travel(1)->second();
         $this->get('/career')->assertDontSee($job->job_title);
-        $this->get('/career/detail/software-engineer')->assertNotFound();
+        $this->get('/career/software-engineer')->assertNotFound();
         $this->get('/career/job/application/software-engineer')->assertNotFound();
         $this->post(route('career.job.application.store'), [
             'career_job_post_id' => $job->id, 'full_name' => 'Sample Applicant',
@@ -136,7 +136,7 @@ class CareerPostingTest extends TestCase
         $job = $this->postJob(['image' => UploadedFile::fake()->image('poster.jpg')] + $video);
         $original = public_path($job->image);
         $this->assertFileExists($original);
-        $this->get('/career/detail/software-engineer')->assertOk()
+        $this->get('/career/software-engineer')->assertOk()
             ->assertSeeInOrder(['id="job-title"', 'class="cr-video-cover"', asset($job->image), 'class="cr-copy"', 'class="cr-summary"'], false)
             ->assertSee($video['video_url'])
             ->assertSee('https://www.youtube-nocookie.com/embed/6wilewRV3xQ');
@@ -148,7 +148,7 @@ class CareerPostingTest extends TestCase
         $this->assertFileDoesNotExist($original);
         $replacement = public_path($job->refresh()->image);
         $this->assertFileExists($replacement);
-        $this->get('/career/detail/software-engineer')
+        $this->get('/career/software-engineer')
             ->assertSeeInOrder(['id="job-title"', 'class="cr-poster"', asset($job->image), 'class="cr-copy"', 'class="cr-summary"'], false)
             ->assertDontSee('Watch job video');
         $this->patch($url, ['remove_image' => '1'] + $this->fields)->assertSessionHasNoErrors();
@@ -159,9 +159,9 @@ class CareerPostingTest extends TestCase
     public function test_draft_can_be_published_and_hidden_again(): void
     {
         $job = $this->postJob(['status' => 'Draft']);
-        $this->get('/career/detail/software-engineer')->assertNotFound();
+        $this->get('/career/software-engineer')->assertNotFound();
         $this->get(route('change.status.job', $job->id))->assertRedirect();
-        $this->get('/career/detail/software-engineer')->assertOk();
+        $this->get('/career/software-engineer')->assertOk();
         $this->get(route('change.status.job', $job->id))->assertRedirect();
         $this->get('/career/job/application/software-engineer')->assertNotFound();
     }
@@ -172,7 +172,7 @@ class CareerPostingTest extends TestCase
         $job = $this->postJob(['video_url' => $video]);
         $this->patch(route('career-job.update', $job->id), ['video_url' => $video] + $this->fields)
             ->assertSessionHasNoErrors();
-        $this->get('/career/detail/software-engineer')->assertOk()->assertSee($video)
+        $this->get('/career/software-engineer')->assertOk()->assertSee($video)
             ->assertSeeInOrder(['id="job-title"', 'class="cr-video-cover"', 'https://i.ytimg.com/vi/6wilewRV3xQ/hqdefault.jpg', 'class="cr-summary"'], false)
             ->assertSee('https://www.youtube-nocookie.com/embed/6wilewRV3xQ')->assertDontSee('View full poster');
     }
@@ -180,7 +180,7 @@ class CareerPostingTest extends TestCase
     public function test_direct_video_uses_an_inline_player(): void
     {
         $this->postJob(['video_url' => 'https://example.org/job.mp4?version=2']);
-        $this->get('/career/detail/software-engineer')->assertOk()
+        $this->get('/career/software-engineer')->assertOk()
             ->assertSeeInOrder(['id="job-title"', '<video controls', 'https://example.org/job.mp4?version=2', 'class="cr-summary"'], false);
     }
 
