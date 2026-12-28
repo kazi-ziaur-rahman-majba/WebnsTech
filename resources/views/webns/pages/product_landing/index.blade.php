@@ -31,7 +31,7 @@
         <section class="pl-hero pl-product-hero">
             <div class="container">
                 <div class="row align-items-center g-5">
-                    <div class="{{ $preview ? 'col-lg-6' : 'col-lg-9' }}">
+                    <div class="{{ $preview ? 'col-lg-6' : 'col-lg-12' }}">
                         <div class="pl-product-label">
                             <strong>
                                 @if(!empty($hero['icon_image']))
