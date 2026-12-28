@@ -32,6 +32,14 @@
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="{{ $preview ? 'col-lg-6' : 'col-lg-12' }}">
+                        @php
+                            $trimmedName = trim($productName);
+                            $productLabel = preg_match('/^vat\s*bangla$/i', $trimmedName)
+                                ? 'VATBangla'
+                                : (preg_match('/^steps/i', $trimmedName)
+                                    ? preg_replace('/^steps/i', 'steps', str_replace(' ', '', $trimmedName))
+                                    : $trimmedName);
+                        @endphp
                         <div class="pl-product-label">
                             <strong>
                                 @if(!empty($hero['icon_image']))
@@ -41,7 +49,7 @@
                                 @else
                                     <x-webns-icon name="LayoutGrid" size="15" />
                                 @endif
-                                {{ $productName }}
+                                {{ $productLabel }}
                             </strong>
                             @if(!empty($hero['badge']))
                                 <span>{{ $hero['badge'] }}</span>
