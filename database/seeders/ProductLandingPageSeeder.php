@@ -20,7 +20,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/2_1798446301_6b321cdda5ded.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -380,7 +380,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/4_1798445868_6b321b2c4b6ba.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -598,7 +598,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/5_1798446683_6b321e5bb0319.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -826,7 +826,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/6_1798446769_6b321eb1ef1e8.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1035,7 +1035,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-ims-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1256,7 +1256,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-ppms-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1472,7 +1472,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-sdm-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1730,7 +1730,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-dis-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1939,7 +1939,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-crm-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -2999,7 +2999,7 @@ class ProductLandingPageSeeder extends Seeder
             }
 
             $existing = ProductLandingPage::where('software_id', $software->id)->first();
-            if ($existing && ! empty($existing->sections['hero']['banner_image'])) {
+            if (empty($sections['hero']['banner_image']) && $existing && ! empty($existing->sections['hero']['banner_image'])) {
                 $sections['hero']['banner_image'] = $existing->sections['hero']['banner_image'];
             }
 

@@ -97,11 +97,11 @@
 .pl-product-hero .pl-actions a:hover { box-shadow: 0 5px 14px #111f3326; }
 
 /* Management dashboard and optional CMS banner */
-.pl-dashboard-card, .pl-product-hero .pl-hero-banner {
+.pl-dashboard-card {
     background: white; border: 1px solid #e2e8f0; border-radius: 16px;
     box-shadow: 0 16px 40px rgba(15, 23, 42, .08);
 }
-.pl-hero-banner { display: block; width: 100%; height: min(65vw, 490px); object-fit: cover; }
+.pl-hero-banner { display: block; width: 100%; height: min(65vw, 490px); object-fit: contain; background: transparent; border: 0; box-shadow: none; }
 .pl-dashboard-card { padding: 34px 30px; color: #4d4d4d; }
 .pl-dash-header {
     display: flex; justify-content: space-between; align-items: center;
