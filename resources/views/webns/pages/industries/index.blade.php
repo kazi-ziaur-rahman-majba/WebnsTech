@@ -51,9 +51,6 @@
                 </div>
 
                 <div class="ind-showcase" role="group" aria-label="Selected clients">
-                    @if($setting->hero_badge_top_number || $setting->hero_badge_top_label)
-                        <span class="ind-sc-badge b1"><b>{{ $setting->hero_badge_top_number }}</b> {{ $setting->hero_badge_top_label }}</span>
-                    @endif
                     <div class="ind-sc-grid">
                         @foreach($heroClients as $client)
                             <div class="ind-sc-t">
@@ -66,38 +63,37 @@
                             </div>
                         @endforeach
                     </div>
-                    @if($setting->hero_badge_bottom_number || $setting->hero_badge_bottom_label)
-                        <span class="ind-sc-badge b2"><b>{{ $setting->hero_badge_bottom_number }}</b> {{ $setting->hero_badge_bottom_label }}</span>
-                    @endif
                 </div>
             </div>
         </section>
 
         {{-- FEATURED LOGO WALL --}}
-        <section class="ind-section" id="featured">
+        <section class="ind-section ind-logo-wall-sec" id="featured">
             <div class="ind-wrap">
-                <h2>{{ $setting->featured_title }}</h2>
-                @if($setting->featured_subtitle)
-                    <p class="ind-lead">{{ $setting->featured_subtitle }}</p>
-                @endif
+                <div class="ind-feat-head">
+                    <h2>{{ $setting->featured_title }}</h2>
+                    @if($setting->featured_subtitle)
+                        <p class="ind-lead">{{ $setting->featured_subtitle }}</p>
+                    @endif
+                </div>
                 <div class="ind-wall">
                     @foreach($featuredClients as $client)
                         <figure>
+                            <span class="ind-sector-tag">{{ $client->sector_label }}</span>
                             <div class="ind-lg">
                                 @if($client->logo_url)
                                     <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
                                 @else
-                                    <span style="font-size:1.8rem;font-weight:800;color:var(--ind-ink);">{{ $client->monogram }}</span>
+                                    <span class="ind-wall-mono">{{ $client->monogram }}</span>
                                 @endif
                             </div>
                             <figcaption>
                                 <b title="{{ $client->name }}">{{ $client->name }}</b>
-                                <small>{{ $client->sector_label }}</small>
                                 @if($client->website_url)
                                     <a class="ind-vw" href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $client->name }} website (opens in a new tab)">
-                                        Visit website
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+                                        <span>Visit</span>
+                                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7M9 7h8v8"/>
                                         </svg>
                                     </a>
                                 @endif
@@ -108,44 +104,9 @@
             </div>
         </section>
 
-        {{-- COMPLETE CLIENT DIRECTORY --}}
-        <section class="ind-section ind-soft" id="directory">
-            <div class="ind-wrap">
-                <h2>{{ $setting->directory_title }}</h2>
-                @if($setting->directory_subtitle)
-                    <p class="ind-lead">{{ $setting->directory_subtitle }}</p>
-                @endif
-                <div class="ind-tools">
-                    <input id="ind-q" type="search" placeholder="Search clients" aria-label="Search clients">
-                    <button type="button" class="ind-tab on" data-f="all" aria-pressed="true">All {{ $sectorCounts['all'] }}</button>
-                    <button type="button" class="ind-tab" data-f="pharma" aria-pressed="false">Pharmaceuticals ({{ $sectorCounts['pharma'] }})</button>
-                    <button type="button" class="ind-tab" data-f="hosp" aria-pressed="false">Hospitals &amp; Diagnostics ({{ $sectorCounts['hosp'] }})</button>
-                    <button type="button" class="ind-tab" data-f="other" aria-pressed="false">Industry &amp; Others ({{ $sectorCounts['other'] }})</button>
-                </div>
-                <p class="ind-count" id="ind-count" aria-live="polite"></p>
-                <ul class="ind-dir" id="ind-dir">
-                    @foreach($allClients as $client)
-                        <li data-s="{{ $client->sector_slug }}" data-n="{{ mb_strtolower($client->name) }}">
-                            @if($client->logo_url)
-                                <span class="ind-mono ind-mono-logo">
-                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
-                                </span>
-                            @else
-                                <span class="ind-mono">{{ $client->monogram }}</span>
-                            @endif
-                            <span>
-                                <b>{{ $client->name }}</b>
-                                <small>{{ $client->sector_label }}</small>
-                            </span>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
-
         {{-- FAQ --}}
         @if($faqs->isNotEmpty())
-            <section class="ind-section" id="faq">
+            <section class="ind-section ind-soft" id="faq">
                 <div class="ind-wrap">
                     <div class="ind-faq-layout">
                         <div class="ind-faq-aside">
@@ -176,41 +137,4 @@
         @endif
 
     </div>
-
-    <script>
-        (function () {
-            var cur = 'all';
-            var items = Array.prototype.slice.call(document.querySelectorAll('#ind-dir li'));
-            var qi = document.getElementById('ind-q');
-            var cnt = document.getElementById('ind-count');
-
-            function apply() {
-                if (!qi || !cnt) return;
-                var q = qi.value.trim().toLowerCase();
-                var n = 0;
-                items.forEach(function (li) {
-                    var ok = (cur === 'all' || li.dataset.s === cur) && (!q || li.dataset.n.indexOf(q) > -1);
-                    li.hidden = !ok;
-                    if (ok) n++;
-                });
-                cnt.textContent = 'Showing ' + n + ' of ' + items.length + ' clients';
-            }
-
-            document.querySelectorAll('.ind-tab').forEach(function (t) {
-                t.addEventListener('click', function () {
-                    cur = t.dataset.f;
-                    document.querySelectorAll('.ind-tab').forEach(function (x) {
-                        x.classList.toggle('on', x === t);
-                        x.setAttribute('aria-pressed', x === t ? 'true' : 'false');
-                    });
-                    apply();
-                });
-            });
-
-            if (qi) {
-                qi.addEventListener('input', apply);
-                apply();
-            }
-        })();
-    </script>
 @endsection

@@ -24,18 +24,27 @@ class IndustryPageController extends Controller
 
         $clientsQuery = IndustryClient::ordered();
         if ($search = trim((string) $request->query('q', ''))) {
-            $clientsQuery->where('name', 'like', '%'.$search.'%');
+            $clientsQuery->where(function ($query) use ($search) {
+                $like = '%'.$search.'%';
+                $query->where('name', 'like', $like)
+                    ->orWhere('short_name', 'like', $like)
+                    ->orWhere('sector_label', 'like', $like)
+                    ->orWhere('monogram', 'like', $like)
+                    ->orWhere('website_url', 'like', $like);
+            });
         }
-        if ($sector = $request->query('sector')) {
-            if (array_key_exists($sector, IndustryClient::SECTORS)) {
-                $clientsQuery->where('sector_slug', $sector);
-            }
+        $sector = trim((string) $request->query('sector', ''));
+        if ($sector !== '' && array_key_exists($sector, IndustryClient::SECTORS)) {
+            $clientsQuery->where('sector_slug', $sector);
+        } else {
+            $sector = '';
         }
 
         return view('admin.industry.index', [
             'tab' => $tab,
             'setting' => $setting,
             'clients' => $clientsQuery->get(),
+            'totalClientsCount' => IndustryClient::count(),
             'faqs' => IndustryFaq::ordered()->get(),
             'sectors' => IndustryClient::SECTORS,
             'filterSearch' => $search,
@@ -53,10 +62,6 @@ class IndustryPageController extends Controller
             'hero_primary_cta_url' => ['required', 'string', 'max:255'],
             'hero_secondary_cta_label' => ['required', 'string', 'max:80'],
             'hero_secondary_cta_url' => ['required', 'string', 'max:255'],
-            'hero_badge_top_number' => ['nullable', 'string', 'max:20'],
-            'hero_badge_top_label' => ['nullable', 'string', 'max:60'],
-            'hero_badge_bottom_number' => ['nullable', 'string', 'max:20'],
-            'hero_badge_bottom_label' => ['nullable', 'string', 'max:60'],
             'featured_title' => ['required', 'string', 'max:255'],
             'featured_subtitle' => ['nullable', 'string', 'max:1000'],
             'directory_title' => ['required', 'string', 'max:255'],
@@ -111,7 +116,14 @@ class IndustryPageController extends Controller
         }
 
         if ($request->hasFile('logo')) {
-            $newLogo = $request->file('logo')->store('industry-clients', 'public');
+            $file = $request->file('logo');
+            $filename = time().'_'.preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+            $dest = public_path('company/images/clients-page');
+            if (! is_dir($dest)) {
+                mkdir($dest, 0755, true);
+            }
+            $file->move($dest, $filename);
+            $newLogo = 'company/images/clients-page/'.$filename;
             $client->logo_path = $newLogo;
         }
 
@@ -130,8 +142,15 @@ class IndustryPageController extends Controller
             'status' => $validated['status'],
         ])->saveOrFail();
 
-        if (($newLogo || $request->boolean('remove_logo')) && $oldLogo && str_starts_with($oldLogo, 'industry-clients/')) {
-            Storage::disk('public')->delete($oldLogo);
+        if (($newLogo || $request->boolean('remove_logo')) && $oldLogo) {
+            if (str_starts_with($oldLogo, 'industry-clients/')) {
+                Storage::disk('public')->delete($oldLogo);
+            } elseif (str_starts_with($oldLogo, 'company/images/clients-page/') && $oldLogo !== $newLogo) {
+                $oldFullPath = public_path($oldLogo);
+                if (is_file($oldFullPath) && preg_match('/\/\d{10}_/', $oldLogo)) {
+                    @unlink($oldFullPath);
+                }
+            }
         }
 
         return redirect()->route('admin.industry.index', ['tab' => 'clients'])
@@ -151,8 +170,15 @@ class IndustryPageController extends Controller
         $logo = $client->logo_path;
         $client->deleteOrFail();
 
-        if ($logo && str_starts_with($logo, 'industry-clients/')) {
-            Storage::disk('public')->delete($logo);
+        if ($logo) {
+            if (str_starts_with($logo, 'industry-clients/')) {
+                Storage::disk('public')->delete($logo);
+            } elseif (str_starts_with($logo, 'company/images/clients-page/') && preg_match('/\/\d{10}_/', $logo)) {
+                $fullPath = public_path($logo);
+                if (is_file($fullPath)) {
+                    @unlink($fullPath);
+                }
+            }
         }
 
         return redirect()->route('admin.industry.index', ['tab' => 'clients'])
