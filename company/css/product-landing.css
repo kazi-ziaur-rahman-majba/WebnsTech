@@ -5,10 +5,10 @@
     --text: #4c5e73;
     --line: #e0e7ef;
     --surface: #f5f7fa;
-    --space: clamp(28px, 3vw, 44px);
+    --space: clamp(20px, 2.2vw, 32px);
     background: white;
     color: var(--ink);
-    padding-top: 28px;
+    padding-top: 8px;
     overflow-wrap: anywhere;
 }
 .pl-page, .pl-page :is(section, h1, h2, h3, h4, button, input, p, a, ul, li, span, strong) {
@@ -26,7 +26,7 @@
 .pl-page :focus-visible { outline: 3px solid #2677bc; outline-offset: 3px; }
 .pl-section { padding-block: var(--space); scroll-margin-top: 96px; }
 .pl-section-alt { background: var(--surface); }
-.pl-section:has(.pl-subtitle) { --space: clamp(24px, 2.5vw, 38px); }
+.pl-section:has(.pl-subtitle) { --space: clamp(18px, 2vw, 28px); }
 .pl-section-alt:has(.pl-subtitle) + .pl-section-alt:has(.pl-subtitle) { padding-top: calc(var(--space) / 2); }
 .pl-page .pl-title { font-size: clamp(26px,2.4vw,36px); }
 .pl-page .pl-subtitle { margin: 0 0 14px; max-width: 78ch; font-size: 16px; line-height: 1.5; }
@@ -61,7 +61,7 @@
 .pl-product-hero {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(22px, 2.2vw, 34px);
+    padding-block: clamp(12px, 1.4vw, 20px);
     background: radial-gradient(ellipse 55% 100% at 85% 60%, #ffedbf, transparent), #fff;
 }
 .pl-product-hero::before {
@@ -218,7 +218,7 @@
     .pl-hero .pl-actions { gap: 7px; margin-top: 15px; }
     .pl-page :is(.pl-btn-primary,.pl-btn-outline) { font-size: 13px; gap: 6px; }
     .pl-actions a { flex: 1 1 130px; }
-    .pl-product-hero { padding-block: 26px 34px; }
+    .pl-product-hero { padding-block: 16px 24px; }
     .pl-product-label { font-size: 12px; gap: 6px 9px; }
     .pl-page .pl-product-title { font-size: clamp(25px, 7.2vw, 30px); margin-block: 13px; }
     .pl-product-hero .pl-actions { gap: 8px; margin-top: 18px; }
