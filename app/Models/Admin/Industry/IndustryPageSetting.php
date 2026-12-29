@@ -21,23 +21,14 @@ class IndustryPageSetting extends Model
         'hero_badge_top_label',
         'hero_badge_bottom_number',
         'hero_badge_bottom_label',
-        'stats',
         'featured_title',
         'featured_subtitle',
         'directory_title',
         'directory_subtitle',
-        'groups_title',
-        'groups_subtitle',
-        'solutions_title',
-        'solutions_subtitle',
         'faq_title',
         'meta_title',
         'meta_description',
         'meta_keywords',
-    ];
-
-    protected $casts = [
-        'stats' => 'array',
     ];
 
     protected static function booted(): void
@@ -60,20 +51,10 @@ class IndustryPageSetting extends Model
             'hero_badge_top_label' => 'organisations',
             'hero_badge_bottom_number' => '22',
             'hero_badge_bottom_label' => 'pharma companies',
-            'stats' => [
-                ['number' => '51', 'label' => 'organisations in our client list'],
-                ['number' => '22', 'label' => 'pharmaceutical companies'],
-                ['number' => '7', 'label' => 'hospitals and diagnostics'],
-                ['number' => '20+', 'label' => 'years of ICT experience'],
-            ],
             'featured_title' => 'Our Trusted Clients',
             'featured_subtitle' => "Bangladesh's pharmaceutical sector meets 98% of domestic medicine demand and is aiming for \$5 billion in exports. Many of the companies behind that growth run on Steps ERP.",
             'directory_title' => 'Our complete client list',
             'directory_subtitle' => 'Search by name, or filter by sector.',
-            'groups_title' => 'Groups that run several companies with us',
-            'groups_subtitle' => 'Many of our clients are company groups. These families have multiple entities in our client list.',
-            'solutions_title' => 'Solutions built for these sectors',
-            'solutions_subtitle' => 'The same team and the same platform, tuned to how each industry works.',
             'faq_title' => 'Questions buyers ask',
             'meta_title' => 'Our Prestigious Clients & Industries | WEBNS Technology Ltd.',
             'meta_description' => '51 organisations trust WEBNS Technology Ltd.: 22 pharmaceutical companies, 7 hospitals and diagnostics, and 22 industrial and group companies.',

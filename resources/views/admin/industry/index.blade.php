@@ -259,7 +259,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <div>
             <h1 class="h3 mb-1 fw-bold">Industry Page CMS</h1>
-            <p class="text-muted mb-0">Manage the hero showcase, stats, clients directory, company groups, solutions, FAQs, and CTA.</p>
+            <p class="text-muted mb-0">Manage the hero showcase, clients directory, and FAQs.</p>
         </div>
         <a href="{{ route('home.industries') }}" target="_blank" rel="noopener" class="btn btn-outline-primary">
             <i class="fe fe-external-link me-1"></i> View Live Page
@@ -294,16 +294,6 @@
         <li class="nav-item">
             <a class="nav-link {{ $tab === 'clients' ? 'active' : '' }}" href="{{ route('admin.industry.index', ['tab' => 'clients']) }}">
                 Clients ({{ $clients->count() }})
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link {{ $tab === 'groups' ? 'active' : '' }}" href="{{ route('admin.industry.index', ['tab' => 'groups']) }}">
-                Groups ({{ $groups->count() }})
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link {{ $tab === 'solutions' ? 'active' : '' }}" href="{{ route('admin.industry.index', ['tab' => 'solutions']) }}">
-                Solutions ({{ $solutions->count() }})
             </a>
         </li>
         <li class="nav-item">
@@ -367,24 +357,6 @@
                     </div>
                 </div>
 
-                <h5 class="fw-bold mb-3 border-bottom pb-2">Stats Strip (4 Items)</h5>
-                @php
-                    $stats = old('stats', $setting->stats ?? []);
-                    while (count($stats) < 4) { $stats[] = ['number' => '', 'label' => '']; }
-                @endphp
-                <div class="row g-3 mb-4">
-                    @foreach($stats as $i => $stat)
-                        <div class="col-md-3">
-                            <div class="border rounded p-2 bg-light">
-                                <label class="form-label small fw-semibold mb-1">Stat {{ $i + 1 }} Number</label>
-                                <input type="text" name="stats[{{ $i }}][number]" class="form-control form-control-sm mb-2" value="{{ $stat['number'] ?? '' }}">
-                                <label class="form-label small fw-semibold mb-1">Label</label>
-                                <input type="text" name="stats[{{ $i }}][label]" class="form-control form-control-sm" value="{{ $stat['label'] ?? '' }}">
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-
                 <h5 class="fw-bold mb-3 border-bottom pb-2">Section Headings</h5>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
@@ -402,22 +374,6 @@
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Directory Subtitle</label>
                         <input type="text" name="directory_subtitle" class="form-control" value="{{ old('directory_subtitle', $setting->directory_subtitle) }}">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">Groups Title</label>
-                        <input type="text" name="groups_title" class="form-control" value="{{ old('groups_title', $setting->groups_title) }}" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">Groups Subtitle</label>
-                        <input type="text" name="groups_subtitle" class="form-control" value="{{ old('groups_subtitle', $setting->groups_subtitle) }}">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">Solutions Title</label>
-                        <input type="text" name="solutions_title" class="form-control" value="{{ old('solutions_title', $setting->solutions_title) }}" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">Solutions Subtitle</label>
-                        <input type="text" name="solutions_subtitle" class="form-control" value="{{ old('solutions_subtitle', $setting->solutions_subtitle) }}">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">FAQ Title</label>
@@ -605,193 +561,6 @@
         </div>
     @endif
 
-    {{-- TAB 3: GROUPS --}}
-    @if($tab === 'groups')
-        <div class="card shadow-sm">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 fw-bold">Company Groups</h6>
-                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#groupModal" onclick="openGroupModal()">
-                    <i class="fe fe-plus me-1"></i> Add Group
-                </button>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr><th>Order</th><th>Logo</th><th>Group</th><th>Entities</th><th>Status</th><th class="text-end">Actions</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse($groups as $group)
-                            <tr>
-                                <td>{{ $group->sort_order }}</td>
-                                <td>
-                                    @if($group->logo_url)
-                                        <img src="{{ $group->logo_url }}" alt="{{ $group->name }}" style="height:34px;max-width:90px;object-fit:contain;">
-                                    @endif
-                                </td>
-                                <td>
-                                    <div class="fw-semibold">{{ $group->name }}</div>
-                                    <div class="small text-muted">{{ $group->display_subtitle }}</div>
-                                </td>
-                                <td>{{ is_array($group->entities) ? count($group->entities) : 0 }} entities</td>
-                                <td><span class="badge {{ $group->status === 'active' ? 'bg-success' : 'bg-secondary' }}">{{ ucfirst($group->status) }}</span></td>
-                                <td class="text-end text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#groupModal" onclick='openGroupModal(@json($group))'>Edit</button>
-                                    <form action="{{ route('admin.industry.groups.destroy', $group) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this group?')">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="6" class="text-center py-4 text-muted">No groups found.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="modal fade ind-modal" id="groupModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-                <form id="groupForm" method="POST" enctype="multipart/form-data" class="modal-content" action="{{ route('admin.industry.groups.store') }}">
-                    @csrf
-                    <input type="hidden" name="_method" id="groupFormMethod" value="POST">
-                    <div class="modal-header">
-                        <h5 class="modal-title fw-bold" id="groupModalTitle">Add Group</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Group Name *</label>
-                            <input type="text" name="name" id="g_name" class="form-control" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Subtitle</label>
-                            <input type="text" name="subtitle" id="g_subtitle" class="form-control" placeholder="Auto-counted if blank">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Website URL</label>
-                            <input type="url" name="website_url" id="g_website_url" class="form-control">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-semibold">Order</label>
-                            <input type="number" name="sort_order" id="g_sort_order" class="form-control" value="0" min="0">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-semibold">Status *</label>
-                            <select name="status" id="g_status" class="form-select" required>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-semibold">Logo Image</label>
-                            <input type="file" name="logo" class="form-control" accept="image/*,.svg">
-                            <div class="form-check mt-1" id="g_remove_logo_wrap" style="display:none;">
-                                <input class="form-check-input" type="checkbox" name="remove_logo" value="1" id="g_remove_logo">
-                                <label class="form-check-label small" for="g_remove_logo">Remove current logo</label>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-semibold">Entities (one company per line)</label>
-                            <textarea name="entities_text" id="g_entities_text" rows="6" class="form-control" placeholder="Orion Pharma Ltd.&#10;Orion Infusion Ltd."></textarea>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Save Group</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    @endif
-
-    {{-- TAB 4: SOLUTIONS --}}
-    @if($tab === 'solutions')
-        <div class="card shadow-sm">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 fw-bold">Sector Solutions</h6>
-                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#solutionModal" onclick="openSolutionModal()">
-                    <i class="fe fe-plus me-1"></i> Add Solution
-                </button>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr><th>Order</th><th>Badge</th><th>Title &amp; URL</th><th>Status</th><th class="text-end">Actions</th></tr>
-                    </thead>
-                    <tbody>
-                        @forelse($solutions as $solution)
-                            <tr>
-                                <td>{{ $solution->sort_order }}</td>
-                                <td><span class="badge bg-info-transparent text-info">{{ $solution->badge }}</span></td>
-                                <td>
-                                    <div class="fw-semibold">{{ $solution->title }}</div>
-                                    <div class="small text-muted">{{ $solution->url }}</div>
-                                </td>
-                                <td><span class="badge {{ $solution->status === 'active' ? 'bg-success' : 'bg-secondary' }}">{{ ucfirst($solution->status) }}</span></td>
-                                <td class="text-end text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#solutionModal" onclick='openSolutionModal(@json($solution))'>Edit</button>
-                                    <form action="{{ route('admin.industry.solutions.destroy', $solution) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this solution?')">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="5" class="text-center py-4 text-muted">No solutions found.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="modal fade ind-modal" id="solutionModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <form id="solutionForm" method="POST" class="modal-content" action="{{ route('admin.industry.solutions.store') }}">
-                    @csrf
-                    <input type="hidden" name="_method" id="solutionFormMethod" value="POST">
-                    <div class="modal-header">
-                        <h5 class="modal-title fw-bold" id="solutionModalTitle">Add Solution</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Badge *</label>
-                            <input type="text" name="badge" id="s_badge" class="form-control" required>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-semibold">Order</label>
-                            <input type="number" name="sort_order" id="s_sort_order" class="form-control" value="0" min="0">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-semibold">Status *</label>
-                            <select name="status" id="s_status" class="form-select" required>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-semibold">Title *</label>
-                            <input type="text" name="title" id="s_title" class="form-control" required>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-semibold">Description *</label>
-                            <textarea name="description" id="s_description" rows="3" class="form-control" required></textarea>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-semibold">Target URL *</label>
-                            <input type="text" name="url" id="s_url" class="form-control" placeholder="/steps-erp" required>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Save Solution</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    @endif
-
     {{-- TAB 5: FAQS --}}
     @if($tab === 'faqs')
         <div class="card shadow-sm">
@@ -910,60 +679,6 @@
             document.getElementById('c_sort_order').value = 0;
             document.getElementById('c_status').value = 'active';
             rmWrap.style.display = 'none';
-        }
-    }
-
-    function openGroupModal(item) {
-        var form = document.getElementById('groupForm');
-        var method = document.getElementById('groupFormMethod');
-        var title = document.getElementById('groupModalTitle');
-        var rmWrap = document.getElementById('g_remove_logo_wrap');
-        document.getElementById('g_remove_logo').checked = false;
-
-        if (item) {
-            title.textContent = 'Edit Group';
-            form.action = '{{ url("/admin/industry-page/groups") }}/' + item.id;
-            method.value = 'PUT';
-            document.getElementById('g_name').value = item.name || '';
-            document.getElementById('g_subtitle').value = item.subtitle || '';
-            document.getElementById('g_website_url').value = item.website_url || '';
-            document.getElementById('g_sort_order').value = item.sort_order ?? 0;
-            document.getElementById('g_status').value = item.status || 'active';
-            document.getElementById('g_entities_text').value = Array.isArray(item.entities) ? item.entities.join('\n') : '';
-            rmWrap.style.display = item.logo_path ? 'block' : 'none';
-        } else {
-            title.textContent = 'Add Group';
-            form.action = '{{ route("admin.industry.groups.store") }}';
-            method.value = 'POST';
-            form.reset();
-            document.getElementById('g_sort_order').value = 0;
-            document.getElementById('g_status').value = 'active';
-            rmWrap.style.display = 'none';
-        }
-    }
-
-    function openSolutionModal(item) {
-        var form = document.getElementById('solutionForm');
-        var method = document.getElementById('solutionFormMethod');
-        var title = document.getElementById('solutionModalTitle');
-
-        if (item) {
-            title.textContent = 'Edit Solution';
-            form.action = '{{ url("/admin/industry-page/solutions") }}/' + item.id;
-            method.value = 'PUT';
-            document.getElementById('s_badge').value = item.badge || '';
-            document.getElementById('s_title').value = item.title || '';
-            document.getElementById('s_description').value = item.description || '';
-            document.getElementById('s_url').value = item.url || '';
-            document.getElementById('s_sort_order').value = item.sort_order ?? 0;
-            document.getElementById('s_status').value = item.status || 'active';
-        } else {
-            title.textContent = 'Add Solution';
-            form.action = '{{ route("admin.industry.solutions.store") }}';
-            method.value = 'POST';
-            form.reset();
-            document.getElementById('s_sort_order').value = 0;
-            document.getElementById('s_status').value = 'active';
         }
     }
 

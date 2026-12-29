@@ -5,9 +5,7 @@ namespace App\Http\Controllers\Webns\Industries;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Industry\IndustryClient;
 use App\Models\Admin\Industry\IndustryFaq;
-use App\Models\Admin\Industry\IndustryGroup;
 use App\Models\Admin\Industry\IndustryPageSetting;
-use App\Models\Admin\Industry\IndustrySolution;
 use Illuminate\Support\Facades\Cache;
 
 class HomeIndustriesController extends Controller
@@ -29,8 +27,6 @@ class HomeIndustriesController extends Controller
                     'hosp' => $clients->where('sector_slug', 'hosp')->count(),
                     'other' => $clients->where('sector_slug', 'other')->count(),
                 ],
-                'groups' => IndustryGroup::active()->ordered()->get(),
-                'solutions' => IndustrySolution::active()->ordered()->get(),
                 'faqs' => IndustryFaq::active()->ordered()->get(),
             ];
         });

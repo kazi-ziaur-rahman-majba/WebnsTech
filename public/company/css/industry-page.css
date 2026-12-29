@@ -315,42 +315,6 @@
     color: var(--ind-ink);
 }
 
-/* Stats Strip — exact match to .pl-stats-strip */
-.industry-page .ind-facts {
-    padding-block: 25px;
-    background: var(--ind-ink);
-}
-
-.industry-page .ind-facts .ind-wrap {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    text-align: center;
-}
-
-.industry-page .ind-facts .ind-wrap > div {
-    padding-inline: 12px;
-}
-
-.industry-page .ind-facts .ind-wrap > div + div {
-    border-left: 1px solid #ffffff2e;
-}
-
-.industry-page .ind-facts b {
-    display: block;
-    font-size: clamp(25px, 2.1vw, 34px);
-    font-weight: 720;
-    color: var(--ind-gold);
-    line-height: 1.18;
-    letter-spacing: -0.03em;
-}
-
-.industry-page .ind-facts span {
-    display: block;
-    margin-top: 4px;
-    font-size: 14px;
-    color: #edf2fa;
-}
-
 /* Featured Logo Wall */
 .industry-page .ind-wall {
     display: grid;
@@ -579,207 +543,6 @@
     color: var(--ind-text);
 }
 
-/* Groups — polished executive cards */
-.industry-page .ind-fam {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.industry-page .ind-card {
-    height: 100%;
-    border: 1px solid var(--ind-line);
-    padding: 22px;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(17, 31, 51, 0.03);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.industry-page .ind-card p {
-    color: var(--ind-text);
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.industry-page .ind-fam .ind-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-.industry-page .ind-fam .ind-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--ind-ink), var(--ind-gold));
-    opacity: 0.85;
-}
-
-.industry-page .ind-fam .ind-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--ind-gold-border);
-    box-shadow: 0 16px 34px -14px rgba(17, 31, 51, 0.16);
-}
-
-.industry-page .ind-fam img {
-    height: 46px;
-    width: auto;
-    max-width: 155px;
-    object-fit: contain;
-    margin-bottom: 14px;
-    display: block;
-}
-
-.industry-page .ind-fam h3 {
-    font-size: 20px;
-    font-weight: 710;
-    margin-bottom: 6px;
-}
-
-.industry-page .ind-fam .ind-vw {
-    margin: 2px 0 8px;
-    padding-top: 0;
-}
-
-.industry-page .ind-fam ul {
-    list-style: none;
-    margin: 10px 0 0;
-    padding: 0;
-}
-
-.industry-page .ind-fam li {
-    position: relative;
-    padding: 8px 0 8px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #304258;
-}
-
-.industry-page .ind-fam li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ind-gold);
-}
-
-.industry-page .ind-fam li + li {
-    border-top: 1px solid #eef2f6;
-}
-
-/* Solutions Grid — polished WEBNS module cards */
-.industry-page .ind-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 14px;
-}
-
-.industry-page a.ind-link {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 16px 18px 14px;
-    border-radius: 14px;
-    border: 1px solid var(--ind-line);
-    background: #fff;
-    color: inherit;
-    text-decoration: none;
-    box-shadow: 0 2px 6px rgba(17, 31, 51, 0.03);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.industry-page a.ind-link::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--ind-ink), var(--ind-gold));
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.industry-page a.ind-link h3 {
-    font-size: 16.5px;
-    font-weight: 690;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--ind-ink);
-    margin: 0 0 6px;
-}
-
-.industry-page a.ind-link p {
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--ind-text);
-    margin: 0 0 14px;
-}
-
-.industry-page .ind-sol-foot {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid #eef2f6;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--ind-ink);
-    transition: color 0.18s ease;
-}
-
-.industry-page .ind-sol-arrow {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--ind-surface);
-    color: var(--ind-ink);
-    transition: background-color 0.18s ease, transform 0.18s ease;
-}
-
-.industry-page a.ind-link:hover {
-    border-color: var(--ind-gold-border);
-    box-shadow: 0 14px 28px -14px rgba(17, 31, 51, 0.18);
-    transform: translateY(-3px);
-}
-
-.industry-page a.ind-link:hover::before {
-    opacity: 1;
-}
-
-.industry-page a.ind-link:hover .ind-sol-foot {
-    color: var(--ind-gold-text);
-}
-
-.industry-page a.ind-link:hover .ind-sol-arrow {
-    background: var(--ind-gold);
-    color: var(--ind-ink);
-    transform: translateX(3px);
-}
-
-.industry-page .ind-code {
-    align-self: flex-start;
-    font-size: 11px;
-    line-height: 1.2;
-    color: var(--ind-gold-text);
-    background: var(--ind-gold-soft);
-    border: 1px solid #f5dfa2;
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-weight: 650;
-    margin-bottom: 10px;
-}
-
 /* FAQ — exact match to product landing page 2-column FAQ */
 .industry-page .ind-faq-layout {
     display: grid;
@@ -920,19 +683,6 @@
         flex: 1 1 130px;
     }
 
-    .industry-page .ind-facts .ind-wrap {
-        grid-template-columns: 1fr 1fr;
-        gap: 16px 0;
-    }
-
-    .industry-page .ind-facts .ind-wrap > div:nth-child(odd) {
-        border-left: 0;
-    }
-
-    .industry-page .ind-facts span {
-        font-size: 13px;
-    }
-
     .industry-page .ind-tools {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -952,12 +702,7 @@
         text-align: center;
     }
 
-    .industry-page .ind-card {
-        padding: 16px;
-    }
-
     .industry-page .ind-wall,
-    .industry-page .ind-grid,
     .industry-page .ind-dir {
         gap: 12px;
     }
