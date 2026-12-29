@@ -425,30 +425,6 @@
                     </div>
                 </div>
 
-                <h5 class="fw-bold mb-3 border-bottom pb-2">CTA &amp; Contact</h5>
-                <div class="row g-3 mb-4">
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">CTA Title</label>
-                        <input type="text" name="cta_title" class="form-control" value="{{ old('cta_title', $setting->cta_title) }}" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">CTA Subtitle</label>
-                        <input type="text" name="cta_subtitle" class="form-control" value="{{ old('cta_subtitle', $setting->cta_subtitle) }}">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">Phone</label>
-                        <input type="text" name="cta_phone" class="form-control" value="{{ old('cta_phone', $setting->cta_phone) }}">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">Email</label>
-                        <input type="email" name="cta_email" class="form-control" value="{{ old('cta_email', $setting->cta_email) }}">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">Address</label>
-                        <input type="text" name="cta_address" class="form-control" value="{{ old('cta_address', $setting->cta_address) }}">
-                    </div>
-                </div>
-
                 <h5 class="fw-bold mb-3 border-bottom pb-2">SEO Meta</h5>
                 <div class="row g-3">
                     <div class="col-md-6">

@@ -140,7 +140,13 @@
                 <ul class="ind-dir" id="ind-dir">
                     @foreach($allClients as $client)
                         <li data-s="{{ $client->sector_slug }}" data-n="{{ mb_strtolower($client->name) }}">
-                            <span class="ind-mono">{{ $client->monogram }}</span>
+                            @if($client->logo_url)
+                                <span class="ind-mono ind-mono-logo">
+                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
+                                </span>
+                            @else
+                                <span class="ind-mono">{{ $client->monogram }}</span>
+                            @endif
                             <span>
                                 <b>{{ $client->name }}</b>
                                 <small>{{ $client->sector_label }}</small>
@@ -203,6 +209,14 @@
                                 <span class="ind-code">{{ $solution->badge }}</span>
                                 <h3>{{ $solution->title }}</h3>
                                 <p>{{ $solution->description }}</p>
+                                <span class="ind-sol-foot">
+                                    <span>Learn more</span>
+                                    <span class="ind-sol-arrow" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                                        </svg>
+                                    </span>
+                                </span>
                             </a>
                         @endforeach
                     </div>
@@ -214,71 +228,34 @@
         @if($faqs->isNotEmpty())
             <section class="ind-section" id="faq">
                 <div class="ind-wrap">
-                    <h2>{{ $setting->faq_title }}</h2>
-                    <div class="ind-faq-list">
-                        @foreach($faqs as $faq)
-                            <details>
-                                <summary>{{ $faq->question }}</summary>
-                                <p>{{ $faq->answer }}</p>
-                            </details>
-                        @endforeach
+                    <div class="ind-faq-layout">
+                        <div class="ind-faq-aside">
+                            <h2>{{ $setting->faq_title }}</h2>
+                            <p class="ind-faq-sub">Everything buyers usually want to know before getting started.</p>
+                            <div class="ind-faq-card">
+                                <h3>Need more details?</h3>
+                                <p>Tell us about your industry and our team will be happy to guide you.</p>
+                                <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="ind-btn">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    Contact Us
+                                </a>
+                            </div>
+                        </div>
+                        <div class="ind-faq-list">
+                            @foreach($faqs as $idx => $faq)
+                                <details @if($idx === 0) open @endif>
+                                    <summary>{{ $faq->question }}</summary>
+                                    <p>{{ $faq->answer }}</p>
+                                </details>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </section>
         @endif
 
-        {{-- CTA & DEMO FORM --}}
-        <section class="ind-section ind-cta" id="demo">
-            <div class="ind-wrap ind-two">
-                <div>
-                    <h2>{{ $setting->cta_title }}</h2>
-                    @if($setting->cta_subtitle)
-                        <p class="ind-lead">{{ $setting->cta_subtitle }}</p>
-                    @endif
-                    <p class="ind-cta-contact">
-                        @if($setting->cta_phone)
-                            <a href="tel:{{ preg_replace('/[^+\d]/', '', $setting->cta_phone) }}">{{ $setting->cta_phone }}</a><br>
-                        @endif
-                        @if($setting->cta_email)
-                            <a href="mailto:{{ $setting->cta_email }}">{{ $setting->cta_email }}</a><br>
-                        @endif
-                        @if($setting->cta_address)
-                            {{ $setting->cta_address }}
-                        @endif
-                    </p>
-                </div>
-
-                <form id="ind-lead" action="{{ route('home.industries.demo.store') }}" method="POST">
-                    @csrf
-                    <label>Name
-                        <input name="name" required autocomplete="name" value="{{ old('name') }}">
-                    </label>
-                    <label>Mobile number
-                        <input name="phone" type="tel" required autocomplete="tel" pattern="(\+?88)?01[3-9][0-9]{8}" title="Bangladeshi mobile number, e.g. 01712345678" value="{{ old('phone') }}">
-                    </label>
-                    <label>Company
-                        <input name="company" required autocomplete="organization" value="{{ old('company') }}">
-                    </label>
-                    <label>Industry
-                        <select name="industry" required>
-                            <option value="">Select</option>
-                            @foreach(['Pharmaceuticals', 'Hospitals & Diagnostics', 'Manufacturing', 'Education', 'Energy', 'Real Estate', 'Non-profit', 'Other'] as $opt)
-                                <option value="{{ $opt }}" @selected(old('industry') === $opt)>{{ $opt }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-                    <label class="ind-chk">
-                        <input type="checkbox" name="wants_reference" value="yes" @checked(old('wants_reference'))>
-                        I would like to speak to a client in my industry
-                    </label>
-                    <label>What do you want to improve? (optional)
-                        <textarea name="message" rows="3">{{ old('message') }}</textarea>
-                    </label>
-                    <button class="ind-btn" type="submit">Request a Demo</button>
-                    <p id="ind-msg" role="status" class="{{ session('message') ? 'ok' : '' }}">{{ session('message') }}</p>
-                </form>
-            </div>
-        </section>
     </div>
 
     <script>
@@ -314,50 +291,6 @@
             if (qi) {
                 qi.addEventListener('input', apply);
                 apply();
-            }
-
-            var form = document.getElementById('ind-lead');
-            var msg = document.getElementById('ind-msg');
-            if (form && msg) {
-                form.addEventListener('submit', function (ev) {
-                    ev.preventDefault();
-                    var btn = form.querySelector('button[type="submit"]');
-                    btn.disabled = true;
-                    msg.className = '';
-                    msg.textContent = 'Sending...';
-
-                    fetch(form.action, {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-Requested-With': 'XMLHttpRequest'
-                        },
-                        body: new FormData(form)
-                    })
-                    .then(function (r) {
-                        return r.json().then(function (body) {
-                            return { ok: r.ok, body: body };
-                        });
-                    })
-                    .then(function (res) {
-                        if (!res.ok) {
-                            var firstErr = res.body && res.body.errors ? Object.values(res.body.errors)[0][0] : (res.body.message || 'Could not submit request.');
-                            msg.className = 'err';
-                            msg.textContent = firstErr;
-                            return;
-                        }
-                        form.reset();
-                        msg.className = 'ok';
-                        msg.textContent = res.body.message || 'Thank you. Our team will contact you shortly.';
-                    })
-                    .catch(function () {
-                        msg.className = 'err';
-                        msg.textContent = 'Could not send. Please call {{ $setting->cta_phone ?: "+88 01988-000800" }}.';
-                    })
-                    .finally(function () {
-                        btn.disabled = false;
-                    });
-                });
             }
         })();
     </script>

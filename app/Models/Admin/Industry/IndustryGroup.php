@@ -51,7 +51,7 @@ class IndustryGroup extends Model
         }
 
         if (str_starts_with($this->logo_path, 'industry-groups/')) {
-            return Storage::disk('public')->url($this->logo_path);
+            return asset('storage/' . ltrim($this->logo_path, '/'));
         }
 
         return asset($this->logo_path);

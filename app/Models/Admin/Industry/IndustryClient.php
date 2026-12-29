@@ -71,7 +71,7 @@ class IndustryClient extends Model
         }
 
         if (str_starts_with($this->logo_path, 'industry-clients/')) {
-            return Storage::disk('public')->url($this->logo_path);
+            return asset('storage/' . ltrim($this->logo_path, '/'));
         }
 
         return asset($this->logo_path);

@@ -97,7 +97,6 @@ Route::get('/service/detail', [HomeServiceController::class, 'serviceSingle'])->
 //Home Industries Page
 Route::get('/'.\App\Models\Admin\PageSlug::getSlug('home.industries', 'industries'), [HomeIndustriesController::class, 'index'])->name('home.industries');
 Route::get('/industries/detail', [HomeIndustriesController::class, 'industriesSingle'])->name('home.industries.single');
-Route::post('/industries/demo-request', [HomeIndustriesController::class, 'storeDemoRequest'])->name('home.industries.demo.store');
 
 //Home Blog Page
 Route::get('/'.\App\Models\Admin\PageSlug::getSlug('home.blog', 'blog'), [HomeBlogController::class, 'blog'])->name('home.blog');
