@@ -24,18 +24,27 @@ class IndustryPageController extends Controller
 
         $clientsQuery = IndustryClient::ordered();
         if ($search = trim((string) $request->query('q', ''))) {
-            $clientsQuery->where('name', 'like', '%'.$search.'%');
+            $clientsQuery->where(function ($query) use ($search) {
+                $like = '%'.$search.'%';
+                $query->where('name', 'like', $like)
+                    ->orWhere('short_name', 'like', $like)
+                    ->orWhere('sector_label', 'like', $like)
+                    ->orWhere('monogram', 'like', $like)
+                    ->orWhere('website_url', 'like', $like);
+            });
         }
-        if ($sector = $request->query('sector')) {
-            if (array_key_exists($sector, IndustryClient::SECTORS)) {
-                $clientsQuery->where('sector_slug', $sector);
-            }
+        $sector = trim((string) $request->query('sector', ''));
+        if ($sector !== '' && array_key_exists($sector, IndustryClient::SECTORS)) {
+            $clientsQuery->where('sector_slug', $sector);
+        } else {
+            $sector = '';
         }
 
         return view('admin.industry.index', [
             'tab' => $tab,
             'setting' => $setting,
             'clients' => $clientsQuery->get(),
+            'totalClientsCount' => IndustryClient::count(),
             'faqs' => IndustryFaq::ordered()->get(),
             'sectors' => IndustryClient::SECTORS,
             'filterSearch' => $search,

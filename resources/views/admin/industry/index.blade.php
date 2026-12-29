@@ -293,7 +293,7 @@
         </li>
         <li class="nav-item">
             <a class="nav-link {{ $tab === 'clients' ? 'active' : '' }}" href="{{ route('admin.industry.index', ['tab' => 'clients']) }}">
-                Clients ({{ $clients->count() }})
+                Clients ({{ $totalClientsCount }})
             </a>
         </li>
         <li class="nav-item">
@@ -407,16 +407,19 @@
     @if($tab === 'clients')
         <div class="card shadow-sm">
             <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <form method="GET" action="{{ route('admin.industry.index') }}" class="d-flex flex-wrap gap-2">
+                <form id="clientFilterForm" method="GET" action="{{ route('admin.industry.index') }}" class="d-flex flex-wrap gap-2 align-items-center">
                     <input type="hidden" name="tab" value="clients">
-                    <input type="search" name="q" value="{{ $filterSearch }}" class="form-control form-control-sm" style="width:220px;" placeholder="Search client...">
-                    <select name="sector" class="form-select form-select-sm" style="width:190px;" onchange="this.form.submit()">
+                    <input type="search" id="clientSearchInput" name="q" value="{{ $filterSearch }}" class="form-control form-control-sm" style="width:220px;" placeholder="Search client..." autocomplete="off">
+                    <select id="clientSectorSelect" name="sector" class="form-select form-select-sm" style="width:190px;" onchange="this.form.submit()">
                         <option value="">All sectors</option>
                         @foreach($sectors as $slug => $label)
                             <option value="{{ $slug }}" @selected($filterSector === $slug)>{{ $label }}</option>
                         @endforeach
                     </select>
                     <button type="submit" class="btn btn-sm btn-outline-secondary">Filter</button>
+                    @if($filterSearch !== '' || $filterSector !== '')
+                        <a href="{{ route('admin.industry.index', ['tab' => 'clients']) }}" class="btn btn-sm btn-outline-danger">Reset</a>
+                    @endif
                 </form>
                 <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#clientModal" onclick="openClientModal()">
                     <i class="fe fe-plus me-1"></i> Add Client
@@ -435,9 +438,9 @@
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="clientsTableBody">
                         @forelse($clients as $client)
-                            <tr>
+                            <tr data-client-row data-sector="{{ $client->sector_slug }}" data-search="{{ mb_strtolower(trim($client->name.' '.$client->short_name.' '.$client->sector_label.' '.$client->monogram.' '.$client->website_url)) }}">
                                 <td>{{ $client->sort_order }}</td>
                                 <td>
                                     @if($client->logo_url)
@@ -478,6 +481,9 @@
                         @empty
                             <tr><td colspan="7" class="text-center py-4 text-muted">No clients found.</td></tr>
                         @endforelse
+                        <tr id="clientNoMatchRow" style="display:none;">
+                            <td colspan="7" class="text-center py-4 text-muted">No clients found.</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -704,5 +710,28 @@
             document.getElementById('f_status').value = 'active';
         }
     }
+
+    (function () {
+        var searchInput = document.getElementById('clientSearchInput');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#clientsTableBody tr[data-client-row]'));
+        var emptyRow = document.getElementById('clientNoMatchRow');
+        if (!searchInput || !rows.length) return;
+
+        function filterLive() {
+            var q = searchInput.value.trim().toLowerCase();
+            var visible = 0;
+            rows.forEach(function (row) {
+                var hay = row.getAttribute('data-search') || '';
+                var show = !q || hay.indexOf(q) !== -1;
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (emptyRow) {
+                emptyRow.style.display = visible === 0 ? '' : 'none';
+            }
+        }
+
+        searchInput.addEventListener('input', filterLive);
+    })();
 </script>
 @endsection
