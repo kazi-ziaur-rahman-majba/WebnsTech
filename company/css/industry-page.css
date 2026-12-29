@@ -176,7 +176,7 @@
 
 .industry-page .ind-two {
     display: grid;
-    grid-template-columns: 1.02fr 0.98fr;
+    grid-template-columns: 1.12fr 0.88fr;
     gap: clamp(24px, 3vw, 48px);
     align-items: center;
 }
@@ -200,7 +200,8 @@
 }
 
 .industry-page .ind-hero-copy h1 {
-    max-width: 615px;
+    font-size: clamp(28px, 2.8vw, 40px);
+    max-width: none;
     margin-block: 0 12px;
 }
 
