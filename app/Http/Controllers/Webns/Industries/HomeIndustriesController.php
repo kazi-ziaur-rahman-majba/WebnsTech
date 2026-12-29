@@ -19,8 +19,7 @@ class HomeIndustriesController extends Controller
             return [
                 'setting' => $setting,
                 'heroClients' => $clients->where('is_hero_showcase', true)->take(9)->values(),
-                'featuredClients' => $clients->where('is_featured', true)->values(),
-                'allClients' => $clients->values(),
+                'featuredClients' => $clients->sortByDesc(fn ($client) => filled($client->logo_path))->values(),
                 'faqs' => IndustryFaq::active()->ordered()->get(),
             ];
         });

@@ -112,44 +112,9 @@
             </div>
         </section>
 
-        {{-- COMPLETE CLIENT DIRECTORY --}}
-        <section class="ind-section ind-soft" id="directory">
-            <div class="ind-wrap">
-                <div class="ind-dir-bar">
-                    <h2>{{ $setting->directory_title }}</h2>
-                    <div class="ind-tools">
-                        <div class="ind-tabs" role="group" aria-label="Filter clients by sector">
-                            <button type="button" class="ind-tab on" data-f="all" aria-pressed="true">All</button>
-                            <button type="button" class="ind-tab" data-f="pharma" aria-pressed="false">Pharmaceuticals</button>
-                            <button type="button" class="ind-tab" data-f="hosp" aria-pressed="false">Hospitals &amp; Diagnostics</button>
-                            <button type="button" class="ind-tab" data-f="other" aria-pressed="false">Industry &amp; Others</button>
-                        </div>
-                        <input id="ind-q" type="search" placeholder="Search clients..." aria-label="Search clients">
-                    </div>
-                </div>
-                <ul class="ind-dir" id="ind-dir">
-                    @foreach($allClients as $client)
-                        <li data-s="{{ $client->sector_slug }}" data-n="{{ mb_strtolower($client->name) }}">
-                            @if($client->logo_url)
-                                <span class="ind-mono ind-mono-logo">
-                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
-                                </span>
-                            @else
-                                <span class="ind-mono">{{ $client->monogram }}</span>
-                            @endif
-                            <span>
-                                <b>{{ $client->name }}</b>
-                                <small>{{ $client->sector_label }}</small>
-                            </span>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
-
         {{-- FAQ --}}
         @if($faqs->isNotEmpty())
-            <section class="ind-section" id="faq">
+            <section class="ind-section ind-soft" id="faq">
                 <div class="ind-wrap">
                     <div class="ind-faq-layout">
                         <div class="ind-faq-aside">
@@ -180,37 +145,4 @@
         @endif
 
     </div>
-
-    <script>
-        (function () {
-            var cur = 'all';
-            var items = Array.prototype.slice.call(document.querySelectorAll('#ind-dir li'));
-            var qi = document.getElementById('ind-q');
-
-            function apply() {
-                if (!qi) return;
-                var q = qi.value.trim().toLowerCase();
-                items.forEach(function (li) {
-                    var ok = (cur === 'all' || li.dataset.s === cur) && (!q || li.dataset.n.indexOf(q) > -1);
-                    li.hidden = !ok;
-                });
-            }
-
-            document.querySelectorAll('.ind-tab').forEach(function (t) {
-                t.addEventListener('click', function () {
-                    cur = t.dataset.f;
-                    document.querySelectorAll('.ind-tab').forEach(function (x) {
-                        x.classList.toggle('on', x === t);
-                        x.setAttribute('aria-pressed', x === t ? 'true' : 'false');
-                    });
-                    apply();
-                });
-            });
-
-            if (qi) {
-                qi.addEventListener('input', apply);
-                apply();
-            }
-        })();
-    </script>
 @endsection
