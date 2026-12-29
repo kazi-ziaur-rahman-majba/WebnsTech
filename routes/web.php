@@ -369,6 +369,29 @@ Route::middleware(['userBan'])->group(function () {
             Route::post('/{software}', [\App\Http\Controllers\Admin\Software\ProductLandingPageController::class, 'update'])->name('update');
         });
 
+        // Industry Page CMS (settings, clients, groups, solutions, FAQs)
+        Route::prefix('admin/industry-page')->name('admin.industry.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'index'])->name('index');
+            Route::put('/settings', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'updateSettings'])->name('settings.update');
+
+            Route::post('/clients', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'storeClient'])->name('clients.store');
+            Route::put('/clients/{client}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'updateClient'])->name('clients.update');
+            Route::patch('/clients/{client}/toggle', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'toggleClientStatus'])->name('clients.toggle');
+            Route::delete('/clients/{client}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'destroyClient'])->name('clients.destroy');
+
+            Route::post('/groups', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'storeGroup'])->name('groups.store');
+            Route::put('/groups/{group}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'updateGroup'])->name('groups.update');
+            Route::delete('/groups/{group}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'destroyGroup'])->name('groups.destroy');
+
+            Route::post('/solutions', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'storeSolution'])->name('solutions.store');
+            Route::put('/solutions/{solution}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'updateSolution'])->name('solutions.update');
+            Route::delete('/solutions/{solution}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'destroySolution'])->name('solutions.destroy');
+
+            Route::post('/faqs', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'storeFaq'])->name('faqs.store');
+            Route::put('/faqs/{faq}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'updateFaq'])->name('faqs.update');
+            Route::delete('/faqs/{faq}', [\App\Http\Controllers\Admin\Industry\IndustryPageController::class, 'destroyFaq'])->name('faqs.destroy');
+        });
+
         // CashBoi Header & Footer CMS
         Route::get('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'editLayout'])->name('admin.cashboi.layout.edit');
         Route::put('admin/cashboi/layout', [\App\Http\Controllers\Admin\CashboiHomeController::class, 'updateLayout'])->name('admin.cashboi.layout.update');

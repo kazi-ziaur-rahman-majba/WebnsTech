@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(SoftwareCardSeeder::class);
         $this->call(ProductShowcaseSeeder::class);
+        $this->call(IndustryPageSeeder::class);
         PageSlug::syncDefaults();
         CashboiHomeSection::ensureDefaults();
         PageSlug::clearCache();
