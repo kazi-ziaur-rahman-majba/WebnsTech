@@ -194,8 +194,8 @@
 .industry-page .ind-hero-copy {
     position: absolute;
     left: max(4%, calc((100% - 1440px) / 2));
-    top: 8%;
-    width: min(560px, calc(49% - max(4%, (100% - 1440px) / 2)));
+    top: 5.5%;
+    width: calc(49.5% - max(4%, (100% - 1440px) / 2));
 }
 
 .industry-page .ind-two {
@@ -231,10 +231,11 @@
 }
 
 .industry-page .ind-hero-copy p {
-    max-width: 52ch;
+    max-width: 60ch;
     font-size: clamp(12.5px, 0.95vw, 15px);
     line-height: 1.5;
-    color: var(--ind-text);
+    color: #000;
+    font-weight: 500;
     text-wrap: pretty;
 }
 
@@ -252,7 +253,7 @@
     top: 16.8%;
     width: 34.3%;
     height: 66.3%;
-    padding: clamp(6px, 0.8vw, 12px);
+    padding: clamp(2px, 0.35vw, 6px);
     border-radius: 18px;
     background: transparent;
     border: 0;
@@ -272,8 +273,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: clamp(6px, 0.7vw, 10px);
-    padding-bottom: 8px;
+    gap: clamp(5px, 0.5vw, 8px);
+    padding-bottom: 6px;
 }
 
 .industry-page .ind-sc-t {
@@ -285,7 +286,7 @@
     height: auto;
     min-height: 0;
     overflow: hidden;
-    padding: clamp(4px, 0.45vw, 6px) clamp(4px, 0.5vw, 8px) clamp(4px, 0.45vw, 6px);
+    padding: 2px 4px 3px;
     background: #fff;
     border: 1px solid var(--ind-line);
     border-radius: 14px;
