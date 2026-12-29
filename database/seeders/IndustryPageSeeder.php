@@ -38,7 +38,7 @@ class IndustryPageSeeder extends Seeder
                 // Pharmaceuticals (22)
                 ['name' => 'UniMed UniHealth Pharmaceuticals Ltd.', 'short_name' => 'UniMed UniHealth', 'monogram' => 'UU', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'unimed-unihealth.png', 'website_url' => 'https://www.unimedunihealth.com', 'is_featured' => true, 'is_hero_showcase' => false],
                 ['name' => 'Popular Pharmaceuticals PLC', 'short_name' => 'Popular Pharma', 'monogram' => 'PP', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'popular-pharma.png', 'website_url' => 'https://popular-pharma.com', 'is_featured' => true, 'is_hero_showcase' => true],
-                ['name' => 'Ibn Sina Pharmaceuticals Industries Ltd.', 'short_name' => 'Ibn Sina Pharma', 'monogram' => 'IS', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => null, 'website_url' => 'https://ibnsinapharma.com', 'is_featured' => false, 'is_hero_showcase' => false],
+                ['name' => 'Ibn Sina Pharmaceuticals Industries Ltd.', 'short_name' => 'Ibn Sina Pharma', 'monogram' => 'IS', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'ibn-sina-pharma.webp', 'website_url' => 'https://ibnsinapharma.com', 'is_featured' => false, 'is_hero_showcase' => false],
                 ['name' => 'Everest Pharmaceuticals Ltd.', 'short_name' => 'Everest Pharma', 'monogram' => 'EP', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'everest.png', 'website_url' => 'https://everestpharmabd.com', 'is_featured' => true, 'is_hero_showcase' => true],
                 ['name' => 'Astra Bio Pharmaceuticals Ltd.', 'short_name' => 'Astra Bio', 'monogram' => 'AB', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'astra-biopharma.png', 'website_url' => 'https://astrabiopharma.com', 'is_featured' => true, 'is_hero_showcase' => true],
                 ['name' => 'Orion Pharma Ltd.', 'short_name' => 'Orion Pharma', 'monogram' => 'OP', 'sector_slug' => 'pharma', 'sector_label' => 'Pharmaceuticals', 'logo_path' => $img.'orion-group.png', 'website_url' => 'https://orion-group.net', 'is_featured' => false, 'is_hero_showcase' => true],
@@ -61,7 +61,7 @@ class IndustryPageSeeder extends Seeder
 
                 // Hospitals & Diagnostics (7)
                 ['name' => 'Ibn Sina Hospitals & Diagnostics', 'short_name' => 'Ibn Sina', 'monogram' => 'IS', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => $img.'ibn-sina.png', 'website_url' => 'https://ibnsinatrust.com', 'is_featured' => true, 'is_hero_showcase' => true],
-                ['name' => 'Popular Hospitals & Diagnostics', 'short_name' => 'Popular Diagnostic', 'monogram' => 'PH', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => $img.'popular-diagnostic.png', 'website_url' => 'https://populardiagnostic.com', 'is_featured' => true, 'is_hero_showcase' => false],
+                ['name' => 'Popular Hospitals & Diagnostics', 'short_name' => 'Popular Diagnostic', 'monogram' => 'PH', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => $img.'1798525816_POPULAR.png', 'website_url' => 'https://populardiagnostic.com', 'is_featured' => true, 'is_hero_showcase' => false],
                 ['name' => 'Al Manar Hospital', 'short_name' => 'Al Manar Hospital', 'monogram' => 'AM', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => $img.'al-manar-hospital.png', 'website_url' => 'https://almanarhospital.com/', 'is_featured' => true, 'is_hero_showcase' => false],
                 ['name' => 'Islami Bank Hospitals & Diagnostics', 'short_name' => 'IB Hospitals', 'monogram' => 'IB', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => null, 'website_url' => null, 'is_featured' => false, 'is_hero_showcase' => false],
                 ['name' => 'Shisu Hospital', 'short_name' => 'Shisu Hospital', 'monogram' => 'SH', 'sector_slug' => 'hosp', 'sector_label' => 'Hospitals & Diagnostics', 'logo_path' => null, 'website_url' => null, 'is_featured' => false, 'is_hero_showcase' => false],
@@ -99,6 +99,11 @@ class IndustryPageSeeder extends Seeder
                     'status' => 'active',
                 ]));
             }
+        } else {
+            IndustryClient::where('name', 'Ibn Sina Pharmaceuticals Industries Ltd.')
+                ->update(['logo_path' => 'company/images/clients-page/ibn-sina-pharma.webp']);
+            IndustryClient::where('name', 'Popular Hospitals & Diagnostics')
+                ->update(['logo_path' => 'company/images/clients-page/1798525816_POPULAR.png']);
         }
 
         if (IndustryFaq::count() === 0) {

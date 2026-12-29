@@ -194,7 +194,7 @@
 .industry-page .ind-hero-copy {
     position: absolute;
     left: max(4%, calc((100% - 1440px) / 2));
-    top: 5.5%;
+    top: 22%;
     width: calc(49.5% - max(4%, (100% - 1440px) / 2));
 }
 

@@ -1035,7 +1035,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => 'company/images/product_landing/steps-ims-banner.webp',
+                    'banner_image' => 'company/images/product_landing/7_1798540473_6b338cb9627d5.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1472,7 +1472,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => 'company/images/product_landing/steps-sdm-banner.webp',
+                    'banner_image' => 'company/images/product_landing/9_1798540919_6b338e7752ba4.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -1730,7 +1730,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => 'company/images/product_landing/steps-dis-banner.webp',
+                    'banner_image' => 'company/images/product_landing/10_1798540268_6b338bec76733.png',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -2150,7 +2150,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-fams-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -2361,7 +2361,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-fms-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
@@ -2565,7 +2565,7 @@ class ProductLandingPageSeeder extends Seeder
                     'primary_btn_text' => 'Request a Free Demo',
                     'secondary_btn_text' => 'Call 01988-000800',
                     'secondary_btn_phone' => '+8801988000800',
-                    'banner_image' => null,
+                    'banner_image' => 'company/images/product_landing/steps-vms-banner.webp',
                     'stats' => [
                         0 => [
                             'value' => '2005',
