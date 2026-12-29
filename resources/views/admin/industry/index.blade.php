@@ -339,22 +339,6 @@
                         <label class="form-label fw-semibold">Secondary CTA URL</label>
                         <input type="text" name="hero_secondary_cta_url" class="form-control" value="{{ old('hero_secondary_cta_url', $setting->hero_secondary_cta_url) }}" required>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-semibold">Top Badge Number</label>
-                        <input type="text" name="hero_badge_top_number" class="form-control" value="{{ old('hero_badge_top_number', $setting->hero_badge_top_number) }}">
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-semibold">Top Badge Label</label>
-                        <input type="text" name="hero_badge_top_label" class="form-control" value="{{ old('hero_badge_top_label', $setting->hero_badge_top_label) }}">
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-semibold">Bottom Badge Number</label>
-                        <input type="text" name="hero_badge_bottom_number" class="form-control" value="{{ old('hero_badge_bottom_number', $setting->hero_badge_bottom_number) }}">
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-semibold">Bottom Badge Label</label>
-                        <input type="text" name="hero_badge_bottom_label" class="form-control" value="{{ old('hero_badge_bottom_label', $setting->hero_badge_bottom_label) }}">
-                    </div>
                 </div>
 
                 <h5 class="fw-bold mb-3 border-bottom pb-2">Section Headings</h5>

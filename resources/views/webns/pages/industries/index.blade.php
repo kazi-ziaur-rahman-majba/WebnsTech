@@ -51,9 +51,6 @@
                 </div>
 
                 <div class="ind-showcase" role="group" aria-label="Selected clients">
-                    @if($setting->hero_badge_top_number || $setting->hero_badge_top_label)
-                        <span class="ind-sc-badge b1"><b>{{ $setting->hero_badge_top_number }}</b> {{ $setting->hero_badge_top_label }}</span>
-                    @endif
                     <div class="ind-sc-grid">
                         @foreach($heroClients as $client)
                             <div class="ind-sc-t">
@@ -66,9 +63,6 @@
                             </div>
                         @endforeach
                     </div>
-                    @if($setting->hero_badge_bottom_number || $setting->hero_badge_bottom_label)
-                        <span class="ind-sc-badge b2"><b>{{ $setting->hero_badge_bottom_number }}</b> {{ $setting->hero_badge_bottom_label }}</span>
-                    @endif
                 </div>
             </div>
         </section>
@@ -85,6 +79,7 @@
                 <div class="ind-wall">
                     @foreach($featuredClients as $client)
                         <figure>
+                            <span class="ind-sector-tag">{{ $client->sector_label }}</span>
                             <div class="ind-lg">
                                 @if($client->logo_url)
                                     <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
@@ -94,17 +89,14 @@
                             </div>
                             <figcaption>
                                 <b title="{{ $client->name }}">{{ $client->name }}</b>
-                                <div class="ind-wall-foot">
-                                    <small>{{ $client->sector_label }}</small>
-                                    @if($client->website_url)
-                                        <a class="ind-vw" href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $client->name }} website (opens in a new tab)">
-                                            <span>Visit</span>
-                                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M7 17 17 7M9 7h8v8"/>
-                                            </svg>
-                                        </a>
-                                    @endif
-                                </div>
+                                @if($client->website_url)
+                                    <a class="ind-vw" href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $client->name }} website (opens in a new tab)">
+                                        <span>Visit</span>
+                                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7M9 7h8v8"/>
+                                        </svg>
+                                    </a>
+                                @endif
                             </figcaption>
                         </figure>
                     @endforeach
