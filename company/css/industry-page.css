@@ -117,8 +117,8 @@
     align-items: center;
     justify-content: center;
     gap: 9px;
-    min-height: 46px;
-    padding: 12px 18px;
+    min-height: 40px;
+    padding: 9px 15px;
     font-size: 14px;
     font-weight: 640;
     line-height: 1;
@@ -216,8 +216,8 @@
 .industry-page .ind-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 11px;
-    margin-top: 18px;
+    gap: 9px;
+    margin-top: 14px;
 }
 
 /* Hero Showcase 3x3 Staggered Logo Grid */
