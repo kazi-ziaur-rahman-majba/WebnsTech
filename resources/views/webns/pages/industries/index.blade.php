@@ -74,12 +74,14 @@
         </section>
 
         {{-- FEATURED LOGO WALL --}}
-        <section class="ind-section" id="featured">
+        <section class="ind-section ind-logo-wall-sec" id="featured">
             <div class="ind-wrap">
-                <h2>{{ $setting->featured_title }}</h2>
-                @if($setting->featured_subtitle)
-                    <p class="ind-lead">{{ $setting->featured_subtitle }}</p>
-                @endif
+                <div class="ind-feat-head">
+                    <h2>{{ $setting->featured_title }}</h2>
+                    @if($setting->featured_subtitle)
+                        <p class="ind-lead">{{ $setting->featured_subtitle }}</p>
+                    @endif
+                </div>
                 <div class="ind-wall">
                     @foreach($featuredClients as $client)
                         <figure>
@@ -87,20 +89,22 @@
                                 @if($client->logo_url)
                                     <img src="{{ $client->logo_url }}" alt="{{ $client->name }} logo" loading="lazy">
                                 @else
-                                    <span style="font-size:1.8rem;font-weight:800;color:var(--ind-ink);">{{ $client->monogram }}</span>
+                                    <span class="ind-wall-mono">{{ $client->monogram }}</span>
                                 @endif
                             </div>
                             <figcaption>
                                 <b title="{{ $client->name }}">{{ $client->name }}</b>
-                                <small>{{ $client->sector_label }}</small>
-                                @if($client->website_url)
-                                    <a class="ind-vw" href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $client->name }} website (opens in a new tab)">
-                                        Visit website
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
-                                        </svg>
-                                    </a>
-                                @endif
+                                <div class="ind-wall-foot">
+                                    <small>{{ $client->sector_label }}</small>
+                                    @if($client->website_url)
+                                        <a class="ind-vw" href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $client->name }} website (opens in a new tab)">
+                                            <span>Visit</span>
+                                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 17 17 7M9 7h8v8"/>
+                                            </svg>
+                                        </a>
+                                    @endif
+                                </div>
                             </figcaption>
                         </figure>
                     @endforeach
@@ -111,18 +115,18 @@
         {{-- COMPLETE CLIENT DIRECTORY --}}
         <section class="ind-section ind-soft" id="directory">
             <div class="ind-wrap">
-                <h2>{{ $setting->directory_title }}</h2>
-                @if($setting->directory_subtitle)
-                    <p class="ind-lead">{{ $setting->directory_subtitle }}</p>
-                @endif
-                <div class="ind-tools">
-                    <input id="ind-q" type="search" placeholder="Search clients" aria-label="Search clients">
-                    <button type="button" class="ind-tab on" data-f="all" aria-pressed="true">All {{ $sectorCounts['all'] }}</button>
-                    <button type="button" class="ind-tab" data-f="pharma" aria-pressed="false">Pharmaceuticals ({{ $sectorCounts['pharma'] }})</button>
-                    <button type="button" class="ind-tab" data-f="hosp" aria-pressed="false">Hospitals &amp; Diagnostics ({{ $sectorCounts['hosp'] }})</button>
-                    <button type="button" class="ind-tab" data-f="other" aria-pressed="false">Industry &amp; Others ({{ $sectorCounts['other'] }})</button>
+                <div class="ind-dir-bar">
+                    <h2>{{ $setting->directory_title }}</h2>
+                    <div class="ind-tools">
+                        <div class="ind-tabs" role="group" aria-label="Filter clients by sector">
+                            <button type="button" class="ind-tab on" data-f="all" aria-pressed="true">All</button>
+                            <button type="button" class="ind-tab" data-f="pharma" aria-pressed="false">Pharmaceuticals</button>
+                            <button type="button" class="ind-tab" data-f="hosp" aria-pressed="false">Hospitals &amp; Diagnostics</button>
+                            <button type="button" class="ind-tab" data-f="other" aria-pressed="false">Industry &amp; Others</button>
+                        </div>
+                        <input id="ind-q" type="search" placeholder="Search clients..." aria-label="Search clients">
+                    </div>
                 </div>
-                <p class="ind-count" id="ind-count" aria-live="polite"></p>
                 <ul class="ind-dir" id="ind-dir">
                     @foreach($allClients as $client)
                         <li data-s="{{ $client->sector_slug }}" data-n="{{ mb_strtolower($client->name) }}">
@@ -182,18 +186,14 @@
             var cur = 'all';
             var items = Array.prototype.slice.call(document.querySelectorAll('#ind-dir li'));
             var qi = document.getElementById('ind-q');
-            var cnt = document.getElementById('ind-count');
 
             function apply() {
-                if (!qi || !cnt) return;
+                if (!qi) return;
                 var q = qi.value.trim().toLowerCase();
-                var n = 0;
                 items.forEach(function (li) {
                     var ok = (cur === 'all' || li.dataset.s === cur) && (!q || li.dataset.n.indexOf(q) > -1);
                     li.hidden = !ok;
-                    if (ok) n++;
                 });
-                cnt.textContent = 'Showing ' + n + ' of ' + items.length + ' clients';
             }
 
             document.querySelectorAll('.ind-tab').forEach(function (t) {
