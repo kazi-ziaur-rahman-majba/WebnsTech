@@ -4,9 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Admin\Industry\IndustryClient;
 use App\Models\Admin\Industry\IndustryFaq;
-use App\Models\Admin\Industry\IndustryGroup;
 use App\Models\Admin\Industry\IndustryPageSetting;
-use App\Models\Admin\Industry\IndustrySolution;
 use Illuminate\Database\Seeder;
 
 class IndustryPageSeeder extends Seeder
@@ -26,20 +24,10 @@ class IndustryPageSeeder extends Seeder
                 'hero_badge_top_label' => 'organisations',
                 'hero_badge_bottom_number' => '22',
                 'hero_badge_bottom_label' => 'pharma companies',
-                'stats' => [
-                    ['number' => '51', 'label' => 'organisations in our client list'],
-                    ['number' => '22', 'label' => 'pharmaceutical companies'],
-                    ['number' => '7', 'label' => 'hospitals and diagnostics'],
-                    ['number' => '20+', 'label' => 'years of ICT experience'],
-                ],
                 'featured_title' => 'Our Trusted Clients',
                 'featured_subtitle' => "Bangladesh's pharmaceutical sector meets 98% of domestic medicine demand and is aiming for \$5 billion in exports. Many of the companies behind that growth run on Steps ERP.",
                 'directory_title' => 'Our complete client list',
                 'directory_subtitle' => 'Search by name, or filter by sector.',
-                'groups_title' => 'Groups that run several companies with us',
-                'groups_subtitle' => 'Many of our clients are company groups. These families have multiple entities in our client list.',
-                'solutions_title' => 'Solutions built for these sectors',
-                'solutions_subtitle' => 'The same team and the same platform, tuned to how each industry works.',
                 'faq_title' => 'Questions buyers ask',
                 'meta_title' => 'Our Prestigious Clients | WEBNS Technology Ltd. Steps ERP',
                 'meta_description' => '51 organisations trust WEBNS Technology Ltd.: 22 pharmaceutical companies, 7 hospitals and diagnostics, and 22 industrial and group companies. See our client list.',
@@ -111,102 +99,6 @@ class IndustryPageSeeder extends Seeder
 
             foreach ($clients as $index => $data) {
                 IndustryClient::create(array_merge($data, [
-                    'sort_order' => $index + 1,
-                    'status' => 'active',
-                ]));
-            }
-        }
-
-        if (IndustryGroup::count() === 0) {
-            $img = 'company/images/clients-page/';
-
-            $groups = [
-                [
-                    'name' => 'Orion Group',
-                    'subtitle' => '8 entities in our client list',
-                    'logo_path' => $img.'orion-group.png',
-                    'website_url' => 'https://orion-group.net',
-                    'entities' => [
-                        'Orion Pharma Ltd.',
-                        'Orion Infusion Ltd.',
-                        'Orion Infrastructure Ltd.',
-                        'Orion Oil & Shipping',
-                        'Orion Footwear Limited',
-                        'Orion Gas Ltd',
-                        'Orion Power Rupsha Ltd',
-                        'Orion Power Sonargaon Ltd',
-                    ],
-                ],
-                [
-                    'name' => 'Islami Bank institutions',
-                    'subtitle' => '5 entities in our client list',
-                    'logo_path' => $img.'islami-bank-foundation.png',
-                    'website_url' => 'https://ibfbd.org/',
-                    'entities' => [
-                        'Islami Bank Hospitals & Diagnostics',
-                        'Islami Bank Foundation',
-                        'Islami Bank Medical College',
-                        'Islami Bank Technical Institute',
-                        'Islami Bank Nursing Institute',
-                    ],
-                ],
-                [
-                    'name' => 'Talukdar companies',
-                    'subtitle' => '3 entities in our client list',
-                    'logo_path' => $img.'talukder-group.png',
-                    'website_url' => 'https://www.talukder-group.com.bd',
-                    'entities' => [
-                        'Talukdar Plastic Ltd.',
-                        'Talukdar Furniture Ltd.',
-                        'Talukdar uPVC Ltd.',
-                    ],
-                ],
-            ];
-
-            foreach ($groups as $index => $group) {
-                IndustryGroup::create(array_merge($group, [
-                    'sort_order' => $index + 1,
-                    'status' => 'active',
-                ]));
-            }
-        }
-
-        if (IndustrySolution::count() === 0) {
-            $solutions = [
-                [
-                    'badge' => 'Pharmaceuticals',
-                    'title' => 'Steps ERP for the pharmaceutical industry',
-                    'description' => 'Finance, supply chain, production, sales and HR in one system.',
-                    'url' => '/steps-erp',
-                ],
-                [
-                    'badge' => 'Pharmaceuticals',
-                    'title' => 'Steps eTender',
-                    'description' => 'Online vendor tendering for raw and packing material purchasing.',
-                    'url' => '/steps-etender',
-                ],
-                [
-                    'badge' => 'All VAT payers',
-                    'title' => 'VATBangla',
-                    'description' => 'NBR-enlisted VAT software with Mushak returns and reports.',
-                    'url' => '/vatbangla',
-                ],
-                [
-                    'badge' => 'Hospitals',
-                    'title' => 'HR and accounting for hospitals',
-                    'description' => 'Steps HRMS and Steps AFS for hospital teams.',
-                    'url' => '/steps-hrms',
-                ],
-                [
-                    'badge' => 'Manufacturing and sales',
-                    'title' => 'Sales and distribution',
-                    'description' => 'Automated business solutions for manufacturing and marketing companies.',
-                    'url' => '/steps-sdm',
-                ],
-            ];
-
-            foreach ($solutions as $index => $solution) {
-                IndustrySolution::create(array_merge($solution, [
                     'sort_order' => $index + 1,
                     'status' => 'active',
                 ]));

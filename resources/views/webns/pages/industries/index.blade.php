@@ -73,20 +73,6 @@
             </div>
         </section>
 
-        {{-- STATS BAR --}}
-        @if(!empty($setting->stats))
-            <div class="ind-facts">
-                <div class="ind-wrap">
-                    @foreach($setting->stats as $stat)
-                        <div>
-                            <b>{{ $stat['number'] ?? '' }}</b>
-                            <span>{{ $stat['label'] ?? '' }}</span>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
         {{-- FEATURED LOGO WALL --}}
         <section class="ind-section" id="featured">
             <div class="ind-wrap">
@@ -156,73 +142,6 @@
                 </ul>
             </div>
         </section>
-
-        {{-- GROUPS --}}
-        @if($groups->isNotEmpty())
-            <section class="ind-section" id="groups">
-                <div class="ind-wrap">
-                    <h2>{{ $setting->groups_title }}</h2>
-                    @if($setting->groups_subtitle)
-                        <p class="ind-lead">{{ $setting->groups_subtitle }}</p>
-                    @endif
-                    <div class="ind-fam">
-                        @foreach($groups as $group)
-                            <article class="ind-card">
-                                @if($group->logo_url)
-                                    <img src="{{ $group->logo_url }}" alt="{{ $group->name }} logo" loading="lazy">
-                                @endif
-                                <h3>{{ $group->name }}</h3>
-                                <p>{{ $group->display_subtitle }}</p>
-                                @if($group->website_url)
-                                    <a class="ind-vw" href="{{ $group->website_url }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Visit {{ $group->name }} website (opens in a new tab)">
-                                        Visit website
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
-                                        </svg>
-                                    </a>
-                                @endif
-                                @if(!empty($group->entities))
-                                    <ul>
-                                        @foreach($group->entities as $entity)
-                                            <li>{{ $entity }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-        @endif
-
-        {{-- SOLUTIONS --}}
-        @if($solutions->isNotEmpty())
-            <section class="ind-section ind-soft" id="solutions">
-                <div class="ind-wrap">
-                    <h2>{{ $setting->solutions_title }}</h2>
-                    @if($setting->solutions_subtitle)
-                        <p class="ind-lead">{{ $setting->solutions_subtitle }}</p>
-                    @endif
-                    <div class="ind-grid">
-                        @foreach($solutions as $solution)
-                            <a class="ind-card ind-link" href="{{ $solution->url }}">
-                                <span class="ind-code">{{ $solution->badge }}</span>
-                                <h3>{{ $solution->title }}</h3>
-                                <p>{{ $solution->description }}</p>
-                                <span class="ind-sol-foot">
-                                    <span>Learn more</span>
-                                    <span class="ind-sol-arrow" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M5 12h14M13 6l6 6-6 6"/>
-                                        </svg>
-                                    </span>
-                                </span>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-        @endif
 
         {{-- FAQ --}}
         @if($faqs->isNotEmpty())
