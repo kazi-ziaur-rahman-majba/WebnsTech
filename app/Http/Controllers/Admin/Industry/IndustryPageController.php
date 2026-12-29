@@ -111,7 +111,14 @@ class IndustryPageController extends Controller
         }
 
         if ($request->hasFile('logo')) {
-            $newLogo = $request->file('logo')->store('industry-clients', 'public');
+            $file = $request->file('logo');
+            $filename = time().'_'.preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+            $dest = public_path('company/images/clients-page');
+            if (! is_dir($dest)) {
+                mkdir($dest, 0755, true);
+            }
+            $file->move($dest, $filename);
+            $newLogo = 'company/images/clients-page/'.$filename;
             $client->logo_path = $newLogo;
         }
 
@@ -130,8 +137,15 @@ class IndustryPageController extends Controller
             'status' => $validated['status'],
         ])->saveOrFail();
 
-        if (($newLogo || $request->boolean('remove_logo')) && $oldLogo && str_starts_with($oldLogo, 'industry-clients/')) {
-            Storage::disk('public')->delete($oldLogo);
+        if (($newLogo || $request->boolean('remove_logo')) && $oldLogo) {
+            if (str_starts_with($oldLogo, 'industry-clients/')) {
+                Storage::disk('public')->delete($oldLogo);
+            } elseif (str_starts_with($oldLogo, 'company/images/clients-page/') && $oldLogo !== $newLogo) {
+                $oldFullPath = public_path($oldLogo);
+                if (is_file($oldFullPath) && preg_match('/\/\d{10}_/', $oldLogo)) {
+                    @unlink($oldFullPath);
+                }
+            }
         }
 
         return redirect()->route('admin.industry.index', ['tab' => 'clients'])
@@ -151,8 +165,15 @@ class IndustryPageController extends Controller
         $logo = $client->logo_path;
         $client->deleteOrFail();
 
-        if ($logo && str_starts_with($logo, 'industry-clients/')) {
-            Storage::disk('public')->delete($logo);
+        if ($logo) {
+            if (str_starts_with($logo, 'industry-clients/')) {
+                Storage::disk('public')->delete($logo);
+            } elseif (str_starts_with($logo, 'company/images/clients-page/') && preg_match('/\/\d{10}_/', $logo)) {
+                $fullPath = public_path($logo);
+                if (is_file($fullPath)) {
+                    @unlink($fullPath);
+                }
+            }
         }
 
         return redirect()->route('admin.industry.index', ['tab' => 'clients'])
