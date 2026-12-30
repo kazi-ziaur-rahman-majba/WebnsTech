@@ -1,5 +1,9 @@
 @extends('webns.master')
 
+@if(!empty($software->image))
+@section('og-image', asset($software->image))
+@endif
+
 @section('content')
     @php
         $name = $software->short_name ?: $software->name;

@@ -848,7 +848,7 @@ footer.ws-footer ul.ws-footer-links a { font-size: 14px; }
     display: none;
   }
   .ws-topbar-social {
-    justify-content: center;
+    display: none;
   }
 }
 
