@@ -21,7 +21,6 @@
         @include('webns.pages.services.include.hero-section')
         @include('webns.pages.services.include.heading')
         @include('webns.pages.services.include.services')
-        @include('webns.pages.services.include.contact')
     </section>
 
 @endsection

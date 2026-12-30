@@ -81,11 +81,6 @@ class HomeController extends Controller
         ]);
     }
 
-    public function support()
-    {
-        return view('webns.pages.support.index');
-    }
-
     public function terms()
     {
         return view('webns.pages.terms_policy_and_others.terms');
@@ -99,11 +94,6 @@ class HomeController extends Controller
     public function cookies()
     {
         return view('webns.pages.terms_policy_and_others.cookies');
-    }
-
-    public function sitemap()
-    {
-        return view('webns.pages.sitemap.sitemap');
     }
 
     public function error()
