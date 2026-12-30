@@ -418,6 +418,111 @@
     background: #fffdf7;
 }
 
+/* Closing "And many more..." card */
+.industry-page .ind-wall figure.ind-wall-more {
+    padding: 26px 22px 22px;
+    background: #111f33;
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.industry-page .ind-wall figure.ind-wall-more::after {
+    background: linear-gradient(90deg, var(--ind-gold), #ffe08a);
+    transform: scaleX(1);
+    height: 3px;
+}
+
+.industry-page .ind-wall figure.ind-wall-more:hover {
+    background: #111f33;
+}
+
+.industry-page .ind-more-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 195, 67, 0.16);
+    border: 1px solid rgba(255, 195, 67, 0.42);
+    color: #ffd570;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+}
+
+.industry-page .ind-more-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 340px;
+    padding-top: 8px;
+}
+
+.industry-page .ind-more-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 195, 67, 0.14);
+    border: 1px solid rgba(255, 195, 67, 0.35);
+    color: var(--ind-gold);
+}
+
+.industry-page .ind-wall-more h3 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 720;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.industry-page .ind-wall-more p {
+    color: rgba(226, 232, 240, 0.85);
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.industry-page .ind-more-btn {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--ind-gold);
+    color: var(--ind-ink) !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+@media (min-width: 1024px) {
+    .industry-page .ind-wall figure.ind-span-2 { grid-column: span 2; }
+    .industry-page .ind-wall figure.ind-span-3 { grid-column: span 3; }
+    .industry-page .ind-wall figure.ind-span-4 {
+        grid-column: 1 / -1;
+        padding: 26px 32px;
+    }
+    .industry-page .ind-wall figure.ind-span-4 .ind-more-body {
+        flex-direction: row;
+        max-width: none;
+        gap: 18px;
+        text-align: left;
+    }
+    .industry-page .ind-wall figure.ind-span-4 .ind-more-btn {
+        margin-top: 0;
+        margin-left: auto;
+        white-space: nowrap;
+    }
+}
+
 .industry-page .ind-wall figure:hover::after {
     transform: scaleX(1);
 }

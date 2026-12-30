@@ -102,6 +102,30 @@
                             </figcaption>
                         </figure>
                     @endforeach
+
+                    @php
+                        $gridRemainder = $featuredClients->count() % 4;
+                        $moreSpan = $gridRemainder === 0 ? 4 : (4 - $gridRemainder);
+                    @endphp
+                    <figure class="ind-wall-more ind-span-{{ $moreSpan }}">
+                        <span class="ind-more-badge">Growing Every Day</span>
+                        <div class="ind-more-body">
+                            <span class="ind-more-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 8v8M8 12h8"/>
+                                </svg>
+                            </span>
+                            <h3>And many more...</h3>
+                            <p>Trusted by leading organisations across Bangladesh &amp; beyond.</p>
+                            <a href="{{ route('demo.request') }}" class="ind-more-btn">
+                                <span>Book a Demo</span>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </figure>
                 </div>
             </div>
         </section>
