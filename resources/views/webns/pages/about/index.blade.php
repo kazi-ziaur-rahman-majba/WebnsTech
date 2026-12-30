@@ -13,12 +13,6 @@
     <main class="wa">
         @include('webns.pages.about.include.about-us')
         @include('webns.pages.about.include.team')
-        <section class="wa-contact">
-            <div class="wa-wrap">
-                <h2>Talk to our team</h2>
-                <a target="_blank" rel="noopener noreferrer" class="wa-button" href="{{ route('contact') }}">Contact us <x-webns-icon name="ArrowRight" /></a>
-            </div>
-        </section>
     </main>
     <script>
         (function () {

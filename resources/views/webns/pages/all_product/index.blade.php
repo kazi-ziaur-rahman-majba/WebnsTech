@@ -11,6 +11,5 @@
                 @include('webns.pages.all_product.include.products')
             </div>
         </section>
-        @include('webns.pages.all_product.include.contact')
     </main>
 @endsection

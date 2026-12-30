@@ -80,7 +80,7 @@
 
                             <div class="widget footer-menu-two">
 
-                                <p class="text-transform-none fw-bolder black-text" style="font-size: 16px;">Related</p>
+                                <p class="text-transform-none fw-bolder black-text" style="font-size: 16px;">Legal</p>
 
                                 <ul class="navbar-nav" style="font-size: 14px; line-height: 0.8;">
                                     <li class="nav-item d-flex">

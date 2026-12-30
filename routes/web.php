@@ -71,7 +71,6 @@ Route::get('/privacy-policy', [HomeController::class, 'privacy'])->name('privacy
 Route::get('/cookies-policy', [HomeController::class, 'cookies'])->name('cookies');
 Route::get('/press-release', [HomeController::class, 'pressRelease'])->name('press.release');
 Route::get('/press-release/detail', [HomeController::class, 'pressReleaseSingle'])->name('press.release.single');
-Route::get('/support-ticket', [HomeController::class, 'support'])->name('home.support');
 
 //Home Event Page
 Route::get('/events', [HomeEventController::class, 'events'])->name('events');
@@ -112,9 +111,6 @@ Route::get('/gallery/filter/{gallery_cat}', [HomeGalleryController::class, 'gall
 
 //Error
 Route::get('/404', [HomeController::class, 'error'])->name('home.error');
-
-//Sitemap
-Route::get('/sitemap', [HomeController::class, 'sitemap'])->name('home.sitemap');
 
 //Outside Users
 Route::get('/company/login', [OutsideUsersController::class, 'login'])->name('outsider.login');

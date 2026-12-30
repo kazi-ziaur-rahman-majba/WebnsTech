@@ -76,6 +76,8 @@
     @yield('content')
 {{--    End Main Section--}}
 
+    @include('webns.include.lets-talk')
+
     <!-- Footer
     ============================================= -->
     @include('webns.include.footer')
