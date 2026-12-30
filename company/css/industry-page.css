@@ -172,7 +172,7 @@
     width: 100%;
     max-width: 1920px;
     margin-inline: auto;
-    background: url("../images/clients-page/1920web-v3.png") center / 100% 100% no-repeat;
+    background: url("../images/clients-page/1920webNewB.png") center / 100% 100% no-repeat;
 }
 
 @media (min-width: 1921px) {
@@ -249,11 +249,11 @@
 /* Hero Showcase 3x3 Staggered Logo Grid — locked to 1920x620 banner's white card */
 .industry-page .ind-showcase {
     position: absolute;
-    left: 51.5%;
-    top: 16.8%;
-    width: 34.3%;
-    height: 66.3%;
-    padding: clamp(2px, 0.35vw, 6px);
+    left: 53.3%;
+    top: 16.2%;
+    width: 35.1%;
+    height: 67.5%;
+    padding: clamp(6px, 0.7vw, 12px);
     border-radius: 18px;
     background: transparent;
     border: 0;
