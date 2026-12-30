@@ -1,6 +1,6 @@
 @extends('webns.master')
 
-@section('og-image', asset('company/images/clients-page/1920webNewB.png'))
+@section('og-image', asset('company/images/clients-page/1920web1.png'))
 
 @section('meta-info')
     <meta name="title" content="{{ $setting->meta_title ?: 'Our Prestigious Clients | WEBNS Technology Ltd.' }}">
