@@ -21,10 +21,34 @@
         </section>
     </main>
     <script>
-        document.querySelectorAll('.wa-company details').forEach(section => {
-            section.addEventListener('toggle', () => {
-                if (section.open) section.closest('article').scrollIntoView({block: 'start'});
+        (function () {
+            const detailsList = document.querySelectorAll('.wa-company details');
+            detailsList.forEach(section => {
+                section.addEventListener('toggle', () => {
+                    if (!section.open) return;
+                    detailsList.forEach(other => {
+                        if (other !== section && other.open) other.open = false;
+                    });
+                    const card = section.closest('article');
+                    if (card) {
+                        requestAnimationFrame(() => {
+                            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        });
+                    }
+                });
             });
-        });
+            document.querySelectorAll('.wa-company [data-wa-close]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('article');
+                    const details = card ? card.querySelector('details') : null;
+                    if (details) details.open = false;
+                    if (card) {
+                        requestAnimationFrame(() => {
+                            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        });
+                    }
+                });
+            });
+        })();
     </script>
 @endsection
