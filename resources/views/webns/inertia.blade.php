@@ -16,20 +16,26 @@
     @php
         $seo = $page['props']['seo'] ?? null;
         $cbBlog = $page['props']['blog'] ?? null;
+        $isCashboi = $cbBlog || request()->routeIs('cashboi.*');
+        $cbLayout = $page['props']['cashboiLayout'] ?? [];
+        $cashboiLogo = ($cbLayout['headerLogo'] ?? null) ?: '28b6ae34-6d0d-47b9-adbf-b1bc8ec18eb6.png';
         $defaultHeroImage = 'company/images/section/section-images/webns-erp-team.webp';
         $rawOgImage = ($cbBlog['image'] ?? null)
             ?: ($seo['og_image'] ?? null)
-            ?: (\App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image') ?: $defaultHeroImage);
+            ?: ($isCashboi
+                ? $cashboiLogo
+                : (\App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image') ?: $defaultHeroImage));
         $ogImage = \Illuminate\Support\Str::startsWith($rawOgImage, ['http://', 'https://'])
             ? $rawOgImage
             : asset(ltrim($rawOgImage, '/'));
+        $fallbackTitle = $isCashboi ? 'ক্যাশবই (CashBoi)' : 'WEBNS Technology Ltd.';
         $ogTitle = ($seo['og_title'] ?? null)
             ?: ($seo['title'] ?? null)
-            ?: ($cbBlog ? (($cbBlog['meta_title'] ?? null) ?: ($cbBlog['title'] ?? 'WEBNS Technology Ltd.')) : 'WEBNS Technology Ltd.');
+            ?: ($cbBlog ? (($cbBlog['meta_title'] ?? null) ?: ($cbBlog['title'] ?? $fallbackTitle)) : $fallbackTitle);
         $ogDescription = ($seo['og_description'] ?? null)
             ?: ($seo['description'] ?? null)
             ?: ($cbBlog ? (($cbBlog['meta_description'] ?? null) ?: ($cbBlog['short_description'] ?? null)) : null);
-        $ogSiteName = $cbBlog || request()->routeIs('cashboi.*') ? 'CashBoi' : 'WEBNS Technology Ltd.';
+        $ogSiteName = $isCashboi ? 'CashBoi' : 'WEBNS Technology Ltd.';
     @endphp
     @if($seo)
         @isset($seo['title'])<title data-inertia="">{{ $seo['title'] }}</title>@endisset

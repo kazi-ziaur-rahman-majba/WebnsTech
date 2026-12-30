@@ -182,22 +182,22 @@
             <div class="wn-footer-bottom-inner">
                 <ul class="wn-footer-social" aria-label="Social links">
                     @if(!empty($cms->linkedin_url))
-                        <li><a href="{{ $cms->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><x-webns-icon name="LinkedinIn" size="15" /></a></li>
+                        <li><a class="wn-social-linkedin" href="{{ $cms->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><x-webns-icon name="LinkedinIn" size="15" /></a></li>
                     @endif
                     @if(!empty($cms->facebook_url))
-                        <li><a href="{{ $cms->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><x-webns-icon name="FacebookF" size="15" /></a></li>
+                        <li><a class="wn-social-facebook" href="{{ $cms->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><x-webns-icon name="FacebookF" size="15" /></a></li>
                     @endif
                     @if(!empty($cms->youtube_url))
-                        <li><a href="{{ $cms->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><x-webns-icon name="Youtube" size="15" /></a></li>
+                        <li><a class="wn-social-youtube" href="{{ $cms->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><x-webns-icon name="Youtube" size="15" /></a></li>
                     @endif
                     @if(!empty($cms->pinterest_url))
-                        <li><a href="{{ $cms->pinterest_url }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><x-webns-icon name="PinterestP" size="15" /></a></li>
+                        <li><a class="wn-social-pinterest" href="{{ $cms->pinterest_url }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><x-webns-icon name="PinterestP" size="15" /></a></li>
                     @endif
                     @if(!empty($cms->twitter_url))
-                        <li><a href="{{ $cms->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><x-webns-icon name="XTwitter" size="15" /></a></li>
+                        <li><a class="wn-social-twitter" href="{{ $cms->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><x-webns-icon name="XTwitter" size="15" /></a></li>
                     @endif
                     @if(!empty($cms->quora_url))
-                        <li><a href="{{ $cms->quora_url }}" target="_blank" rel="noopener noreferrer" aria-label="Quora"><x-webns-icon name="Quora" size="15" /></a></li>
+                        <li><a class="wn-social-quora" href="{{ $cms->quora_url }}" target="_blank" rel="noopener noreferrer" aria-label="Quora"><x-webns-icon name="Quora" size="15" /></a></li>
                     @endif
                 </ul>
 
@@ -234,16 +234,23 @@
             display: grid;
             place-items: center;
             border-radius: 8px;
-            background: #ffffff;
-            border: 1px solid #e1e7ee;
-            color: #111f33;
+            background: #111f33;
+            border: 1px solid transparent;
+            color: #ffffff;
             text-decoration: none;
-            transition: background .18s ease, border-color .18s ease, color .18s ease;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
         }
+        .wn-footer-social a.wn-social-linkedin { background: #0a66c2; }
+        .wn-footer-social a.wn-social-facebook { background: #1877f2; }
+        .wn-footer-social a.wn-social-youtube { background: #ff0000; }
+        .wn-footer-social a.wn-social-pinterest { background: #e60023; }
+        .wn-footer-social a.wn-social-twitter { background: #0f1419; }
+        .wn-footer-social a.wn-social-quora { background: #b92b27; }
         .wn-footer-social a:hover {
-            background: #ffc343;
-            border-color: #ffc343;
-            color: #111f33;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(17, 31, 51, 0.18);
+            filter: brightness(1.08);
+            color: #ffffff;
         }
         .wn-footer-copy {
             margin: 0;
