@@ -32,38 +32,103 @@
     </div>
 </section>
 @if($published->isNotEmpty())
-<section class="wa-wrap wa-company" aria-label="Company information">
-    @foreach($published as $item)
-        @php
-            $body = $item === $story && $portrait ? $storyBody : $item->description;
-            $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($body ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')), ' "');
-            $firstSentence = preg_split('/(?<!Ltd)\.(?=\s)/u', $text, 2)[0];
-            $summary = mb_strlen($firstSentence) <= 220 ? rtrim($firstSentence, '.').'.' : \Illuminate\Support\Str::words($text, 29, '…');
-            $title = $item->header;
-            // Two original entries have their mission and vision headings reversed.
-            if ($title === 'Vision' && str_starts_with($text, 'At WEBNS Technology Ltd, our mission')) $title = 'Mission';
-            if ($title === 'Mission' && str_starts_with($text, 'Our vision at WEBNS')) $title = 'Vision';
-            $icon = $item === $story ? 'Building2' : 'LayoutGrid';
-        @endphp
-        <article>
-            <div class="wa-section-title">
-                @if($item->image)
-                    <img src="{{ asset($item->image) }}" alt="{{ $item->alt }}">
+<section class="wa-company-section" aria-label="Company information">
+    <div class="wa-wrap wa-company">
+        @foreach($published as $item)
+            @php
+                $body = $item === $story && $portrait ? $storyBody : $item->description;
+                $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($body ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')), " \t\n\r\0\x0B\"“”");
+                $firstSentence = preg_split('/(?<!Ltd)\.(?=\s)/u', $text, 2)[0];
+                $summary = mb_strlen($firstSentence) <= 190 ? rtrim($firstSentence, '.').'.' : \Illuminate\Support\Str::words($text, 26, '…');
+                $title = $item->header;
+                $isSwapped = false;
+                // Two original entries have their mission and vision headings reversed.
+                if ($title === 'Vision' && str_starts_with($text, 'At WEBNS Technology Ltd, our mission')) {
+                    $title = 'Mission';
+                    $isSwapped = true;
+                } elseif ($title === 'Mission' && str_starts_with($text, 'Our vision at WEBNS')) {
+                    $title = 'Vision';
+                    $isSwapped = true;
+                }
+
+                $lowerTitle = mb_strtolower($title);
+                if (str_contains($lowerTitle, 'story')) {
+                    $icon = 'Landmark';
+                } elseif (str_contains($lowerTitle, 'mission')) {
+                    $icon = 'Gauge';
+                } elseif (str_contains($lowerTitle, 'vision')) {
+                    $icon = 'ChartNoAxesCombined';
+                } else {
+                    $icon = 'Building2';
+                }
+
+                $isLong = mb_strlen($text) > 220;
+
+                // Cleanly split legacy <br><br> or <p> tags into uniform paragraphs.
+                $rawParagraphs = preg_split('/(?:<br\s*\/?>\s*){2,}|<\/p>\s*<p[^>]*>/iu', $body ?? '');
+                $paragraphs = collect($rawParagraphs)
+                    ->map(fn ($p) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($p), ENT_QUOTES | ENT_HTML5, 'UTF-8')), " \t\n\r\0\x0B\"“”"))
+                    ->filter()
+                    ->values();
+
+                // Match Mission/Vision image accurately when headings were swapped.
+                $cardImage = $item->image;
+                if ($isSwapped) {
+                    $partner = $published->first(fn ($other) => $other->id !== $item->id && in_array($other->header, ['Mission', 'Vision'], true));
+                    if ($partner && $partner->image) {
+                        $cardImage = $partner->image;
+                    }
+                }
+            @endphp
+            <article class="wa-card">
+                <div class="wa-card-head">
+                    <span class="wa-card-icon">
+                        @if($cardImage)
+                            <img src="{{ asset($cardImage) }}" alt="{{ $title }}">
+                        @else
+                            <x-webns-icon :name="$icon" size="20" />
+                        @endif
+                    </span>
+                    <h2>{{ $title }}</h2>
+                    @if($isLong)
+                        <button type="button" class="wa-close-inline" data-wa-close aria-label="Show less for {{ $title }}">
+                            <span>Show less</span>
+                            <x-webns-icon name="X" size="14" />
+                        </button>
+                    @endif
+                </div>
+
+                @if($isLong)
+                    <p class="wa-summary">{{ $summary }}</p>
+                    <details name="company">
+                        <summary class="wa-read-toggle">
+                            <span class="wa-btn-more">Read more</span>
+                            <span class="wa-btn-less">Show less</span>
+                            <x-webns-icon name="ChevronDown" size="15" />
+                        </summary>
+                        <div class="wa-body {{ $paragraphs->count() >= 4 ? 'wa-body--columns' : '' }}">
+                            @if($paragraphs->isNotEmpty())
+                                @foreach($paragraphs as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            @else
+                                {!! $body !!}
+                            @endif
+                        </div>
+                    </details>
                 @else
-                    <span><x-webns-icon :name="$icon" size="23" /></span>
+                    <div class="wa-body wa-body--compact">
+                        @if($paragraphs->isNotEmpty())
+                            @foreach($paragraphs as $paragraph)
+                                <p>{{ $paragraph }}</p>
+                            @endforeach
+                        @else
+                            {!! $body !!}
+                        @endif
+                    </div>
                 @endif
-                <h2>{{ $title }}</h2>
-            </div>
-            @if(mb_strlen($text) > 230)
-                <p class="wa-summary">{{ $summary }}</p>
-                <details name="company">
-                    <summary><span>Read more</span><span>Show less</span><x-webns-icon name="ChevronDown" size="16" /></summary>
-                    <div class="wa-body">{!! $body !!}</div>
-                </details>
-            @else
-                <div class="wa-body">{!! $body !!}</div>
-            @endif
-        </article>
-    @endforeach
+            </article>
+        @endforeach
+    </div>
 </section>
 @endif

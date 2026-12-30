@@ -42,6 +42,10 @@
                                 <ul class="navbar-nav" style="font-size: 14px; line-height: 0.8;">
                                     <li class="nav-item d-flex">
                                         <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-ASH.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">
+                                        <a href="{{ route('faq') }}" class="nav-link text-color" >FAQ</a>
+                                    </li>
+                                    <li class="nav-item d-flex">
+                                        <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-ASH.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">
                                         <a href="{{ route('career') }}" class="nav-link text-color" >Career</a>
                                     </li>
 
@@ -81,19 +85,15 @@
                                 <ul class="navbar-nav" style="font-size: 14px; line-height: 0.8;">
                                     <li class="nav-item d-flex">
                                         <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-yellow.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">
-                                        <a href="{{ route('home.support') }}" class="nav-link text-color" >Client Area</a>
+                                        <a href="{{ route('terms') }}" class="nav-link text-color" >Terms &amp; Conditions</a>
                                     </li>
                                     <li class="nav-item d-flex">
                                         <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-yellow.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">
-                                        <a href="{{ route('faq') }}" class="nav-link text-color" >FAQ</a>
+                                        <a href="{{ route('privacy') }}" class="nav-link text-color" >Privacy Policy</a>
                                     </li>
-{{--                                    <li class="nav-item d-flex">--}}
-{{--                                        <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-yellow.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">--}}
-{{--                                        <a href="#" class="nav-link text-color" >Customer Stories</a>--}}
-{{--                                    </li>--}}
                                     <li class="nav-item d-flex">
                                         <img src="{{ asset('/') }}company/images/footer/icons/logo-copy-yellow.png" alt="" class="mt-1 me-1" style="height: 18px; width: 18px;">
-                                        <a href="{{ route('home.sitemap') }}" class="nav-link text-color" >Sitemap</a>
+                                        <a href="{{ route('cookies') }}" class="nav-link text-color" >Cookie Policy</a>
                                     </li>
 
 {{--                                    @php--}}
@@ -177,161 +177,103 @@
         <a class="wn-back" href="#wrapper">Back to top <x-webns-icon name="ChevronUp" /></a>
     @endif
     <!-- Copyrights -->
-    <div id="" class="bg-light">
-        <hr>
-        <div class="container py-2">
+    <div class="wn-footer-bottom">
+        <div class="container">
+            <div class="wn-footer-bottom-inner">
+                <ul class="wn-footer-social" aria-label="Social links">
+                    @if(!empty($cms->linkedin_url))
+                        <li><a href="{{ $cms->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><x-webns-icon name="LinkedinIn" size="15" /></a></li>
+                    @endif
+                    @if(!empty($cms->facebook_url))
+                        <li><a href="{{ $cms->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><x-webns-icon name="FacebookF" size="15" /></a></li>
+                    @endif
+                    @if(!empty($cms->youtube_url))
+                        <li><a href="{{ $cms->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><x-webns-icon name="Youtube" size="15" /></a></li>
+                    @endif
+                    @if(!empty($cms->pinterest_url))
+                        <li><a href="{{ $cms->pinterest_url }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><x-webns-icon name="PinterestP" size="15" /></a></li>
+                    @endif
+                    @if(!empty($cms->twitter_url))
+                        <li><a href="{{ $cms->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><x-webns-icon name="XTwitter" size="15" /></a></li>
+                    @endif
+                    @if(!empty($cms->quora_url))
+                        <li><a href="{{ $cms->quora_url }}" target="_blank" rel="noopener noreferrer" aria-label="Quora"><x-webns-icon name="Quora" size="15" /></a></li>
+                    @endif
+                </ul>
 
-            <div class="row">
-
-                <div class="col-md-4 order-md-1 text-center text-md-start">
-                    <div class="d-flex justify-content-center justify-content-md-start">
-
-                        <div id="top-bar" class="transparent-topbar border-0 py-md-2">
-                            <div class="container">
-                                <div class="row align-items-center">
-
-                                    <ul id="top-social" class="justify-content-center justify-content-lg-end">
-                                            @if(!empty($cms->linkedin_url))
-                                            <li>
-                                                <a href="{{ $cms->linkedin_url }}" target="_blank" class="h-bg-linkedin">
-                                                    <span class="ts-icon">
-                                                        <x-webns-icon name="LinkedinIn" size="17" />
-                                                    </span>
-                                                    <span class="ts-text h-bg-linkedin">
-                                                        Linkedin
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            @endif
-
-                                        <style>
-                                            footer #top-social .ts-icon i{
-                                                color: #F8C243;
-                                            }
-                                            footer #top-social a:hover i{
-                                                color: #FFFFFF;
-                                            }
-                                        </style>
-
-                                            @if(!empty($cms->facebook_url))
-                                            <li>
-                                                <a href="{{ $cms->facebook_url }}" target="_blank" class="h-bg-facebook">
-                                                    <span class="ts-icon">
-                                                        <x-webns-icon name="FacebookF" size="17" />
-                                                    </span>
-                                                    <span class="ts-text">
-                                                        Facebook
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            @endif
-
-                                        @if(!empty($cms->youtube_url))
-                                        <li>
-                                            <a href="{{ $cms->youtube_url }}" target="_blank" class="h-bg-youtube">
-                                                <span class="ts-icon">
-                                                    <x-webns-icon name="Youtube" size="17" />
-                                                </span>
-                                                <span class="ts-text">
-                                                    Youtube
-                                                </span>
-                                            </a>
-                                        </li>
-                                        @endif
-                                        @if(!empty($cms->pinterest_url))
-                                        <li>
-                                            <a href="{{ $cms->pinterest_url }}" target="_blank" class="h-bg-pinterest">
-                                                <span class="ts-icon">
-                                                    <x-webns-icon name="PinterestP" size="17" />
-                                                </span>
-                                                <span class="ts-text">
-                                                    Pinterest
-                                                </span>
-                                            </a>
-                                        </li>
-                                        @endif
-                                            @if(!empty($cms->twitter_url))
-                                            <li>
-                                                <a href="{{ $cms->twitter_url }}" target="_blank" class="h-bg-x-twitter">
-                                                    <span class="ts-icon">
-                                                        <x-webns-icon name="XTwitter" size="17" />
-                                                    </span>
-                                                    <span class="ts-text">
-                                                        Twitter
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            @endif
-
-                                        @if(!empty($cms->quora_url))
-                                        <li>
-                                            <a href="{{ $cms->quora_url }}" target="_blank" class="h-bg-quora">
-                                                    <span class="ts-icon">
-                                                        <x-webns-icon name="Quora" size="17" />
-                                                    </span>
-                                                <span class="ts-text">
-                                                        Quora
-                                                    </span>
-                                            </a>
-                                        </li>
-                                        @endif
-
-
-                                        <style>
-                                            footer .h-bg-youtube:hover .ts-icon{
-                                                background-color: #ff0000;
-                                            }
-                                            footer .h-bg-youtube:hover .ts-text{
-                                                background-color: #ff0000 !important;
-                                                color: white;
-                                            }
-
-                                        </style>
-
-                                        </ul>
-
-                                </div>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="col-md-4 order-md-2 text-center footer-copyright text-md-center text-color">
-                    {!! $cms->footer_copyright ?: '&copy; 2024 All Rights Reserved by <br> WEBNS Technology Ltd.' !!}
-                </div>
-
-                <div class="col-md-4 order-md-3" style="font-size: 16px;">
-                    <div class="footer-term bottom-footer-terms">
-                        <div class="">
-                            <a href="{{ route('terms') }}" class="text-decoration-none text-color">Terms & Conditions</a> <span class="fw-700" style="color: #F8C243;">&middot;</span> <a href="{{ route('privacy') }}" class="text-decoration-none text-color">Privacy Policy</a>
-                        </div>
-                        <div class="">
-                            <span class="fw-700 ms-1" style="color: #F8C243;">&middot;</span> <a href="{{ route('cookies') }}" class="text-decoration-none text-color">Cookie Policy</a>
-                        </div>
-                    </div>
-                </div>
-
-                <style>
-                    @media screen and (max-width: 576px) {
-                        .order-md-1 {
-                            order: 2 !important; /* Change order for small screens */
-                        }
-                        .order-md-2 {
-                            order: 3 !important; /* Change order for small screens */
-                        }
-
-                        .order-md-3 {
-                            order: 1 !important; /* Change order for small screens */
-                        }
-                    }
-                </style>
-
+                <p class="wn-footer-copy">
+                    {!! $cms->footer_copyright ?: '&copy; 2024 All Rights Reserved by WEBNS Technology Ltd.' !!}
+                </p>
             </div>
-
         </div>
     </div>
+    <style>
+        .wn-footer-bottom {
+            background: #f8fafc;
+            border-top: 1px solid #e1e7ee;
+            padding: 14px 0;
+        }
+        .wn-footer-bottom-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px 24px;
+            flex-wrap: wrap;
+        }
+        .wn-footer-social {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .wn-footer-social a {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #e1e7ee;
+            color: #111f33;
+            text-decoration: none;
+            transition: background .18s ease, border-color .18s ease, color .18s ease;
+        }
+        .wn-footer-social a:hover {
+            background: #ffc343;
+            border-color: #ffc343;
+            color: #111f33;
+        }
+        .wn-footer-copy {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #526176;
+            text-align: right;
+        }
+        .wn-footer-copy br {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            .wn-footer-bottom {
+                padding: 16px 0;
+            }
+            .wn-footer-bottom-inner {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 10px;
+            }
+            .wn-footer-social {
+                justify-content: center;
+            }
+            .wn-footer-copy {
+                text-align: center;
+                font-size: 13px;
+            }
+        }
+    </style>
     <!-- #copyrights end -->
 </footer>
 <!-- #footer end -->
