@@ -1,11 +1,22 @@
 @extends('webns.master')
 
+@php
+    $productName = $software->short_name ?? 'Steps ERP';
+    $sections = $sections ?? \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
+
+    $hero = $sections['hero'];
+    $screens = $sections['screens'] ?? [];
+    $ogProductImage = $hero['banner_image']
+        ?? ($screens['items'][0]['image'] ?? null)
+        ?? ($software->image ?? null);
+@endphp
+
+@if(!empty($ogProductImage))
+@section('og-image', asset($ogProductImage))
+@endif
+
 @section('content')
     @php
-        $productName = $software->short_name ?? 'Steps ERP';
-        $sections = $sections ?? \App\Models\Admin\Software\ProductLandingPage::defaultSections($productName);
-
-        $hero = $sections['hero'];
         $challenges = $sections['challenges'];
         $modulesSec = $sections['modules'];
         $workflow = $sections['workflow'];
@@ -14,7 +25,6 @@
         $implementation = $sections['implementation'] ?? [];
         $faqSec = $sections['faq'];
         $demoUrl = route('demo.request', ['product' => $productName]);
-        $screens = $sections['screens'] ?? [];
         $preview = !empty($hero['banner_image']) || !$isShowcase
             || (!empty($screens['is_active']) && !empty($screens['items']));
     @endphp

@@ -17,6 +17,23 @@
     $productPage = request()->routeIs('home.software.single', 'home.product.landing');
     $fallbackTitle = $productPage ? $software->short_name.' | WEBNS Technology Ltd.' : 'WEBNS Technology Ltd.';
     $description = $pageSeo?->meta_description ?: ($productPage ? $software->short_description : null);
+
+    $resolvedTitle = trim($__env->yieldContent('title'))
+        ?: ($pageSeo?->meta_title ?: $fallbackTitle);
+    $ogTitle = $pageSeo?->og_title ?: $resolvedTitle;
+    $ogDescription = $pageSeo?->og_description ?: $description;
+
+    $defaultHeroImage = 'company/images/section/section-images/webns-erp-team.webp';
+    $homeHeroImage = isset($homeSections)
+        ? $homeSections->get('hero')?->image
+        : \App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image');
+    $yieldedOgImage = trim($__env->yieldContent('og-image'));
+    $rawOgImage = $yieldedOgImage !== ''
+        ? $yieldedOgImage
+        : ($homeHeroImage ?: $defaultHeroImage);
+    $ogImage = \Illuminate\Support\Str::startsWith($rawOgImage, ['http://', 'https://'])
+        ? $rawOgImage
+        : asset($rawOgImage);
 @endphp
 
 {{--Meta Infos--}}
@@ -37,14 +54,29 @@
             @if($pageSeo->meta_robots)
                 <meta name="robots" content="{{ $pageSeo->meta_robots }}">
             @endif
-            @if($pageSeo->og_title || $pageSeo->meta_title)
-                <meta property="og:title" content="{{ $pageSeo->og_title ?? $pageSeo->meta_title }}">
-            @endif
-            @if($pageSeo->og_description || $pageSeo->meta_description)
-                <meta property="og:description" content="{{ $pageSeo->og_description ?? $pageSeo->meta_description }}">
-            @endif
+        @endif
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:site_name" content="WEBNS Technology Ltd.">
+        @if($ogTitle)
+            <meta property="og:title" content="{{ $ogTitle }}">
+        @endif
+        @if($ogDescription)
+            <meta property="og:description" content="{{ $ogDescription }}">
         @endif
     @endif
+
+{{--    Social Share Preview Image (Open Graph & Twitter Card) --}}
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $ogTitle }}">
+    <meta name="twitter:card" content="summary_large_image">
+    @if($ogTitle)
+        <meta name="twitter:title" content="{{ $ogTitle }}">
+    @endif
+    @if($ogDescription)
+        <meta name="twitter:description" content="{{ $ogDescription }}">
+    @endif
+    <meta name="twitter:image" content="{{ $ogImage }}">
 
 {{--    CSS Links--}}
     @include('webns.include.css')

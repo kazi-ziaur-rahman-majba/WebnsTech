@@ -13,7 +13,24 @@
 
     {{-- Page SEO (Admin > Page SEO). Rendered on the server so crawlers see it on first load;
          the data-inertia keys match resources/js/Components/PageSeoHead.jsx so Inertia replaces them on navigation. --}}
-    @php($seo = $page['props']['seo'] ?? null)
+    @php
+        $seo = $page['props']['seo'] ?? null;
+        $cbBlog = $page['props']['blog'] ?? null;
+        $defaultHeroImage = 'company/images/section/section-images/webns-erp-team.webp';
+        $rawOgImage = ($cbBlog['image'] ?? null)
+            ?: ($seo['og_image'] ?? null)
+            ?: (\App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image') ?: $defaultHeroImage);
+        $ogImage = \Illuminate\Support\Str::startsWith($rawOgImage, ['http://', 'https://'])
+            ? $rawOgImage
+            : asset(ltrim($rawOgImage, '/'));
+        $ogTitle = ($seo['og_title'] ?? null)
+            ?: ($seo['title'] ?? null)
+            ?: ($cbBlog ? (($cbBlog['meta_title'] ?? null) ?: ($cbBlog['title'] ?? 'WEBNS Technology Ltd.')) : 'WEBNS Technology Ltd.');
+        $ogDescription = ($seo['og_description'] ?? null)
+            ?: ($seo['description'] ?? null)
+            ?: ($cbBlog ? (($cbBlog['meta_description'] ?? null) ?: ($cbBlog['short_description'] ?? null)) : null);
+        $ogSiteName = $cbBlog || request()->routeIs('cashboi.*') ? 'CashBoi' : 'WEBNS Technology Ltd.';
+    @endphp
     @if($seo)
         @isset($seo['title'])<title data-inertia="">{{ $seo['title'] }}</title>@endisset
         @isset($seo['description'])<meta name="description" content="{{ $seo['description'] }}" data-inertia="description">@endisset
@@ -21,7 +38,21 @@
         @isset($seo['robots'])<meta name="robots" content="{{ $seo['robots'] }}" data-inertia="robots">@endisset
         @isset($seo['og_title'])<meta property="og:title" content="{{ $seo['og_title'] }}" data-inertia="og:title">@endisset
         @isset($seo['og_description'])<meta property="og:description" content="{{ $seo['og_description'] }}" data-inertia="og:description">@endisset
+    @elseif($cbBlog)
+        <title data-inertia="">{{ $ogTitle }}</title>
+        @if($ogDescription)<meta name="description" content="{{ $ogDescription }}" data-inertia="description">@endif
+        <meta property="og:title" content="{{ $ogTitle }}" data-inertia="og:title">
+        @if($ogDescription)<meta property="og:description" content="{{ $ogDescription }}" data-inertia="og:description">@endif
     @endif
+    <meta property="og:type" content="{{ $cbBlog ? 'article' : 'website' }}" data-inertia="og:type">
+    <meta property="og:url" content="{{ url()->current() }}" data-inertia="og:url">
+    <meta property="og:site_name" content="{{ $ogSiteName }}">
+    <meta property="og:image" content="{{ $ogImage }}" data-inertia="og:image">
+    <meta property="og:image:alt" content="{{ $ogTitle }}" data-inertia="og:image:alt">
+    <meta name="twitter:card" content="summary_large_image" data-inertia="twitter:card">
+    <meta name="twitter:title" content="{{ $ogTitle }}" data-inertia="twitter:title">
+    @if($ogDescription)<meta name="twitter:description" content="{{ $ogDescription }}" data-inertia="twitter:description">@endif
+    <meta name="twitter:image" content="{{ $ogImage }}" data-inertia="twitter:image">
 
     {{-- CSS Links --}}
     @include('webns.include.css')

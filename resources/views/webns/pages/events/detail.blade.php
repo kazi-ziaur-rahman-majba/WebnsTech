@@ -1,14 +1,18 @@
 @extends('webns.master')
 
+@if(!empty($event->image))
+@section('og-image', asset($event->image))
+@endif
+
 @section('meta-info')
-    <meta name="title" content="">
-    <meta name="description" content="">
+    <meta name="title" content="{{ $event->title }}">
+    <meta name="description" content="{{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($event->description ?? '')))), 160) }}">
     <meta name="keywords" content="">
     <meta name="author" content="WEBNS Technology Ltd.">
 @endsection
 
 @section('title')
-    Events
+    {{ $event->title }}
 @endsection
 
 @section('content')
