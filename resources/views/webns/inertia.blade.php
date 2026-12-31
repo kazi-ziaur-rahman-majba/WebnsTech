@@ -17,17 +17,17 @@
         $seo = $page['props']['seo'] ?? null;
         $cbBlog = $page['props']['blog'] ?? null;
         $isCashboi = $cbBlog || request()->routeIs('cashboi.*');
-        $cbLayout = $page['props']['cashboiLayout'] ?? [];
-        $cashboiLogo = ($cbLayout['headerLogo'] ?? null) ?: '28b6ae34-6d0d-47b9-adbf-b1bc8ec18eb6.png';
+        $cashboiOgLogo = 'cashboi-og-logo.png';
         $defaultHeroImage = 'company/images/section/section-images/webns-erp-team.webp';
-        $rawOgImage = ($cbBlog['image'] ?? null)
-            ?: ($seo['og_image'] ?? null)
-            ?: ($isCashboi
-                ? $cashboiLogo
-                : (\App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image') ?: $defaultHeroImage));
+        $rawOgImage = $cbBlog
+            ? (($cbBlog['image'] ?? null) ?: ($seo['og_image'] ?? null) ?: $cashboiOgLogo)
+            : ($isCashboi
+                ? $cashboiOgLogo
+                : (($seo['og_image'] ?? null) ?: (\App\Models\Admin\Home\HomeSection::where('section_key', 'hero')->value('image') ?: $defaultHeroImage)));
         $ogImage = \Illuminate\Support\Str::startsWith($rawOgImage, ['http://', 'https://'])
             ? $rawOgImage
             : asset(ltrim($rawOgImage, '/'));
+        $isCashboiOgLogo = $rawOgImage === $cashboiOgLogo;
         $fallbackTitle = $isCashboi ? 'ক্যাশবই (CashBoi)' : 'WEBNS Technology Ltd.';
         $ogTitle = ($seo['og_title'] ?? null)
             ?: ($seo['title'] ?? null)
@@ -54,6 +54,12 @@
     <meta property="og:url" content="{{ url()->current() }}" data-inertia="og:url">
     <meta property="og:site_name" content="{{ $ogSiteName }}">
     <meta property="og:image" content="{{ $ogImage }}" data-inertia="og:image">
+    <meta property="og:image:secure_url" content="{{ $ogImage }}" data-inertia="og:image:secure_url">
+    @if($isCashboiOgLogo)
+        <meta property="og:image:type" content="image/png" data-inertia="og:image:type">
+        <meta property="og:image:width" content="1200" data-inertia="og:image:width">
+        <meta property="og:image:height" content="630" data-inertia="og:image:height">
+    @endif
     <meta property="og:image:alt" content="{{ $ogTitle }}" data-inertia="og:image:alt">
     <meta name="twitter:card" content="summary_large_image" data-inertia="twitter:card">
     <meta name="twitter:title" content="{{ $ogTitle }}" data-inertia="twitter:title">
