@@ -1,7 +1,23 @@
 @php
     $logos = [
+        'afs' => 'company/images/section/megamenu/steps-afs-logo.png',
+        'cashboi' => 'company/images/section/megamenu/cashboi-logo.png',
+        'crm' => 'company/images/section/megamenu/steps-crm-logo.png',
+        'diary' => 'company/images/section/megamenu/steps-diary-logo.png',
+        'dis' => 'company/images/section/megamenu/steps-dis-logo.png',
         'erp' => 'company/images/section/megamenu/steps-erp-logo.png',
-        'hrms' => 'company/images/section/megamenu/steps-hrms-logo.webp',
+        'etender' => 'company/images/section/megamenu/steps-etender-logo.png',
+        'fams' => 'company/images/section/megamenu/steps-fams-logo.png',
+        'fms' => 'company/images/section/megamenu/steps-fms-logo.png',
+        'hrms' => 'company/images/section/megamenu/steps-hrms-logo.png',
+        'ims' => 'company/images/section/megamenu/steps-ims-logo.png',
+        'pos' => 'company/images/section/megamenu/steps-pos-logo.png',
+        'ppms' => 'company/images/section/megamenu/steps-ppms-logo.png',
+        'scm' => 'company/images/section/megamenu/steps-scm-logo.png',
+        'sdm' => 'company/images/section/megamenu/steps-sdm-logo.png',
+        'srh' => 'company/images/section/megamenu/steps-srh-logo.png',
+        'vatbangla' => 'company/images/section/megamenu/vat-bangla-logo.png',
+        'vms' => 'company/images/section/megamenu/steps-vms-logo.png',
     ];
     $products = $navProducts->map(function ($product) {
         $name = trim($product->short_name);
