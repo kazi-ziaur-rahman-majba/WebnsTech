@@ -11,9 +11,9 @@
 <section class="wa-hero">
     <div class="wa-wrap">
         <div class="wa-lead">
-            <nav aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a> <x-webns-icon name="ArrowRight" size="14" /> About us</nav>
+            <!-- <nav aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a> <x-webns-icon name="ArrowRight" size="14" /> About us</nav> -->
             <span class="wa-label">Since 2005</span>
-            <h1>WEBNS<br>Technology Ltd.</h1>
+            <h1>WEBNS Technology Ltd.</h1>
             <p>Based in Dhaka, Bangladesh, we build ERP software for finance, inventory and HR teams.</p>
             <div class="wa-actions">
                 <a class="wa-button" href="#team">Meet our team <x-webns-icon name="ArrowDown" /></a>
