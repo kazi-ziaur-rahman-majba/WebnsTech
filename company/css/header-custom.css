@@ -55,14 +55,15 @@
     min-height: 38px;
     height: 100%;
     padding: 7px 11px;
-    background-color: #f5f7fa;
-    border: 1px solid var(--accent);
+    background-color: #ffffff;
+    border: 1px solid transparent;
     border-radius: 8px;
     color: #263950;
     font-size: 15px;
     line-height: 1.35;
     font-weight: 500;
-    transition: background-color .16s, color .16s;
+    box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+    transition: background-color .16s, color .16s, box-shadow .16s;
 }
 .product-name { overflow-wrap: anywhere; min-width: 0; }
 .product-logo {
@@ -86,6 +87,7 @@
 #product-panel .product-link:is(:hover, :focus-visible) {
     background-color: #fff4cf;
     color: #10263e;
+    box-shadow: 0 4px 12px rgba(17, 31, 51, 0.09);
 }
 .product-link:is(:hover, :focus-visible) .product-next {
     opacity: 1;
