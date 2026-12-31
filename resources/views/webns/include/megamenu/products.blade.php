@@ -6,7 +6,7 @@
         'diary' => 'company/images/section/megamenu/steps-diary-logo.png',
         'dis' => 'company/images/section/megamenu/steps-dis-logo.png',
         'erp' => 'company/images/section/megamenu/steps-erp-logo.png',
-        'etender' => 'company/images/section/megamenu/steps-etender-logo.png',
+        'etender' => 'company/images/section/megamenu/steps-etender-logo.png?v=2',
         'fams' => 'company/images/section/megamenu/steps-fams-logo.png',
         'fms' => 'company/images/section/megamenu/steps-fms-logo.png',
         'hrms' => 'company/images/section/megamenu/steps-hrms-logo.png',
@@ -16,7 +16,7 @@
         'scm' => 'company/images/section/megamenu/steps-scm-logo.png',
         'sdm' => 'company/images/section/megamenu/steps-sdm-logo.png',
         'srh' => 'company/images/section/megamenu/steps-srh-logo.png',
-        'vatbangla' => 'company/images/section/megamenu/vat-bangla-logo.png',
+        'vatbangla' => 'company/images/section/megamenu/vat-bangla-logo.png?v=2',
         'vms' => 'company/images/section/megamenu/steps-vms-logo.png',
     ];
     $products = $navProducts->map(function ($product) {
