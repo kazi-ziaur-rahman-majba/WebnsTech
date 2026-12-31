@@ -103,11 +103,7 @@
                         </figure>
                     @endforeach
 
-                    @php
-                        $gridRemainder = $featuredClients->count() % 4;
-                        $moreSpan = $gridRemainder === 0 ? 4 : (4 - $gridRemainder);
-                    @endphp
-                    <figure class="ind-wall-more ind-span-{{ $moreSpan }}">
+                    <figure class="ind-wall-more">
                         <span class="ind-more-badge">Growing Every Day</span>
                         <div class="ind-more-body">
                             <span class="ind-more-icon" aria-hidden="true">
