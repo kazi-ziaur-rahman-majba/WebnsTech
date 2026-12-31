@@ -156,7 +156,7 @@
         @if(!empty($hero['stats']))
         <section class="pl-stats-strip">
             <div class="container">
-                <div class="row text-center g-4">
+                <div class="row text-center g-2">
                     @foreach($hero['stats'] as $stat)
                         <div class="col-6 col-md-3">
                             <div class="pl-stat-num">{{ $stat['value'] ?? '' }}</div>
@@ -179,7 +179,7 @@
             <div class="container">
                 <h2 class="pl-title">{{ $challenges['title'] ?? '' }}</h2>
                 <p class="pl-subtitle">{{ $challenges['subtitle'] ?? '' }}</p>
-                <div class="row g-4">
+                <div class="row g-3">
                     <div class="col-lg-6">
                         <div class="pl-compare-card">
                             <h3><i class="fa-solid fa-circle-xmark text-danger me-2"></i>{{ $challenges['without_title'] ?? '' }}</h3>
@@ -192,10 +192,10 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="pl-compare-card is-featured">
-                            <h3><i class="fa-solid fa-circle-check me-2" style="color: var(--yellow);"></i>{{ $challenges['with_title'] ?? '' }}</h3>
+                            <h3><i class="fa-solid fa-circle-check me-2" style="color: var(--gold);"></i>{{ $challenges['with_title'] ?? '' }}</h3>
                             <ul class="pl-compare-list">
                                 @foreach($challenges['with_items'] ?? [] as $item)
-                                    <li><i class="fa-solid fa-check mt-1" style="color: #b45309;"></i><span>{{ $item }}</span></li>
+                                    <li><i class="fa-solid fa-check mt-1" style="color: var(--ink);"></i><span>{{ $item }}</span></li>
                                 @endforeach
                             </ul>
                         </div>
@@ -209,7 +209,7 @@
         @if(!empty($modulesSec['is_active']))
         <section class="pl-section pl-section-alt" id="modules">
             <div class="container">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                     <h2 class="pl-title mb-0">{{ $modulesSec['title'] ?? 'Modular by design' }}</h2>
 
                     @php
@@ -227,11 +227,11 @@
                     @endif
                 </div>
 
-                <div class="row g-3 mb-4" id="plModuleGrid">
+                <div class="row g-3 mb-3" id="plModuleGrid">
                     @foreach($modulesSec['items'] ?? [] as $mod)
                         <div class="col-sm-6 {{ isset($sections['screens']) ? 'col-lg' : 'col-lg-3' }} pl-module-item" data-category="{{ $mod['cat'] ?? 'all' }}">
                             <div class="pl-module-card">
-                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
                                     <span class="pl-module-icon"><i class="{{ $mod['icon'] ?? 'fa-solid fa-cube' }}"></i></span>
                                     <span class="pl-module-tag">{{ $mod['badge'] ?? '' }}</span>
                                 </div>
@@ -258,7 +258,7 @@
                 <h2 class="pl-title">{{ $workflow['title'] ?? '' }}</h2>
                 <p class="pl-subtitle">{{ $workflow['subtitle'] ?? '' }}</p>
                 <div class="pl-flow-wrapper">
-                    <div class="row g-4">
+                    <div class="row g-3">
                         @foreach($workflow['items'] ?? [] as $idx => $flow)
                             <div class="col-6 col-md-4 col-lg-2">
                                 <div class="pl-flow-node">
@@ -289,13 +289,16 @@
 
         {{-- 5. Sectors Section --}}
         @if(!empty($sectorsSec['is_active']))
-        <section class="pl-section pl-section-alt">
+        <section class="pl-section pl-section-alt pl-sectors-section">
             <div class="container">
                 <h2 class="pl-title">{{ $sectorsSec['title'] ?? '' }}</h2>
                 <p class="pl-subtitle">{{ $sectorsSec['subtitle'] ?? '' }}</p>
+                @php
+                    $sectorColLg = count($sectorsSec['items'] ?? []) > 4 ? 'col-lg-2' : 'col-lg-3';
+                @endphp
                 <div class="row g-3">
                     @foreach($sectorsSec['items'] ?? [] as $sector)
-                        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <div class="col-6 col-sm-4 col-md-3 {{ $sectorColLg }}">
                             <div class="pl-sector-card">
                                 <div class="pl-sector-icon">
                                     <i class="{{ $sector['icon'] ?? 'fa-solid fa-building' }}"></i>
@@ -311,22 +314,44 @@
 
         {{-- 6. Benefits / Why Teams Choose Section --}}
         @if(!$isShowcase && !empty($benefits['is_active']))
-        <section class="pl-section">
+        @php
+            $benefitsTitle = trim($benefits['title'] ?? '') ?: "Why teams choose {$productName}";
+            $benefitsSubtitle = trim($benefits['subtitle'] ?? '') ?: 'Designed for practical daily operations, role-based access, and long-term growth.';
+            $benefitsBtnText = trim($benefits['cta_text'] ?? '') ?: 'Learn more';
+            $benefitsBtnUrl = !empty($benefits['cta_url']) ? $benefits['cta_url'] : $demoUrl;
+        @endphp
+        <section class="pl-section pl-benefits-section">
             <div class="container">
-                <h2 class="pl-title">{{ $benefits['title'] ?? '' }}</h2>
-                <p class="pl-subtitle">{{ $benefits['subtitle'] ?? '' }}</p>
-                <div class="row g-3">
-                    @foreach($benefits['items'] ?? [] as $reason)
-                        <div class="col-sm-6 col-lg-3">
-                            <div class="pl-feature-card">
-                                <div class="pl-feature-icon">
-                                    <i class="{{ $reason['icon'] ?? 'fa-solid fa-check' }}"></i>
+                <div class="pl-why-banner">
+                    <div class="pl-why-copy">
+                        <h2 class="pl-title">{{ $benefitsTitle }}</h2>
+                        <p class="pl-subtitle">{{ $benefitsSubtitle }}</p>
+                        <a target="_blank" rel="noopener noreferrer" href="{{ $benefitsBtnUrl }}" class="pl-btn-primary pl-why-btn">
+                            <span>{{ $benefitsBtnText }}</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="pl-why-grid">
+                        @foreach($benefits['items'] ?? [] as $reason)
+                            @php
+                                $rawTitle = $reason['title'] ?? '';
+                                $titleParts = preg_split('/\s+[—–]\s+/u', $rawTitle, 2);
+                                $benefitTitle = $titleParts[0] ?? $rawTitle;
+                                $benefitSub = $titleParts[1] ?? null;
+                            @endphp
+                            <div class="pl-why-card">
+                                <div class="pl-why-icon">
+                                    <i class="{{ $reason['icon'] ?? 'fa-solid fa-check' }}" aria-hidden="true"></i>
                                 </div>
-                                <h4>{{ $reason['title'] ?? '' }}</h4>
-                                <p>{{ $reason['desc'] ?? '' }}</p>
+                                <h4>{{ $benefitTitle }}</h4>
+                                @if($benefitSub)
+                                    <p>{{ $benefitSub }}</p>
+                                @elseif(!empty($reason['desc']))
+                                    <p>{{ $reason['desc'] }}</p>
+                                @endif
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </section>
@@ -342,7 +367,7 @@
                     @foreach($implementation['items'] ?? [] as $st)
                         <div class="col-sm-6 col-lg-4">
                             <div class="pl-feature-card">
-                                <div class="pl-module-badge mb-3">
+                                <div class="pl-module-badge mb-2">
                                     <i class="{{ $st['icon'] ?? 'fa-solid fa-list-check' }}"></i>
                                     <span>{{ $st['step'] ?? '' }}</span>
                                 </div>
@@ -360,13 +385,13 @@
         @if(!empty($faqSec['is_active']))
         <section class="pl-section">
             <div class="container">
-                <div class="row g-5 align-items-start">
+                <div class="row g-4 align-items-start">
                     <div class="col-lg-4">
                         <h2 class="pl-title">{{ $faqSec['title'] ?? '' }}</h2>
                         <p class="pl-subtitle">{{ $faqSec['subtitle'] ?? '' }}</p>
-                        <div class="pl-feature-card p-3" style="background: #f8fafc;">
+                        <div class="pl-feature-card p-3" style="background: var(--surface);">
                             <h4>{{ $faqSec['cta_title'] ?? 'Need more details?' }}</h4>
-                            <p class="mb-3">{{ $faqSec['cta_desc'] ?? '' }}</p>
+                            <p class="mb-2">{{ $faqSec['cta_desc'] ?? '' }}</p>
                             <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="pl-btn-primary">
                                 <i class="fa-solid fa-comments"></i> {{ $faqSec['cta_btn'] ?? 'Contact Us' }}
                             </a>
