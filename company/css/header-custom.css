@@ -75,6 +75,7 @@
     flex-shrink: 1;
     min-width: 0;
 }
+.product-logo--cashboi { height: 22px; }
 .product-logo--etender { height: 26px; }
 .product-logo--vatbangla { height: 23px; }
 .product-symbol {
