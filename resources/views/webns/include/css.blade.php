@@ -164,4 +164,22 @@
     @media (max-width: 767.98px) {
         #wrapper .blog-hero-title { font-size: 19px; }
     }
+
+    /* Custom Yellow Scrollbar */
+    @supports not selector(::-webkit-scrollbar) {
+        html {
+            scrollbar-color: #ffc343 #f1f3f5;
+            scrollbar-width: thin;
+        }
+    }
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f1f3f5;
+    }
+    ::-webkit-scrollbar-thumb {
+        background-color: #ffc343;
+    }
 </style>
