@@ -45,6 +45,21 @@ class ProductLandingPageController extends Controller
     {
         $software = Software::findOrFail($softwareId, ['id', 'short_name', 'software_slug']);
 
+        $uploadedBanner = $request->file('hero_banner_image');
+        if ($uploadedBanner && ! $uploadedBanner->isValid()) {
+            $errorCode = $uploadedBanner->getError();
+            $message = match ($errorCode) {
+                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The hero banner image exceeds the server upload limit ('.ini_get('upload_max_filesize').'). Please resize/compress it or increase upload_max_filesize in PHP settings.',
+                UPLOAD_ERR_PARTIAL => 'The hero banner image was only partially uploaded. Please try again.',
+                UPLOAD_ERR_NO_TMP_DIR => 'Server error: missing temporary upload directory (upload_tmp_dir).',
+                UPLOAD_ERR_CANT_WRITE => 'Server error: failed to write uploaded image to disk.',
+                UPLOAD_ERR_EXTENSION => 'Server error: a PHP extension stopped the file upload.',
+                default => $uploadedBanner->getErrorMessage(),
+            };
+
+            return back()->withInput()->withErrors(['hero_banner_image' => $message]);
+        }
+
         $request->validate([
             'page_slug_id' => 'nullable|exists:page_slugs,id',
             'hero_banner_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
