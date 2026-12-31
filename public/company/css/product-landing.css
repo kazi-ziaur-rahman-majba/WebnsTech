@@ -239,6 +239,7 @@
 }
 
 /* Product previews and guided tours */
+.pl-specialty .pl-product-hero { padding-block: clamp(28px, 3.2vw, 48px); }
 .pl-specialty :is(.pl-btn-primary,.pl-btn-outline) { padding: 12px 18px; min-height: 46px; }
 .pl-specialty .pl-hero-banner { height: auto; max-height: 480px; object-fit: contain; }
 .pl-specialty .pl-hero-desc { max-width: 52ch; }

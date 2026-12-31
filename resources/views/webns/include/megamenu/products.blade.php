@@ -6,7 +6,7 @@
         'diary' => 'company/images/section/megamenu/steps-diary-logo.png',
         'dis' => 'company/images/section/megamenu/steps-dis-logo.png',
         'erp' => 'company/images/section/megamenu/steps-erp-logo.png',
-        'etender' => 'company/images/section/megamenu/steps-etender-logo.png?v=2',
+        'etender' => 'company/images/section/megamenu/steps-etender-logo.png?v=3',
         'fams' => 'company/images/section/megamenu/steps-fams-logo.png',
         'fms' => 'company/images/section/megamenu/steps-fms-logo.png',
         'hrms' => 'company/images/section/megamenu/steps-hrms-logo.png',
@@ -49,7 +49,7 @@
                        target="_blank" rel="noopener noreferrer"
                        @if($item['active']) aria-current="page" @endif>
                         @if($logo)
-                            <img class="product-logo" src="{{ asset($logo) }}" alt="{{ $item['name'] }}">
+                            <img class="product-logo product-logo--{{ $key }}" src="{{ asset($logo) }}" alt="{{ $item['name'] }}">
                         @else
                             <span class="product-name">{{ $item['name'] }}</span>
                         @endif
