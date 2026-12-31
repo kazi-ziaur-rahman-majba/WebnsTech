@@ -66,23 +66,24 @@
     {{-- Main Content --}}
     <section class="py-5" style="background-color: #f5f6f8; min-height: 60vh;">
         <div class="container blog-layout-container">
-            <form action="{{ route('home.blog') }}" method="get" role="search" class="d-flex flex-wrap gap-2 align-items-center mb-4">
-                <div class="d-flex gap-2 flex-wrap me-auto">
-                    <a href="{{ route('home.blog', ['q' => $search]) }}"
+            <form id="blogSearchForm" action="{{ route('home.blog') }}" method="get" role="search" class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                <div id="blogCategoryPills" class="d-flex gap-2 flex-wrap me-auto">
+                    <a href="{{ route('home.blog', $search !== '' ? ['q' => $search] : []) }}"
                        class="btn rounded-pill {{ $selectedCategory ? 'btn-outline-secondary' : 'btn-warning' }}">All</a>
                     @foreach($activeCategories as $cat)
-                        <a href="{{ route('home.blog', ['category' => $cat->category_slug, 'q' => $search]) }}"
+                        <a href="{{ route('home.blog', array_filter(['category' => $cat->category_slug, 'q' => $search])) }}"
                            class="btn rounded-pill {{ $selectedCategory === $cat->category_slug ? 'btn-warning' : 'btn-outline-secondary' }}">
                             {{ $cat->name }}
                         </a>
                     @endforeach
                 </div>
                 @if($selectedCategory)
-                    <input type="hidden" name="category" value="{{ $selectedCategory }}">
+                    <input type="hidden" name="category" id="blogCategoryInput" value="{{ $selectedCategory }}">
                 @endif
-                <input type="search" class="form-control rounded-pill w-auto" name="q" value="{{ $search }}" aria-label="Search blogs" placeholder="Search blogs..." maxlength="150">
+                <input id="blogSearchInput" type="search" class="form-control rounded-pill w-auto" name="q" value="{{ $search }}" aria-label="Search blogs" placeholder="Search blogs..." maxlength="150" autocomplete="off">
                 <button type="submit" class="btn btn-dark rounded-pill">Search</button>
             </form>
+            <div id="blogResults" style="transition: opacity 0.15s ease;">
             @if($publishedBlogs->isEmpty())
                 <p class="card p-4 text-center">No matching blogs found.</p>
             @else
@@ -168,6 +169,91 @@
                 </div>
                 {{ $publishedBlogs->links('pagination::bootstrap-5') }}
             @endif
+            </div>
         </div>
     </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.getElementById('blogSearchForm');
+            var input = document.getElementById('blogSearchInput');
+            var results = document.getElementById('blogResults');
+            var pills = document.getElementById('blogCategoryPills');
+            if (!form || !input || !results) return;
+
+            var debounceTimer = null;
+            var activeController = null;
+            var lastQuery = input.value.trim();
+
+            function buildUrl(overrideCategory) {
+                var url = new URL(form.action, window.location.origin);
+                var q = input.value.trim();
+                var categoryInput = document.getElementById('blogCategoryInput');
+                var cat = overrideCategory !== undefined ? overrideCategory : (categoryInput ? categoryInput.value : '');
+                if (cat) url.searchParams.set('category', cat);
+                if (q) url.searchParams.set('q', q);
+                return url;
+            }
+
+            function fetchBlogs(url) {
+                if (activeController) {
+                    activeController.abort();
+                }
+                activeController = new AbortController();
+                results.style.opacity = '0.55';
+                results.style.pointerEvents = 'none';
+
+                fetch(url.toString(), {
+                    signal: activeController.signal,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(function (response) {
+                    if (!response.ok) throw new Error('Search request failed');
+                    return response.text();
+                })
+                .then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var nextResults = doc.getElementById('blogResults');
+                    var nextPills = doc.getElementById('blogCategoryPills');
+                    if (nextResults) results.innerHTML = nextResults.innerHTML;
+                    if (nextPills && pills) pills.innerHTML = nextPills.innerHTML;
+                    window.history.replaceState({}, '', url.toString());
+                    lastQuery = input.value.trim();
+                })
+                .catch(function (err) {
+                    if (err.name !== 'AbortError') {
+                        window.location.href = url.toString();
+                    }
+                })
+                .finally(function () {
+                    results.style.opacity = '';
+                    results.style.pointerEvents = '';
+                });
+            }
+
+            function scheduleSearch() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(function () {
+                    var currentQuery = input.value.trim();
+                    if (currentQuery === lastQuery) return;
+                    fetchBlogs(buildUrl());
+                }, 280);
+            }
+
+            input.addEventListener('input', scheduleSearch);
+            input.addEventListener('search', function () {
+                clearTimeout(debounceTimer);
+                var currentQuery = input.value.trim();
+                if (currentQuery !== lastQuery) {
+                    fetchBlogs(buildUrl());
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearTimeout(debounceTimer);
+                fetchBlogs(buildUrl());
+            });
+        });
+    </script>
 @endsection

@@ -266,6 +266,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Why teams choose Steps ERP',
                     'subtitle' => '',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-cloud',
@@ -509,6 +511,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps HRMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-users',
@@ -727,6 +731,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps AFS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-truck-fast',
@@ -941,6 +947,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps SCM is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-boxes-stacked',
@@ -1157,6 +1165,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps IMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-truck-fast',
@@ -1378,6 +1388,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps PPMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-boxes-stacked',
@@ -1631,6 +1643,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps SDM is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-boxes-stacked',
@@ -1845,6 +1859,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps DIS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-chart-line',
@@ -2061,6 +2077,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps CRM is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-chart-line',
@@ -2272,6 +2290,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps FAMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-calculator',
@@ -2476,6 +2496,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps FMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-calculator',
@@ -2694,6 +2716,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps VMS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-warehouse',
@@ -2903,6 +2927,8 @@ class ProductLandingPageSeeder extends Seeder
                     'is_active' => true,
                     'title' => 'Works with the rest of Steps ERP',
                     'subtitle' => 'Steps POS is one of 14 modules. Connect it to the others so data is entered once.',
+                    'cta_text' => 'Learn more',
+                    'cta_url' => '',
                     'items' => [
                         0 => [
                             'icon' => 'fa-solid fa-boxes-stacked',

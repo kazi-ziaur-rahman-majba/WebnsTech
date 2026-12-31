@@ -141,6 +141,8 @@ class ProductLandingPage extends Model
                 'is_active' => true,
                 'title' => "Why teams choose {$productName}",
                 'subtitle' => 'Designed for practical daily operations and long-term growth.',
+                'cta_text' => 'Learn more',
+                'cta_url' => '',
                 'items' => [
                     ['icon' => 'fa-solid fa-cloud', 'title' => 'Flexible deployment', 'desc' => 'Run it on cloud, on your own servers, or a mix of both.'],
                     ['icon' => 'fa-solid fa-user-shield', 'title' => 'Role-based access', 'desc' => 'People see and change only what their job requires.'],

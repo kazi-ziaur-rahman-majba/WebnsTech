@@ -420,8 +420,16 @@
                                 <input type="text" name="sections[benefits][title]" value="{{ $ben['title'] ?? '' }}" class="form-control">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Section Subtitle</label>
+                                <label class="form-label fw-semibold">Section Subtitle / Description</label>
                                 <input type="text" name="sections[benefits][subtitle]" value="{{ $ben['subtitle'] ?? '' }}" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Button Text</label>
+                                <input type="text" name="sections[benefits][cta_text]" value="{{ $ben['cta_text'] ?? 'Learn more' }}" class="form-control" placeholder="Learn more">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Button URL <span class="text-muted fw-normal">(Optional — defaults to Demo Request)</span></label>
+                                <input type="text" name="sections[benefits][cta_url]" value="{{ $ben['cta_url'] ?? '' }}" class="form-control" placeholder="Leave blank for Demo Request link">
                             </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-2">
