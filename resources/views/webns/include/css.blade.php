@@ -165,21 +165,36 @@
         #wrapper .blog-hero-title { font-size: 19px; }
     }
 
-    /* Custom Yellow Scrollbar */
+    /* Custom Scrollbar */
+    @php
+        $scrollbarColor = request()->routeIs('cashboi.*') ? '#002E63' : '#ffc343';
+    @endphp
+    :root {
+        --wn-scrollbar-thumb: {{ $scrollbarColor }};
+    }
+    html:has(.ws-site) {
+        --wn-scrollbar-thumb: #002E63;
+    }
     @supports not selector(::-webkit-scrollbar) {
         html {
-            scrollbar-color: #ffc343 #f1f3f5;
+            scrollbar-color: var(--wn-scrollbar-thumb) #f1f3f5;
             scrollbar-width: thin;
         }
     }
     ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 12px;
     }
     ::-webkit-scrollbar-track {
         background: #f1f3f5;
     }
     ::-webkit-scrollbar-thumb {
-        background-color: #ffc343;
+        background-color: {{ $scrollbarColor }};
+    }
+    ::-webkit-scrollbar-thumb:vertical {
+        min-height: 60px;
+    }
+    html:has(.ws-site)::-webkit-scrollbar-thumb {
+        background-color: #002E63;
     }
 </style>
