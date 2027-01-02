@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="{{ asset('company/fonts/fa6/css/solid.min.css') }}">
 @endif
 @if(request()->routeIs('home.product', 'home.product.landing'))
-    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.33">
+    <link rel="stylesheet" href="{{ asset('company/css/product-landing.css') }}?v=3.41">
 @endif
 
 @if(request()->routeIs('contact'))

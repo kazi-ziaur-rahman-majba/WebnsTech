@@ -207,45 +207,163 @@
 
         {{-- 3. Modules Filterable Grid --}}
         @if(!empty($modulesSec['is_active']))
-        <section class="pl-section pl-section-alt" id="modules">
+        @php
+            $labels = [
+                'finance' => 'Finance & Assets',
+                'supply' => 'Supply Chain & Production',
+                'sales' => 'Sales & Customers',
+                'people' => 'People & Operations',
+            ];
+            $catIcons = [
+                'finance' => 'fa-solid fa-briefcase',
+                'supply' => 'fa-solid fa-gear',
+                'sales' => 'fa-solid fa-handshake',
+                'people' => 'fa-solid fa-users',
+            ];
+            $moduleItems = $modulesSec['items'] ?? [];
+            $categories = collect($moduleItems)->pluck('cat')->filter()->unique()->reject(fn($cat) => $cat === 'all');
+            $checklistItems = $modulesSec['highlights'] ?? [
+                'Pick & Customize Modules',
+                'Scale Your Business',
+                'Work Smarter, Not Harder',
+            ];
+        @endphp
+        <section class="pl-section pl-modular-section" id="modules">
             <div class="container">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <h2 class="pl-title mb-0">{{ $modulesSec['title'] ?? 'Modular by design' }}</h2>
+                <div class="pl-modular-banner">
+                    {{-- Decorative geometric accents (bottom-left, wide low-profile) --}}
+                    <svg class="pl-modular-geo" viewBox="0 0 480 86" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="plGeoGold1" x1="0" y1="20" x2="290" y2="86" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#ffd15c"/>
+                                <stop offset="1" stop-color="#f5ae0f"/>
+                            </linearGradient>
+                            <linearGradient id="plGeoGold2" x1="300" y1="86" x2="430" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#ffcf54" stop-opacity="0.92"/>
+                                <stop offset="1" stop-color="#f5b301" stop-opacity="0.65"/>
+                            </linearGradient>
+                            <linearGradient id="plGeoSlate" x1="185" y1="86" x2="365" y2="10" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#e3eaf2" stop-opacity="0.9"/>
+                                <stop offset="1" stop-color="#f8fafc" stop-opacity="0.4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 54L118 86H0V54Z" fill="#111f33"/>
+                        <path d="M0 24L252 86H158L0 47V24Z" fill="url(#plGeoGold1)"/>
+                        <path d="M162 86L318 14L388 86H162Z" fill="#d5dce6" fill-opacity="0.55"/>
+                        <path d="M236 86L368 6L442 86H236Z" fill="url(#plGeoSlate)"/>
+                        <path d="M332 86L418 26L480 86H332Z" fill="url(#plGeoGold2)"/>
+                    </svg>
 
-                    @php
-                        $labels = ['finance' => 'Finance & Assets', 'supply' => 'Supply Chain & Production',
-                            'sales' => 'Sales & Customers', 'people' => 'People & Operations'];
-                        $categories = collect($modulesSec['items'] ?? [])->pluck('cat')->filter()->unique()->reject(fn($cat) => $cat === 'all');
-                    @endphp
-                    @if($categories->count() > 1)
-                        <div class="pl-filter-pills" id="plModuleFilters" role="group" aria-label="Filter modules">
-                            <button type="button" class="pl-filter-btn active" data-filter="all" aria-pressed="true">All ({{ count($modulesSec['items']) }})</button>
-                            @foreach($categories as $category)
-                                <button type="button" class="pl-filter-btn" data-filter="{{ $category }}" aria-pressed="false">{{ $labels[$category] ?? ucfirst($category) }}</button>
-                            @endforeach
+                    <div class="pl-modular-layout">
+                        {{-- Left Column: Copy, Checklist & CTA --}}
+                        <div class="pl-modular-copy">
+                            <span class="pl-modular-eyebrow">
+                                <span class="pl-modular-eyebrow-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-cube"></i>
+                                </span>
+                                <span>{{ $modulesSec['title'] ?? 'Modular by Design' }}</span>
+                            </span>
+
+                            <h2 class="pl-modular-heading">
+                                @if(!empty($modulesSec['heading']))
+                                    {{ $modulesSec['heading'] }}
+                                @else
+                                    Choose the modules you need, <span class="pl-modular-accent">scale as you grow</span>
+                                @endif
+                            </h2>
+
+                            <p class="pl-modular-desc">
+                                {{ $modulesSec['subtitle'] ?? 'A flexible and modular ERP system that adapts to your business needs.' }}
+                            </p>
+
+                            <ul class="pl-modular-checklist">
+                                @foreach($checklistItems as $point)
+                                    <li>
+                                        <span class="pl-modular-check" aria-hidden="true">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <span>{{ $point }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+
+                            <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-modular-cta">
+                                <span>{{ $modulesSec['cta_text'] ?? 'See these modules in a demo' }}</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
-                    @endif
-                </div>
 
-                <div class="row g-3 mb-3" id="plModuleGrid">
-                    @foreach($modulesSec['items'] ?? [] as $mod)
-                        <div class="col-sm-6 {{ isset($sections['screens']) ? 'col-lg' : 'col-lg-3' }} pl-module-item" data-category="{{ $mod['cat'] ?? 'all' }}">
-                            <div class="pl-module-card">
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="pl-module-icon"><i class="{{ $mod['icon'] ?? 'fa-solid fa-cube' }}"></i></span>
-                                    <span class="pl-module-tag">{{ $mod['badge'] ?? '' }}</span>
+                        {{-- Right Column: Filter Pills, Pager Arrows & 3-Column Module Cards --}}
+                        <div class="pl-modular-right">
+                            <div class="pl-modular-toolbar">
+                                @if($categories->count() > 1)
+                                    <div class="pl-modular-filters" id="plModuleFilters" role="group" aria-label="Filter modules">
+                                        <button type="button" class="pl-filter-btn active" data-filter="all" aria-pressed="true">
+                                            All ({{ count($moduleItems) }})
+                                        </button>
+                                        @foreach($categories as $category)
+                                            <button type="button" class="pl-filter-btn" data-filter="{{ $category }}" aria-pressed="false">
+                                                <i class="{{ $catIcons[$category] ?? 'fa-solid fa-layer-group' }} pl-filter-icon" aria-hidden="true"></i>
+                                                <span>{{ $labels[$category] ?? ucfirst($category) }}</span>
+                                            </button>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <div class="pl-modular-pager" id="plModulePager" aria-label="Module pages" hidden>
+                                    <button type="button" class="pl-modular-pager-btn" id="plModulePrev" aria-label="Previous modules" disabled>
+                                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                    </button>
+                                    <span class="pl-modular-pager-count" id="plModulePageInfo">1/1</span>
+                                    <button type="button" class="pl-modular-pager-btn" id="plModuleNext" aria-label="Next modules" disabled>
+                                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                    </button>
                                 </div>
-                                <h4>{{ $mod['title'] ?? '' }}</h4>
-                                <p>{{ $mod['desc'] ?? '' }}</p>
+                            </div>
+
+                            <div class="pl-modular-grid" id="plModuleGrid">
+                                @foreach($moduleItems as $mod)
+                                    <div class="pl-module-item" data-category="{{ $mod['cat'] ?? 'all' }}">
+                                        <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-modular-card" title="{{ $mod['desc'] ?? ($mod['title'] ?? '') }}">
+                                            <div class="pl-modular-card-head">
+                                                <span class="pl-modular-icon" aria-hidden="true">
+                                                    <i class="{{ $mod['icon'] ?? 'fa-solid fa-cube' }}"></i>
+                                                </span>
+                                                @if(!empty($mod['badge']))
+                                                    <span class="pl-modular-tag">{{ $mod['badge'] }}</span>
+                                                @endif
+                                            </div>
+                                            <div class="pl-modular-card-foot">
+                                                <h4>{{ $mod['title'] ?? '' }}</h4>
+                                                <span class="pl-modular-arrow" aria-hidden="true">
+                                                    <i class="fa-solid fa-arrow-right"></i>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+
+                                @if(count($moduleItems) % 3 === 2)
+                                    <div class="pl-module-item pl-modular-item-more" data-category="all-only">
+                                        <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-modular-card pl-modular-card-more">
+                                            <div class="pl-modular-card-head">
+                                                <span class="pl-modular-icon" aria-hidden="true">
+                                                    <i class="fa-solid fa-plus"></i>
+                                                </span>
+                                                <span class="pl-modular-tag">Custom</span>
+                                            </div>
+                                            <div class="pl-modular-card-foot">
+                                                <h4>Need a custom module?</h4>
+                                                <span class="pl-modular-arrow" aria-hidden="true">
+                                                    <i class="fa-solid fa-arrow-right"></i>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
                         </div>
-                    @endforeach
-                </div>
-
-                <div class="pl-actions">
-                    <a target="_blank" rel="noopener noreferrer" href="{{ $demoUrl }}" class="pl-btn-primary">
-                        <i class="fa-solid fa-display"></i> {{ $modulesSec['cta_text'] ?? 'See these modules in a demo' }}
-                    </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -418,8 +536,53 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            var PAGE_SIZE = 9;
             var filterBtns = document.querySelectorAll('#plModuleFilters .pl-filter-btn');
-            var moduleItems = document.querySelectorAll('#plModuleGrid .pl-module-item');
+            var moduleItems = Array.prototype.slice.call(document.querySelectorAll('#plModuleGrid .pl-module-item'));
+            var pager = document.getElementById('plModulePager');
+            var prevBtn = document.getElementById('plModulePrev');
+            var nextBtn = document.getElementById('plModuleNext');
+            var pageInfo = document.getElementById('plModulePageInfo');
+            var currentFilter = 'all';
+            var currentPage = 1;
+
+            function getMatchingItems() {
+                return moduleItems.filter(function (item) {
+                    var cat = item.getAttribute('data-category');
+                    return currentFilter === 'all' || cat === currentFilter;
+                });
+            }
+
+            function renderPage(animate) {
+                var matching = getMatchingItems();
+                var totalPages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+                if (currentPage > totalPages) currentPage = totalPages;
+                if (currentPage < 1) currentPage = 1;
+
+                var start = (currentPage - 1) * PAGE_SIZE;
+                var end = start + PAGE_SIZE;
+
+                moduleItems.forEach(function (item) {
+                    item.style.display = 'none';
+                });
+
+                matching.slice(start, end).forEach(function (item, idx) {
+                    item.style.display = '';
+                    if (animate) {
+                        item.style.animation = 'none';
+                        item.offsetHeight;
+                        item.style.animation = 'plModFadeIn .22s ease ' + (idx * 0.025) + 's both';
+                    }
+                });
+
+                if (pager && prevBtn && nextBtn && pageInfo) {
+                    var hasMore = totalPages > 1;
+                    pager.hidden = !hasMore;
+                    prevBtn.disabled = currentPage <= 1;
+                    nextBtn.disabled = currentPage >= totalPages;
+                    pageInfo.textContent = currentPage + '/' + totalPages;
+                }
+            }
 
             filterBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -427,17 +590,32 @@
                         b.classList.toggle('active', b === btn);
                         b.setAttribute('aria-pressed', String(b === btn));
                     });
-
-                    var filter = btn.getAttribute('data-filter');
-                    moduleItems.forEach(function (item) {
-                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                            item.style.display = '';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
+                    currentFilter = btn.getAttribute('data-filter') || 'all';
+                    currentPage = 1;
+                    renderPage(true);
                 });
             });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderPage(true);
+                    }
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    var totalPages = Math.max(1, Math.ceil(getMatchingItems().length / PAGE_SIZE));
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderPage(true);
+                    }
+                });
+            }
+
+            renderPage(false);
         });
     </script>
 @endsection
