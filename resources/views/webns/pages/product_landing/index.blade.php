@@ -501,21 +501,34 @@
 
         {{-- 8. FAQ Accordion --}}
         @if(!empty($faqSec['is_active']))
-        <section class="pl-section">
+        <section class="pl-section pl-faq-section">
             <div class="container">
-                <div class="row g-4 align-items-start">
-                    <div class="col-lg-4">
-                        <h2 class="pl-title">{{ $faqSec['title'] ?? '' }}</h2>
-                        <p class="pl-subtitle">{{ $faqSec['subtitle'] ?? '' }}</p>
-                        <div class="pl-feature-card p-3" style="background: var(--surface);">
-                            <h4>{{ $faqSec['cta_title'] ?? 'Need more details?' }}</h4>
-                            <p class="mb-2">{{ $faqSec['cta_desc'] ?? '' }}</p>
-                            <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="pl-btn-primary">
-                                <i class="fa-solid fa-comments"></i> {{ $faqSec['cta_btn'] ?? 'Contact Us' }}
-                            </a>
+                <div class="pl-faq-grid">
+                    <div class="d-flex flex-column">
+                        <div class="pl-faq-support-card">
+                            <div class="pl-faq-support-copy">
+                                <h2 class="pl-title">{{ $faqSec['title'] ?? '' }}</h2>
+                                <p class="pl-subtitle">{{ $faqSec['subtitle'] ?? '' }}</p>
+                                <div class="pl-faq-support-cta">
+                                    <h4>{{ $faqSec['cta_title'] ?? 'Need more details?' }}</h4>
+                                    <p>{{ $faqSec['cta_desc'] ?? '' }}</p>
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('contact') }}" class="pl-btn-primary pl-faq-support-btn">
+                                        <span>{{ $faqSec['cta_btn'] ?? 'Contact Us' }}</span>
+                                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="pl-faq-support-media" aria-hidden="true">
+                                <img
+                                    src="{{ asset('company/images/product_landing/faq-support-specialist.png') }}?v=2"
+                                    alt="WEBNS Technology support specialist"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                            </div>
                         </div>
                     </div>
-                    <div class="col-lg-8" id="plFaqAccordion">
+                    <div id="plFaqAccordion">
                         @foreach($faqSec['items'] ?? [] as $idx => $faq)
                             <div class="pl-faq-item">
                                 <button class="pl-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#plFaq{{ $idx }}" aria-controls="plFaq{{ $idx }}" aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}">
